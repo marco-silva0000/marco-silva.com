@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Visuals — Marco Silva{% endblock %}
+
+{% block content %}
+<h1 style="font-size: 1.4rem; margin-bottom: 0.75rem;">{% trans "visuals" %}</h1>
+<p style="color: #444; margin-bottom: 1rem;">
+  This route serves a separate WebGPU + WebAssembly audio-reactive visuals application
+  deployed externally at the Ingress layer (or locally by setting <code>VISUALS_WEB_DIR</code>).
+</p>
+<p style="color: #666; font-size: 0.9rem; margin-bottom: 1.5rem;">
+  In this standalone Django instance, no local bundle is currently attached.
+</p>
+<p><a href="/">&larr; {% trans "home" %}</a></p>
+{% endblock %}

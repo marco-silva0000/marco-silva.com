@@ -4,6 +4,15 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v176] - 2026-12-03
+
+### Added
+- **`/visuals/` Tab & Decoupled Static Hosting Architecture**:
+  - Added the `visuals` navigation link (`/visuals/`) to `templates/base.html` with responsive flex-wrapping navbar styling.
+  - Added `k8s/base/visuals/` manifests (`configmap.yaml`, `deployment.yaml`, `service.yaml`, `ingress.yaml`) deploying an `nginx:1.27-alpine` static pod with `application/wasm`, `model/gltf-binary`, and `text/plain` (`.wgsl`) MIME types, gzip compression, `/visuals` -> `/visuals/` redirect, and Traefik Ingress routing ahead of Django, keeping closed-source WebAssembly artifacts out of the open-source repository.
+  - Added `VISUALS_WEB_DIR` setting (`website/settings.py`), `website/visuals_views.py` (`visuals_serve`), `templates/visuals_unavailable.html`, and URL routes in `website/urls.py` for local development serving and clean open-source fallback behavior.
+  - Added pytest coverage in `website/tests_visuals.py` and wired it into `.github/workflows/ci.yml`.
+
 ## [v174] - 2026-11-23
 
 ### Refactored

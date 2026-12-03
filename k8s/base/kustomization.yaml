@@ -16,3 +16,7 @@ resources:
   - django/ingress.yaml
   - celery/deployment.yaml
   - media/pvc.yaml
+  - visuals/configmap.yaml
+  - visuals/deployment.yaml
+  - visuals/service.yaml
+  - visuals/ingress.yaml

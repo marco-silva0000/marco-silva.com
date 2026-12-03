@@ -1,0 +1,80 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: visuals-nginx-config
+  namespace: marco-silva
+data:
+  nginx.conf: |
+    user nginx;
+    worker_processes auto;
+    error_log /var/log/nginx/error.log warn;
+    pid /var/run/nginx.pid;
+
+    events {
+      worker_connections 1024;
+    }
+
+    http {
+      include /etc/nginx/mime.types;
+      types {
+        model/gltf-binary glb;
+        text/plain wgsl;
+      }
+      default_type application/octet-stream;
+
+      sendfile on;
+      tcp_nopush on;
+      keepalive_timeout 65;
+
+      include /etc/nginx/conf.d/*.conf;
+    }
+  default.conf: |
+    server {
+      listen 80;
+      server_name _;
+
+      root /usr/share/nginx/html;
+      index index.html;
+      absolute_redirect off;
+
+      gzip on;
+      gzip_comp_level 5;
+      gzip_min_length 1024;
+      gzip_vary on;
+      gzip_types
+        application/wasm
+        application/javascript
+        text/javascript
+        text/css
+        text/plain
+        application/json
+        image/svg+xml
+        model/gltf-binary;
+
+      location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+      }
+
+      location = /visuals {
+        return 301 /visuals/;
+      }
+
+      location = /visuals/ {
+        try_files /visuals/index.html =404;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Cache-Control "no-cache" always;
+      }
+
+      location = /visuals/index.html {
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Cache-Control "no-cache" always;
+      }
+
+      location /visuals/ {
+        try_files $uri $uri/ =404;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Cache-Control "public, max-age=3600" always;
+      }
+    }

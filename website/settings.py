@@ -320,6 +320,10 @@ STATICFILES_DIRS = [
 
 MEDIA_ROOT = os.environ.get("MEDIA_ROOT", BASE_DIR / "media")
 
+# Optional local directory containing an externally built /visuals/ static WebGPU+WASM bundle.
+# In production k3s, Traefik routes /visuals/ directly to the visuals-web nginx pod.
+VISUALS_WEB_DIR = os.environ.get("VISUALS_WEB_DIR", "")
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field

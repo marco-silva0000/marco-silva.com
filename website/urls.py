@@ -11,6 +11,7 @@ from wagtail.documents import urls as wagtaildocs_urls
 
 from blog.feeds import BlogFeed
 from photos.feeds import GalleryFeed
+from website.visuals_views import visuals_serve
 
 sitemaps = {
     "photologue_galleries": GallerySitemap,
@@ -46,6 +47,9 @@ urlpatterns = [
     ),
     path("feeds/galleries/", GalleryFeed(), name="gallery-feed"),
     path("feeds/blog/", BlogFeed(), name="blog-feed"),
+    path("visuals", RedirectView.as_view(url="/visuals/", permanent=True)),
+    path("visuals/", visuals_serve, name="visuals-index"),
+    path("visuals/<path:subpath>", visuals_serve, name="visuals-asset"),
     # Wagtail catch-all — serves blog pages at /blog/ etc.
     path("", include(wagtail_urls)),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
