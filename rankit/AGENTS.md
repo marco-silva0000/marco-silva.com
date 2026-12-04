@@ -61,14 +61,14 @@ In `get_sanitized_player_view`:
 // Set textual clue for a card in hand
 {"action": "set_clue", "card_id": "c1", "clue": "Room temperature water"}
 
-// Play card onto timeline at index
-{"action": "play_card", "card_id": "c1", "index": 0}
+// Play card onto timeline at optional slot index and clue
+{"action": "play_card", "card_id": "c1", "position": 0, "clue": "Room temperature water"}
 
 // Take card back into hand prior to reveal
 {"action": "retract_card", "card_id": "c1"}
 
-// Propose swapping two timeline cards
-{"action": "propose_swap", "card_id_a": "c1", "card_id_b": "c2"}
+// Propose swapping two timeline cards (0-based timeline indices)
+{"action": "propose_swap", "idx_a": 0, "idx_b": 1}
 
 // Host approves swap
 {"action": "approve_swap"}

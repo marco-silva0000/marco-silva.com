@@ -192,6 +192,7 @@ def add_player(
             existing["color"] = assign_distinct_player_color(state.get("players", {}))
         if not existing.get("initials"):
             existing["initials"] = get_player_initials(existing.get("name"))
+        deal_cards_to_player(state, existing)
         save_game(state["code"], state)
         return state, existing, False
 
@@ -208,6 +209,7 @@ def add_player(
                 by_name["color"] = assign_distinct_player_color(state.get("players", {}))
             if not by_name.get("initials"):
                 by_name["initials"] = get_player_initials(by_name.get("name"))
+            deal_cards_to_player(state, by_name)
             save_game(state["code"], state)
             return state, by_name, False
 
@@ -239,6 +241,7 @@ def add_player(
         state["creator"] = clean_name
 
     append_event(state, "System", f"👋 {clean_name} joined the room.")
+    deal_cards_to_player(state, player)
     save_game(state["code"], state)
     return state, player, True
 
@@ -308,6 +311,46 @@ def _compute_cards_for_player(state: dict[str, Any]) -> int:
         return 1
 
 
+def deal_cards_to_player(state: dict[str, Any], player: dict[str, Any]) -> bool:
+    """Deal cards to a non-spectator player mid-level if they currently have an empty hand."""
+    if (
+        state.get("phase") != "playing"
+        or state.get("timeline_revealed", False)
+        or player.get("is_spectator", False)
+        or player.get("hand")
+    ):
+        return False
+
+    used_numbers = set()
+    for p in state.get("players", {}).values():
+        for c in p.get("hand", []):
+            num = c.get("number")
+            if isinstance(num, int):
+                used_numbers.add(num)
+    for entry in state.get("timeline", []):
+        num = entry.get("number")
+        if isinstance(num, int):
+            used_numbers.add(num)
+
+    available = [n for n in range(1, 101) if n not in used_numbers]
+    needed = min(_compute_cards_for_player(state), len(available))
+    if needed <= 0:
+        return False
+
+    p_numbers = sorted(random.sample(available, needed))
+    player["hand"] = [
+        {
+            "card_id": f"c_{uuid.uuid4().hex[:8]}",
+            "number": num,
+            "clue": "",
+            "played": False,
+        }
+        for num in p_numbers
+    ]
+    append_event(state, "System", f"🃏 {player['name']} was dealt {needed} card(s) for the current level.")
+    return True
+
+
 def start_level(state: dict[str, Any], from_level: Optional[int] = None) -> bool:
     """Deal drafted cards and schedule a synchronized 4-second round countdown."""
     now = time.time()
@@ -330,16 +373,13 @@ def start_level(state: dict[str, Any], from_level: Optional[int] = None) -> bool
     state["timeline_revealed"] = False
     state["pending_swap"] = None
 
-    # Filter active, non-spectator players
-    active_players = [
-        p for p in state.get("players", {}).values() if p.get("connected", True) and not p.get("is_spectator", False)
-    ]
-    if not active_players:
+    # Every non-spectator player in the room receives cards, even if briefly reconnecting
+    eligible_players = [p for p in state.get("players", {}).values() if not p.get("is_spectator", False)]
+    if not eligible_players:
         return False
 
-    cards_per_player = _compute_cards_for_player(state)
-    total_cards = len(active_players) * cards_per_player
-    total_cards = min(total_cards, 100)
+    cards_per_player = min(_compute_cards_for_player(state), max(1, 100 // len(eligible_players)))
+    total_cards = min(len(eligible_players) * cards_per_player, 100)
 
     # Draft unique random numbers without replacement from 1 to 100
     drafted_numbers = random.sample(range(1, 101), total_cards)
@@ -349,7 +389,7 @@ def start_level(state: dict[str, Any], from_level: Optional[int] = None) -> bool
     for p in state.get("players", {}).values():
         p["hand"] = []
 
-    for idx, p in enumerate(active_players):
+    for idx, p in enumerate(eligible_players):
         slice_start = idx * cards_per_player
         slice_end = slice_start + cards_per_player
         p_numbers = drafted_numbers[slice_start:slice_end]
@@ -409,8 +449,14 @@ def set_card_clue(state: dict[str, Any], player_id: str, card_id: str, clue_text
     return False
 
 
-def play_card(state: dict[str, Any], player_id: str, card_id: str) -> tuple[bool, str]:
-    """Place a card onto the central timeline (face-down during discussion, ready for swaps)."""
+def play_card(
+    state: dict[str, Any],
+    player_id: str,
+    card_id: str,
+    position: Optional[int] = None,
+    clue: Optional[str] = None,
+) -> tuple[bool, str]:
+    """Place a card onto the central timeline at a specific position (face-down during discussion)."""
     if state.get("phase") != "playing":
         return False, "Not currently in playing phase."
 
@@ -430,10 +476,13 @@ def play_card(state: dict[str, Any], player_id: str, card_id: str) -> tuple[bool
     if not target_card:
         return False, "Card not found or already played."
 
+    if clue is not None:
+        target_card["clue"] = " ".join(clue.split()).strip()[:100]
+
     # Mark as played in hand
     target_card["played"] = True
     number = target_card["number"]
-    clue = target_card.get("clue", "")
+    card_clue = target_card.get("clue", "")
 
     timeline_entry = {
         "card_id": card_id,
@@ -442,19 +491,27 @@ def play_card(state: dict[str, Any], player_id: str, card_id: str) -> tuple[bool
         "player_name": player["name"],
         "player_color": player.get("color", "#3b82f6"),
         "player_initials": player.get("initials") or get_player_initials(player["name"]),
-        "clue": clue,
+        "clue": card_clue,
         "revealed": False,
         "is_clash": False,
         "played_at": time.time(),
     }
-    state.setdefault("timeline", []).append(timeline_entry)
+    timeline = state.setdefault("timeline", [])
+    if position is None:
+        insert_idx = len(timeline)
+    else:
+        insert_idx = max(0, min(int(position), len(timeline)))
+    timeline.insert(insert_idx, timeline_entry)
+
+    if insert_idx < len(timeline) - 1 and state.get("pending_swap"):
+        state["pending_swap"] = None
 
     # Log placement event without revealing the secret number!
-    clue_suffix = f' (Clue: "{clue}")' if clue else ""
+    clue_suffix = f' (Clue: "{card_clue}")' if card_clue else ""
     append_event(
         state,
         "System",
-        f"🃏 {player['name']} placed a card onto the timeline{clue_suffix}.",
+        f"🃏 {player['name']} placed a card at position #{insert_idx + 1}{clue_suffix}.",
     )
     save_game(state["code"], state)
     return True, "Card placed on timeline."
@@ -498,11 +555,9 @@ def retract_card(state: dict[str, Any], player_id: str, card_id: str) -> tuple[b
                 c["played"] = False
                 break
 
-    # Dismiss any pending swap involving this card
-    pending = state.get("pending_swap")
-    if pending:
-        if pending.get("idx_a") == entry_idx or pending.get("idx_b") == entry_idx:
-            state["pending_swap"] = None
+    # Clear any pending swap because removing a card shifts subsequent indices
+    if state.get("pending_swap"):
+        state["pending_swap"] = None
 
     append_event(state, "System", f"↩️ {player['name']} took their card back into their hand.")
     save_game(state["code"], state)
@@ -795,8 +850,8 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: Optional[str] = 
 
         for card in p.get("hand", []):
             card_copy = copy.deepcopy(card)
-            # If not played, and not viewer's own hand, and not gameover reveal: hide number!
-            if not card.get("played", False) and not is_viewer and not reveal_all:
+            # If not viewer's own hand and timeline is not revealed: hide number!
+            if not is_viewer and not timeline_revealed:
                 card_copy["number"] = None
             sanitized_hand.append(card_copy)
 

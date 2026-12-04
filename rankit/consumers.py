@@ -52,11 +52,12 @@ class RankitConsumer(AsyncJsonWebsocketConsumer):
         state = get_game(self.code)
         player = state.get("players", {}).get(self.player_id) if self.player_id else None
         if player:
-            player["connected"] = False
-            if player.get("channel_name") == self.channel_name:
+            current_channel = player.get("channel_name")
+            if not current_channel or current_channel == self.channel_name:
+                player["connected"] = False
                 player["channel_name"] = None
-            save_game(self.code, state)
-            await self.broadcast_sync()
+                save_game(self.code, state)
+                await self.broadcast_sync()
         await self.channel_layer.group_discard(self.group_name, self.channel_name)
 
     def _is_admin(self, state: dict) -> bool:
@@ -112,8 +113,19 @@ class RankitConsumer(AsyncJsonWebsocketConsumer):
 
         elif action == "play_card" and self.player_id:
             card_id = content.get("card_id", "")
-            ok, msg = play_card(state, self.player_id, card_id)
-            await self.broadcast_sync()
+            raw_pos = content.get("position")
+            if raw_pos is None:
+                raw_pos = content.get("index")
+            position = None
+            if raw_pos is not None:
+                try:
+                    position = int(raw_pos)
+                except (ValueError, TypeError):
+                    position = None
+            clue = str(content.get("clue")) if "clue" in content and content.get("clue") is not None else None
+            ok, msg = play_card(state, self.player_id, card_id, position=position, clue=clue)
+            if ok:
+                await self.broadcast_sync()
 
         elif action == "retract_card" and self.player_id:
             card_id = content.get("card_id", "")
@@ -244,6 +256,8 @@ class RankitConsumer(AsyncJsonWebsocketConsumer):
         )
 
     async def sync_state(self, event):
+        if not self.player_id:
+            return
         state = get_game(self.code)
         await self.send_state_to_self(state)
 

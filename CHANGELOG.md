@@ -4,6 +4,16 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v177] - 2026-12-04
+
+### Fixed & Improved
+- **Rank It! (*ito*) Guarantee Cards for Every Player, Positional Placement & Secret Number Privacy**:
+  - Updated `rankit/game_state.py` (`start_level`, `add_player`, added `deal_cards_to_player`) and `rankit/views.py` so every non-spectator player is dealt cards at level start regardless of transient WebSocket reconnection state, and late joiners or players reconnecting with empty hands during an active unrevealed level immediately receive unique cards from the remaining 1–100 pool.
+  - Guarded `RankitConsumer.disconnect()` in `rankit/consumers.py` by active `channel_name` to avoid false disconnects during fast page refreshes, skipped anonymous `sync_state` broadcasts, and closed a pre-reveal spoiler leak in `get_sanitized_player_view()` so played card numbers remain masked inside `players[*].hand` until reveal.
+  - Extended `play_card()` and `RankitConsumer` to accept optional `position` (`index`) and `clue` parameters for inserting cards at any specific timeline slot (auto-clearing stale swap proposals when indices shift).
+  - Updated `templates/rankit/game.html` with a global `🙈 Hide Numbers` / `👁️ Show Numbers` toggle (persisted per room in `sessionStorage`) plus per-card tap-to-peek controls (`••` placeholder in DOM, also masking the player's own placed card on the timeline while hidden), a `#modal-place-card` insertion slot picker modal with 3s click lock, and roster connection status dots.
+  - Added comprehensive tests in `rankit/tests.py` and updated `rankit/AGENTS.md` and `docs/reference/reference-websocket-actions-and-url-routes.md`.
+
 ## [v176] - 2026-12-03
 
 ### Added

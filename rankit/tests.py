@@ -10,6 +10,7 @@ import time
 import pytest
 from asgiref.sync import async_to_sync
 from channels.testing import WebsocketCommunicator
+from django.urls import reverse
 
 from gamerooms.models import Room
 from gamerooms.player_colors import PLAYER_PALETTE, get_player_initials
@@ -18,6 +19,7 @@ from rankit.game_state import (
     approve_swap,
     change_player_color,
     create_game,
+    deal_cards_to_player,
     get_game,
     get_sanitized_player_view,
     move_timeline_card,
@@ -511,3 +513,178 @@ def test_websocket_rankit_end_to_end(db):
         await communicator.disconnect()
 
     async_to_sync(_run)()
+
+
+def test_start_level_deals_cards_to_disconnected_non_spectator_players():
+    state = create_game("TEST_DISCONN")
+    state, p1, _ = add_player(state, "Alice", is_admin=True)
+    state, p2, _ = add_player(state, "Bob", is_admin=False)
+    state, p3, _ = add_player(state, "Spec", is_admin=False)
+    p2["connected"] = False
+    p3["is_spectator"] = True
+
+    update_settings(state, {"cards_per_player": "2"})
+    assert start_level(state, from_level=1) is True
+
+    assert len(p1["hand"]) == 2
+    assert len(p2["hand"]) == 2
+    assert len(p3["hand"]) == 0
+    all_nums = [c["number"] for c in p1["hand"] + p2["hand"]]
+    assert len(set(all_nums)) == 4
+
+
+def test_late_joiner_and_empty_hand_reconnect_receive_cards_mid_level():
+    state = create_game("TEST_LATE")
+    state, p1, _ = add_player(state, "Alice", is_admin=True)
+    update_settings(state, {"cards_per_player": "2"})
+    assert start_level(state, from_level=1) is True
+
+    # Late joiner receives cards with unused numbers
+    state, p2, is_new = add_player(state, "Bob", is_admin=False)
+    assert is_new is True
+    assert len(p2["hand"]) == 2
+
+    # Existing player reconnecting with an empty hand receives cards mid-level
+    state, p3, _ = add_player(state, "Charlie", token="tok_charlie", is_admin=False)
+    assert len(p3["hand"]) == 2
+    p3["hand"] = []
+    state, p3_re, _ = add_player(state, "Charlie", token="tok_charlie", is_admin=False)
+    assert len(p3_re["hand"]) == 2
+
+    all_nums = [c["number"] for c in p1["hand"] + p2["hand"] + p3_re["hand"]]
+    assert len(all_nums) == 6
+    assert len(set(all_nums)) == 6
+
+    # Spectators never receive cards
+    spec = {"id": "pspec", "name": "Watcher", "is_spectator": True, "hand": []}
+    assert deal_cards_to_player(state, spec) is False
+    assert spec["hand"] == []
+
+    # After timeline is revealed, no new cards are dealt mid-level
+    play_card(state, p1["id"], p1["hand"][0]["card_id"])
+    reveal_timeline(state, p1["id"])
+    state, p4, _ = add_player(state, "LateAfterReveal", is_admin=False)
+    assert p4["hand"] == []
+
+
+def test_play_card_at_specific_positions_and_atomic_clue():
+    state = create_game("TEST_POS")
+    state, p1, _ = add_player(state, "Alice", is_admin=True)
+    state, p2, _ = add_player(state, "Bob", is_admin=False)
+    state, p3, _ = add_player(state, "Charlie", is_admin=False)
+    state, p4, _ = add_player(state, "Dana", is_admin=False)
+
+    update_settings(state, {"cards_per_player": "1"})
+    start_level(state, from_level=1)
+
+    p1["hand"][0]["number"] = 50
+    p2["hand"][0]["number"] = 10
+    p3["hand"][0]["number"] = 30
+    p4["hand"][0]["number"] = 90
+
+    # Place 50 at end
+    assert play_card(state, p1["id"], p1["hand"][0]["card_id"], clue="  Middle   ish ")[0] is True
+    assert p1["hand"][0]["clue"] == "Middle ish"
+
+    # Set up pending swap, then insert before end (position=0) and verify pending_swap clears
+    state["pending_swap"] = {"idx_a": 0, "idx_b": 0, "proposer_id": p1["id"]}
+    assert play_card(state, p2["id"], p2["hand"][0]["card_id"], position=-5, clue="Tiny")[0] is True
+    assert state["pending_swap"] is None
+
+    # Insert 30 at index 1 (between 10 and 50)
+    assert play_card(state, p3["id"], p3["hand"][0]["card_id"], position=1)[0] is True
+
+    # Insert 90 clamped past end (position=99)
+    assert play_card(state, p4["id"], p4["hand"][0]["card_id"], position=99)[0] is True
+
+    assert [c["number"] for c in state["timeline"]] == [10, 30, 50, 90]
+
+
+def test_zero_spoiler_played_card_hidden_in_other_player_hand():
+    state = create_game("TEST_HAND_HIDE")
+    state, p1, _ = add_player(state, "Alice", is_admin=True)
+    state, p2, _ = add_player(state, "Bob", is_admin=False)
+    start_level(state, from_level=1)
+
+    p2["hand"][0]["number"] = 77
+    play_card(state, p2["id"], p2["hand"][0]["card_id"])
+
+    alice_view = get_sanitized_player_view(state, viewer_id=p1["id"])
+    bob_in_alice_view = [p for p in alice_view["players"] if p["id"] == p2["id"]][0]
+    assert bob_in_alice_view["hand"][0]["number"] is None
+    assert alice_view["timeline"][0]["number"] is None
+
+    reveal_timeline(state, p1["id"])
+    alice_revealed = get_sanitized_player_view(state, viewer_id=p1["id"])
+    bob_revealed = [p for p in alice_revealed["players"] if p["id"] == p2["id"]][0]
+    assert bob_revealed["hand"][0]["number"] == 77
+    assert alice_revealed["timeline"][0]["number"] == 77
+
+
+def test_websocket_disconnect_race_and_positional_play_and_late_join(db):
+    room = Room.objects.create(code="WSRACE", title="Race & Position Test", game_type="rankit")
+
+    async def _run():
+        host1 = WebsocketCommunicator(application, f"/ws/games/rankit/{room.code}/")
+        assert (await host1.connect())[0]
+        await host1.send_json_to({"action": "join", "name": "HostUser", "token": "tok_host", "is_admin": True})
+        res1 = await host1.receive_json_from(timeout=3)
+        assert res1["state"]["viewer"]["is_admin"] is True
+
+        # Start level
+        await host1.send_json_to({"action": "start_level", "from_level": 1})
+        started = await host1.receive_json_from(timeout=3)
+        host_card_id = started["state"]["viewer"]["hand"][0]["card_id"]
+
+        # Reconnect host on a second socket, then disconnect old socket -> must stay connected=True
+        host2 = WebsocketCommunicator(application, f"/ws/games/rankit/{room.code}/")
+        assert (await host2.connect())[0]
+        await host2.send_json_to({"action": "join", "name": "HostUser", "token": "tok_host", "is_admin": True})
+        _ = await host2.receive_json_from(timeout=3)  # host2 join
+        _ = await host1.receive_json_from(timeout=3)  # host1 sync from host2 join
+        await host1.disconnect()
+
+        live_state = get_game(room.code)
+        host_player = [p for p in live_state["players"].values() if p["token"] == "tok_host"][0]
+        assert host_player["connected"] is True
+
+        # Late joiner gets a card immediately during active level
+        late = WebsocketCommunicator(application, f"/ws/games/rankit/{room.code}/")
+        assert (await late.connect())[0]
+        await late.send_json_to({"action": "join", "name": "LateBob", "token": "tok_bob", "is_admin": False})
+        late_res = await late.receive_json_from(timeout=3)
+        _ = await host2.receive_json_from(timeout=3)
+        assert len(late_res["state"]["viewer"]["hand"]) == 1
+        bob_card_id = late_res["state"]["viewer"]["hand"][0]["card_id"]
+
+        # Host plays card first, then LateBob plays at position 0 with clue via 'index' / 'position'
+        await host2.send_json_to({"action": "play_card", "card_id": host_card_id, "position": 0, "clue": "First"})
+        _ = await host2.receive_json_from(timeout=3)
+        _ = await late.receive_json_from(timeout=3)
+
+        await late.send_json_to({"action": "play_card", "card_id": bob_card_id, "index": 0, "clue": "Even lower"})
+        bob_after = await late.receive_json_from(timeout=3)
+        _ = await host2.receive_json_from(timeout=3)
+
+        tl = bob_after["state"]["timeline"]
+        assert len(tl) == 2
+        assert tl[0]["player_name"] == "LateBob"
+        assert tl[0]["clue"] == "Even lower"
+        assert tl[1]["player_name"] == "HostUser"
+
+        await host2.disconnect()
+        await late.disconnect()
+
+    async_to_sync(_run)()
+
+
+def test_game_play_view_renders_hide_numbers_and_place_modal(client, db):
+    Room.objects.create(code="VIEW01", title="View Test", game_type="rankit")
+    url = reverse("gamerooms:rankit:play", kwargs={"code": "VIEW01"}) + "?name=Alice"
+    resp = client.get(url)
+    assert resp.status_code == 200
+    html = resp.content.decode("utf-8")
+    assert "btn-toggle-hide-numbers" in html
+    assert "modal-place-card" in html
+    assert "toggleHideAllNumbers" in html
+    assert "confirmPlaceCardAt" in html

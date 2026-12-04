@@ -15,6 +15,7 @@ from gamerooms.views import legacy_game_redirect
 from .game_state import (
     DEFAULT_SETTINGS,
     add_player,
+    deal_cards_to_player,
     find_player_by_name,
     find_player_by_token,
     get_game,
@@ -71,6 +72,9 @@ def game_play(request, code):
         if pwd:
             return redirect(f"{join_url}?pwd={pwd}")
         return redirect(join_url)
+
+    if deal_cards_to_player(state, player):
+        save_game(code, state)
 
     request.session[f"rankit_player_{code}"] = player["token"]
     if player.get("is_admin"):
@@ -145,6 +149,9 @@ def player_reconnect(request, code, token):
 
     if not player:
         return redirect("gamerooms:room-join", code=code)
+
+    if deal_cards_to_player(state, player):
+        save_game(code, state)
 
     request.session[f"rankit_player_{code}"] = player["token"]
     if player.get("is_admin"):

@@ -134,7 +134,7 @@ All consumers inherit and handle the following standard JSON action packets:
 | Action Name | Key Parameters | Role | Description |
 | :--- | :--- | :--- | :--- |
 | `set_clue` | `{"card_id": str, "clue": str}` | Player | Updates clue text attached to secret numbered card. |
-| `play_card` | `{"card_id": str}` | Player | Places card face-down onto the shared Timeline. |
+| `play_card` | `{"card_id": str, "position"?: int, "clue"?: str}` | Player | Places card face-down at an optional timeline slot index (`position` or `index`, defaulting to end) and saves any attached clue. |
 | `retract_card` | `{"card_id": str}` | Player / Host | Takes placed card back into player hand before reveal. |
 | `propose_swap` | `{"idx_a": int, "idx_b": int}` | Player | Proposes exchanging two timeline positions during debate. |
 | `approve_swap` | `{}` | Host | Approves pending timeline swap proposal. |
