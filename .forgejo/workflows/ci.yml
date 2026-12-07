@@ -1,0 +1,131 @@
+name: Forgejo CI
+
+on:
+  push:
+    branches: [main, dev, 'chore/*', 'feat/*', 'fix/*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
+      - name: Run ruff
+        run: |
+          uv python install 3.13
+          uv run --extra dev ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+    needs: lint
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: testdb
+          POSTGRES_USER: testuser
+          POSTGRES_PASSWORD: testpass
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+    env:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_NAME: testdb
+      POSTGRES_USER: testuser
+      POSTGRES_PASSWORD: testpass
+      SECRET_KEY: test-secret-key
+      ALLOWED_HOSTS: localhost,127.0.0.1,testserver
+      DEBUG: "true"
+      PLANZ_PASSWORD: planz
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_TASK_ALWAYS_EAGER: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system build deps and uv
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends libpq-dev libjpeg-dev zlib1g-dev
+          rm -rf /var/lib/apt/lists/*
+          curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
+          uv python install 3.13
+          uv sync --extra dev
+      - name: Generate locales
+        run: uv run python scripts/generate_all_64_locales.py
+      - name: Unit tests
+        run: USE_SQLITE=1 uv run pytest website/tests_visuals.py docs_portal/ blog/ gamerooms/ lupus/ emojinary/ impostor/ photos/ tools/ dontsay/ stop/ -v
+      - name: Wait for postgres and redis
+        run: |
+          uv run python - <<'PY'
+          import socket, time
+          for host, port in [("postgres", 5432), ("redis", 6379)]:
+              for _ in range(30):
+                  try:
+                      with socket.create_connection((host, port), timeout=1):
+                          break
+                  except OSError:
+                      time.sleep(1)
+              else:
+                  raise RuntimeError(f"{host}:{port} not reachable")
+          PY
+      - name: Migrate, seed, and start Daphne
+        run: |
+          uv run python manage.py migrate --noinput
+          uv run python manage.py seed_emojinary
+          uv run daphne -b 0.0.0.0 -p 8000 website.asgi:application &
+          echo $! > /tmp/daphne.pid
+          uv run python - <<'PY'
+          import socket, time
+          for _ in range(30):
+              try:
+                  with socket.create_connection(("127.0.0.1", 8000), timeout=1):
+                      break
+              except OSError:
+                  time.sleep(1)
+          else:
+              raise RuntimeError("daphne :8000 not reachable")
+          PY
+      - name: Robot Framework tests
+        run: |
+          uv run robot --outputdir /tmp/robot-output tests/robot/planz.robot
+          uv run robot --outputdir /tmp/robot-emojinary tests/robot/emojinary/suites/
+      - name: Stop Daphne
+        if: always()
+        run: |
+          if [ -f /tmp/daphne.pid ]; then
+            kill "$(cat /tmp/daphne.pid)" 2>/dev/null || true
+          fi
+
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name == 'push'
+    container:
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug
+      options: --entrypoint=""
+    steps:
+      - name: Build and push OCI image with Kaniko
+        env:
+          FORGEJO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          SHORT_SHA=$(printf '%s' "$GITHUB_SHA" | cut -c1-7)
+          TAG="ci-${SHORT_SHA}"
+          AUTH=$(printf '%s:%s' "$GITHUB_ACTOR" "$FORGEJO_TOKEN" | base64 | tr -d '\n')
+          mkdir -p /kaniko/.docker
+          printf '{"auths":{"git.marco-silva.com":{"auth":"%s"}}}\n' "$AUTH" > /kaniko/.docker/config.json
+          DEST_ARGS="--destination git.marco-silva.com/${GITHUB_REPOSITORY}:${TAG}"
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            DEST_ARGS="${DEST_ARGS} --destination git.marco-silva.com/${GITHUB_REPOSITORY}:latest"
+          fi
+          exec /kaniko/executor \
+            --context "git://git.marco-silva.com/${GITHUB_REPOSITORY}.git#${GITHUB_SHA}" \
+            --dockerfile Containerfile \
+            $DEST_ARGS \
+            --cache=false
