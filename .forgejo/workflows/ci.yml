@@ -112,12 +112,12 @@ jobs:
     steps:
       - name: Build and push OCI image with Kaniko
         env:
-          FORGEJO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORGEJO_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
         run: |
           set -eu
           SHORT_SHA=$(printf '%s' "$GITHUB_SHA" | cut -c1-7)
           TAG="ci-${SHORT_SHA}"
-          AUTH=$(printf '%s:%s' "$GITHUB_ACTOR" "$FORGEJO_TOKEN" | base64 | tr -d '\n')
+          AUTH=$(printf '%s:%s' "$GITHUB_REPOSITORY_OWNER" "$FORGEJO_TOKEN" | base64 | tr -d '\n')
           mkdir -p /kaniko/.docker
           printf '{"auths":{"git.marco-silva.com":{"auth":"%s"}}}\n' "$AUTH" > /kaniko/.docker/config.json
           DEST_ARGS="--destination git.marco-silva.com/${GITHUB_REPOSITORY}:${TAG}"
