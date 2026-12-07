@@ -73,3 +73,5 @@ spec:
           volumeMounts:
             - name: static
               mountPath: /var/www/marco-silva.com/static
+            - name: media
+              mountPath: /var/www/marco-silva.com/media

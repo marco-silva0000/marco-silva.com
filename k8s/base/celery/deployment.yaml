@@ -72,3 +72,10 @@ spec:
             limits:
               memory: 256Mi
               cpu: 200m
+          volumeMounts:
+            - name: media
+              mountPath: /var/www/marco-silva.com/media
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: media-data
