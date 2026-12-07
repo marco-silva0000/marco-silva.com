@@ -105,6 +105,20 @@ class TestAiExtract:
         assert result["title"] == "Team Standup"
         mock_ollama.assert_called_once_with("Meeting at 10am")
 
+    def test_ollama_uses_json_format(self):
+        from types import SimpleNamespace
+
+        from tools.ai_extract import _ollama_extract
+
+        mock_client = patch("ollama.Client")
+        with mock_client as client_cls:
+            client_cls.return_value.chat.return_value = SimpleNamespace(
+                message=SimpleNamespace(content=json.dumps(MOCK_EVENT))
+            )
+            result = _ollama_extract("Team Standup")
+            assert result["title"] == "Team Standup"
+            assert client_cls.return_value.chat.call_args.kwargs["format"] == "json"
+
     @patch("tools.ai_extract._gemini_extract", side_effect=RuntimeError("no key"))
     @patch("tools.ai_extract._ollama_extract", side_effect=Exception("timeout"))
     def test_ollama_failure_falls_back(self, mock_ollama, mock_gemini):

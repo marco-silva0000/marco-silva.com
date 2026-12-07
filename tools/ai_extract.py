@@ -63,7 +63,7 @@ def _ollama_extract(source: str) -> dict:
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": source},
         ],
-        format=EVENT_JSON_SCHEMA,
+        format="json",
     )
     data = json.loads(resp.message.content)
     return _validate(data)
