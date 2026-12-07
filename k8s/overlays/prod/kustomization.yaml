@@ -4,5 +4,5 @@ resources:
   - ../../base
 images:
   - name: marco-silva.com:latest
-    newName: ghcr.io/marco-silva0000/marco-silva.com
+    newName: git.marco-silva.com/msilva/marco-silva.com
     newTag: latest

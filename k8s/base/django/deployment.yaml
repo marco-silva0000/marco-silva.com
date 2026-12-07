@@ -13,6 +13,8 @@ spec:
       labels:
         app: django
     spec:
+      imagePullSecrets:
+        - name: forgejo-regcred
       containers:
         - name: django
           image: marco-silva.com:latest
