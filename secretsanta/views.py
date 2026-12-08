@@ -3,6 +3,7 @@
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
 from gamerooms.language_support import get_game_language_support
@@ -129,7 +130,7 @@ def player_qr(request, code: str, token: str):
         player = find_player_by_id(state, token)
 
     if not player:
-        raise Http404("Player seat not found.")
+        raise Http404(_("Player seat not found."))
 
     reconnect_path = reverse("gamerooms:secretsanta:reconnect", kwargs={"code": code, "token": player["token"]})
     reconnect_url = build_public_url(request, reconnect_path)

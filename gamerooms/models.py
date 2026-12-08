@@ -2,6 +2,8 @@ import uuid
 
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 
 
 class GamePrompt(models.Model):
@@ -12,10 +14,10 @@ class GamePrompt(models.Model):
     STATUS_REJECTED = "rejected"
     STATUS_ARCHIVED = "archived"
     STATUS_CHOICES = [
-        (STATUS_APPROVED, "Approved (Active Deck)"),
-        (STATUS_PENDING, "Pending Review"),
-        (STATUS_REJECTED, "Rejected"),
-        (STATUS_ARCHIVED, "Archived"),
+        (STATUS_APPROVED, _("Approved (Active Deck)")),
+        (STATUS_PENDING, _("Pending Review")),
+        (STATUS_REJECTED, _("Rejected")),
+        (STATUS_ARCHIVED, _("Archived")),
     ]
 
     SOURCE_CURATED = "curated_deck"
@@ -23,10 +25,10 @@ class GamePrompt(models.Model):
     SOURCE_USER = "user_submission"
     SOURCE_AI = "ai_generated"
     SOURCE_CHOICES = [
-        (SOURCE_CURATED, "Curated Deck"),
-        (SOURCE_SYNTHETIC, "Linguistic Synthesizer"),
-        (SOURCE_USER, "User Submission"),
-        (SOURCE_AI, "AI Generated"),
+        (SOURCE_CURATED, _("Curated Deck")),
+        (SOURCE_SYNTHETIC, _("Linguistic Synthesizer")),
+        (SOURCE_USER, _("User Submission")),
+        (SOURCE_AI, _("AI Generated")),
     ]
 
     CARDINALITY_BROAD = "broad"
@@ -34,26 +36,26 @@ class GamePrompt(models.Model):
     CARDINALITY_TIGHT = "tight"
     CARDINALITY_NARROW = "narrow"
     CARDINALITY_CHOICES = [
-        (CARDINALITY_BROAD, "Broad (N >= 18)"),
-        (CARDINALITY_MEDIUM, "Medium (10 <= N <= 22)"),
-        (CARDINALITY_TIGHT, "Tight (4 <= N <= 12)"),
-        (CARDINALITY_NARROW, "Narrow / Sudden Death (N <= 8)"),
+        (CARDINALITY_BROAD, _("Broad (N >= 18)")),
+        (CARDINALITY_MEDIUM, _("Medium (10 <= N <= 22)")),
+        (CARDINALITY_TIGHT, _("Tight (4 <= N <= 12)")),
+        (CARDINALITY_NARROW, _("Narrow / Sudden Death (N <= 8)")),
     ]
 
     DOMAIN_CHOICES = [
-        ("mix", "🎲 Mixed Variety"),
-        ("geo", "🌍 Geography & Places"),
-        ("media", "🎬 Pop Culture & Cinema"),
-        ("food", "🍕 Culinary & Food"),
-        ("nature", "🐾 Nature & Wildlife"),
-        ("history", "📜 History & Inventions"),
-        ("weird", "🤪 Quirky & Everyday"),
-        ("custom", "✨ Custom & User Submitted"),
+        ("mix", _("🎲 Mixed Variety")),
+        ("geo", _("🌍 Geography & Places")),
+        ("media", _("🎬 Pop Culture & Cinema")),
+        ("food", _("🍕 Culinary & Food")),
+        ("nature", _("🐾 Nature & Wildlife")),
+        ("history", _("📜 History & Inventions")),
+        ("weird", _("🤪 Quirky & Everyday")),
+        ("custom", _("✨ Custom & User Submitted")),
     ]
 
     prompt_id = models.CharField(max_length=100, unique=True, db_index=True)
-    text = models.CharField(max_length=300, help_text="Primary English prompt text")
-    translations = models.JSONField(default=dict, blank=True, help_text="Localized translations {lang: text}")
+    text = models.CharField(max_length=300, help_text=_("Primary English prompt text"))
+    translations = models.JSONField(default=dict, blank=True, help_text=_("Localized translations {lang: text}"))
     game_type = models.CharField(max_length=50, default="dontsay", db_index=True)
     domain = models.CharField(max_length=50, default="mix", choices=DOMAIN_CHOICES, db_index=True)
     cardinality_bracket = models.CharField(
@@ -62,8 +64,8 @@ class GamePrompt(models.Model):
         choices=CARDINALITY_CHOICES,
         db_index=True,
     )
-    estimated_cardinality = models.PositiveIntegerField(default=15, help_text="Estimated count of valid answers")
-    sample_answers = models.JSONField(default=list, blank=True, help_text="List of canonical answers for validation")
+    estimated_cardinality = models.PositiveIntegerField(default=15, help_text=_("Estimated count of valid answers"))
+    sample_answers = models.JSONField(default=list, blank=True, help_text=_("List of canonical answers for validation"))
     status = models.CharField(
         max_length=20,
         default=STATUS_PENDING,
@@ -79,7 +81,7 @@ class GamePrompt(models.Model):
     submitter_name = models.CharField(max_length=100, blank=True)
     submitter_room = models.CharField(max_length=20, blank=True)
     reviewer_notes = models.TextField(blank=True)
-    times_used = models.PositiveIntegerField(default=0, db_index=True, help_text="Number of times dealt in games")
+    times_used = models.PositiveIntegerField(default=0, db_index=True, help_text=_("Number of times dealt in games"))
     last_used_at = models.DateTimeField(null=True, blank=True, db_index=True)
     is_active = models.BooleanField(default=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -87,8 +89,8 @@ class GamePrompt(models.Model):
 
     class Meta:
         ordering = ["times_used", "-created_at"]
-        verbose_name = "Game Prompt"
-        verbose_name_plural = "Game Prompts"
+        verbose_name = _("Game Prompt")
+        verbose_name_plural = _("Game Prompts")
 
     def __str__(self):
         return f"{self.prompt_id}: {self.text[:50]}"
@@ -136,7 +138,7 @@ def create_user_prompt_suggestion(
     """Create a pending user-submitted prompt for curation in Django Admin."""
     clean_text = " ".join((text or "").split()).strip()[:300]
     if len(clean_text) < 5:
-        return False, "Prompt or category must be at least 5 characters.", None
+        return False, gettext("Prompt or category must be at least 5 characters."), None
 
     valid_domains = {"mix", "geo", "media", "food", "nature", "history", "weird", "custom"}
     target_domain = domain if domain in valid_domains else "mix"
@@ -162,9 +164,9 @@ def create_user_prompt_suggestion(
             submitter_room=submitter_room[:20],
             is_active=True,
         )
-        return True, "Question submitted successfully! Queued for review.", prompt
+        return True, gettext("Question submitted successfully! Queued for review."), prompt
     except Exception as exc:
-        return False, f"Failed to save suggestion: {exc}", None
+        return False, gettext("Failed to save suggestion: %(error)s") % {"error": exc}, None
 
 
 class Room(models.Model):
@@ -172,9 +174,9 @@ class Room(models.Model):
     STATUS_RUNNING = "running"
     STATUS_FINISHED = "finished"
     STATUS_CHOICES = [
-        (STATUS_OPEN, "Open"),
-        (STATUS_RUNNING, "Running"),
-        (STATUS_FINISHED, "Finished"),
+        (STATUS_OPEN, _("Open")),
+        (STATUS_RUNNING, _("Running")),
+        (STATUS_FINISHED, _("Finished")),
     ]
 
     code = models.CharField(max_length=8, unique=True, db_index=True)

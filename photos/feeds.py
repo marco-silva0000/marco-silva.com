@@ -1,11 +1,12 @@
 from django.contrib.syndication.views import Feed
+from django.utils.translation import gettext_lazy as _
 from photologue.models import Gallery
 
 
 class GalleryFeed(Feed):
-    title = "Marco Silva — Photo Galleries"
+    title = _("Marco Silva — Photo Galleries")
     link = "/photos/"
-    description = "Latest photo galleries from Marco Silva"
+    description = _("Latest photo galleries from Marco Silva")
 
     def items(self):
         return Gallery.objects.filter(is_public=True).order_by("-date_added")[:10]

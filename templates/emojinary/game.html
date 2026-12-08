@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load i18n static %}
-{% block title %}🎨 Emojinary — {{ room.title }}{% endblock %}
+{% block title %}🎨 {% trans "Emojinary" %} — {{ room.title }}{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'gamerooms/player_badges.css' %}?v={{ version_counter }}">
 {% endblock %}
@@ -220,7 +220,7 @@ body { max-width: 1180px !important; }
       <a href="{% url 'gamerooms:room-list' %}" style="text-decoration:none;font-size:0.85rem;color:var(--ej-muted);font-weight:600;">&larr; {% trans "Rooms" %}</a>
       <h1 class="ej-title">🎨 {{ room.title }}</h1>
       <span class="ej-code-pill" title="{% trans 'Room Code' %}">{{ room.code }}</span>
-      <span class="ej-mode-pill" id="mode-badge">Round Robin</span>
+      <span class="ej-mode-pill" id="mode-badge">{% trans "Round Robin" %}</span>
       {% if language_support %}
       <span class="ej-code-pill" title="{{ language_support.detail }}" style="background:{% if language_support.content_supported %}#dcfce7;color:#166534;border-color:#86efac{% else %}#fef3c7;color:#92400e;border-color:#fde68a{% endif %};">
         {{ language_support.language_display }} · {% if language_support.content_supported %}{% trans "Content + UI" %}{% else %}{% trans "UI Only" %}{% endif %}
@@ -244,10 +244,10 @@ body { max-width: 1180px !important; }
           <div style="display:flex;align-items:center;gap:0.4rem;">
             <span id="timer-badge" style="display:none;">60s</span>
             <div id="host-timer-controls" style="display:none;gap:0.25rem;">
-              <button type="button" class="ej-btn" style="padding:0.2rem 0.45rem;font-size:0.72rem;" onclick="toggleTimerPause()" id="btn-timer-pause" title="Pause/Resume Timer">⏯️</button>
-              <button type="button" class="ej-btn" style="padding:0.2rem 0.45rem;font-size:0.72rem;" onclick="timerControl('add_time')" title="Add +15s">+15s</button>
-              <button type="button" class="ej-btn" style="padding:0.2rem 0.45rem;font-size:0.72rem;" onclick="forceAdvance()" title="Skip / Next Phase">⏭️</button>
-              <button type="button" class="ej-btn" style="padding:0.2rem 0.45rem;font-size:0.72rem;color:#dc2626;border-color:#fca5a5;" onclick="endGame()" title="End Game Now">🛑 End</button>
+              <button type="button" class="ej-btn" style="padding:0.2rem 0.45rem;font-size:0.72rem;" onclick="toggleTimerPause()" id="btn-timer-pause" title="{% trans 'Pause/Resume Timer' %}">⏯️</button>
+              <button type="button" class="ej-btn" style="padding:0.2rem 0.45rem;font-size:0.72rem;" onclick="timerControl('add_time')" title="{% trans 'Add +15s' %}">+15s</button>
+              <button type="button" class="ej-btn" style="padding:0.2rem 0.45rem;font-size:0.72rem;" onclick="forceAdvance()" title="{% trans 'Skip / Next Phase' %}">⏭️</button>
+              <button type="button" class="ej-btn" style="padding:0.2rem 0.45rem;font-size:0.72rem;color:#dc2626;border-color:#fca5a5;" onclick="endGame()" title="{% trans 'End Game Now' %}">🛑 {% trans "End" %}</button>
             </div>
           </div>
         </div>
@@ -329,10 +329,10 @@ body { max-width: 1180px !important; }
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
             <strong>⚙️ {% trans "Host Game Settings" %}</strong>
             <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
-              <button type="button" class="ej-btn" style="font-size:0.73rem;padding:0.2rem 0.5rem;" onclick="applyPreset('standard')">🎯 Standard</button>
-              <button type="button" class="ej-btn" style="font-size:0.73rem;padding:0.2rem 0.5rem;" onclick="applyPreset('collective_fast')">⚡ Collective Prep</button>
-              <button type="button" class="ej-btn" style="font-size:0.73rem;padding:0.2rem 0.5rem;" onclick="applyPreset('best_guess_party')">🏆 Judge's Pick</button>
-              <button type="button" class="ej-btn" style="font-size:0.73rem;padding:0.2rem 0.5rem;" onclick="applyPreset('speed_blitz')">🔥 Speed Blitz</button>
+              <button type="button" class="ej-btn" style="font-size:0.73rem;padding:0.2rem 0.5rem;" onclick="applyPreset('standard')">🎯 {% trans "Standard" %}</button>
+              <button type="button" class="ej-btn" style="font-size:0.73rem;padding:0.2rem 0.5rem;" onclick="applyPreset('collective_fast')">⚡ {% trans "Collective Prep" %}</button>
+              <button type="button" class="ej-btn" style="font-size:0.73rem;padding:0.2rem 0.5rem;" onclick="applyPreset('best_guess_party')">🏆 {% trans "Judge's Pick" %}</button>
+              <button type="button" class="ej-btn" style="font-size:0.73rem;padding:0.2rem 0.5rem;" onclick="applyPreset('speed_blitz')">🔥 {% trans "Speed Blitz" %}</button>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:0.6rem;">
@@ -450,7 +450,7 @@ body { max-width: 1180px !important; }
     <p style="font-size:0.83rem;color:var(--ej-muted);margin-bottom:0.75rem;">
       {% trans "Scan this QR code with any phone camera to join immediately:" %}
     </p>
-    <img src="{{ join_qr }}" alt="Room Invite QR" style="width:220px;height:220px;border:1px solid var(--ej-border);border-radius:12px;padding:0.5rem;background:#fff;">
+    <img src="{{ join_qr }}" alt="{% trans 'Room Invite QR' %}" style="width:220px;height:220px;border:1px solid var(--ej-border);border-radius:12px;padding:0.5rem;background:#fff;">
     <div style="margin-top:0.75rem;font-family:ui-monospace,monospace;font-size:1.1rem;font-weight:700;letter-spacing:1px;">
       {{ room.code }}
     </div>
@@ -487,7 +487,7 @@ body { max-width: 1180px !important; }
       <p style="font-size:0.75rem;color:var(--ej-muted);margin-bottom:0.5rem;">
         {% trans "Scan this to move your session and score to another phone or browser:" %}
       </p>
-      <img src="{{ player_qr }}" alt="Personal Reconnect QR" style="width:180px;height:180px;border:1px solid var(--ej-border);border-radius:10px;padding:0.4rem;background:#fff;">
+      <img src="{{ player_qr }}" alt="{% trans 'Personal Reconnect QR' %}" style="width:180px;height:180px;border:1px solid var(--ej-border);border-radius:10px;padding:0.4rem;background:#fff;">
       <div style="margin-top:0.5rem;display:flex;gap:0.4rem;">
         <input type="text" readonly value="{{ reconnect_url }}" id="reconnect-url-input" style="flex:1;font-size:0.75rem;padding:0.35rem;border:1px solid var(--ej-border);border-radius:6px;">
         <button type="button" class="ej-btn ej-btn-primary" onclick="copyInput('reconnect-url-input')">📋 {% trans "Copy Reconnect Link" %}</button>
@@ -506,10 +506,10 @@ body { max-width: 1180px !important; }
     <p style="font-size:0.8rem;color:var(--ej-muted);margin-bottom:0.65rem;">
       {% trans "Scan on this player's phone to restore their seat or switch devices:" %}
     </p>
-    <img id="player-qr-img" src="" alt="Player QR" style="width:200px;height:200px;border:1px solid var(--ej-border);border-radius:10px;padding:0.4rem;background:#fff;margin:0 auto 0.65rem;display:block;">
+    <img id="player-qr-img" src="" alt="{% trans 'Player QR' %}" style="width:200px;height:200px;border:1px solid var(--ej-border);border-radius:10px;padding:0.4rem;background:#fff;margin:0 auto 0.65rem;display:block;">
     <input type="text" id="player-qr-url" readonly style="width:100%;box-sizing:border-box;font-size:0.75rem;padding:0.38rem;border:1px solid var(--ej-border);border-radius:6px;margin-bottom:0.65rem;text-align:center;" onclick="this.select()">
     <div style="display:flex;justify-content:center;gap:0.4rem;">
-      <button type="button" class="ej-btn ej-btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('player-qr-url').value); this.textContent='✅ Copied!';">📋 {% trans "Copy Link" %}</button>
+      <button type="button" class="ej-btn ej-btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('player-qr-url').value); this.textContent=I18N.copied;">📋 {% trans "Copy Link" %}</button>
       <a id="player-qr-open-link" href="#" target="_blank" rel="noopener" class="ej-btn" style="text-decoration:none;display:none;">🔗 {% trans "Open Tab" %}</a>
     </div>
   </div>
@@ -531,7 +531,154 @@ body { max-width: 1180px !important; }
 
 <script src="{% static 'gamerooms/player_badges.js' %}?v={{ version_counter }}"></script>
 <script src="{% static 'vendor/js-confetti.browser.js' %}"></script>
+{% trans "Copied!" as t_ej_copied %}
+{% trans "Round {round}/{max} — {player}'s turn ({category})" as t_ej_round_turn %}
+{% trans "phrase" as t_ej_phrase %}
+{% trans "chars" as t_ej_chars %}
+{% trans "Your word" as t_ej_your_word %}
+{% trans "Round {round}/{max} — Guess now!" as t_ej_round_guess_now %}
+{% trans "Close! Matched: {matches}" as t_ej_close_matched %}
+{% trans "Game Over!" as t_ej_game_over %}
+{% trans "Synonyms accepted" as t_ej_synonyms_accepted %}
+{% trans "Round Robin" as t_ej_mode_round_robin %}
+{% trans "Collective Prep" as t_ej_mode_collective %}
+{% trans "Judge's Pick" as t_ej_mode_best_guess %}
+{% trans "online" as t_ej_online_count %}
+{% trans "Hint" as t_ej_hint %}
+{% trans "Lobby — Waiting to start..." as t_ej_lobby_waiting %}
+{% trans "Collective Prep — Craft your initial emoji clue!" as t_ej_collective_prep %}
+{% trans "Lock In Clue" as t_ej_lock_in_clue %}
+{% trans "Your emoji clue is locked in! Waiting for other players..." as t_ej_clue_locked_wait %}
+{% trans "reveal" as t_ej_reveal %}
+{% trans "Build Your Initial Emoji Clue:" as t_ej_build_initial_clue %}
+{% trans "{player} is picking emojis..." as t_ej_picking_emojis %}
+{% trans "Category" as t_ej_category %}
+{% trans "Topic" as t_ej_topic %}
+{% trans "Round {round}/{max} — Guess {player}'s {category}!" as t_ej_round_guess_player %}
+{% trans "Drop an Additional Emoji Hint for Guessers:" as t_ej_drop_extra_hint %}
+{% trans "Round {round}/{max} — Judge {player} is choosing a prompt" as t_ej_round_judge_choosing %}
+{% trans "Waiting for Judge {player} to set the prompt..." as t_ej_waiting_for_judge %}
+{% trans "Round {round}/{max} — Describe: \"{prompt}\" with emojis!" as t_ej_round_describe %}
+{% trans "Prompt" as t_ej_prompt %}
+{% trans "Submit Your Best Emojis for \"{prompt}\":" as t_ej_submit_best_emojis %}
+{% trans "Players are crafting their emoji submissions..." as t_ej_players_crafting %}
+{% trans "Judging" as t_ej_judging %}
+{% trans "GUESS MODE — Type your guess here!" as t_ej_guess_mode_banner %}
+{% trans "Private guesses" as t_ej_private_guesses %}
+{% trans "Public guesses" as t_ej_public_guesses %}
+{% trans "Type your guess and press Enter..." as t_ej_guess_placeholder %}
+{% trans "Guess" as t_ej_guess_btn %}
+{% trans "Chat (Spoiler Guard Active)" as t_ej_chat_spoiler_guard %}
+{% trans "You guessed it!" as t_ej_you_guessed_it %}
+{% trans "You are the clue-giver" as t_ej_you_are_clue_giver %}
+{% trans "Chat with the room (secret phrase auto-protected)..." as t_ej_chat_spoiler_placeholder %}
+{% trans "Send" as t_ej_send_btn %}
+{% trans "Room Chat & Activity Feed" as t_ej_room_chat_feed %}
+{% trans "chat..." as t_ej_chat_placeholder %}
+{% trans "Player" as t_ej_player_fallback %}
+{% trans "Online" as t_ej_online_status %}
+{% trans "Offline" as t_ej_offline_status %}
+{% trans "Make Host" as t_ej_make_host %}
+{% trans "Remove Player" as t_ej_remove_player %}
+{% trans "Show Reconnect QR" as t_ej_show_reconnect_qr %}
+{% trans "Reconnect QR" as t_ej_reconnect_qr %}
+{% trans "Loading QR code..." as t_ej_loading_qr %}
+{% trans "Failed to load player QR code." as t_ej_failed_qr %}
+{% trans "Artist" as t_ej_artist_fallback %}
+{% trans "Pick Winner" as t_ej_pick_winner %}
+{% trans "Round" as t_ej_round_label %}
+{% trans "Close ({matches})" as t_ej_replay_close %}
+{% trans "Submitted" as t_ej_submitted %}
+{% trans "Wrong" as t_ej_wrong %}
+{% trans "No guess attempts recorded in this round." as t_ej_no_attempts %}
+{% trans "by" as t_ej_by_word %}
+{% trans "Winner:" as t_ej_winner_label %}
+{% trans "Skipped / Timeout" as t_ej_skipped_timeout %}
+{% trans "Player Attempts ({count}):" as t_ej_player_attempts %}
+{% trans "End the game now and show final scores?" as t_ej_confirm_end_game %}
+{% trans "Fastest Guess:" as t_ej_fastest_guess %}
+{% trans "Most Attempts:" as t_ej_most_attempts %}
+{% trans "guesses" as t_ej_guesses_unit %}
+{% trans "this player" as t_ej_this_player %}
+{% trans "Remove {name} from the room?" as t_ej_confirm_kick %}
+{% trans "Transfer Room Host privileges to {name}?" as t_ej_confirm_transfer_host %}
 <script>
+const I18N = {
+  copied: "✅ {{ t_ej_copied|escapejs }}",
+  roundTurn: "{{ t_ej_round_turn|escapejs }}",
+  phrase: "{{ t_ej_phrase|escapejs }}",
+  chars: "{{ t_ej_chars|escapejs }}",
+  yourWord: "{{ t_ej_your_word|escapejs }}",
+  roundGuessNow: "{{ t_ej_round_guess_now|escapejs }}",
+  closeMatched: "🔥 {{ t_ej_close_matched|escapejs }}",
+  gameOver: "🏆 {{ t_ej_game_over|escapejs }}",
+  synonymsAccepted: "{{ t_ej_synonyms_accepted|escapejs }}",
+  modeRoundRobin: "🎯 {{ t_ej_mode_round_robin|escapejs }}",
+  modeCollective: "⚡ {{ t_ej_mode_collective|escapejs }}",
+  modeBestGuess: "🏆 {{ t_ej_mode_best_guess|escapejs }}",
+  onlineCount: "{{ t_ej_online_count|escapejs }}",
+  hint: "{{ t_ej_hint|escapejs }}",
+  lobbyWaiting: "⏳ {{ t_ej_lobby_waiting|escapejs }}",
+  collectivePrep: "⚡ {{ t_ej_collective_prep|escapejs }}",
+  lockInClue: "✅ {{ t_ej_lock_in_clue|escapejs }}",
+  clueLockedWait: "✅ {{ t_ej_clue_locked_wait|escapejs }}",
+  reveal: "{{ t_ej_reveal|escapejs }}",
+  buildInitialClue: "🎨 {{ t_ej_build_initial_clue|escapejs }}",
+  pickingEmojis: "⏳ {{ t_ej_picking_emojis|escapejs }}",
+  category: "{{ t_ej_category|escapejs }}",
+  topic: "{{ t_ej_topic|escapejs }}",
+  roundGuessPlayer: "{{ t_ej_round_guess_player|escapejs }}",
+  dropExtraHint: "💡 {{ t_ej_drop_extra_hint|escapejs }}",
+  roundJudgeChoosing: "{{ t_ej_round_judge_choosing|escapejs }}",
+  waitingForJudge: "⏳ {{ t_ej_waiting_for_judge|escapejs }}",
+  roundDescribe: "{{ t_ej_round_describe|escapejs }}",
+  prompt: "{{ t_ej_prompt|escapejs }}",
+  submitBestEmojis: "🎨 {{ t_ej_submit_best_emojis|escapejs }}",
+  playersCrafting: "⏳ {{ t_ej_players_crafting|escapejs }}",
+  judging: "⚖️ {{ t_ej_judging|escapejs }}",
+  guessModeBanner: "🎯 {{ t_ej_guess_mode_banner|escapejs }}",
+  privateGuesses: "🔒 {{ t_ej_private_guesses|escapejs }}",
+  publicGuesses: "📢 {{ t_ej_public_guesses|escapejs }}",
+  guessPlaceholder: "{{ t_ej_guess_placeholder|escapejs }}",
+  guessBtn: "{{ t_ej_guess_btn|escapejs }}",
+  chatSpoilerGuard: "💬 {{ t_ej_chat_spoiler_guard|escapejs }} 🔒",
+  youGuessedIt: "✅ {{ t_ej_you_guessed_it|escapejs }}",
+  youAreClueGiver: "🎨 {{ t_ej_you_are_clue_giver|escapejs }}",
+  chatSpoilerPlaceholder: "{{ t_ej_chat_spoiler_placeholder|escapejs }}",
+  sendBtn: "{{ t_ej_send_btn|escapejs }}",
+  roomChatFeed: "💬 {{ t_ej_room_chat_feed|escapejs }}",
+  chatPlaceholder: "{{ t_ej_chat_placeholder|escapejs }}",
+  playerFallback: "{{ t_ej_player_fallback|escapejs }}",
+  onlineStatus: "{{ t_ej_online_status|escapejs }}",
+  offlineStatus: "{{ t_ej_offline_status|escapejs }}",
+  makeHost: "{{ t_ej_make_host|escapejs }}",
+  removePlayer: "{{ t_ej_remove_player|escapejs }}",
+  showReconnectQr: "{{ t_ej_show_reconnect_qr|escapejs }}",
+  reconnectQr: "{{ t_ej_reconnect_qr|escapejs }}",
+  loadingQr: "{{ t_ej_loading_qr|escapejs }}",
+  failedQr: "{{ t_ej_failed_qr|escapejs }}",
+  artistFallback: "{{ t_ej_artist_fallback|escapejs }}",
+  pickWinner: "🏆 {{ t_ej_pick_winner|escapejs }}",
+  roundLabel: "{{ t_ej_round_label|escapejs }}",
+  replayClose: "🔥 {{ t_ej_replay_close|escapejs }}",
+  submitted: "🎨 {{ t_ej_submitted|escapejs }}",
+  wrong: "❌ {{ t_ej_wrong|escapejs }}",
+  noAttempts: "{{ t_ej_no_attempts|escapejs }}",
+  byWord: "{{ t_ej_by_word|escapejs }}",
+  winnerLabel: "🏆 {{ t_ej_winner_label|escapejs }} ",
+  skippedTimeout: "⏭️ {{ t_ej_skipped_timeout|escapejs }}",
+  playerAttempts: "📋 {{ t_ej_player_attempts|escapejs }}",
+  confirmEndGame: "{{ t_ej_confirm_end_game|escapejs }}",
+  fastestGuess: "{{ t_ej_fastest_guess|escapejs }}",
+  mostAttempts: "{{ t_ej_most_attempts|escapejs }}",
+  guessesUnit: "{{ t_ej_guesses_unit|escapejs }}",
+  thisPlayer: "{{ t_ej_this_player|escapejs }}",
+  confirmKick: "{{ t_ej_confirm_kick|escapejs }}",
+  confirmTransferHost: "👑 {{ t_ej_confirm_transfer_host|escapejs }}"
+};
+function fmt(tpl, vars) {
+  return String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
+}
 const CODE = "{{ room.code }}";
 let NAME = "{{ player_name|escapejs }}";
 let MY_ID = "{{ player_id|escapejs }}";
@@ -613,9 +760,9 @@ function handle(d) {
     hide('start-btn', 'settings-area', 'play-again-btn', 'guess-area', 'wait-msg');
     const cp = d.current_player;
     isMyTurn = (cp === NAME);
-    $('status').textContent = `Round ${d.round}/${d.max_rounds} — ${cp}'s turn (${d.category || 'phrase'})`;
+    $('status').textContent = fmt(I18N.roundTurn, { round: d.round, max: d.max_rounds, player: cp, category: d.category || I18N.phrase });
     if (d.word_length && !isMyTurn) {
-      $('word-hint').textContent = `${'_ '.repeat(d.word_length).trim()} (${d.word_length} chars)`;
+      $('word-hint').textContent = `${'_ '.repeat(d.word_length).trim()} (${d.word_length} ${I18N.chars})`;
     }
     $('emoji-display').textContent = '';
     $('partial-feedback').textContent = '';
@@ -631,7 +778,7 @@ function handle(d) {
     startTimer(d.emoji_timer);
   } else if (d.type === 'your_word') {
     show('your-word-box');
-    $('your-word').textContent = `Your word: ${d.word}`;
+    $('your-word').textContent = `${I18N.yourWord}: ${d.word}`;
   } else if (d.type === 'emoji_preview') {
     $('emoji-display').textContent = d.emoji;
   } else if (d.type === 'emoji_update') {
@@ -640,19 +787,19 @@ function handle(d) {
   } else if (d.type === 'guess_phase') {
     hide('wait-msg');
     $('emoji-display').textContent = d.emoji;
-    $('status').textContent = `Round ${d.round}/${d.max_rounds} — Guess now!`;
+    $('status').textContent = fmt(I18N.roundGuessNow, { round: d.round, max: d.max_rounds });
     startTimer(d.guess_timer);
   } else if (d.type === 'correct') {
     beep(660, 0.22);
     if (d.players) players(d.players);
   } else if (d.type === 'partial') {
-    $('partial-feedback').textContent = `🔥 Close! Matched: ${d.matches.join(', ')}`;
+    $('partial-feedback').textContent = fmt(I18N.closeMatched, { matches: d.matches.join(', ') });
   } else if (d.type === 'chat') {
     // Handled via state.chat_log sync; fallback if needed
   } else if (d.type === 'game_over') {
     clearInterval(timerInterval);
     hide('emoji-input-area', 'guess-area', 'wait-msg');
-    $('status').textContent = '🏆 Game Over!';
+    $('status').textContent = I18N.gameOver;
     hide('timer-bar-wrap', 'timer-badge');
     if (d.players) players(d.players);
     triggerVictoryConfetti();
@@ -689,7 +836,7 @@ function renderWordLexicon(s) {
     parts.push(`<div>📖 ${escapeHtml(s.current_definition)}</div>`);
   }
   if (Array.isArray(s.current_aliases) && s.current_aliases.length) {
-    parts.push(`<div>💡 Synonyms accepted: ${escapeHtml(s.current_aliases.join(', '))}</div>`);
+    parts.push(`<div>💡 ${escapeHtml(I18N.synonymsAccepted)}: ${escapeHtml(s.current_aliases.join(', '))}</div>`);
   }
   el.innerHTML = parts.join('');
 }
@@ -706,9 +853,9 @@ function renderFromState(s) {
   }
 
   const modeLabels = {
-    round_robin: '🎯 Round Robin',
-    collective: '⚡ Collective Prep',
-    best_guess: '🏆 Judge\'s Pick'
+    round_robin: I18N.modeRoundRobin,
+    collective: I18N.modeCollective,
+    best_guess: I18N.modeBestGuess
   };
   $('mode-badge').textContent = modeLabels[s.mode] || s.mode;
 
@@ -727,7 +874,7 @@ function renderFromState(s) {
   // Render players & scoreboard
   if (s.players) {
     players(s.players, isAdmin);
-    $('player-count-badge').textContent = `${s.players.length} online`;
+    $('player-count-badge').textContent = `${s.players.length} ${I18N.onlineCount}`;
   }
 
   // Sync settings controls (skip overwriting while host is actively editing inputs)
@@ -751,7 +898,7 @@ function renderFromState(s) {
   const hintsStrip = $('emoji-hints-strip');
   if (s.emoji_hints && s.emoji_hints.length > 1) {
     hintsStrip.innerHTML = s.emoji_hints.map(h =>
-      `<span class="ej-hint-chip">Hint #${h.hint_num}: <span style="font-size:1.15rem;">${escapeHtml(h.emoji)}</span></span>`
+      `<span class="ej-hint-chip">${escapeHtml(I18N.hint)} #${h.hint_num}: <span style="font-size:1.15rem;">${escapeHtml(h.emoji)}</span></span>`
     ).join('');
   } else {
     hintsStrip.innerHTML = '';
@@ -759,7 +906,7 @@ function renderFromState(s) {
 
   // Phase-specific UI state
   if (phase === 'lobby') {
-    $('status').textContent = '⏳ Lobby — Waiting to start...';
+    $('status').textContent = I18N.lobbyWaiting;
     $('word-hint').textContent = '';
     $('emoji-display').textContent = '🎨';
     hide('your-word-box', 'emoji-input-area', 'guess-area', 'wait-msg', 'play-again-btn');
@@ -767,34 +914,34 @@ function renderFromState(s) {
     else hide('start-btn', 'settings-area');
   } else if (phase === 'prep' && s.mode === 'collective') {
     hide('start-btn', 'settings-area', 'play-again-btn', 'guess-area');
-    $('status').textContent = `⚡ Collective Prep — Craft your initial emoji clue!`;
+    $('status').textContent = I18N.collectivePrep;
     $('word-hint').textContent = '';
     if (s.current_word) {
       show('your-word-box', 'btn-reroll');
-      $('your-word').textContent = `Your word: ${formatPromptWord(s)} (${s.current_category || 'phrase'})`;
+      $('your-word').textContent = `${I18N.yourWord}: ${formatPromptWord(s)} (${s.current_category || I18N.phrase})`;
       renderWordLexicon(s);
       $('rerolls-left-badge').textContent = `(${s.rerolls_left ?? 0})`;
       hide('btn-send-prompt');
     }
     if (!s.prep_submitted) {
       show('emoji-input-area', 'btn-reveal-emoji');
-      $('btn-reveal-emoji').textContent = '✅ Lock In Clue';
+      $('btn-reveal-emoji').textContent = I18N.lockInClue;
       hide('btn-add-extra-hint', 'btn-submit-bg', 'wait-msg');
     } else {
       hide('emoji-input-area');
       show('wait-msg');
-      $('wait-msg').textContent = '✅ Your emoji clue is locked in! Waiting for other players...';
+      $('wait-msg').textContent = I18N.clueLockedWait;
     }
   } else if (phase === 'emoji') {
     hide('start-btn', 'settings-area', 'play-again-btn', 'guess-area');
-    $('status').textContent = `Round ${s.round_num}/${s.max_rounds} — ${s.current_player}'s turn (${s.current_category || 'phrase'})`;
+    $('status').textContent = fmt(I18N.roundTurn, { round: s.round_num, max: s.max_rounds, player: s.current_player, category: s.current_category || I18N.phrase });
     $('emoji-display').textContent = s.emoji_clue || '';
     if (isMyTurn) {
       show('your-word-box', 'btn-reroll', 'emoji-input-area', 'btn-reveal-emoji', 'btn-skip-word');
       hide('btn-add-extra-hint', 'btn-submit-bg', 'btn-send-prompt', 'wait-msg');
-      $('btn-reveal-emoji').textContent = 'reveal';
-      $('emoji-composer-label').textContent = '🎨 Build Your Initial Emoji Clue:';
-      $('your-word').textContent = `Your word: ${formatPromptWord(s)}`;
+      $('btn-reveal-emoji').textContent = I18N.reveal;
+      $('emoji-composer-label').textContent = I18N.buildInitialClue;
+      $('your-word').textContent = `${I18N.yourWord}: ${formatPromptWord(s)}`;
       renderWordLexicon(s);
       $('rerolls-left-badge').textContent = `(${s.rerolls_left ?? 0})`;
       $('word-hint').textContent = '';
@@ -803,41 +950,41 @@ function renderFromState(s) {
     } else {
       hide('your-word-box', 'emoji-input-area');
       show('wait-msg');
-      $('wait-msg').textContent = `⏳ ${s.current_player} is picking emojis...`;
+      $('wait-msg').textContent = fmt(I18N.pickingEmojis, { player: s.current_player });
       const hintParts = [];
-      if (s.current_category) hintParts.push(`Category: ${s.current_category}`);
-      if (s.topic_hint) hintParts.push(`Topic: ${s.topic_hint}`);
+      if (s.current_category) hintParts.push(`${I18N.category}: ${s.current_category}`);
+      if (s.topic_hint) hintParts.push(`${I18N.topic}: ${s.topic_hint}`);
       if (s.word_mask) hintParts.push(s.word_mask);
       $('word-hint').textContent = s.word_mask ? hintParts.join('  ·  ') : '';
     }
   } else if (phase === 'guess') {
     hide('start-btn', 'settings-area', 'play-again-btn', 'wait-msg');
-    $('status').textContent = `Round ${s.round_num}/${s.max_rounds} — Guess ${s.current_player}'s ${s.current_category || 'phrase'}!`;
+    $('status').textContent = fmt(I18N.roundGuessPlayer, { round: s.round_num, max: s.max_rounds, player: s.current_player, category: s.current_category || I18N.phrase });
     $('emoji-display').textContent = s.emoji_clue || '';
     if (isMyTurn) {
       // Word writer can submit additional progressive emoji hints while others guess!
       show('your-word-box', 'emoji-input-area', 'btn-add-extra-hint', 'btn-skip-word');
       hide('btn-reveal-emoji', 'btn-submit-bg', 'guess-area', 'btn-reroll', 'custom-word-row');
-      $('your-word').textContent = `Your word: ${formatPromptWord(s)}`;
+      $('your-word').textContent = `${I18N.yourWord}: ${formatPromptWord(s)}`;
       renderWordLexicon(s);
-      $('emoji-composer-label').textContent = '💡 Drop an Additional Emoji Hint for Guessers:';
+      $('emoji-composer-label').textContent = I18N.dropExtraHint;
       $('word-hint').textContent = '';
     } else {
       hide('your-word-box', 'emoji-input-area', 'btn-reroll', 'guess-area');
       const hintParts = [];
-      if (s.current_category) hintParts.push(`Category: ${s.current_category}`);
-      if (s.topic_hint) hintParts.push(`Topic: ${s.topic_hint}`);
+      if (s.current_category) hintParts.push(`${I18N.category}: ${s.current_category}`);
+      if (s.topic_hint) hintParts.push(`${I18N.topic}: ${s.topic_hint}`);
       if (s.word_mask) hintParts.push(s.word_mask);
       $('word-hint').textContent = s.word_mask ? hintParts.join('  ·  ') : '';
     }
   } else if (phase === 'picking' && s.mode === 'best_guess') {
     hide('start-btn', 'settings-area', 'play-again-btn', 'guess-area', 'emoji-input-area');
-    $('status').textContent = `Round ${s.round_num}/${s.max_rounds} — Judge ${s.current_player} is choosing a prompt`;
+    $('status').textContent = fmt(I18N.roundJudgeChoosing, { round: s.round_num, max: s.max_rounds, player: s.current_player });
     $('word-hint').textContent = '';
     $('emoji-display').textContent = '🎭';
     if (isMyTurn) {
       show('your-word-box', 'btn-reroll', 'btn-send-prompt');
-      $('your-word').textContent = `Your word: ${formatPromptWord(s)}`;
+      $('your-word').textContent = `${I18N.yourWord}: ${formatPromptWord(s)}`;
       renderWordLexicon(s);
       $('rerolls-left-badge').textContent = `(${s.rerolls_left ?? 0})`;
       $('custom-word-row').style.display = 'flex';
@@ -845,29 +992,29 @@ function renderFromState(s) {
     } else {
       hide('your-word-box');
       show('wait-msg');
-      $('wait-msg').textContent = `⏳ Waiting for Judge ${s.current_player} to set the prompt...`;
+      $('wait-msg').textContent = fmt(I18N.waitingForJudge, { player: s.current_player });
     }
   } else if (phase === 'submitting' && s.mode === 'best_guess') {
     hide('start-btn', 'settings-area', 'play-again-btn', 'guess-area', 'your-word-box');
     const promptDisplay = formatPromptWord(s);
-    $('status').textContent = `Round ${s.round_num}/${s.max_rounds} — Describe: "${promptDisplay}" with emojis!`;
-    $('word-hint').textContent = `Prompt: "${promptDisplay}"`;
+    $('status').textContent = fmt(I18N.roundDescribe, { round: s.round_num, max: s.max_rounds, prompt: promptDisplay });
+    $('word-hint').textContent = `${I18N.prompt}: "${promptDisplay}"`;
     if (!isMyTurn && !(s.me && s.me.is_spectator)) {
       show('emoji-input-area', 'btn-submit-bg');
       hide('btn-reveal-emoji', 'btn-add-extra-hint', 'btn-skip-word', 'wait-msg');
-      $('emoji-composer-label').textContent = `🎨 Submit Your Best Emojis for "${promptDisplay}":`;
+      $('emoji-composer-label').textContent = fmt(I18N.submitBestEmojis, { prompt: promptDisplay });
     } else {
       hide('emoji-input-area');
       show('wait-msg');
-      $('wait-msg').textContent = '⏳ Players are crafting their emoji submissions...';
+      $('wait-msg').textContent = I18N.playersCrafting;
     }
   } else if (phase === 'judging' && s.mode === 'best_guess') {
     hide('start-btn', 'settings-area', 'play-again-btn', 'guess-area', 'emoji-input-area', 'wait-msg', 'your-word-box');
-    $('status').textContent = `⚖️ Judging: "${formatPromptWord(s)}"`;
+    $('status').textContent = `${I18N.judging}: "${formatPromptWord(s)}"`;
     renderJudgingCards(s.submissions || [], isMyTurn);
   } else if (phase === 'gameover') {
     hide('start-btn', 'emoji-input-area', 'guess-area', 'wait-msg', 'your-word-box');
-    $('status').textContent = '🏆 Game Over!';
+    $('status').textContent = I18N.gameOver;
     show('play-again-btn');
     if (isAdmin) show('settings-area');
     if (lastConfettiRound !== s.round_num) {
@@ -924,24 +1071,24 @@ function updateUnifiedChatInputState(s) {
   if (isGuessingNow) {
     banner.classList.add('guess-active');
     field.classList.add('guess-active');
-    label.textContent = '🎯 GUESS MODE — Type your guess here!';
-    right.textContent = s.settings?.chat_mode === 'private' ? '🔒 Private guesses' : '📢 Public guesses';
-    field.placeholder = 'Type your guess and press Enter...';
-    btn.textContent = 'Guess';
+    label.textContent = I18N.guessModeBanner;
+    right.textContent = s.settings?.chat_mode === 'private' ? I18N.privateGuesses : I18N.publicGuesses;
+    field.placeholder = I18N.guessPlaceholder;
+    btn.textContent = I18N.guessBtn;
   } else if (s.phase === 'guess' && s.me && (s.me.has_guessed || s.me.is_turn)) {
     banner.classList.remove('guess-active');
     field.classList.remove('guess-active');
-    label.textContent = '💬 Chat (Spoiler Guard Active 🔒)';
-    right.textContent = s.me.has_guessed ? '✅ You guessed it!' : '🎨 You are the clue-giver';
-    field.placeholder = 'Chat with the room (secret phrase auto-protected)...';
-    btn.textContent = 'Send';
+    label.textContent = I18N.chatSpoilerGuard;
+    right.textContent = s.me.has_guessed ? I18N.youGuessedIt : I18N.youAreClueGiver;
+    field.placeholder = I18N.chatSpoilerPlaceholder;
+    btn.textContent = I18N.sendBtn;
   } else {
     banner.classList.remove('guess-active');
     field.classList.remove('guess-active');
-    label.textContent = '💬 Room Chat & Activity Feed';
+    label.textContent = I18N.roomChatFeed;
     right.textContent = '';
-    field.placeholder = 'chat...';
-    btn.textContent = 'send';
+    field.placeholder = I18N.chatPlaceholder;
+    btn.textContent = I18N.sendBtn;
   }
 }
 
@@ -965,7 +1112,7 @@ function renderChatLog(log) {
     } else if (kind === 'round_start' || kind === 'round_end' || kind === 'system') {
       return `<div class="msg ${kind}">${escapeHtml(entry.text)} ${entry.emoji ? `<span style="font-size:1.2rem;">${escapeHtml(entry.emoji)}</span>` : ''}</div>`;
     } else {
-      return `<div class="msg chat"><strong>${escapeHtml(entry.player_name || 'Player')}:</strong> ${escapeHtml(entry.text)}</div>`;
+      return `<div class="msg chat"><strong>${escapeHtml(entry.player_name || I18N.playerFallback)}:</strong> ${escapeHtml(entry.text)}</div>`;
     }
   }).join('');
   if (wasAtBottom || log.length !== lastRenderedChatCount) {
@@ -993,18 +1140,18 @@ function players(ps, isAdmin = false) {
       p.has_submitted ? '📩' : '',
       p.is_spectator ? '👁️' : ''
     ].filter(Boolean).join(' ');
-    const dot = `<span class="ej-dot ${p.connected !== false ? 'on' : 'off'}" title="${p.connected !== false ? 'Online' : 'Offline'}"></span>`;
+    const dot = `<span class="ej-dot ${p.connected !== false ? 'on' : 'off'}" title="${escapeHtml(p.connected !== false ? I18N.onlineStatus : I18N.offlineStatus)}"></span>`;
     const adminBtns = (isAdmin && p.id && p.id !== MY_ID)
       ? `<span style="margin-left:auto;display:inline-flex;gap:0.2rem;">
-           ${!p.is_admin ? `<button type="button" class="ej-btn" style="padding:0.1rem 0.35rem;font-size:0.68rem;" onclick="transferAdmin('${p.id}', '${escapeHtml(p.name)}')" title="Make Host">👑</button>` : ''}
-           <button type="button" class="ej-btn" style="padding:0.1rem 0.35rem;font-size:0.68rem;color:#dc2626;" onclick="kickPlayer('${p.id}', '${escapeHtml(p.name)}')" title="Remove Player">✕</button>
+           ${!p.is_admin ? `<button type="button" class="ej-btn" style="padding:0.1rem 0.35rem;font-size:0.68rem;" onclick="transferAdmin('${p.id}', '${escapeHtml(p.name)}')" title="${escapeHtml(I18N.makeHost)}">👑</button>` : ''}
+           <button type="button" class="ej-btn" style="padding:0.1rem 0.35rem;font-size:0.68rem;color:#dc2626;" onclick="kickPlayer('${p.id}', '${escapeHtml(p.name)}')" title="${escapeHtml(I18N.removePlayer)}">✕</button>
          </span>`
       : '';
     const avatar = renderPlayerAvatarHtml(p, 'player-avatar-xs');
     return `<div class="player ${p.is_turn ? 'active' : ''}">
       <span style="display:inline-flex;align-items:center;gap:0.35rem;">${dot} ${avatar} <span>${ badges } ${escapeHtml(p.name)}</span></span>
       <span style="display:inline-flex;align-items:center;gap:0.35rem;">
-        <button type="button" class="ej-btn" style="padding:0.12rem 0.38rem;font-size:0.68rem;" onclick="showPlayerQR('${p.id}', '${escapeHtml(p.name)}')" title="{% trans 'Show Reconnect QR' %}">📱 QR</button>
+        <button type="button" class="ej-btn" style="padding:0.12rem 0.38rem;font-size:0.68rem;" onclick="showPlayerQR('${p.id}', '${escapeHtml(p.name)}')" title="${escapeHtml(I18N.showReconnectQr)}">📱 QR</button>
         <strong>${p.score}pts</strong>
         ${adminBtns}
       </span>
@@ -1013,12 +1160,12 @@ function players(ps, isAdmin = false) {
 }
 
 function showPlayerQR(pid, pName) {
-  $('player-qr-title').textContent = `📱 ${pName} — Reconnect QR`;
+  $('player-qr-title').textContent = `📱 ${pName} — ${I18N.reconnectQr}`;
   const imgEl = $('player-qr-img');
   const urlEl = $('player-qr-url');
   const linkEl = $('player-qr-open-link');
   imgEl.style.display = 'none';
-  urlEl.value = 'Loading QR code...';
+  urlEl.value = I18N.loadingQr;
   if (linkEl) linkEl.style.display = 'none';
   openModal('modal-player-qr');
 
@@ -1037,7 +1184,7 @@ function showPlayerQR(pid, pName) {
       }
     })
     .catch(() => {
-      urlEl.value = 'Failed to load player QR code.';
+      urlEl.value = I18N.failedQr;
     });
 }
 
@@ -1052,8 +1199,8 @@ function renderJudgingCards(subs, canPick) {
     const ch = s.player_id || s.channel;
     html += `<div style="padding:0.6rem 0.85rem;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
       <span style="font-size:1.8rem;">${escapeHtml(s.emoji)}</span>
-      <span style="font-size:0.82rem;color:#64748b;">${escapeHtml(s.name || 'Artist')}</span>
-      ${canPick ? `<button type="button" class="ej-btn ej-btn-primary" onclick="pickBest('${ch}')">🏆 Pick Winner</button>` : ''}
+      <span style="font-size:0.82rem;color:#64748b;">${escapeHtml(s.name || I18N.artistFallback)}</span>
+      ${canPick ? `<button type="button" class="ej-btn ej-btn-primary" onclick="pickBest('${ch}')">${escapeHtml(I18N.pickWinner)}</button>` : ''}
     </div>`;
   });
   html += '</div>';
@@ -1067,12 +1214,12 @@ function renderReplayViewer(rounds) {
 
   const tabsHtml = rounds.map((item, idx) =>
     `<button type="button" class="ej-replay-tab ${idx === selectedReplayIdx ? 'active' : ''}" onclick="selectReplayRound(${idx})">
-      Round ${item.round}
+      ${escapeHtml(I18N.roundLabel)} ${item.round}
     </button>`
   ).join('');
 
   const hintsHtml = (r.emoji_hints && r.emoji_hints.length)
-    ? r.emoji_hints.map(h => `<span class="ej-hint-chip">Hint #${h.hint_num} (+${h.elapsed_sec}s): <span style="font-size:1.1rem;">${escapeHtml(h.emoji)}</span></span>`).join(' ')
+    ? r.emoji_hints.map(h => `<span class="ej-hint-chip">${escapeHtml(I18N.hint)} #${h.hint_num} (+${h.elapsed_sec}s): <span style="font-size:1.1rem;">${escapeHtml(h.emoji)}</span></span>`).join(' ')
     : `<span class="ej-hint-chip">${escapeHtml(r.emoji_clue || r.emoji || '🤷')}</span>`;
 
   const attempts = r.attempts || [];
@@ -1081,19 +1228,19 @@ function renderReplayViewer(rounds) {
         const badge = a.outcome === 'correct' || a.outcome === 'winner'
           ? `<span style="color:#16a34a;font-weight:700;">🎯 +${a.points || 10}pts</span>`
           : a.outcome === 'close'
-            ? `<span style="color:#d97706;font-weight:600;">🔥 Close (${(a.matches || []).join(', ')})</span>`
+            ? `<span style="color:#d97706;font-weight:600;">${escapeHtml(fmt(I18N.replayClose, { matches: (a.matches || []).join(', ') }))}</span>`
             : a.outcome === 'submission'
-              ? `<span style="color:#2563eb;">🎨 Submitted</span>`
-              : `<span style="color:#94a3b8;">❌ Wrong</span>`;
+              ? `<span style="color:#2563eb;">${escapeHtml(I18N.submitted)}</span>`
+              : `<span style="color:#94a3b8;">${escapeHtml(I18N.wrong)}</span>`;
         return `<div class="ej-attempt-row">
-          <span><strong>${escapeHtml(a.player_name || 'Player')}</strong>: "${escapeHtml(a.text || a.emoji || '')}"</span>
+          <span><strong>${escapeHtml(a.player_name || I18N.playerFallback)}</strong>: "${escapeHtml(a.text || a.emoji || '')}"</span>
           <span style="display:inline-flex;align-items:center;gap:0.5rem;">
             <span style="color:#64748b;font-size:0.74rem;">+${a.elapsed_sec ?? 0}s</span>
             ${badge}
           </span>
         </div>`;
       }).join('')
-    : `<div style="font-size:0.8rem;color:#64748b;font-style:italic;">No guess attempts recorded in this round.</div>`;
+    : `<div style="font-size:0.8rem;color:#64748b;font-style:italic;">${escapeHtml(I18N.noAttempts)}</div>`;
 
   const lexNotes = [
     r.definition ? `<div style="font-size:0.78rem;color:#475569;margin-bottom:0.25rem;">📖 ${escapeHtml(r.definition)}</div>` : '',
@@ -1104,15 +1251,15 @@ function renderReplayViewer(rounds) {
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
       <div>
         <strong style="font-size:1rem;">"${escapeHtml(r.word)}"</strong>
-        <span style="font-size:0.76rem;color:#64748b;margin-left:0.4rem;">(${escapeHtml(r.category || 'phrase')} · by ${escapeHtml(r.giver_name || '?')})</span>
+        <span style="font-size:0.76rem;color:#64748b;margin-left:0.4rem;">(${escapeHtml(r.category || I18N.phrase)} · ${escapeHtml(I18N.byWord)} ${escapeHtml(r.giver_name || '?')})</span>
       </div>
       <span style="font-size:0.78rem;font-weight:600;color:#16a34a;">
-        ${r.guesser ? '🏆 Winner: ' + escapeHtml(r.guesser) : '⏭️ Skipped / Timeout'}
+        ${r.guesser ? escapeHtml(I18N.winnerLabel) + escapeHtml(r.guesser) : escapeHtml(I18N.skippedTimeout)}
       </span>
     </div>
     ${lexNotes}
     <div style="margin-bottom:0.65rem;display:flex;gap:0.35rem;flex-wrap:wrap;">${hintsHtml}</div>
-    <div style="font-size:0.78rem;font-weight:700;color:#475569;margin-bottom:0.35rem;">📋 Player Attempts (${attempts.length}):</div>
+    <div style="font-size:0.78rem;font-weight:700;color:#475569;margin-bottom:0.35rem;">${escapeHtml(fmt(I18N.playerAttempts, { count: attempts.length }))}</div>
     <div>${attemptsHtml}</div>
   </div>`;
 
@@ -1141,7 +1288,7 @@ function startGame() { ws.send(JSON.stringify({action: 'start'})); }
 function skipWord() { ws.send(JSON.stringify({action: 'skip'})); }
 function forceAdvance() { ws.send(JSON.stringify({action: 'force_advance'})); }
 function endGame() {
-  if (confirm('End the game now and show final scores?')) {
+  if (confirm(I18N.confirmEndGame)) {
     ws.send(JSON.stringify({action: 'end_game'}));
   }
 }
@@ -1198,10 +1345,10 @@ function renderGameOverPodiumAndStats(s) {
 
   const statsBadges = [];
   if (fastestGuess) {
-    statsBadges.push(`⚡ <strong>Fastest Guess:</strong> ${escapeHtml(fastestGuess.player_name)} (${fastestGuess.elapsed_sec}s)`);
+    statsBadges.push(`⚡ <strong>${escapeHtml(I18N.fastestGuess)}</strong> ${escapeHtml(fastestGuess.player_name)} (${fastestGuess.elapsed_sec}s)`);
   }
   if (mostAttemptsPlayer) {
-    statsBadges.push(`🔥 <strong>Most Attempts:</strong> ${escapeHtml(mostAttemptsPlayer)} (${mostAttemptsCount} guesses)`);
+    statsBadges.push(`🔥 <strong>${escapeHtml(I18N.mostAttempts)}</strong> ${escapeHtml(mostAttemptsPlayer)} (${mostAttemptsCount} ${escapeHtml(I18N.guessesUnit)})`);
   }
 
   el.innerHTML = `
@@ -1349,7 +1496,7 @@ function rerollWord() { ws.send(JSON.stringify({action: 'reroll'})); }
 function sendPrompt() {
   const w = (currentState && currentState.current_word)
     ? currentState.current_word
-    : $('your-word').textContent.replace('Your word: ', '').trim();
+    : $('your-word').textContent.replace(`${I18N.yourWord}: `, '').trim();
   ws.send(JSON.stringify({action: 'send_prompt', prompt: w}));
 }
 
@@ -1374,15 +1521,15 @@ function toggleMySpectator() {
 }
 
 function kickPlayer(pid, pName) {
-  const name = pName || "this player";
-  if (confirm(`Remove ${name} from the room?`)) {
+  const name = pName || I18N.thisPlayer;
+  if (confirm(fmt(I18N.confirmKick, { name }))) {
     ws.send(JSON.stringify({action: 'kick_player', player_id: pid}));
   }
 }
 
 function transferAdmin(pid, pName) {
-  const name = pName || "this player";
-  if (confirm(`👑 Transfer Room Host privileges to ${name}?`)) {
+  const name = pName || I18N.thisPlayer;
+  if (confirm(fmt(I18N.confirmTransferHost, { name }))) {
     ws.send(JSON.stringify({action: 'transfer_admin', player_id: pid}));
   }
 }

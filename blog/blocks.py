@@ -1,19 +1,20 @@
+from django.utils.translation import gettext_lazy as _
 from wagtail import blocks
 
 
 class PhotoGalleryBlock(blocks.StructBlock):
     """Embed a photologue gallery in a blog post."""
 
-    gallery_slug = blocks.CharBlock(help_text="Slug of the photologue gallery to embed.")
+    gallery_slug = blocks.CharBlock(help_text=_("Slug of the photologue gallery to embed."))
     columns = blocks.ChoiceBlock(
-        choices=[("2", "2 columns"), ("3", "3 columns"), ("4", "4 columns")],
+        choices=[("2", _("2 columns")), ("3", _("3 columns")), ("4", _("4 columns"))],
         default="3",
     )
 
     class Meta:
         template = "blog/blocks/photo_gallery.html"
         icon = "image"
-        label = "Photo Gallery"
+        label = _("Photo Gallery")
 
     def get_context(self, value, parent_context=None):
         from photologue.models import Gallery
@@ -33,13 +34,13 @@ class PhotoGalleryBlock(blocks.StructBlock):
 class SinglePhotoBlock(blocks.StructBlock):
     """Embed a single photo with optional caption."""
 
-    photo_slug = blocks.CharBlock(help_text="Slug of the photologue photo to embed.")
+    photo_slug = blocks.CharBlock(help_text=_("Slug of the photologue photo to embed."))
     caption = blocks.CharBlock(required=False)
 
     class Meta:
         template = "blog/blocks/single_photo.html"
         icon = "image"
-        label = "Photo"
+        label = _("Photo")
 
     def get_context(self, value, parent_context=None):
         from photologue.models import Photo

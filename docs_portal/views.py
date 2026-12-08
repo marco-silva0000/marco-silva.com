@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from django.http import Http404
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 
 from .renderer import (
     QUADRANT_MAP,
@@ -15,7 +16,7 @@ from .renderer import (
 def _render_doc_response(request, quadrant: str | None = None, slug: str | None = None):
     path = resolve_doc_path(quadrant, slug)
     if path is None:
-        raise Http404("Documentation page not found.")
+        raise Http404(_("Documentation page not found."))
 
     doc = render_doc_file(path)
     nav = get_docs_navigation()
@@ -48,7 +49,7 @@ def doc_quadrant(request, quadrant: str):
 def doc_md_redirect(request, quadrant: str, slug: str):
     path = resolve_doc_path(quadrant, slug)
     if path is None:
-        raise Http404("Documentation page not found.")
+        raise Http404(_("Documentation page not found."))
     return redirect("docs:detail", quadrant=quadrant, slug=slug, permanent=True)
 
 
@@ -56,6 +57,6 @@ def doc_detail(request, quadrant: str, slug: str):
     if slug.endswith(".md"):
         clean_slug = slug[:-3]
         if resolve_doc_path(quadrant, clean_slug) is None:
-            raise Http404("Documentation page not found.")
+            raise Http404(_("Documentation page not found."))
         return redirect("docs:detail", quadrant=quadrant, slug=clean_slug, permanent=True)
     return _render_doc_response(request, quadrant=quadrant, slug=slug)

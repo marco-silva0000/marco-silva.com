@@ -5,815 +5,7274 @@ msgstr ""
 "Language: zh-tw\n"
 "MIME-Version: 1.0\n"
 
+msgid "%(doc_title)s - Marco Silva Docs"
+msgstr "%(doc_title)s - Marco Silva 文件"
+
+msgid "%(quadrant)s Overview"
+msgstr "%(quadrant)s 總覽"
+
+msgid "(Current)"
+msgstr "（目前）"
+
+msgid "(No Veto)"
+msgstr "（無否決）"
+
+msgid "(Offline)"
+msgstr "（離線）"
+
+msgid "(Pre-assigned)"
+msgstr "（已預先指派）"
+
+msgid "(Veto)"
+msgstr "（否決）"
+
+msgid "(Will be dealt randomly)"
+msgstr "（將被隨機指派）"
+
+msgid "(offline)"
+msgstr "（離線）"
+
+msgid "({n} new)"
+msgstr "（{n} 則新訊息）"
+
+msgid "(🕊️ Abstained)"
+msgstr "（🕊️ 棄權）"
+
 msgid "+ Create Room"
-msgstr "+ Create Room"
+msgstr "+ 建立房間"
+
+msgid "+ Force Nominate"
+msgstr "+ 強制提名"
 
 msgid "+ Host New Room"
-msgstr "+ Host New Room"
+msgstr "+ 開設新房間"
 
 msgid "+ New Game"
-msgstr "+ New Game"
+msgstr "+ 新遊戲"
 
 msgid "+ create room"
-msgstr "+ create room"
+msgstr "+ 建立房間"
+
+msgid "+1m"
+msgstr "+1分鐘"
+
+msgid "-- Choose Victim 1 --"
+msgstr "-- 選擇受害者 1 --"
+
+msgid "-- Choose Victim 2 --"
+msgstr "-- 選擇受害者 2 --"
+
+msgid "-- Choose player --"
+msgstr "-- 選擇玩家 --"
+
+msgid "-- Choose player or tap seat on table --"
+msgstr "-- 選擇玩家或點擊桌上的座位 --"
+
+msgid "-- Choose player to whisper --"
+msgstr "-- 選擇要耳語的玩家 --"
+
+msgid "-- Choose revenge victim --"
+msgstr "-- 選擇復仇對象 --"
+
+msgid "-- Choose soul in Limbo to strike --"
+msgstr "-- 選擇靈薄獄中的靈魂進行打擊 --"
+
+msgid "-- Choose victim to blow up --"
+msgstr "-- 選擇要炸毀的受害者 --"
+
+msgid "-- Guess Angel --"
+msgstr "-- 猜測天使 --"
+
+msgid "-- No Poison / Pass --"
+msgstr "-- 不下毒 / 跳過 --"
+
+msgid "-- No Revive / Pass --"
+msgstr "-- 不復活 / 跳過 --"
+
+msgid "-- Player X --"
+msgstr "-- 玩家 X --"
+
+msgid "-- Select a living player --"
+msgstr "-- 選擇一名存活的玩家 --"
+
+msgid "-- Target / Angel Y --"
+msgstr "-- 目標 / 天使 Y --"
+
+msgid "-1m"
+msgstr "-1分鐘"
+
+msgid "0 Pre-assigned"
+msgstr "0 已預先指派"
+
+msgid "0 characters"
+msgstr "0 個字元"
+
+msgid "0 selected (need 2–3)"
+msgstr "已選擇 0 個（需要 2–3 個）"
 
 msgid "0 — Secret (Closed graveyard, roles concealed until game over)"
-msgstr "0 — Secret (Closed graveyard, roles concealed until game over)"
+msgstr "0 — 機密（關閉墓地，遊戲結束前身分保密）"
+
+msgid "07/2019 – 08/2025 · Belfast, Northern Ireland, UK"
+msgstr "2019年7月 – 2025年8月 · 英國北愛爾蘭貝爾法斯特"
+
+msgid "08/2025 – Present · Remote · Helsinki, Finland"
+msgstr "2025年8月 – 至今 · 遠端 · 芬蘭赫爾辛基"
+
+msgid "09/2009 – 09/2015 · Faro, Portugal"
+msgstr "2009年9月 – 2015年9月 · 葡萄牙法魯"
+
+msgid "09/2024 – 06/2025 · Faro, Portugal · EQF Level 7"
+msgstr "2024年9月 – 2025年6月 · 葡萄牙法魯 · EQF 第7級"
+
+msgid "1 (Lowest / Weakest anchor example):"
+msgstr "1（最低/最弱錨定示例）："
+
+msgid "1 Card Each"
+msgstr "每人1張牌"
+
+msgid "1 at a time (unlimited)"
+msgstr "每次1個（不限次數）"
+
+msgid "1 character"
+msgstr "1個字元"
 
 msgid "1 day"
-msgstr "1 day"
+msgstr "1 天"
+
+msgid "1 max"
+msgstr "最多1個"
+
+msgid "1 post per day"
+msgstr "每天1篇貼文"
 
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
-msgstr "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
+msgstr "1 — 僅陣營（公佈「GOOD」或「EVIL」）"
 
 msgid "1. Acceptance of Terms"
-msgstr "1. Acceptance of Terms"
+msgstr "1. 條款接受"
+
+msgid "1. Nominations"
+msgstr "1. 提名"
 
 msgid "1. Overview"
-msgstr "1. Overview"
+msgstr "1. 概述"
+
+msgid "1. Secret Numbers:"
+msgstr "1. 祕密數字："
+
+msgid "1. Teams & Roles Setup"
+msgstr "1. 隊伍與身分設定"
 
 msgid "10 Minutes"
-msgstr "10 Minutes"
+msgstr "10 分鐘"
+
+msgid "10/2015 – 07/2019 · Faro, Algarve, Portugal"
+msgstr "2015年10月 – 2019年7月 · 葡萄牙阿爾加維法魯"
+
+msgid "100 (Highest / Strongest anchor example):"
+msgstr "100（最高/最強錨定示例）："
+
+msgid "15 Players: 3 Wolves, SK, Cupid, Jester, Detective, Watson, Doctor, Bodyguard, Angel, Sniper, Witch, Mayor, Villager"
+msgstr "15名玩家：3匹狼、騎士、丘比特、小丑、偵探、華生、醫生、保鏢、天使、狙擊手、女巫、市長、村民"
+
+msgid "18+ NSFW"
+msgstr "18+ 成人內容"
+
+msgid "1=easy, 2=medium, 3=hard"
+msgstr "1=簡單，2=中等，3=困難"
+
+msgid "1st Unique Answer"
+msgstr "首個獨特答案"
 
 msgid "1st guess ends round"
-msgstr "1st guess ends round"
+msgstr "首次猜測即結束本輪"
+
+msgid "2 Cards Each"
+msgstr "每人2張牌"
+
+msgid "2 columns"
+msgstr "2欄"
 
 msgid "2 — Faction / Team (Announces \"Town\", \"Werewolves\", \"Neutral\")"
-msgstr "2 — Faction / Team (Announces \"Town\", \"Werewolves\", \"Neutral\")"
+msgstr "2 — 陣營 / 隊伍（公佈「Town」、「Werewolves」、「Neutral」）"
+
+msgid "2. Defense Speech"
+msgstr "2. 辯護發言"
 
 msgid "2. Information We Access"
-msgstr "2. Information We Access"
+msgstr "2. 我們存取的資訊"
 
 msgid "2. Permitted Use"
-msgstr "2. Permitted Use"
+msgstr "2. 允許的使用方式"
+
+msgid "2. Room & Table Settings (Host)"
+msgstr "2. 房間與牌桌設定（主持人）"
+
+msgid "2. Subjective Spectrum:"
+msgstr "2.主觀光譜："
+
+msgid "20 Players: 5 Wolves, SK, Cupid, Jester, Wolf Hunter, Detective, Watson, Doctor, Bodyguard, Angel, Witch, Sniper, Mayor, Martyrdom, Gull, Villagers"
+msgstr "20名玩家：5匹狼、騎士、丘比特、小丑、狼獵人、偵探、華生、醫生、保鏢、天使、女巫、狙擊手、市長、殉道者、蠢萌鳥、村民"
+
+msgid "2nd / 3rd Unique"
+msgstr "第二/第三獨特"
+
+msgid "3 Cards Each"
+msgstr "每人3張牌"
 
 msgid "3 Minutes (Fast)"
-msgstr "3 Minutes (Fast)"
+msgstr "3 分鐘（快速）"
+
+msgid "3 columns"
+msgstr "3欄"
 
 msgid "3 day"
-msgstr "3 day"
+msgstr "3 天"
 
 msgid "3 — Full Role Card (Announces exact card name and icon)"
-msgstr "3 — Full Role Card (Announces exact card name and icon)"
+msgstr "3 — 完整身分卡（公佈確切卡片名稱與圖示）"
 
 msgid "3. Data Storage & Security"
-msgstr "3. Data Storage & Security"
+msgstr "3. 資料儲存與安全"
 
 msgid "3. Disclaimer of Warranties"
-msgstr "3. Disclaimer of Warranties"
+msgstr "3. 免責聲明"
+
+msgid "3. Final Ballot"
+msgstr "3. 最終投票"
+
+msgid "3. Final Ballot / Revote"
+msgstr "3. 最終投票/重新投票"
+
+msgid "3. NO Numbers Allowed:"
+msgstr "3. 不允许使用數字："
+
+msgid "3. RUNOFF REVOTE (1st Tie)"
+msgstr "3. 決選重投（第一次平手）"
+
+msgid "3... 2... 1... SHOUT!"
+msgstr "3… 2… 1… 喊！"
 
 msgid "30 Seconds (Standard)"
-msgstr "30 Seconds (Standard)"
+msgstr "30 秒（標準）"
+
+msgid "30s Def"
+msgstr "30秒防守"
+
+msgid "30s Defense"
+msgstr "30秒防守"
+
+msgid "4 columns"
+msgstr "4欄"
+
+msgid "4. Execution Outcome"
+msgstr "4. 處決結果"
 
 msgid "4. Limitation of Liability"
-msgstr "4. Limitation of Liability"
+msgstr "4. 責任限制"
+
+msgid "4. Play in Order:"
+msgstr "4. 依順序遊玩："
 
 msgid "4. Third-Party Sharing"
-msgstr "4. Third-Party Sharing"
+msgstr "4. 第三方共用"
 
 msgid "404 — page not found"
-msgstr "404 — page not found"
+msgstr "404 — 找不到頁面"
 
 msgid "45 Seconds"
-msgstr "45 Seconds"
+msgstr "45 秒"
 
 msgid "4:5 vertical crop (1080x1350) for Instagram carousels."
-msgstr "4:5 vertical crop (1080x1350) for Instagram carousels."
+msgstr "適用於 Instagram 輪播貼文的 4:5 垂直裁切 (1080x1350)。"
 
 msgid "5 Minutes (Standard)"
-msgstr "5 Minutes (Standard)"
+msgstr "5 分鐘（標準）"
+
+msgid "5 pts shared, First Steals, or 0 pts"
+msgstr "共享5分、先搶者得，或0分"
 
 msgid "5. Changes & Termination"
-msgstr "5. Changes & Termination"
+msgstr "5. 變更與終止"
+
+msgid "5. Clashes:"
+msgstr "5. 衝突："
 
 msgid "5. Revoking Access & Data Deletion"
-msgstr "5. Revoking Access & Data Deletion"
+msgstr "5. 撤銷存取權限與資料刪除"
+
+msgid "50% Living Threshold"
+msgstr "50%存活門檻"
+
+msgid "50% Threshold"
+msgstr "50%門檻"
 
 msgid "500 — something went wrong"
-msgstr "500 — something went wrong"
+msgstr "500 — 發生問題"
 
 msgid "6. Contact"
-msgstr "6. Contact"
+msgstr "6. 聯絡我們"
+
+msgid "6. Victory:"
+msgstr "6. 勝利："
 
 msgid "60 Seconds"
-msgstr "60 Seconds"
+msgstr "60 秒"
 
 msgid "7 Minutes (Deliberate)"
-msgstr "7 Minutes (Deliberate)"
+msgstr "7 分鐘（從容）"
+
+msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
+msgstr "<strong>13分</strong> / <strong>11分</strong>（第4名及以後為10分）"
+
+msgid "<strong>15 pts</strong> (10 + 5 speed bonus)"
+msgstr "<strong>15分</strong>（10 + 5速度獎勵）"
+
+msgid "<strong>AI Integration</strong>: Architectural planning and feature prototyping for AI-assisted capabilities within the platform."
+msgstr "<strong>AI整合</strong>：為平台內的AI輔助功能進行架構規劃與功能原型設計。"
+
+msgid "<strong>Automated Testing</strong>: Designing end-to-end integration and system test suites using <strong>Robot Framework</strong>."
+msgstr "<strong>自動化測試</strong>：使用<strong>Robot Framework</strong>設計端對端整合與系統測試套件。"
+
+msgid "<strong>Computer Science & Software</strong>: Algorithms, data structures, object-oriented programming, operating systems, embedded systems C/C++."
+msgstr "<strong>計算機科學與軟體</strong>：演算法、資料結構、物件導向程式設計、作業系統、嵌入式系統C/C++。"
+
+msgid "<strong>Dynamic Configuration</strong>: Implementing and managing Kubernetes <code>ConfigMaps</code> and secret injection patterns for runtime service configuration."
+msgstr "<strong>動態配置</strong>：實作並管理Kubernetes <code>ConfigMaps</code>和祕密資訊碼注入模式，用於執行階段的服務配置。"
+
+msgid "<strong>Framework Uplifts & Modernization</strong>: Leading major framework uplifts, dependency modernization, and structural refactoring across platform services."
+msgstr "<strong>框架升級與現代化</strong>：主導跨平台服務的重大框架升級、相依性現代化和結構重構。"
+
+msgid "<strong>Fullstack Web Apps</strong>: Built interactive frontends in <strong>Angular</strong> and <strong>React</strong>, backed by structured REST APIs using <strong>Django REST Framework (DRF)</strong>."
+msgstr "<strong>全端Web應用程式</strong>：使用<strong>Angular</strong>和<strong>React</strong>建構互動式前端，後端由<strong>Django REST Framework (DRF)</strong>提供結構化REST API支援。"
+
+msgid "<strong>High-Performance Reporting</strong>: Integrated automated reporting pipeline with <strong>Typst</strong> for high-quality, high-throughput PDF backend document generation."
+msgstr "<strong>高效能報告</strong>：整合基於<strong>Typst</strong>的自動化報告流水線，實現高品質、高吞吐量的PDF後端文件產生。"
+
+msgid "<strong>Industrial Systems</strong>: Deployed mission-critical monitoring and control platforms for industrial factories, commercial automated farms, and municipal water treatment facilities."
+msgstr "<strong>工業系統</strong>：為工業工廠、商業自動化農場和市政水處理設施部署關鍵任務監控與控制平台。"
+
+msgid "<strong>Infrastructure & DevOps</strong>: Managed on-premise and cloud Linux server deployments, introducing containerization with <strong>Docker</strong> and <strong>Docker Compose</strong>."
+msgstr "<strong>基礎設施與DevOps</strong>：管理本地端和雲端Linux伺服器部署，引入<strong>Docker</strong>和<strong>Docker Compose</strong>容器化技術。"
+
+msgid "<strong>Internal Vulnerability Platform</strong>: Fullstack engineering of high-throughput internal platform used by security researchers and analysts to discover, triage, and score open-source software vulnerabilities."
+msgstr "<strong>內部漏洞平台</strong>：全端工程構建高吞吐量內部平台，供安全研究人員和分析師發現、分類和評分開源軟體漏洞。"
+
+msgid "<strong>Leadership & Agile</strong>: Served as technical project lead and certified/practicing Agile SCRUM Master across cross-functional engineering teams."
+msgstr "<strong>領導力與敏捷</strong>：在跨職能工程團隊中擔任技術專案負責人及認證/實踐中的敏捷SCRUM Master。"
+
+msgid "<strong>LoRa & Hardware Integration</strong>: Managed long-range, low-power <strong>LoRa</strong> wireless networks and integrated remote telemetry sensors and PLCs."
+msgstr "<strong>LoRa與硬體整合</strong>：管理遠距離低功耗<strong>LoRa</strong>無線網路，並整合遠端遙測感測器和PLC。"
+
+msgid "<strong>Machine Learning & AI</strong>: Neural networks, pattern recognition, regression models, supervised/unsupervised learning."
+msgstr "<strong>機器學習與AI</strong>：神經網路、模式識別、迴歸模型、監督式/非監督式學習。"
+
+msgid "<strong>Mentorship</strong>: Guided university interns and junior engineers through practical software engineering, code reviews, and Git collaboration."
+msgstr "<strong>導師指導</strong>：指導大學實習生和初級工程師進行實際軟體工程、程式碼審查和Git協作。"
+
+msgid "<strong>Microservices on Kubernetes</strong>: Architecting and maintaining Django microservices containerized and orchestrated on Kubernetes (<code>k8s</code> / <code>k3s</code>)."
+msgstr "<strong>Kubernetes上的微服務</strong>：架構並維護在Kubernetes（<code>k8s</code> / <code>k3s</code>）上容器化和編排的Django微服務。"
+
+msgid "<strong>Platform Architecture</strong>: Development on ESM (Ericsson Security Manager), managing complex security posture, compliance, and telemetry for large-scale telecommunications networks."
+msgstr "<strong>平台架構</strong>：參與ESM（Ericsson安全管理器）的開發，管理大型電信網路的複雜安全態勢、合規性和遙測。"
+
+msgid "<strong>Real-Time IoT Backend</strong>: Engineered robust Python/Django backends utilizing <strong>Celery</strong> for distributed asynchronous workloads and <strong>Django Channels</strong> (WebSockets) for real-time telemetry streaming from industrial machinery."
+msgstr "<strong>即時物聯網後端</strong>：使用 <strong>Celery</strong> 處理分散式非同步工作負載以及 <strong>Django Channels</strong>（WebSockets）實現工業機械即時遙測資料流，建構了強健的 Python/Django 後端。"
+
+msgid "<strong>SCA Analysis in Rust</strong>: Developed a dedicated Software Composition Analysis (SCA) checker tool written in <strong>Rust</strong> for performance-critical manifest and binary parsing."
+msgstr "<strong>Rust 編寫的 SCA 分析工具</strong>：開發了一個專用的軟體成分分析（SCA）檢查工具，使用 <strong>Rust</strong> 編寫，用於高效能的清單和二進位解析。"
+
+msgid "<strong>Signals & Control Systems</strong>: Discrete-time signal processing (DSP), linear dynamical systems, digital filtering, control theory."
+msgstr "<strong>訊號與控制系統</strong>：離散時間訊號處理（DSP）、線性動態系統、數位濾波、控制理論。"
+
+msgid "<strong>Standards Integration</strong>: Embedded industry cybersecurity standards (<strong>OWASP</strong>, <strong>CWE</strong>, <strong>CAPEC</strong>, <strong>CVSS</strong>) into daily tooling and automated workflows."
+msgstr "<strong>標準整合</strong>：將行業網路安全標準（<strong>OWASP</strong>、<strong>CWE</strong>、<strong>CAPEC</strong>、<strong>CVSS</strong>）嵌入日常工具和自動化工作流程中。"
+
+msgid "<strong>Team Mentoring</strong>: Mentored team members on Python architecture, clean code practices, asynchronous programming, and REST API design."
+msgstr "<strong>團隊指導</strong>：指導團隊成員學習 Python 架構、整潔程式碼實踐、非同步程式設計和 REST API 設計。"
+
+msgid "<strong>Telecommunications & Networks</strong>: RF and antenna design, modulation schemes, TCP/IP networking, wireless transmission systems, cellular network architectures."
+msgstr "<strong>電信與網路</strong>：射頻和天線設計、調變方案、TCP/IP 網路、無線傳輸系統、行動網路架構。"
+
+msgid "<strong>Testing Leadership</strong>: Introduced and built an extensive automated test suite from scratch using <strong>pytest</strong> and factory patterns, elevating code quality and reliability."
+msgstr "<strong>測試領導力</strong>：使用 <strong>pytest</strong> 和工廠模式從零開始引入並構建了全面的自動化測試套件，提升了程式碼品質和可靠性。"
+
+msgid "<strong>Unified Taxonomy System</strong>: Designed and implemented a unified taxonomy system categorizing security vulnerabilities, CWE/CAPEC patterns, and exploit vectors across diverse ecosystems."
+msgstr "<strong>統一分類體系</strong>：設計並實現了統一的分類體系，用於跨多個生態系統對安全漏洞、CWE/CAPEC 模式和攻擊向量進行分類。"
+
+msgid "<strong>{name}</strong> received the majority vote and was cast into Limbo! They hover between life and death and have one chance to guess the Angel to return to the living."
+msgstr "<strong>{name}</strong> 獲得了多數票，被投入煉獄！他們徘徊在生死之間，有一次機會猜出天使以重返人間。"
+
+msgid "<strong>{name}</strong> tricked the entire town into voting them out! The Jester achieves absolute solo triumph!"
+msgstr "<strong>{name}</strong>骗過了整個鎮子讓他們把自己投出去了！小丑獲得了絕對的獨自勝利！"
+
+msgid "<strong>{name}</strong> was convicted and condemned by the town assembly!"
+msgstr "<strong>{name}</strong> 被鎮民大會定罪並處決！"
+
+msgid "A Martyr has fallen! Choose a victim to eliminate with the live grenade:"
+msgstr "一位殉道者倒下了！選擇一個受害者用活手榴彈淘汰："
+
+msgid "A new version of the website is ready. Synchronizing..."
+msgstr "網站的新版本已就緒。正在同步……"
+
+msgid "A random theme defines a scale from 1 (the lowest/weakest) to 100 (the highest/strongest)."
+msgstr "隨機主題定義一個從 1（最低/最弱）到 100（最高/最強）的量表。"
+
+msgid "A spell binds your lips. You cannot speak, whisper, or signal until nightfall."
+msgstr "一道咒語束縛了你的雙唇。在天黑之前你不能說話、低語或打信號。"
+
+msgid "ACTIVE"
+msgstr "進行中"
+
+msgid "AI"
+msgstr "AI"
+
+msgid "AI Answer Judge & Commentary"
+msgstr "AI 答案評判與點評"
+
+msgid "AI Category"
+msgstr "AI 類別"
+
+msgid "AI Chat Answer Matching"
+msgstr "AI 聊天答案匹配"
+
+msgid "AI Check Duplicates"
+msgstr "AI 查重"
+
+msgid "AI Check Spoken Words"
+msgstr "AI 檢查說出的詞語"
+
+msgid "AI Clarification"
+msgstr "AI 澄清"
+
+msgid "AI Custom Theme (Optional)"
+msgstr "AI 自訂主題（可選）"
+
+msgid "AI Detective Round Recap"
+msgstr "AI 偵探回合回顧"
+
+msgid "AI Fact-Check"
+msgstr "AI 事實核查"
+
+msgid "AI Fact-Check / Explain"
+msgstr "AI 事實核查 / 解釋"
+
+msgid "AI Generated"
+msgstr "AI 產生"
+
+msgid "AI Host is thinking..."
+msgstr "AI 主持人正在思考……"
+
+msgid "AI Host:"
+msgstr "AI 主持人："
+
+msgid "AI Judge is thinking..."
+msgstr "AI 裁判正在思考……"
+
+msgid "AI Judge:"
+msgstr "AI 裁判："
+
+msgid "AI Narrator:"
+msgstr "AI 旁白："
+
+msgid "AI New Card (Reroll)"
+msgstr "AI 新卡片（重新產生）"
+
+msgid "AI Offline (Curated Deck)"
+msgstr "AI 離線（精選牌組）"
+
+msgid "AI Offline (Fallback)"
+msgstr "AI 離線（備用方案）"
+
+msgid "AI Online"
+msgstr "AI 線上"
+
+msgid "AI Online ({model})"
+msgstr "AI 線上（{model}）"
+
+msgid "AI Re-Judge Round"
+msgstr "AI 重新判定回合"
+
+msgid "AI Reveal Commentary"
+msgstr "AI 揭曉點評"
+
+msgid "AI Round Commentary"
+msgstr "AI 回合點評"
+
+msgid "AI Same-Idea / Multilingual Check:"
+msgstr "AI 同義/多語言檢查："
+
+msgid "AI Semantic Clash Detection"
+msgstr "AI 語義衝突偵測"
+
+msgid "AI Semantic Clash Detection (Synonyms & Translations)"
+msgstr "AI 語義衝突偵測（同義詞與翻譯）"
+
+msgid "AI Semantic Clash:"
+msgstr "AI 語義衝突："
+
+msgid "AI Semantic Last-Chance Steal Verification"
+msgstr "AI 最後機會搶奪驗證"
+
+msgid "AI Verified"
+msgstr "AI 已驗證"
+
+msgid "AI Verified Steal"
+msgstr "AI 驗證的搶奪"
+
+msgid "AI is thinking..."
+msgstr "AI tenker..."
+
+msgid "AI suggests +50 Bonus"
+msgstr "AI 建議 +50 獎勵分"
+
+msgid "AI suggests Invalid"
+msgstr "AI 建議無效"
+
+msgid "AI suggests Valid"
+msgstr "AI 建議有效"
+
+msgid "AI-Generated Fresh Categories"
+msgstr "AI 產生的全新類別"
+
+msgid "AI-Generated Fresh Prompts"
+msgstr "AI 產生的全新提示"
+
+msgid "AI-Generated Secret Word Pairs"
+msgstr "AI 產生的祕密詞對"
+
+msgid "AI-Generated Spectrum Prompts"
+msgstr "AI 產生的光譜提示"
+
+msgid "AI-Generated Trivia Cards"
+msgstr "AI 產生的知識問答卡"
+
+msgid "AI: checking..."
+msgstr "AI：檢查中……"
+
+msgid "ALIVE"
+msgstr "存活"
+
+msgid "ALL REVEALED ANSWERS"
+msgstr "所有已揭曉的答案"
+
+msgid "ARM RAISED! (Tap to Lower)"
+msgstr "舉手了！（點擊放下）"
+
+msgid "ASKING"
+msgstr "提問中"
+
+msgid "ASSASSIN"
+msgstr "ASSASSIN"
+
+msgid "Abstain (No Execution)"
+msgstr "棄權（不處決）"
+
+msgid "Abstained (Ballot Cast)"
+msgstr "已棄權（已投票）"
+
+msgid "Abstained:"
+msgstr "已棄權："
+
+msgid "Accept"
+msgstr "接受"
+
+msgid "Accepted English synonyms/variants"
+msgstr "接受英語同義詞/變體"
 
 msgid "Access Denied"
-msgstr "Access Denied"
+msgstr "存取被拒"
+
+msgid "Accuse:"
+msgstr "指控："
+
+msgid "Accused"
+msgstr "被指控者"
+
+msgid "Accused Defense Speech"
+msgstr "被指控者辯護發言"
+
+msgid "Action & Charade"
+msgstr "動作與猜詞"
+
+msgid "Action failed"
+msgstr "操作失敗"
 
 msgid "Active"
-msgstr "Active"
+msgstr "進行中"
+
+msgid "Active Cards in Play"
+msgstr "場上活躍卡牌"
+
+msgid "Active Clue"
+msgstr "當前提示"
+
+msgid "Active Deck:"
+msgstr "當前牌組："
 
 msgid "Active Lupus Rooms"
-msgstr "Active Lupus Rooms"
+msgstr "進行中的 Lupus 房間"
+
+msgid "Active Turn"
+msgstr "當前回合"
+
+msgid "Add"
+msgstr "新增"
+
+msgid "Add +15s"
+msgstr "加 +15秒"
+
+msgid "Add 1 hand"
+msgstr "加一手手牌"
+
+msgid "Add 1 minute"
+msgstr "加1分鐘"
+
+msgid "Add 1 vote"
+msgstr "加1票"
+
+msgid "Add Couch Player"
+msgstr "新增沙發玩家"
+
+msgid "Add Couch Player Mid-Match"
+msgstr "比賽中新增沙發玩家"
 
 msgid "Add Hint"
-msgstr "Add Hint"
+msgstr "新增提示"
+
+msgid "Add Offline / Couch Participant"
+msgstr "新增離線/本地參與者"
+
+msgid "Add Offline Couch Player"
+msgstr "新增離線沙發玩家"
+
+msgid "Add Offline Player"
+msgstr "新增離線玩家"
+
+msgid "Add Oral / Table Player"
+msgstr "新增口頭／同桌玩家"
+
+msgid "Add Oral / Table Player (directly to a team)"
+msgstr "新增口頭／同桌玩家（直接加入隊伍）"
+
+msgid "Add Participant"
+msgstr "新增參與者"
+
+msgid "Add Player"
+msgstr "新增玩家"
+
+msgid "Add Secret Custom Pair"
+msgstr "新增秘密自訂詞對"
+
+msgid "Add Status Change / Night Override:"
+msgstr "新增狀態變更/夜間覆蓋："
+
+msgid "Add a custom Citizens vs Poison Word card to the deck. When your card is drawn, you become the immune Round Director for that single round so you don't spoil it!"
+msgstr "新增一張自訂的「市民 vs 毒藥」卡牌到牌組中。當你的卡被抽到時，你將成為該輪的免疫局主持人，這樣就不會破壞遊戲！"
+
+msgid "Add custom inside-joke words to be mixed into future boards dealt in this room."
+msgstr "新增自訂內部梗詞彙，將混入此房間後續發牌的牌盤中。"
+
+msgid "Add oral / table player name..."
+msgstr "輸入口頭／同桌玩家名稱..."
+
+msgid "Add someone who doesn't have a phone (kids, grandparents, or family members sharing this device)."
+msgstr "新增沒有手機的人（小孩、阿公阿嬤，或共用此裝置的家庭成員）。"
+
+msgid "Add to Deck"
+msgstr "新增至牌庫"
+
+msgid "Add your own inside jokes, local topics, or creative prompts to mix into the room's category pool!"
+msgstr "新增你自己的內部笑話、在地話題或創意提示，混入房間的分類池中！"
+
+msgid "Add-on & Mid-Game Roles"
+msgstr "附加角色與中途角色"
+
+msgid "Add-on &amp; Mid-Game Roles"
+msgstr "附加角色與中途角色"
+
+msgid "Added {count} player to roster!"
+msgstr "已新增 {count} 名玩家到名單！"
+
+msgid "Added {count} players to roster!"
+msgstr "已新增 {count} 名玩家到名單！"
+
+msgid "Adjective"
+msgstr "形容詞"
+
+msgid "Adjust focal point for 4:5 vertical Instagram crops. 0=top/left, 50=center, 100=bottom/right. Saving regenerates the crop automatically."
+msgstr "調整4:5豎版Instagram裁切的焦點。0=頂部/左側，50=置中，100=底部/右側。儲存後將自動重新產生裁切。"
+
+msgid "Advance to Next Level"
+msgstr "進入下一關"
+
+msgid "Agents & Spymasters"
+msgstr "特務與情報頭子"
+
+msgid "Alive"
+msgstr "存活"
 
 msgid "All Active Rooms"
-msgstr "All Active Rooms"
+msgstr "所有進行中房間"
+
+msgid "All Cards (Standard N Answers)"
+msgstr "所有卡牌（標準N個答案）"
+
+msgid "All Evil"
+msgstr "全部狼人陣營"
 
 msgid "All Games"
-msgstr "All Games"
+msgstr "所有遊戲"
+
+msgid "All Players' Revealed Roles"
+msgstr "所有玩家公開的陣營"
+
+msgid "All Roles Catalogue & Strategy"
+msgstr "所有陣營一覽與策略"
+
+msgid "All Roles Guide & Cheat Sheet"
+msgstr "所有陣營指南與速查表"
+
+msgid "All Themes (Show Category Hint)"
+msgstr "所有主題（顯示類別提示）"
+
+msgid "All answers have been revealed. Check the facts above!"
+msgstr "所有答案已揭曉。請核對上述事實！"
+
+msgid "All cards placed!"
+msgstr "所有卡牌已放置！"
+
+msgid "All cards were placed in perfect ascending order!"
+msgstr "所有卡牌按完美升序排列！"
+
+msgid "All evil roles have been eliminated."
+msgstr "所有狼人陣營已被淘汰。"
 
 msgid "All guesses & hints appear here"
-msgstr "All guesses & hints appear here"
+msgstr "所有猜測與提示皆顯示於此"
+
+msgid "All player roles have been revealed to all participants on their screens."
+msgstr "所有玩家的陣營已在每位參與者的螢幕上公開。"
+
+msgid "All players already in notes!"
+msgstr "所有玩家已在筆記中！"
+
+msgid "All players have fallen. There are no survivors."
+msgstr "所有玩家都已倒下。沒有倖存者。"
+
+msgid "Allow Host to log oral clues and tap cards for players at the table"
+msgstr "允許主持人記錄口頭線索並為現場玩家點選卡牌"
+
+msgid "Allow Player Custom Pair Deck"
+msgstr "允許玩家自訂詞對牌組"
+
+msgid "Allow Players to Add Custom Categories"
+msgstr "允許玩家新增自訂類別"
 
 msgid "Allow custom words"
-msgstr "Allow custom words"
+msgstr "允許自訂詞彙"
+
+msgid "Allow players to add custom words"
+msgstr "允許玩家新增自訂詞彙"
+
+msgid "Alpha Wolf"
+msgstr "頭狼"
+
+msgid "Alpha Wolf (Appears Good)"
+msgstr "頭狼（看似善良）"
+
+msgid "Already assigned to {names}"
+msgstr "已指派給 {names}"
+
+msgid "Always callable (noop if Witch is dead, in Limbo, or suppressed)"
+msgstr "始終可呼叫（若女巫死亡、處於靈薄獄或被壓制則無效果）"
+
+msgid "Am I silenced?"
+msgstr "我被禁語了嗎？"
+
+msgid "Ammunition:"
+msgstr "彈藥："
+
+msgid "An error occurred."
+msgstr "發生錯誤。"
+
+msgid "Angel"
+msgstr "天使"
+
+msgid "Angel (Limbo Revival)"
+msgstr "天使（靈薄獄復活）"
+
+msgid "Angel Guess (GM):"
+msgstr "天使猜測（法官）："
+
+msgid "Animal"
+msgstr "動物"
+
+msgid "Anonymous Informant"
+msgstr "匿名線人"
+
+msgid "Answer Count Filter"
+msgstr "答案數量篩選"
+
+msgid "Answer via Chat"
+msgstr "透過聊天回答"
+
+msgid "Answering"
+msgstr "回答中"
+
+msgid "Anti-hivemind collision game powered by combinatorial linguistic prompts: answer secretly, avoid crashing with others, and score rarity bonuses!"
+msgstr "一款反群體思維碰撞遊戲，由組合語言提示驅動：祕密作答，避免與他人撞車，贏得稀有度加分！"
+
+msgid "Anyone can play their card onto the central timeline when they feel their card is the next lowest remaining."
+msgstr "當任何人覺得自己的牌是剩餘牌中最低的下一張時，就可以將其打出到中央時間線上。"
 
 msgid "Apply Creative Commons Attribution-NonCommercial-ShareAlike license and watermark."
-msgstr "Apply Creative Commons Attribution-NonCommercial-ShareAlike license and watermark."
+msgstr "套用創用 CC 姓名標示-非商業性-相同方式分享授權條款及浮水印。"
+
+msgid "Apply Preset"
+msgstr "套用預設"
+
+msgid "Apply settings preset '{preset}'? This will override rule variables with preset defaults."
+msgstr "套用設定預設'{preset}'？這將用預設預設值覆寫規則變數。"
+
+msgid "Approve Swap"
+msgstr "核准交換"
+
+msgid "Approved (Active Deck)"
+msgstr "已核准（活躍牌組）"
+
+msgid "Archived"
+msgstr "已封存"
+
+msgid "Are you sure you want to clear your notepad?"
+msgstr "您確定要清空記事本嗎？"
+
+msgid "Arm"
+msgstr "裝備"
+
+msgid "Arm Raised"
+msgstr "舉手"
+
+msgid "Armed:"
+msgstr "已裝備："
+
+msgid "Arms raised around table:"
+msgstr "桌邊舉手人數："
+
+msgid "Artist"
+msgstr "藝術家"
+
+msgid "As a Ghost, you cannot vote or die, but you can transmit a secret spectral clue. The Game Master will review and announce it at dawn!"
+msgstr "作為幽靈，你無法投票也不會死亡，但你可以傳遞一條祕密的幽靈線索。遊戲主持人將在黎明時審閱並公佈它！"
+
+msgid "Ascending"
+msgstr "遞增"
+
+msgid "Ascending Timeline"
+msgstr "遞增時間線"
+
+msgid "Ask AI Judge"
+msgstr "詢問AI裁判"
+
+msgid "Ask AI Judge for Clarification"
+msgstr "向AI裁判請求澄清"
+
+msgid "Ask AI Judge to re-verify this answer"
+msgstr "請AI裁判重新驗證此答案"
+
+msgid "Ask AI for detailed clarification"
+msgstr "向AI請求詳細澄清"
+
+msgid "Ask AI for detailed clarification & edge-case reasoning"
+msgstr "向AI請求詳細澄清及邊緣案例推理"
+
+msgid "Ask AI to Clarify"
+msgstr "請AI澄清"
+
+msgid "Ask AI to Fact-Check / Explain This Capsule (Optional Note):"
+msgstr "請AI事實核查/解釋此膠囊（可選備註）："
+
+msgid "Ask Nominees One-by-One (Table Inquiry)"
+msgstr "逐一詢問被提名者（桌面問詢）"
+
+msgid "Ask the Hacker to silently point at a group of 2–3 players. Tap the player buttons below or click their seats on the table:"
+msgstr "請駭客悄悄指向一組2–3名玩家。點擊下方玩家按鈕或點擊他們在桌上的座位："
+
+msgid "Asking AI..."
+msgstr "正在詢問AI……"
+
+msgid "Assign Role Manually"
+msgstr "手動分配角色"
+
+msgid "Assign Role Now"
+msgstr "立即分配角色"
+
+msgid "Assign Role to Player"
+msgstr "為玩家分配角色"
+
+msgid "Assign Role: {name}"
+msgstr "分配角色：{name}"
+
+msgid "Assigned"
+msgstr "已分配"
+
+msgid "Assigned Recipient"
+msgstr "已分配的接收者"
+
+msgid "Attribute to Player"
+msgstr "歸屬給玩家"
+
+msgid "Auto-Assign"
+msgstr "自動分配"
+
+msgid "Auto-Balance"
+msgstr "自動平衡"
+
+msgid "Auto-Balance Teams"
+msgstr "自動平衡隊伍"
+
+msgid "Auto-Fill Villagers"
+msgstr "自動填入村民"
+
+msgid "Auto-saved"
+msgstr "已自動儲存"
+
+msgid "Auto-tally once all players have voted"
+msgstr "所有玩家完成投票後自動計票"
+
+msgid "Autofill lobby with 10 demo test players named after their roles"
+msgstr "用10個以其角色命名的示範測試玩家自動填滿大廳"
+
+msgid "Autofill lobby with 10 demo test players named after their roles (Werewolf, Detective, Doctor...)?"
+msgstr "用10個以其角色命名的示範測試玩家自動填滿大廳（狼人、偵探、醫生……）？"
+
+msgid "Avoid the Mind Clash!"
+msgstr "避免思維碰撞！"
+
+msgid "Awaiting Review"
+msgstr "等待審核"
+
+msgid "Award or cancel +50 uniqueness bonus points"
+msgstr "授予或取消+50獨特獎勵分"
+
+msgid "BANISHED TO LIMBO"
+msgstr "被放逐到林薄"
+
+msgid "BUST"
+msgstr "破產"
 
 msgid "Back to Active Lupus Rooms"
-msgstr "Back to Active Lupus Rooms"
+msgstr "返回進行中的 Lupus 房間"
+
+msgid "Back to Lobby"
+msgstr "返回大廳"
+
+msgid "Back to Lobby / Play Again"
+msgstr "返回大廳 / 再玩一次"
+
+msgid "Back to Nominations"
+msgstr "返回提名"
 
 msgid "Backspace"
 msgstr "Backspace"
 
+msgid "Bad / Werewolf Alignment"
+msgstr "負面/狼人陣營"
+
+msgid "Bank current unbanked basket points and bow out safely for this card"
+msgstr "存入當前未儲存的籃子分數，安全退出本局"
+
+msgid "Between"
+msgstr "之間"
+
+msgid "Blitz / Speed Game (Fast Timers &amp; Extra Ammo)"
+msgstr "閃電/速度遊戲（快速計時器&amp;額外彈藥）"
+
+msgid "Blue"
+msgstr "藍色"
+
+msgid "Blue Left"
+msgstr "藍隊剩餘"
+
+msgid "Blue Team"
+msgstr "藍隊"
+
+msgid "Blue Team Wins!"
+msgstr "藍隊獲勝！"
+
+msgid "Board"
+msgstr "圖盤"
+
+msgid "Board Complete"
+msgstr "棋盤完成"
+
+msgid "Board Ended"
+msgstr "棋盤結束"
+
+msgid "Bodyguard"
+msgstr "保鑣"
+
+msgid "Bodyguard (Sacrifice Save)"
+msgstr "保鑣（犧牲救援）"
+
+msgid "Bodyguard Shield"
+msgstr "保鑣護盾"
+
+msgid "Bodyguard Shields:"
+msgstr "保鑣護盾："
+
+msgid "Bookmark this private link if you want to resume your seat later without re-entering your name. DO NOT send this link to friends!"
+msgstr "如果你想稍後無需重新輸入名字即可恢復你的座位，請收藏此私密連結。請勿將此連結發送給好友！"
+
+msgid "Bound Lover:"
+msgstr "命運伴侶："
+
+msgid "Bound to {name}"
+msgstr "綁定於{name}"
+
+msgid "Broad (N >= 18)"
+msgstr "寬泛（N >= 18）"
+
+msgid "Broadcast"
+msgstr "廣播"
+
+msgid "Broadcast announcement to all player screens..."
+msgstr "向所有玩家螢幕廣播公告……"
+
 msgid "Browse Active Lupus Rooms"
-msgstr "Browse Active Lupus Rooms"
+msgstr "瀏覽進行中的 Lupus 房間"
+
+msgid "Browse Hub"
+msgstr "瀏覽 Hub 中心"
 
 msgid "Build Your Emoji Clue:"
-msgstr "Build Your Emoji Clue:"
+msgstr "建立您的表情符號提示："
+
+msgid "Build Your Initial Emoji Clue:"
+msgstr "構建你的初始表情符號線索："
+
+msgid "Bullet"
+msgstr "專案"
+
+msgid "Bullet Type:"
+msgstr "專案類型："
+
+msgid "Bust"
+msgstr "部落格"
+
+msgid "By connecting to and using the <strong>Homelab Telegram Bot</strong>, you agree to these Terms of Service. This bot is a private personal productivity tool intended solely for Marco Silva and authorized household users."
+msgstr "連接並使用 <strong>Homelab Telegram Bot</strong> 即表示您同意這些服務條款。此機器人是一個私人個人生產力工具，僅供 Marco Silva 及授權的家庭用戶使用。"
+
+msgid "CARD"
+msgstr "卡牌"
 
 msgid "CC BY-NC-SA license"
-msgstr "CC BY-NC-SA license"
+msgstr "CC BY-NC-SA 授權條款"
+
+msgid "CIRCULAR TURN ORDER"
+msgstr "環形輪次順序"
+
+msgid "CITIZEN WORD"
+msgstr "市民詞"
+
+msgid "CLASH! Lower than previous"
+msgstr "衝突！必須比上一個更低"
 
 msgid "CODE"
 msgstr "CODE"
+
+msgid "COLLISION DETECTED!"
+msgstr "偵測到碰撞！"
 
 msgid "CTFs"
 msgstr "CTFs"
 
 msgid "Calendar navigation"
-msgstr "Calendar navigation"
+msgstr "日曆導覽"
+
+msgid "Call the voice prompt aloud, pause for 5–10s to keep dead roles secret, then click Next Stage."
+msgstr "高聲宣讀身份提示，暫停5–10秒以保守死亡角色的秘密，然後點擊下一階段。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cancel / Close"
+msgstr "取消 / 關閉"
+
+msgid "Cancel this recorded night action?"
+msgstr "取消此次記錄的夜間行動？"
+
+msgid "Cancel: OFF"
+msgstr "取消：關"
+
+msgid "Cancel: ON"
+msgstr "取消：開"
+
+msgid "Capsule"
+msgstr "照片牆"
+
+msgid "Card"
+msgstr "卡牌"
+
+msgid "Card Completed!"
+msgstr "卡牌完成！"
+
+msgid "Card List"
+msgstr "卡牌清單"
+
+msgid "Card Review"
+msgstr "卡牌回顧"
+
+msgid "Cards Per Player:"
+msgstr "每位玩家卡牌數："
+
+msgid "Casualties:"
+msgstr "傷亡："
+
+msgid "Category"
+msgstr "分類"
+
+msgid "Category & Letter Speed Race!"
+msgstr "類別與字母速度競賽！"
+
+msgid "Category / Pack:"
+msgstr "類別 / 卡組："
+
+msgid "Category Source Pack"
+msgstr "類別來源卡組"
+
+msgid "Category or Prompt:"
+msgstr "類別或提示詞："
+
+msgid "Category submitted for review!"
+msgstr "類別已提交審核！"
+
+msgid "Category submitted! It has been queued in the deck curation dashboard."
+msgstr "類別已提交！已加入牌組管理面板佇列。"
+
+msgid "Category:"
+msgstr "分類："
+
+msgid "Caught Impostor attempting Last-Chance Steal!"
+msgstr "抓到了冒名者試圖的最後一次偷竊！"
+
+msgid "Caution"
+msgstr "注意"
+
+msgid "Change Language / Idioma"
+msgstr "更改語言 / Idioma"
+
+msgid "Change My Player Name"
+msgstr "更改我的玩家名稱"
+
+msgid "Change color"
+msgstr "更改顏色"
+
+msgid "Change player name"
+msgstr "更改玩家名稱"
+
+msgid "Change player status from {cur} to {next}?"
+msgstr "將玩家狀態從 {cur} 變更為 {next}？"
+
+msgid "Change your name"
+msgstr "更改你的名字"
+
+msgid "Changes update in real-time across all connected devices."
+msgstr "變更將在所有連線裝置上即時更新。"
+
+msgid "Chaos / High Power (2x Potions &amp; Double Hits)"
+msgstr "混亂 / 高能力（雙倍藥水 &amp; 雙重命中）"
+
+msgid "Chaos / Specials"
+msgstr "混亂 / 特殊技能"
+
+msgid "Chaos 15"
+msgstr "混沌 15"
+
+msgid "Chat"
+msgstr "聊天"
+
+msgid "Chat & Guess Room"
+msgstr "聊天與猜詞房間"
+
+msgid "Chat (Spoiler Guard Active)"
+msgstr "聊天（劇透保護已啟用）"
+
+msgid "Chat with the room (secret phrase auto-protected)..."
+msgstr "與房間聊天（秘密短語自動保護）..."
+
+msgid "Chat with:"
+msgstr "聊天對象："
+
+msgid "Check with each soul in Limbo one-by-one. If they wish to guess the Angel tonight, pick their guess below. If correct and the Angel lives, they return to life! If wrong, they pass away permanently."
+msgstr "逐一檢查靈薄獄中的每個靈魂。如果他們想在今晚猜測天使，請在下方選擇他們的猜測。如果猜對且天使還活著，他們將復活！如果猜錯，他們將永遠離世。"
+
+msgid "Checking Duplicates..."
+msgstr "正在檢查重複項..."
+
+msgid "Checking..."
+msgstr "正在檢查..."
+
+msgid "Choose Play Mode"
+msgstr "選擇遊戲模式"
+
+msgid "Choose Timeline Position"
+msgstr "選擇時間線位置"
+
+msgid "Choose a color for your player badge and chat messages:"
+msgstr "為你的玩家徽章和聊天訊息選擇一種顏色："
+
+msgid "Circular Inquiry In Progress"
+msgstr "循環詢問進行中"
+
+msgid "Circular Table Turn Order"
+msgstr "圓桌回合順序"
+
+msgid "Citizen Partner"
+msgstr "市民搭檔"
+
+msgid "Citizen Word (Majority)"
+msgstr "平民詞（多數派）"
 
 msgid "Civilians, Mobsters, Cop"
-msgstr "Civilians, Mobsters, Cop"
+msgstr "平民、黑手黨、警察"
+
+msgid "Claimed"
+msgstr "已認領"
+
+msgid "Clarify"
+msgstr "釐清"
+
+msgid "Clash"
+msgstr "衝突"
+
+msgid "Clash w/ {names}"
+msgstr "與 {names} 衝突"
+
+msgid "Classic"
+msgstr "經典"
+
+msgid "Classic (0 pts on clash)"
+msgstr "經典（衝突時不得分）"
+
+msgid "Classic + Extended Party Pack"
+msgstr "經典版 + 擴充派對包"
+
+msgid "Classic Blank (Impostor has no word)"
+msgstr "經典空白（臥底沒有詞語）"
+
+msgid "Classic Party"
+msgstr "經典派對"
+
+msgid "Clean (All Good)"
+msgstr "乾淨（全部通過）"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Clear Ballot"
+msgstr "清除選票"
+
+msgid "Clear Roles"
+msgstr "清除角色"
+
+msgid "Clear all pre-assigned roles and set every player to Random?"
+msgstr "清除所有預設角色並將每位玩家設為隨機？"
+
+msgid "Clear all pre-assigned roles so everyone is dealt a random role"
+msgstr "清除所有預設角色，讓每位玩家獲得隨機角色"
+
+msgid "Clear announcement"
+msgstr "清除公告"
+
+msgid "Clear notepad"
+msgstr "清除記事本"
+
+msgid "Clear pre-assigned roles so the new lobby autogenerates random roles?\\n\\n(Click OK to clear roles for a fresh random deal, or Cancel to keep pre-assigned roles)"
+msgstr "清除預先指派的角色，讓新大廳自動產生隨機角色？\\n\\n（點擊「確定」以清除角色並重新隨機分配，或點擊「取消」以保留預先指派的角色）"
+
+msgid "Cleared"
+msgstr "已清除"
+
+msgid "Cleared!"
+msgstr "已清除！"
+
+msgid "Click avatar to customize color"
+msgstr "點擊頭像自訂顏色"
+
+msgid "Click swatch to change color"
+msgstr "點擊色塊變更顏色"
+
+msgid "Click to Open"
+msgstr "點擊開啟"
+
+msgid "Click to change color"
+msgstr "點擊變更顏色"
+
+msgid "Click to copy room code"
+msgstr "點擊複製房間代碼"
+
+msgid "Click to switch between Public (Instant Grenade) and Hidden (Stealth Night Trap)"
+msgstr "點擊在公開（即時手榴彈）和隱藏（潛行夜陷阱）之間切換"
+
+msgid "Click to switch between Public Mayor (immune to lynch, 2x vote) and Hidden Mayor (secret, 1x vote)"
+msgstr "點擊在公開鎮長（免疫投票處決，雙倍票數）和隱藏鎮長（祕密身分，單倍票數）之間切換"
+
+msgid "Click to switch between Serial Killer (Solo Win) and Wolf Hunter"
+msgstr "點擊在連環殺手（獨自獲勝）和狼人獵手之間切換"
+
+msgid "Click to toggle power to cancel vote / pardon veto"
+msgstr "點擊切換取消投票/赦免否決權"
+
+msgid "Clockwise"
+msgstr "順時針"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Close ({matches})"
+msgstr "關閉（{matches}）"
+
+msgid "Close Chat"
+msgstr "關閉聊天"
+
+msgid "Close GM Menu"
+msgstr "關閉主持人選單"
+
+msgid "Close! Matched: {matches}"
+msgstr "關閉！已配對：{matches}"
+
+msgid "Clue Phase"
+msgstr "提示階段"
+
+msgid "Clues"
+msgstr "提示"
+
+msgid "Clues & Taps Log"
+msgstr "提示與點擊記錄"
+
+msgid "Clues (Pass {cur}/{total})"
+msgstr "線索（回合 {cur}/{total}）"
+
+msgid "Co-op"
+msgstr "合作模式"
 
 msgid "Cockpit"
-msgstr "Cockpit"
+msgstr "控制台"
+
+msgid "Codenames"
+msgstr "Codenames"
+
+msgid "Collapse notepad"
+msgstr "收起記事本"
+
+msgid "Collapse/Expand"
+msgstr "收合/展開"
+
+msgid "Collective Prep"
+msgstr "集體準備"
+
+msgid "Collective Prep — Craft your initial emoji clue!"
+msgstr "集體準備 — 編寫你的初始表情線索！"
+
+msgid "Collision Mode"
+msgstr "碰撞模式"
+
+msgid "Competitive / Mystery (Closed Graveyard &amp; Strict)"
+msgstr "競技 / 神祕（封閉墓園 &amp; 嚴格）"
+
+msgid "Complete guide for Game Masters and players. Includes win conditions, night actions, and gameplay tactics."
+msgstr "遊戲主持人和玩家的完整指南。包含勝利條件、夜間行動和遊戲策略。"
+
+msgid "Conceal role"
+msgstr "隱藏身分"
+
+msgid "Concise 1-line English gloss from Wiktionary"
+msgstr "來自Wiktionary的簡明單行英文釋義"
 
 msgid "Conferences"
-msgstr "Conferences"
+msgstr "會議與講座"
+
+msgid "Confetti"
+msgstr "彩紙"
+
+msgid "Confirm Master Reveal"
+msgstr "確認主持人揭示"
+
+msgid "Confirm that the caught Impostor figured out the Common Word (Impostor steals the win)?"
+msgstr "確認被抓住的冒名者猜出了共同詞語（冒名者竊取勝利）？"
+
+msgid "Confirm that the caught Impostor guessed wrong or passed (Citizens win)?"
+msgstr "確認被抓住的冒名者猜錯或放棄（市民獲勝）？"
+
+msgid "Confirmed"
+msgstr "已確認"
+
+msgid "Confirmed Good"
+msgstr "已確認為好人"
+
+msgid "Congratulations! Your faction successfully claimed victory!"
+msgstr "恭喜！你的陣營成功獲勝！"
+
+msgid "Connected"
+msgstr "已連線"
+
+msgid "Connected Participants"
+msgstr "已連線的參與者"
+
+msgid "Connecting to game room..."
+msgstr "正在連線到遊戲房間..."
+
+msgid "Connection lost — retrying when reconnected..."
+msgstr "連線中斷 — 重新連線後將重試..."
+
+msgid "Connection status"
+msgstr "連線狀態"
+
+msgid "Consensus Mode"
+msgstr "共識模式"
+
+msgid "Consensus Pick: Accuse {name} and reveal their secret word?"
+msgstr "共識選擇：指控 {name} 並揭示其秘密詞語？"
+
+msgid "Content + UI"
+msgstr "內容 + UI"
+
+msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
+msgstr "合作時間線派對遊戲：祕密擬定數字1–100，給出主題光譜線索，協商交換卡牌，按升序揭示時間線且不衝突！"
+
+msgid "Copied notes!"
+msgstr "筆記已複製！"
+
+msgid "Copied!"
+msgstr "已複製！"
 
 msgid "Copy"
-msgstr "Copy"
+msgstr "複製"
+
+msgid "Copy Join Link"
+msgstr "複製加入連結"
+
+msgid "Copy Link"
+msgstr "複製連結"
+
+msgid "Copy My Reconnect Link"
+msgstr "複製我的重連連結"
+
+msgid "Copy Reconnect Link"
+msgstr "複製重連連結"
+
+msgid "Copy Room Link"
+msgstr "複製房間連結"
+
+msgid "Copy Secret Reconnect Link"
+msgstr "複製祕密重連連結"
+
+msgid "Copy Tape"
+msgstr "複製錄影"
+
+msgid "Copy game tape JSON to clipboard for bug reports / test conversion"
+msgstr "將遊戲錄影JSON複製到剪貼簿，用於錯誤報告/測試轉換"
+
+msgid "Copy notes to clipboard"
+msgstr "將筆記複製到剪貼簿"
+
+msgid "Copy this link to reconnect anytime:"
+msgstr "複製此連結即可隨時重新連線："
+
+msgid "Core night killers"
+msgstr "核心陣營殺手"
+
+msgid "Coroner's Leak (Town Gazette):"
+msgstr "法醫洩漏（小鎮公報）："
+
+msgid "Correct"
+msgstr "正確"
+
+msgid "Couch"
+msgstr "沙發"
+
+msgid "Couch & Online"
+msgstr "本地與線上"
+
+msgid "Couch / Shared Device Envelope Selector:"
+msgstr "同屏/共用裝置信封選擇器："
+
+msgid "Couch Pass & Play"
+msgstr "同屏輪流玩"
+
+msgid "Couch Pass & Play is ON. Click to switch to Multi-Device."
+msgstr "同屏模式已開啟。點擊切換到多裝置模式。"
+
+msgid "Couch: OFF"
+msgstr "同屏：關"
+
+msgid "Couch: ON"
+msgstr "同屏：開"
+
+msgid "Could not load seat QR."
+msgstr "無法載入座位QR碼。"
+
+msgid "Could not save answer."
+msgstr "無法儲存答案。"
+
+msgid "Count players at table and balance roles before starting"
+msgstr "統計桌邊玩家人數並在開始前平衡角色"
+
+msgid "Counter-Clockwise"
+msgstr "逆時針"
+
+msgid "Covered"
+msgstr "已覆蓋"
 
 msgid "Create Lupus / Werewolf Room"
-msgstr "Create Lupus / Werewolf Room"
+msgstr "建立狼人殺房間"
+
+msgid "Create a new lobby room and move all connected players to it"
+msgstr "建立新的大廳房間並將所有已連線的玩家移至其中"
+
+msgid "Create or update calendar events upon your explicit command in Telegram."
+msgstr "根據您在Telegram中的明確指令建立或更新行事曆事件。"
 
 msgid "Create the First Lupus Room"
-msgstr "Create the First Lupus Room"
+msgstr "建立第一個狼人殺房間"
+
+msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
+msgstr "加密演算法、公開金鑰基礎設施（PKI）、TLS/SSL通訊協定。"
+
+msgid "Culinary & Food"
+msgstr "烹飪與美食"
+
+msgid "Cupid"
+msgstr "丘比特"
+
+msgid "Cupid (Links Lovers)"
+msgstr "丘比特（連接情侶）"
+
+msgid "Cupid (Matchmaker)"
+msgstr "丘比特（媒人）"
+
+msgid "Cupid Lovers:"
+msgstr "丘比特情侶："
 
 msgid "Curated"
-msgstr "Curated"
+msgstr "精選"
+
+msgid "Curated Deck"
+msgstr "精選牌組"
+
+msgid "Current Deck Roster"
+msgstr "目前牌組清單"
+
+msgid "Current Turn"
+msgstr "當前回合"
+
+msgid "Current:"
+msgstr "當前："
+
+msgid "Currently Asking The Room"
+msgstr "正在詢問房間"
+
+msgid "Custom ({author})"
+msgstr "自訂（{author}）"
+
+msgid "Custom AI Theme (Optional)"
+msgstr "自訂AI主題（選填）"
+
+msgid "Custom Categories"
+msgstr "自訂分類"
+
+msgid "Custom Categories Deck"
+msgstr "自訂分類牌組"
+
+msgid "Custom Category"
+msgstr "自訂分類"
+
+msgid "Custom Codenames Word"
+msgstr "自訂機密代號詞彙"
+
+msgid "Custom Deck"
+msgstr "自訂牌組"
+
+msgid "Custom Match"
+msgstr "自訂比賽"
+
+msgid "Custom Seconds"
+msgstr "自訂秒數"
+
+msgid "Custom Timers"
+msgstr "自訂計時器"
 
 msgid "Custom split keyboards (colemak + nvim)"
-msgstr "Custom split keyboards (colemak + nvim)"
+msgstr "自訂分離式鍵盤 (colemak + nvim)"
+
+msgid "Custom word..."
+msgstr "自訂詞語..."
+
+msgid "Cycle Status (Alive &rarr; Limbo &rarr; Dead)"
+msgstr "狀態循環（存活 &rarr; 邊緣 &rarr; 死亡）"
+
+msgid "DEAD"
+msgstr "死亡"
+
+msgid "DEFEAT"
+msgstr "失敗"
+
+msgid "DMs"
+msgstr "私訊"
+
+msgid "DRAW / NO SURVIVORS"
+msgstr "平局 / 無倖存者"
+
+msgid "Danger & Spooky"
+msgstr "危險與驚悚"
+
+msgid "Danger Bullet (Sniper dies if target is town)"
+msgstr "危險子彈（若目標為鎮民則狙擊手死亡）"
+
+msgid "Danger Bullets (Misses backfire on shooter)"
+msgstr "危險子彈（未命中會反噬射擊者）"
 
 msgid "Date of the trip/shoot."
-msgstr "Date of the trip/shoot."
+msgstr "旅行/拍攝日期。"
+
+msgid "Dawn Readiness"
+msgstr "黎明準備"
+
+msgid "Dawn Report"
+msgstr "黎明報告"
+
+msgid "Dawn Report:"
+msgstr "黎明報告："
 
 msgid "Day"
-msgstr "Day"
+msgstr "白天"
+
+msgid "Day Conversation & Bluffing:"
+msgstr "白天討論與虛張聲勢："
+
+msgid "Day Tactics:"
+msgstr "白天策略："
+
+msgid "Day Trial &amp; Voting Director"
+msgstr "白天審判與投票主持人"
 
 msgid "Day Trip"
-msgstr "Day Trip"
+msgstr "一日遊"
+
+msgid "Dead"
+msgstr "死亡"
+
+msgid "Deal Cards & Start Match"
+msgstr "發牌並開始比賽"
+
+msgid "Deal Next Board"
+msgstr "發下一局盤面"
+
+msgid "Death Angel"
+msgstr "死亡天使"
+
+msgid "Death Angel Strike:"
+msgstr "死亡天使打擊："
+
+msgid "Deck Match"
+msgstr "牌組比賽"
+
+msgid "Deck Size (Roles):"
+msgstr "牌組大小（角色）："
+
+msgid "Deep & Philosophical"
+msgstr "深邃而富有哲理"
+
+msgid "Defense"
+msgstr "防禦"
 
 msgid "Defense Timer"
-msgstr "Defense Timer"
+msgstr "申辯計時器"
+
+msgid "Definition"
+msgstr "定義"
+
+msgid "Deflect suspicion & protect them from execution!"
+msgstr "轉移懷疑並保護他們不被處決！"
+
+msgid "Delayed Vote"
+msgstr "延遲投票"
+
+msgid "Demo 10"
+msgstr "演示 10"
+
+msgid "Demo 22 (Todos os Papéis)"
+msgstr "演示 22（Alle roller）"
+
+msgid "Deployment Version"
+msgstr "部署版本"
+
+msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
+msgstr "在輪流轉、集體準備或評審精選模式中，用表情符號描述電影、歌曲和短語。"
+
+msgid "Detective"
+msgstr "偵探"
+
+msgid "Detective / Seer"
+msgstr "偵探 / 預言家"
+
+msgid "Detective checked:"
+msgstr "偵探查看了："
+
+msgid "Detective's identity pushed to Watson's device!"
+msgstr "偵探身份已推送至華生的裝置！"
+
+msgid "Detonate Grenade"
+msgstr "引爆手榴彈"
+
+msgid "Dictionary examples in our Word Database for this Category & Letter:"
+msgstr "我們的詞庫中該類別和字母的詞典示例："
+
+msgid "Direct Message Player"
+msgstr "私訊玩家"
+
+msgid "Direct Messages with Players"
+msgstr "與玩家的私訊"
+
+msgid "Disagree with an answer? Toggle Valid/Veto to recalculate points live!"
+msgstr "不同意某個答案？切換有效/否決以即時重新計算積分！"
+
+msgid "Discard current assignments and secretly re-draw new matches for everyone?"
+msgstr "放棄當前分配並為所有人祕密重新抽取新的配對？"
+
+msgid "Disconnected"
+msgstr "連線中斷"
+
+msgid "Discuss clues or accuse suspects..."
+msgstr "討論提示或指控嫌疑人..."
+
+msgid "Discuss clues! Moderator will reveal when room agrees."
+msgstr "討論線索！房主將在大家達成一致時揭曉。"
+
+msgid "Discuss in Host Chat"
+msgstr "在主持人聊天中討論"
 
 msgid "Discussion"
-msgstr "Discussion"
+msgstr "討論"
+
+msgid "Discussion & Consensus — Who is the Impostor?"
+msgstr "討論與共識 — 誰是冒名者？"
+
+msgid "Discussion & Suspicion Vote ({count} voted)"
+msgstr "討論與懷疑投票（{count}人已投票）"
 
 msgid "Discussion Round Timer"
-msgstr "Discussion Round Timer"
+msgstr "討論回合計時器"
+
+msgid "Disgruntled Ghost"
+msgstr "不滿的幽靈"
+
+msgid "Disgruntled Ghost:"
+msgstr "不滿的幽靈："
+
+msgid "Dismiss"
+msgstr "關閉"
+
+msgid "Dismiss alert and keep playing"
+msgstr "關閉提醒並繼續遊戲"
 
 msgid "Display Name"
-msgstr "Display Name"
+msgstr "顯示名稱"
+
+msgid "Do NOT say your numbers out loud! Give hints based on the scale."
+msgstr "不要大聲說出具體的數字！根據量表給出提示。"
+
+msgid "Do you think this statement / item is True or False for the prompt?"
+msgstr "你認為這個陳述/項目對於該提示來說是正確還是錯誤？"
+
+msgid "Docs"
+msgstr "文件"
+
+msgid "Doctor"
+msgstr "醫生"
+
+msgid "Doctor / Guard"
+msgstr "醫生 / 保鏢"
+
+msgid "Doctor Protect"
+msgstr "醫生保護"
+
+msgid "Doctor Protects:"
+msgstr "醫生保護："
 
 msgid "Doctor Shields From Sniper:"
-msgstr "Doctor Shields From Sniper:"
+msgstr "醫生護盾抵擋狙擊手:"
+
+msgid "Document pagination"
+msgstr "文件分頁"
+
+msgid "Documentation Hub"
+msgstr "文件中心"
+
+msgid "Documentation Navigation (Diátaxis)"
+msgstr "文件導覽（Diátaxis）"
+
+msgid "Documentation navigation"
+msgstr "文件導覽"
+
+msgid "Documentation page not found."
+msgstr "找不到文件頁面。"
+
+msgid "Don't Say the Same Thing as Me"
+msgstr "別說和我一樣的"
+
+msgid "Don't say what The ME says!"
+msgstr "別說出ME說的詞！"
 
 msgid "Done"
-msgstr "Done"
+msgstr "完成"
+
+msgid "Download Replay JSON"
+msgstr "下載回放JSON"
+
+msgid "Download complete replay JSON for simulation testing or bug reporting"
+msgstr "下載完整的回放JSON，用於模擬測試或錯誤報告"
+
+msgid "Download complete reproducible game replay JSON"
+msgstr "下載完整可重現的遊戲回放JSON"
+
+msgid "Draft Preview"
+msgstr "草稿預覽"
+
+msgid "Draw / All Perished"
+msgstr "平局 / 全員陣亡"
+
+msgid "Draw Secret Matches"
+msgstr "抽取祕密配對"
+
+msgid "Draw secret assignments for all participants now?"
+msgstr "現在為所有參與者抽取祕密分配嗎？"
+
+msgid "Drawing..."
+msgstr "抽取中……"
+
+msgid "Drop Here"
+msgstr "拖放到此處"
+
+msgid "Drop an Additional Emoji Hint for Guessers:"
+msgstr "為猜測者新增一個額外的表情符號提示："
+
+msgid "Duplicate Answer Rule"
+msgstr "重複回答規則"
+
+msgid "Duplicate Clash"
+msgstr "重複衝突"
+
+msgid "ELIMINATED"
+msgstr "被淘汰"
+
+msgid "ELIMINATED!"
+msgstr "被淘汰！"
+
+msgid "EVIL"
+msgstr "邪惡"
+
+msgid "EVIL (BAD)"
+msgstr "邪惡（壞蛋）"
+
+msgid "EXECUTED"
+msgstr "被處決"
+
+msgid "EXECUTED BY TOWN VOTE"
+msgstr "被鎮民投票處決"
+
+msgid "Each nominated player has a timed opportunity to plead their innocence to the town."
+msgstr "每位被提名的玩家都有時間限制的ally機會向鎮民為自己辯護。"
+
+msgid "Each player secretly receives numbered cards from 1 to 100. Work together to play them into the central timeline in ascending order without ever revealing your exact number! Discuss and share clues based on the round's spectrum."
+msgstr "每位玩家祕密獲得1到100的編號牌。大家合作將這些牌按升序放入中央時間線，但絕不能透露自己確切的數字！根據本輪的主題範圍進行討論並分享線索。"
+
+msgid "Easy Letters Only (Skip Q, X, Z)"
+msgstr "僅限簡單字母（跳過Q、X、Z）"
+
+msgid "Edit"
+msgstr "編輯"
+
+msgid "Edit My Own Wishlist"
+msgstr "編輯我的願望清單"
 
 msgid "Education"
-msgstr "Education"
+msgstr "學歷與教育"
 
 msgid "Electronics/embedded (some rust embedded)"
-msgstr "Electronics/embedded (some rust embedded)"
+msgstr "電子/嵌入式 (部分 Rust 嵌入式)"
+
+msgid "Eliminated"
+msgstr "已淘汰"
+
+msgid "Eliminated (Spectating)"
+msgstr "已淘汰（觀戰中）"
+
+msgid "Eliminated / Out"
+msgstr "已淘汰 / 出局"
+
+msgid "Emojinary"
+msgstr "Emojinary"
+
+msgid "Enable 18+ Spicy / NSFW Prompts (Adults Only)"
+msgstr "啟用18+辛辣/NSFW提示（僅限成人）"
+
+msgid "Enable Last-Chance Impostor Steal"
+msgstr "啟用偽裝者最後逆轉機會"
+
+msgid "Enable Lethal Taboo Poison Word"
+msgstr "啟用致命禁忌地雷詞"
+
+msgid "End"
+msgstr "結束"
+
+msgid "End Board"
+msgstr "結束當前棋盤"
+
+msgid "End Game"
+msgstr "結束遊戲"
+
+msgid "End Game &amp; Announce Winners"
+msgstr "結束遊戲並宣布获胜者"
+
+msgid "End Game / Declare Winner"
+msgstr "結束遊戲 / 宣布获胜者"
+
+msgid "End Game Now"
+msgstr "立即結束遊戲"
+
+msgid "End Guessing Turn"
+msgstr "結束猜測回合"
+
+msgid "End Match"
+msgstr "結束對局"
+
+msgid "End active game and create a new lobby (moves connected players)"
+msgstr "結束當前遊戲並創建新的大廳（將移動已連接的玩家）"
+
+msgid "End condition has been reached."
+msgstr "結束條件已達成。"
+
+msgid "End current game and create a new lobby? All connected players will automatically move to the new room."
+msgstr "結束當前遊戲並創建新的大廳？所有已連接的玩家將自動移動到新房間。"
+
+msgid "End the current Stop! match and show final standings?"
+msgstr "結束當前的Stop!比賽並顯示最終排名？"
+
+msgid "End the game now and announce the final winners ({winner})?"
+msgstr "立即結束遊戲並宣布最終獲勝者（{winner}）？"
+
+msgid "End the game now and show final scores?"
+msgstr "立即結束遊戲並顯示最終得分？"
+
+msgid "End the match and show final standings?"
+msgstr "結束比賽並顯示最終排名？"
+
+msgid "Endless / Until Defeat"
+msgstr "無盡模式 / 直到失敗"
 
 msgid "English"
-msgstr "English"
+msgstr "英語"
+
+msgid "Enlarge QR"
+msgstr "放大二維碼"
 
 msgid "Enter Game"
-msgstr "Enter Game"
+msgstr "進入遊戲"
 
 msgid "Enter Room"
-msgstr "Enter Room"
+msgstr "進入房間"
 
 msgid "Enter Room Code (e.g. 9B3A1C2D)"
-msgstr "Enter Room Code (e.g. 9B3A1C2D)"
+msgstr "輸入房間代碼 (例如 9B3A1C2D)"
+
+msgid "Enter both Citizen Word and Poison Word."
+msgstr "請輸入市民詞和毒詞。"
+
+msgid "Enter new player name for \"{name}\":"
+msgstr "輸入「{name}」的新玩家名稱："
+
+msgid "Enter offline player name:"
+msgstr "輸入離線玩家名稱："
+
+msgid "Enter player name (e.g. Alice, Bob, Dad)"
+msgstr "輸入玩家名稱（例如：Alice、Bob、Dad）"
+
+msgid "Enter winning faction or result (town, wolves, lovers, jester, serial_killer, tie):"
+msgstr "輸入獲勝陣營或結果（town、wolves、lovers、jester、serial_killer、tie）："
+
+msgid "Enter your new player name:"
+msgstr "輸入你的新玩家名稱："
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Estimated count of valid answers"
+msgstr "有效答案的預估數量"
+
+msgid "Evaluated scan:"
+msgstr "評估掃描："
+
+msgid "Even Split"
+msgstr "平均分配"
+
+msgid "Event Theme & Settings (Organizer Controls)"
+msgstr "活動主題與設定（主辦者控制）"
+
+msgid "Every player gets the same Category and Starting Letter. Be the fastest to lock in a UNIQUE answer!"
+msgstr "每位玩家獲得相同的類別和起始字母。最快鎖定獨特答案的玩家獲勝！"
+
+msgid "Every player receives numbered cards from 1 to 100 without duplicates."
+msgstr "每位玩家收到從1到100的不重複編號卡片。"
+
+msgid "Everyday Life"
+msgstr "日常生活"
+
+msgid "Everyone joins on their own phone or laptop via room code / QR. Each player acts on their own screen."
+msgstr "所有人透過房間代碼/QR Code在自己的手機或筆記型電腦上加入。每位玩家在自己的螢幕上操作。"
+
+msgid "Everyone points & discusses to reach a consensus on who the Impostor is."
+msgstr "所有人指認並討論，共同認定誰是冒名者。"
+
+msgid "Evil"
+msgstr "邪惡"
+
+msgid "Evil Team"
+msgstr "邪惡陣營"
+
+msgid "Evil Team (Werewolves / Mafia)"
+msgstr "邪惡陣營（狼人/黑手黨）"
+
+msgid "Evil:"
+msgstr "邪惡方："
+
+msgid "Exactly 10 Answers Only"
+msgstr "僅限恰好10個答案"
+
+msgid "Exchange Date / Deadline"
+msgstr "交換日期/截止日期"
+
+msgid "Excl"
+msgstr "排除"
+
+msgid "Exclusions for"
+msgstr "排除對象"
+
+msgid "Exercise Mayor Executive Veto to cancel the day vote and pardon the eliminated player"
+msgstr "行使市長行政否決權，取消當日投票並赦免被淘汰的玩家"
+
+msgid "Exercise Mayor Executive Veto to cancel the day vote and pardon the eliminated player?"
+msgstr "行使市長行政否決權，取消當日投票並赦免被淘汰的玩家？"
+
+msgid "Exercise Official Veto (Pardon)"
+msgstr "行使官方否決權（赦免）"
+
+msgid "Exit Room"
+msgstr "退出房間"
+
+msgid "Exit to Games"
+msgstr "返回遊戲"
+
+msgid "Exit to Room List"
+msgstr "返回房間清單"
+
+msgid "Expand notepad"
+msgstr "展開記事本"
+
+msgid "Explanation"
+msgstr "說明"
 
 msgid "Export JSON"
-msgstr "Export JSON"
+msgstr "匯出 JSON"
+
+msgid "Export Replay"
+msgstr "匯出回放"
+
+msgid "Extension: %(title)s"
+msgstr "擴充：%(title)s"
+
+msgid "FAILED"
+msgstr "失敗"
+
+msgid "FALSE / NO"
+msgstr "錯誤/否"
+
+msgid "Faction"
+msgstr "陣營"
 
 msgid "Failed"
-msgstr "Failed"
+msgstr "失敗"
+
+msgid "Failed to load QR code."
+msgstr "載入QR Code失敗。"
+
+msgid "Failed to load player QR code."
+msgstr "載入玩家QR Code失敗。"
+
+msgid "Failed to save suggestion: %(error)s"
+msgstr "儲存建議失敗：%(error)s"
+
+msgid "Fast Countdown on 1st Answer"
+msgstr "首個答案快速倒數"
+
+msgid "Fast-paced Category & Letter race powered by our Word Database, chaotic party prompts, custom topics, and 1st-Unique speed bonuses."
+msgstr "由詞庫驅動的高速類別與字母競賽，包含混亂派對提示、自訂主題以及首個獨特答案的速度獎勵。"
+
+msgid "Fastest Guess:"
+msgstr "最快猜測："
+
+msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
+msgstr "以此字母開頭的最快獨特答案最多可獲得15分！"
+
+msgid "Fill"
+msgstr "填入"
+
+msgid "Fill remaining slots to match player count"
+msgstr "填滿剩餘槽位以符合玩家人數"
+
+msgid "Fill remaining slots with Plain Villagers"
+msgstr "用普通村民填滿剩餘槽位"
+
+msgid "Fill room with all 22 test players named in Portuguese after their roles"
+msgstr "用葡萄牙語命名的全部22名測試玩家填滿房間，並按其角色命名"
+
+msgid "Final Ballot Inquiry"
+msgstr "最終投票詢問"
+
+msgid "Final Execution Ballot"
+msgstr "最終處決投票"
+
+msgid "Final Match Standings"
+msgstr "最終比賽排名"
+
+msgid "Final Standings"
+msgstr "最終排名"
+
+msgid "Final Status"
+msgstr "最終狀態"
+
+msgid "Final Stop! Standings"
+msgstr "最終 Stop! 排名"
+
+msgid "Finalize Scores & Reveal"
+msgstr "確認分數並揭曉"
+
+msgid "Fine-tune all capacities, timers, voting thresholds, and mechanics"
+msgstr "微調所有容量、計時器、投票閾值和機制"
+
+msgid "Finish Match & Standings"
+msgstr "結束比賽並查看排名"
 
 msgid "Finished"
-msgstr "Finished"
+msgstr "已結束"
+
+msgid "First Submitter Steals (10 vs 0 pts)"
+msgstr "首位提交者獨得（10對0分）"
+
+msgid "Fit deck to exact number of players in lobby"
+msgstr "根據大廳中的確切玩家人數調整牌組"
+
+msgid "Fit to Players"
+msgstr "適配玩家人數"
+
+msgid "Flawless Ascending Order!"
+msgstr "完美升序！"
+
+msgid "Flawless Ascending!"
+msgstr "完美升序！"
+
+msgid "Flip"
+msgstr "翻轉"
+
+msgid "Flip seating order (clockwise <-> counter-clockwise)"
+msgstr "翻轉座位順序（順時針 <-> 逆時針）"
+
+msgid "Focusing on {name}: \"{answer}\""
+msgstr "關注 {name}：\"{answer}\""
+
+msgid "Food & Culinary"
+msgstr "美食與烹飪"
+
+msgid "Food & Drink"
+msgstr "美食與飲品"
+
+msgid "For questions regarding these Terms, contact <a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>."
+msgstr "如有關於這些條款的問題，請聯絡 <a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>。"
+
+msgid "Forbidden word chosen by {name}"
+msgstr "由 {name} 選擇的禁詞"
+
+msgid "Force Clash"
+msgstr "強制衝突"
+
+msgid "Force Next Card / Skip"
+msgstr "強制下一張牌 / 跳過"
+
+msgid "Force STOP & Reveal"
+msgstr "強制停止並揭示"
+
+msgid "Force Unique"
+msgstr "強制唯一"
+
+msgid "Force all connected devices (players and GM) to reload and fetch the latest website version"
+msgstr "強制所有已連接裝置（玩家和主持人）重新載入並取得最新網站版本"
+
+msgid "Force all connected devices and players to reload and fetch the latest website version?"
+msgstr "強制所有已連接裝置和玩家重新載入並取得最新網站版本？"
+
+msgid "Forced Silence Active!"
+msgstr "強制沉默已啟用！"
+
+msgid "Form a 2-vote block!"
+msgstr "組成2票聯盟！"
+
+msgid "Framed as Evil:"
+msgstr "被誣陷為邪惡："
+
+msgid "Framer"
+msgstr "栽贓者"
+
+msgid "Framer (Frames innocent)"
+msgstr "栽贓者（陷害無辜者）"
+
+msgid "Framer Frame Evil"
+msgstr "栽贓者陷害邪惡"
+
+msgid "Full interface and target draw are available in %(lang)s."
+msgstr "完整介面和目標語言可在%(lang)s中查看。"
+
+msgid "Full special role blend"
+msgstr "完整特殊角色組合"
+
+msgid "Fullstack Developer"
+msgstr "全端開發工程師"
+
+msgid "Fullstack Developer & SCRUM Master"
+msgstr "全端開發工程師兼SCRUM Master"
+
+msgid "Fun & Chaotic Web Prompts"
+msgstr "趣味混亂網路提示"
+
+msgid "Funnel (Broad -> Tight -> Narrow)"
+msgstr "漏斗式（寬泛 → 聚焦 → 精準）"
+
+msgid "GAME OVER"
+msgstr "遊戲結束"
+
+msgid "GAME OVER: Winner is"
+msgstr "遊戲結束：获胜者是"
+
+msgid "GEOGRAPHY"
+msgstr "地理"
 
 msgid "GM"
 msgstr "GM"
 
 msgid "GM Cockpit"
-msgstr "GM Cockpit"
+msgstr "GM 控制台"
+
+msgid "GM Controls"
+msgstr "主持人控制面板"
 
 msgid "GM Director Cockpit:"
-msgstr "GM Director Cockpit:"
+msgstr "GM 導播控制台:"
+
+msgid "GM Mode: Locked"
+msgstr "GM 模式: 已鎖定"
+
+msgid "GM Oral Guessing Mode"
+msgstr "GM 口頭猜測模式"
+
+msgid "GM Oral Mode: ON"
+msgstr "GM 口頭模式: 開啟"
+
+msgid "GM Oral Spymaster Mode"
+msgstr "GM 口頭特務首領模式"
+
+msgid "GO!"
+msgstr "開始！"
+
+msgid "GOOD (INNOCENT)"
+msgstr "好人（無辜）"
+
+msgid "GUESS MODE — Type your guess here!"
+msgstr "猜測模式 — 在此輸入你的猜測！"
+
+msgid "Game"
+msgstr "遊戲"
+
+msgid "Game App Tabs"
+msgstr "遊戲應用程式標籤頁"
+
+msgid "Game Chat"
+msgstr "遊戲聊天"
+
+msgid "Game Lobby & Rules"
+msgstr "遊戲大廳與規則"
+
+msgid "Game Master"
+msgstr "遊戲主持人"
+
+msgid "Game Master Cockpit"
+msgstr "主持人駕駛艙"
 
 msgid "Game Master Display Name"
-msgstr "Game Master Display Name"
+msgstr "遊戲主持人 (GM) 顯示名稱"
+
+msgid "Game Master Podium"
+msgstr "主持人講台"
+
+msgid "Game Master Secret Revelation:"
+msgstr "主持人秘密揭示："
+
+msgid "Game Master Voice Prompt (Read aloud to table):"
+msgstr "遊戲主持人語音提示（向桌上玩家朗讀）："
+
+msgid "Game Mode"
+msgstr "遊戲模式"
 
 msgid "Game Over"
-msgstr "Game Over"
+msgstr "遊戲結束"
+
+msgid "Game Over (Out of Lives)"
+msgstr "遊戲結束（生命耗盡）"
+
+msgid "Game Over!"
+msgstr "遊戲結束!"
+
+msgid "Game Prompt"
+msgstr "遊戲提示"
+
+msgid "Game Prompts"
+msgstr "遊戲提示"
+
+msgid "Game Replay Timeline"
+msgstr "遊戲重播時間軸"
 
 msgid "Game Rooms"
-msgstr "Game Rooms"
+msgstr "遊戲房間"
 
 msgid "Game Rules & Timers"
-msgstr "Game Rules & Timers"
+msgstr "遊戲規則與計時器"
+
+msgid "Game Rules & Tunable Settings"
+msgstr "遊戲規則與可調設定"
+
+msgid "Game Rules &amp; Tunable Settings"
+msgstr "遊戲規則與可調設定"
+
+msgid "Game Settings & Preparation"
+msgstr "遊戲設定與準備"
+
+msgid "Game Spirit:"
+msgstr "遊戲精神："
+
+msgid "Game concluded."
+msgstr "遊戲結束。"
 
 msgid "Game not found."
-msgstr "Game not found."
+msgstr "找不到遊戲。"
 
 msgid "Game room does not exist."
-msgstr "Game room does not exist."
+msgstr "遊戲房間不存在。"
+
+msgid "Game room not found."
+msgstr "遊戲房間未找到。"
+
+msgid "Game words, clues, and interface are supported in %(lang)s."
+msgstr "遊戲詞彙、提示與介面支援 %(lang)s。"
+
+msgid "Games"
+msgstr "遊戲"
+
+msgid "Gather participants, write wishlist hints, configure exclusions, then draw secret targets!"
+msgstr "召集參與者，寫下願望清單提示，配置排除名單，然後抽取祕密目標！"
+
+msgid "Gazette Mute (GM):"
+msgstr "公報靜音（遊戲主持人）："
+
+msgid "Gazette Unmute (GM):"
+msgstr "公報取消靜音（遊戲主持人）："
+
+msgid "General Mix"
+msgstr "綜合混合"
+
+msgid "Geography"
+msgstr "地理"
+
+msgid "Geography & Places"
+msgstr "地理與地點"
+
+msgid "Get Ready to Speak!"
+msgstr "準備好發言之！"
+
+msgid "Get Ready — Level Starting!"
+msgstr "準備——關卡即將開始！"
+
+msgid "Get Ready! Avoid the Mind Clash!"
+msgstr "準備！避免思維碰撞！"
+
+msgid "Get Ready..."
+msgstr "準備中……"
+
+msgid "Ghost/Limbo Post"
+msgstr "幽靈/邊緣貼文"
+
+msgid "Gift & Party"
+msgstr "禮物與派對"
+
+msgid "Give 30s defense"
+msgstr "給予30秒辯護時間"
+
+msgid "Give a One-Word Clue"
+msgstr "給出一個單詞提示"
+
+msgid "Give a silent thumbs-up 👍 (Evil / Bad) or thumbs-down 👎 (Good / Innocent)."
+msgstr "給出無聲的豎起大拇指 👍（邪惡/壞人）或豎起拇指向下 👎（善良/好人）。"
+
+msgid "Give hints to whoever draws you! Favorite snacks, book genres, sizes, hobbies, allergies, or gift ideas."
+msgstr "給抽到你的人提供提示！喜歡的零食、書籍類型、尺碼、愛好、過敏資訊或禮物創意。"
+
+msgid "Give indirect one-word clues without exposing the word or stepping on the hidden Lethal Taboo Poison Word. Even the Host plays blind without spoilers!"
+msgstr "在不洩露目標詞且不踩中隱藏致命禁忌詞的前提下，給出間接的單詞提示。主持人也可無劇透盲玩！"
+
+msgid "Giver"
+msgstr "贈送者"
+
+msgid "Go Directly to Ballot"
+msgstr "直接進入投票"
+
+msgid "Good"
+msgstr "好人"
+
+msgid "Good / Civilians Alignment"
+msgstr "善良/平民陣營"
+
+msgid "Good Team"
+msgstr "善良陣營"
+
+msgid "Good Team (Town / Villagers)"
+msgstr "善良陣營（鎮民/村民）"
+
+msgid "Good:"
+msgstr "善良方："
+
+msgid "Got It"
+msgstr "知道了"
+
+msgid "Got it!"
+msgstr "明白了！"
+
+msgid "Grand Victory!"
+msgstr "偉大的勝利！"
+
+msgid "Great match! Check out who conquered the hivemind!"
+msgstr "精彩比賽！來看看誰征服了蜂巢思維！"
+
+msgid "Grief-Stricken Lover"
+msgstr "痛失摯愛的恋人"
+
+msgid "Group [{names}]"
+msgstr "群組 [{names}]"
+
+msgid "Guess"
+msgstr "猜測"
+
+msgid "Guess Angel"
+msgstr "猜測天使"
+
+msgid "Guess Angel (Player X → Player Y)"
+msgstr "猜測天使（玩家X → 玩家Y）"
+
+msgid "Guess the Citizen Word to steal the win..."
+msgstr "猜出平民詞以逆轉奪勝..."
+
+msgid "Guess the numeric value, year, or metric for each item!"
+msgstr "猜出每個項目對應的數值、年份或指標！"
+
+msgid "Guesses left"
+msgstr "剩餘猜測次數"
+
+msgid "Guessing Phase"
+msgstr "猜測階段"
+
+msgid "Guide"
+msgstr "指南"
+
+msgid "Hacker"
+msgstr "駭客"
+
+msgid "Hacker (Analyst)"
+msgstr "駭客（分析師）"
+
+msgid "Hacker Intel:"
+msgstr "駭客情報："
+
+msgid "Hacker Mission:"
+msgstr "駭客任務："
+
+msgid "Hacker Scan (Night Intelligence)"
+msgstr "駭客掃描（夜間情報）"
+
+msgid "Hacker Scan:"
+msgstr "駭客掃描："
 
 msgid "Ham radio, UK foundation license"
-msgstr "Ham radio, UK foundation license"
+msgstr "業餘無線電 (英國 Foundation 執照)"
+
+msgid "Hand Raised"
+msgstr "已舉手"
+
+msgid "Hands Raised"
+msgstr "舉手"
+
+msgid "Hands raised:"
+msgstr "舉手："
+
+msgid "Harsh (-50 pts penalty)"
+msgstr "嚴厲（扣50分）"
+
+msgid "Haunting {name}"
+msgstr "糾纏{name}"
 
 msgid "Have an 8-character code from your Game Master? Enter it here to jump straight in:"
-msgstr "Have an 8-character code from your Game Master? Enter it here to jump straight in:"
+msgstr "持有遊戲主持人提供的 8 位代碼？在此輸入即可直接加入："
+
+msgid "Have an awesome category or challenge? Submit it to the deck curation dashboard. Once approved by the Game Master, it joins the active rotation!"
+msgstr "有精彩的類別或挑戰？提交到牌組策劃面板。經遊戲管理員批准後，即可加入活躍輪換！"
+
+msgid "Have an awesome question, category, or challenge? Submit it to the deck curation dashboard. Once approved by the Game Master, it joins the active rotation!"
+msgstr "有精彩的問題、類別或挑戰？提交到牌組策劃面板。經遊戲管理員批准後，即可加入活躍輪換！"
+
+msgid "Have friends scan this QR code or send them the link to join the room on their phones."
+msgstr "讓朋友掃描此二維碼或將連結發送給他們，在手機上加入房間。"
+
+msgid "Have the caught Impostor guess the Common Word out loud (use the buttons below) or type their guess:"
+msgstr "讓被抓到的冒名者大聲猜出共同詞語（使用下方按鈕）或輸入他們的猜測："
+
+msgid "Heartbreak: Secret"
+msgstr "心碎：秘密"
+
+msgid "Heartbroken"
+msgstr "心碎"
+
+msgid "Here is how the roles work in this game. Browse while waiting for the host to deal cards."
+msgstr "以下是本遊戲中各角色的運作方式。請瀏覽說明，等待房主發牌。"
+
+msgid "Hidden (Night Trap)"
+msgstr "隱藏（夜間陷阱）"
+
+msgid "Hidden (Secret)"
+msgstr "隱藏（hemlig）"
+
+msgid "Hidden (your card)"
+msgstr "隱藏（ditt kort）"
+
+msgid "Hidden Martyrdom (Stealth Trap):"
+msgstr "隱藏殉爆（隱形陷阱）："
+
+msgid "Hidden Mayor:"
+msgstr "隱藏鎮長："
+
+msgid "Hidden until reveal"
+msgstr "揭示前隱藏"
+
+msgid "Hide"
+msgstr "隱藏"
+
+msgid "Hide Keycard Overlay"
+msgstr "隱藏身分卡圖層"
+
+msgid "Hide Numbers"
+msgstr "隱藏數字"
+
+msgid "Hide Role & Word"
+msgstr "隱藏角色與詞語"
+
+msgid "Hide this number"
+msgstr "隱藏此數字"
+
+msgid "Highest"
+msgstr "最高"
 
 msgid "Hiking and climbing"
-msgstr "Hiking and climbing"
+msgstr "徒步健行與登山"
+
+msgid "Hint"
+msgstr "提示"
+
+msgid "History & Inventions"
+msgstr "歷史與發明"
+
+msgid "History & Science"
+msgstr "歷史與科學"
 
 msgid "Hobbies"
 msgstr "愛好"
 
+msgid "Hold Another Vote Session"
+msgstr "發起新一輪投票"
+
+msgid "Hold finger down · Releases to hide"
+msgstr "按住手指 · 放開即隱藏"
+
 msgid "Hold-to-Peek Secret Roles:"
-msgstr "Hold-to-Peek Secret Roles:"
+msgstr "長按查看祕密身分:"
 
 msgid "Home automation and homelab"
-msgstr "Home automation and homelab"
+msgstr "家庭自動化與家庭實驗室 (Homelab)"
 
 msgid "Horizontal focal point: 0=left, 50=center, 100=right."
-msgstr "Horizontal focal point: 0=left, 50=center, 100=right."
+msgstr "水平對焦點: 0=靠左, 50=置中, 100=靠右。"
+
+msgid "Host"
+msgstr "房主"
+
+msgid "Host Capsule Arbitration"
+msgstr "房主膠囊仲裁"
+
+msgid "Host Chat"
+msgstr "房主聊天"
+
+msgid "Host Controls"
+msgstr "主持人控制項"
+
+msgid "Host Decision"
+msgstr "房主決定"
+
+msgid "Host Direct Messages"
+msgstr "房主私訊"
 
 msgid "Host Game Settings"
-msgstr "Host Game Settings"
+msgstr "主持人遊戲設定"
+
+msgid "Host Live Living-Room Adjudication"
+msgstr "房主即時客廳裁決"
+
+msgid "Host Match Settings"
+msgstr "房主比賽設定"
+
+msgid "Host Room"
+msgstr "主持房間"
+
+msgid "Host is Always 'The ME'"
+msgstr "房主始終是「那個我」"
+
+msgid "Host revealed answers"
+msgstr "房主已揭示答案"
+
+msgid "Host tools for couch pass & play mode. Couch players will not see these controls unless opened."
+msgstr "房主工具，用於沙發傳遞模式。沙發玩家不會看到這些控件，除非打開。"
+
+msgid "Host-controlled conclusion: Reveal all roles to players"
+msgstr "房主控制結局：向所有玩家揭示角色"
+
+msgid "Host:"
+msgstr "房主："
+
+msgid "How it works:"
+msgstr "運作方式："
+
+msgid "How to Play Rank It! (ito)"
+msgstr "如何玩 Rank It!（ito）"
+
+msgid "How to Play ito:"
+msgstr "如何玩 ito："
+
+msgid "How to Play this Role"
+msgstr "如何扮演此角色"
+
+msgid "How-To Guides"
+msgstr "使用指南"
 
 msgid "I code, take pics and many other things"
 msgstr "我寫代碼、拍照，以及很多其他事情"
 
+msgid "IMPOSTOR"
+msgstr "冒名者"
+
+msgid "IN LOBBY"
+msgstr "I LOBBYN"
+
 msgid "ISO"
 msgstr "ISO"
 
+msgid "If a played card is smaller than a previously played card, the group loses 1 Life (💔)!"
+msgstr "如果打出的牌比之前打出的牌小，團隊將失去 1 條命（💔）！"
+
+msgid "If eliminated, you will NOT detonate immediately. Instead, on the night immediately following your death, you will awaken in secret to trigger an explosive booby trap on your victim!"
+msgstr "如果你被淘汰，你不會立即引爆。相反，在你死亡的當晚，你將祕密甦醒，對犧牲品觸發一個爆炸陷阱！"
+
 msgid "If enabled, the Doctor's guard can save a wolf from being shot by the Sniper. (Disabled = sniper penetrates doctor guard)."
-msgstr "If enabled, the Doctor's guard can save a wolf from being shot by the Sniper. (Disabled = sniper penetrates doctor guard)."
+msgstr "若啟用，醫生的護盾可保護狼人免遭狙擊手擊殺。(禁用 = 狙擊手貫穿醫生護盾)。"
 
 msgid "If set, joining via QR code will auto-authenticate players automatically. (💡 Demo trick: GM name containing Marco and password test autofills 10 test players for live demo)."
-msgstr "If set, joining via QR code will auto-authenticate players automatically. (💡 Demo trick: GM name containing Marco and password test autofills 10 test players for live demo)."
+msgstr "若設定，透過 QR Code 加入將自動驗證玩家。(💡 演示技巧：GM 名稱包含 Marco 且密碼為 test 時將自動填入 10 名測試玩家用於現場展示)。"
+
+msgid "If their word is the Common Word, the Impostor wins! If it's the Wrong Word, they still get one chance to figure out the Common Word!"
+msgstr "如果他們的詞是共同詞，冒名者獲勝！如果是錯誤的詞，他們仍有一次機會猜出共同詞！"
+
+msgid "If you are eliminated, your grenade immediately blows them up with you in public!"
+msgstr "如果你被淘汰，你的手榴彈會立即在眾人面前把你和對手一起炸飛！"
+
+msgid "If you have questions about this privacy policy, please contact Marco Silva at <a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>."
+msgstr "如果您對此隱私政策有任何疑問，請聯繫 Marco Silva：<a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>。"
+
+msgid "Important"
+msgstr "重要提示"
+
+msgid "In Lobby"
+msgstr "在大廳中"
 
 msgid "In Progress"
-msgstr "In Progress"
+msgstr "進行中"
+
+msgid "In Word DB"
+msgstr "在詞庫中"
+
+msgid "In every round, players receive a specific prompt. Submit your answer secretly. If anyone else says the same thing as you, you both crash with 0 points! Only unique, valid answers score points."
+msgstr "每一輪，玩家都會收到一個特定的提示。請祕密提交你的答案。如果有其他人与你說了一樣的內容，你們雙方都將碰撞並獲得 0 分！只有獨特且有效的答案才能得分。"
+
+msgid "In this standalone Django instance, no local bundle is currently attached."
+msgstr "在此獨立的 Django 實例中，當前未附加本地套件。"
+
+msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
+msgstr "事件偵測、SIEM 日誌分析、遏制處置、惡意軟體分類以及數位取證。"
+
+msgid "Included in official 400-word Codenames deck"
+msgstr "包含在官方 400 詞 Codenames 牌組中"
 
 msgid "Incorrect room password."
-msgstr "Incorrect room password."
+msgstr "房間密碼不正確。"
+
+msgid "Incredible coordination! Your team cleared all target levels!"
+msgstr "不可思議的配合！你們隊通關了所有目標關卡！"
+
+msgid "Individual Ballot (Everyone Votes & Tally)"
+msgstr "個人選票（所有人投票並統計）"
+
+msgid "Individual Player QR"
+msgstr "個人玩家二維碼"
+
+msgid "Individual Votes"
+msgstr "個人投票"
+
+msgid "Infinite (Elimination / Host Ends)"
+msgstr "無限（淘汰制 / 主持人結束）"
+
+msgid "Information-oriented specifications"
+msgstr "資訊導向型規範"
+
+msgid "Innocent"
+msgstr "無辜者"
+
+msgid "Innocent Lover"
+msgstr "無辜戀人"
+
+msgid "Insert {name} ({faction})"
+msgstr "插入 {name}（{faction}）"
+
+msgid "Inspect Table & Seating"
+msgstr "檢查桌位與座位"
+
+msgid "Inspect Timeline"
+msgstr "檢查時間線"
+
+msgid "Inspection Secret Result:"
+msgstr "檢查秘密結果："
 
 msgid "Instagram 4:5 Preview"
-msgstr "Instagram 4:5 Preview"
+msgstr "Instagram 4:5 預覽"
 
 msgid "Instagram 4:5 image"
-msgstr "Instagram 4:5 image"
+msgstr "Instagram 4:5 圖片"
+
+msgid "Instant Cutthroat STOP! Button"
+msgstr "即時淘汰 STOP! 按鈕"
+
+msgid "Instantly draw secret gift targets, party assassin marks, or buddies! Zero-spoiler assignments, tap-and-hold privacy envelope for shared screens, wishlists, budget notes, and custom exclusions."
+msgstr "立即抽取祕密禮物對象、派對刺客標記或好友搭檔！零劇透分配，長按查看隱私信封，支援共享螢幕、心願單、預算備註和自訂排除。"
+
+msgid "Invalid"
+msgstr "無效"
 
 msgid "Invalid Game Master secret key."
-msgstr "Invalid Game Master secret key."
+msgstr "無效的遊戲主持人金鑰。"
+
+msgid "Invalid JSON object."
+msgstr "無效的 JSON 物件。"
+
+msgid "Invalid JSON payload."
+msgstr "無效的 JSON 資料。"
+
+msgid "Invalid player reconnect token."
+msgstr "無效的玩家重連權杖。"
+
+msgid "Investigation Notepad"
+msgstr "調查筆記本"
+
+msgid "Invite"
+msgstr "邀請"
+
+msgid "Invite Friends to Room"
+msgstr "邀請好友加入房間"
+
+msgid "Invite Players"
+msgstr "邀請玩家"
 
 msgid "Invite Players to Room"
-msgstr "Invite Players to Room"
+msgstr "邀請玩家進入房間"
 
 msgid "Invite QR"
-msgstr "Invite QR"
+msgstr "邀請 QR 碼"
+
+msgid "It is not your turn to submit a clue."
+msgstr "現在不是你提交提示的回合。"
+
+msgid "It is not your turn!"
+msgstr "還沒輪到你的回合！"
+
+msgid "It's your turn! Type your clue:"
+msgstr "輪到你了！輸入你的線索："
+
+msgid "Item Label"
+msgstr "物品標籤"
+
+msgid "Jester"
+msgstr "醜角"
+
+msgid "Jester (Wins if Lynched)"
+msgstr "醜角（被處決即獲勝）"
+
+msgid "Jester Solo Victory"
+msgstr "醜角獨贏"
 
 msgid "Join"
-msgstr "Join"
+msgstr "加入"
 
 msgid "Join Game"
-msgstr "Join Game"
+msgstr "加入遊戲"
 
 msgid "Join Lupus Game"
-msgstr "Join Lupus Game"
+msgstr "加入狼人殺遊戲"
+
+msgid "Join QR"
+msgstr "掃碼加入"
+
+msgid "Join Red or Blue Team to begin"
+msgstr "加入紅隊或藍隊以開始"
+
+msgid "Join SmartN"
+msgstr "加入 SmartN"
+
+msgid "Join as Operative"
+msgstr "作為特務加入"
 
 msgid "Join as Player"
-msgstr "Join as Player"
+msgstr "作為玩家加入"
+
+msgid "Join as Spymaster"
+msgstr "作為間諜首腦加入"
 
 msgid "Join with Room Code"
-msgstr "Join with Room Code"
+msgstr "使用房間代碼加入"
+
+msgid "Jot down suspicions, tells, vote patterns, or defense contradictions..."
+msgstr "記錄可疑之處、小動作、投票模式或辯解矛盾……"
+
+msgid "Judge's Pick"
+msgstr "評審之選"
+
+msgid "Judging"
+msgstr "評審中"
 
 msgid "Kayak, surf, SUP, windsurf"
 msgstr "Kayak, surf, SUP, windsurf"
 
+msgid "Keep Playing"
+msgstr "繼續遊戲"
+
+msgid "Keep target revealed (for solitary viewing on personal phone)"
+msgstr "保持目標可見（在個人手機上單獨檢視）"
+
+msgid "Keep this private! Only for this player to switch devices or restore their secret role. Do NOT share this to invite other players."
+msgstr "請保密！僅供該玩家切換裝置或恢復其祕密角色使用。請勿分享給其他玩家用於邀請。"
+
+msgid "Keep this private! Only for you to switch devices or restore your personal Spymaster/Operative seat and cards. Do NOT share this to invite other players."
+msgstr "請保密！僅供您切換裝置或恢復您的個人情報主管/特務席次及卡牌使用。請勿分享給其他玩家用於邀請。"
+
+msgid "Keep this private! Only for you to switch devices or restore your personal seat and scores. Do NOT share this to invite other players."
+msgstr "請保密！僅供您切換裝置或恢復您的個人席次和分數使用。請勿分享給其他玩家用於邀請。"
+
+msgid "Keep this private! Only for you to switch devices or restore your personal seat and secret cards. Do NOT share this to invite other players."
+msgstr "請保密！僅供您切換裝置或恢復您的個人席次和祕密卡牌使用。請勿分享給其他玩家用於邀請。"
+
+msgid "Keep this private! Only for you to switch devices without losing your cards."
+msgstr "請保密！僅供您在切換裝置時不遺失卡牌。"
+
+msgid "Kick"
+msgstr "踢出"
+
+msgid "Kick Player"
+msgstr "踢出玩家"
+
+msgid "Kick this player?"
+msgstr "踢出這位玩家？"
+
+msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
+msgstr "最後機會猜出共同詞語！"
+
+msgid "LAST-CHANCE IMPOSTOR STEAL!"
+msgstr "臥底的最後盜取機會！"
+
+msgid "LETHAL TABOO"
+msgstr "致命禁忌"
+
+msgid "LIMBO"
+msgstr "靈薄獄"
+
+msgid "LUPUS ROOM"
+msgstr "狼人房間"
+
+msgid "LUPUS TABLE"
+msgstr "狼人桌"
+
+msgid "Label"
+msgstr "標籤"
+
+msgid "Language"
+msgstr "語言"
+
 msgid "Languages"
-msgstr "Languages"
+msgstr "語言"
+
+msgid "Last guarded: {name}"
+msgstr "sist beskyttet: {name}"
 
 msgid "Last updated: October 27, 2026"
-msgstr "Last updated: October 27, 2026"
+msgstr "最後更新：2026年10月27日"
+
+msgid "Last-Chance Steal"
+msgstr "最後機會偷取"
 
 msgid "Latecomers join as Confirmed Travelers, Town Ghosts, or Successors."
-msgstr "Latecomers join as Confirmed Travelers, Town Ghosts, or Successors."
+msgstr "後來者將作為已確認旅人、城鎮幽靈或繼任者加入。"
+
+msgid "Latest blog posts from marco-silva.com"
+msgstr "marco-silva.coms siste blogginlägg"
+
+msgid "Latest photo galleries from Marco Silva"
+msgstr "Marco Silvas siste fotogallerier"
 
 msgid "Launch Lupus Room"
-msgstr "Launch Lupus Room"
+msgstr "開啟狼人殺房間"
+
+msgid "Leak Alignment"
+msgstr "洩露陣營"
+
+msgid "Leak Full Role"
+msgstr "洩露完整身分"
+
+msgid "Learning-oriented lessons"
+msgstr "læringorienterte lessons"
+
+msgid "Leave Game Room"
+msgstr "離開遊戲房間"
 
 msgid "Leave empty for public join"
-msgstr "Leave empty for public join"
+msgstr "留空以允許公開加入"
+
+msgid "Let this player scan on their phone to take over their personal Spymaster/Operative view."
+msgstr "讓該玩家用手機掃碼，以接管其專屬的間諜首腦/特務畫面。"
+
+msgid "Lethal Taboo Poison Word is active — avoid obvious giveaways!"
+msgstr "致命禁忌毒詞已啟動——避免明顯的提示！"
+
+msgid "Lethal Taboo Word (Optional instant elimination trap)"
+msgstr "致命禁忌詞（可選的即時淘汰陷阱）"
+
+msgid "Lethal Word"
+msgstr "致命詞語"
+
+msgid "Letter"
+msgstr "字母"
+
+msgid "Level"
+msgstr "關卡"
+
+msgid "Level Cleared!"
+msgstr "關卡通過！"
+
+msgid "Level Completed with"
+msgstr "關卡完成，得分"
+
+msgid "Level Survived!"
+msgstr "關卡存活！"
+
+msgid "Levels"
+msgstr "關卡"
+
+msgid "Lie"
+msgstr "謊言"
 
 msgid "Limbo"
 msgstr "Limbo"
 
+msgid "Limbo & Angel"
+msgstr "靈薄獄與天使"
+
 msgid "Limbo & Angel Mechanic:"
-msgstr "Limbo & Angel Mechanic:"
+msgstr "靈薄獄與天使機制："
+
+msgid "Limbo &amp; Angel"
+msgstr "靈薄獄與天使"
+
+msgid "Limbo Angel Guess:"
+msgstr "靈薄獄天使猜測："
 
 msgid "Limbo Resolution"
-msgstr "Limbo Resolution"
+msgstr "靈薄獄結算"
+
+msgid "Limbo Souls Guessing"
+msgstr "靈薄獄靈魂猜測中"
+
+msgid "Limbo Souls: Angel Guess"
+msgstr "靈薄獄靈魂：天使猜測"
+
+msgid "Linguistic Synthesizer"
+msgstr "語言合成器"
+
+msgid "Link Copied to Clipboard!"
+msgstr "連結已複製到剪貼簿！"
+
+msgid "Link to this section"
+msgstr "此區塊的連結"
+
+msgid "List"
+msgstr "清單"
+
+msgid "List of canonical answers for validation"
+msgstr "用於驗證的標準答案清單"
+
+msgid "Listen to"
+msgstr "收聽"
 
 msgid "Listening"
-msgstr "Listening"
+msgstr "收聽中"
+
+msgid "Live"
+msgstr "即時"
+
+msgid "Live Activity Log"
+msgstr "即時活動記錄"
 
 msgid "Live Chat & Guess Stream"
-msgstr "Live Chat & Guess Stream"
+msgstr "即時聊天與猜測串流"
+
+msgid "Live Events"
+msgstr "即時事件"
+
+msgid "Live Lock-In Order"
+msgstr "即時鎖定順序"
+
+msgid "Live Room Chat"
+msgstr "即時房間聊天"
+
+msgid "Live grenade is primed on:"
+msgstr "已啟動的定時炸彈在："
 
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
-msgstr "Living & fallen players submit morning rumors read aloud at dawn."
+msgstr "存活與出局玩家提交早晨謠言，將在黎明時宣讀。"
+
+msgid "Loading QR code..."
+msgstr "正在載入 QR 碼..."
+
+msgid "Loading Question..."
+msgstr "正在載入問題..."
+
+msgid "Loading prompt..."
+msgstr "正在載入提示..."
+
+msgid "Loading..."
+msgstr "載入中..."
 
 msgid "Lobby"
-msgstr "Lobby"
+msgstr "大廳"
 
 msgid "Lobby (Waiting for Players)"
-msgstr "Lobby (Waiting for Players)"
+msgstr "大廳（等待玩家）"
+
+msgid "Lobby Hub"
+msgstr "大廳中心"
+
+msgid "Lobby — Waiting to start..."
+msgstr "大廳 — 等待開始..."
+
+msgid "Lobby — {count} players ready (need 2+ to start, 3+ recommended)"
+msgstr "大廳 — {count} 名玩家已就緒（至少需要2人開始，建議3人以上）"
+
+msgid "Localized translations {lang: text}"
+msgstr "在地化翻譯 {lang: text}"
+
+msgid "Lock &amp; Reveal Who Voted for Who"
+msgstr "鎖定並揭示誰投了誰"
+
+msgid "Lock Forbidden Word & Start Round"
+msgstr "鎖定禁用詞並開始回合"
+
+msgid "Lock In"
+msgstr "確認鎖定"
+
+msgid "Lock In Answer"
+msgstr "鎖定答案"
+
+msgid "Lock In Clue"
+msgstr "鎖定線索"
+
+msgid "Lock nominations and proceed to the Final Execution Vote?"
+msgstr "鎖定提名並進入最終處決投票？"
+
+msgid "Locked In"
+msgstr "已鎖定"
+
+msgid "Locked in:"
+msgstr "已鎖定："
+
+msgid "Log Clue for Table Spymaster"
+msgstr "為桌面間諜首腦記錄線索"
+
+msgid "Love conquered all! You and your lover survived together!"
+msgstr "愛戰勝了一切！你和你的lover一起活了下來！"
+
+msgid "Lover: {name}"
+msgstr "情人：{name}"
+
+msgid "Lovers (2 Citizens)"
+msgstr "情侶（2位市民）"
+
+msgid "Lovers (2)"
+msgstr "情侶（2）"
+
+msgid "Lovers Victory"
+msgstr "情侶勝利"
+
+msgid "Lupus / Werewolf"
+msgstr "人狼 / 狼人殺"
 
 msgid "Lupus Active Rooms & Hub"
-msgstr "Lupus Active Rooms & Hub"
+msgstr "狼人殺活躍房間與中心"
 
 msgid "Lupus Game"
-msgstr "Lupus Game"
+msgstr "狼人殺遊戲"
+
+msgid "Lupus Game Night"
+msgstr "Lupus 遊戲之夜"
+
+msgid "Lupus Night"
+msgstr "Lupus 之夜"
 
 msgid "Lupus Party Game"
-msgstr "Lupus Party Game"
+msgstr "狼人殺派對遊戲"
 
 msgid "Lupus in Tabula - Active Rooms & Game Hub"
-msgstr "Lupus in Tabula - Active Rooms & Game Hub"
+msgstr "塔布拉狼人 - 活躍房間與遊戲中心"
 
 msgid "Lupus in Tabula / Werewolf"
-msgstr "Lupus in Tabula / Werewolf"
+msgstr "塔布拉狼人 / 狼人殺"
+
+msgid "MARTYRDOM: LIVE GRENADE ACTIVATED!"
+msgstr "殉道：已激活活體手榴彈！"
+
+msgid "MAX"
+msgstr "最大"
+
+msgid "MAYOR HOLDS IMMUNITY!"
+msgstr "市長擁有免疫權！"
+
+msgid "MIN"
+msgstr "最小"
 
 msgid "Mafia"
 msgstr "Mafia"
 
+msgid "Majority Evil"
+msgstr "多數邪惡陣營"
+
+msgid "Make Host"
+msgstr "設為主控者"
+
+msgid "Make Your Prediction"
+msgstr "做出你的預測"
+
+msgid "Manual Capsule Override"
+msgstr "手動膠囊覆蓋"
+
+msgid "Map of lang_code -> list of translated terms"
+msgstr "lang_code 到翻譯術語列表的映射"
+
+msgid "Marco Silva - software engineer and photographer"
+msgstr "Marco Silva — 軟體工程師與攝影師"
+
+msgid "Marco Silva — Photo Galleries"
+msgstr "Marco Silva — 相冊集"
+
+msgid "Marco Silva's Blog"
+msgstr "Marco Silva 的部落格"
+
+msgid "Marco Silva's CV"
+msgstr "Marco Silva 的履歷"
+
+msgid "Mark CORRECT (+1 pt)"
+msgstr "標記正確（+1分）"
+
+msgid "Mark Invalid"
+msgstr "標記無效"
+
+msgid "Mark Read"
+msgstr "標記已讀"
+
+msgid "Mark Valid"
+msgstr "標記有效"
+
+msgid "Mark WRONG (Bust)"
+msgstr "標記錯誤（爆炸）"
+
+msgid "Mark Wrong (Bust)"
+msgstr "標記錯誤（爆炸）"
+
+msgid "Mark dead"
+msgstr "標記死亡"
+
+msgid "Mark dead immediately"
+msgstr "立即標記死亡"
+
+msgid "Martyr"
+msgstr "殉道者"
+
+msgid "Martyrdom"
+msgstr "殉道"
+
+msgid "Martyrdom Booby Trap:"
+msgstr "殉道者詭雷："
+
+msgid "Martyrdom Detonate (Martyr X → Victim Y)"
+msgstr "殉道引爆（殉道者 X → 犧牲者 Y）"
+
+msgid "Martyrdom Detonation (GM):"
+msgstr "殉道引爆（法官）："
+
+msgid "Martyrdom Live Grenade Detonation!"
+msgstr "烈士手榴彈引爆！"
+
+msgid "Master Reveal (Emergency)"
+msgstr "主人揭示（緊急）"
+
+msgid "Master Reveal (Organizer Emergency)"
+msgstr "主人揭示（組織者緊急）"
+
+msgid "Master in Electronics and Telecommunications Engineering (Coursework completed) — University of the Algarve (Universidade do Algarve)"
+msgstr "電子與電信工程碩士（課程已完成）— 阿爾加維大學（Universidade do Algarve）"
+
+msgid "Mastermind"
+msgstr "Mastermind"
+
+msgid "Match Complete"
+msgstr "對局結束"
+
+msgid "Match Complete!"
+msgstr "對局結束!"
+
+msgid "Match Configuration"
+msgstr "比賽配置"
+
 msgid "Match Podium & Highlights"
-msgstr "Match Podium & Highlights"
+msgstr "對局領獎台與精彩亮點"
 
 msgid "Match Replay & Attempt Timeline"
-msgstr "Match Replay & Attempt Timeline"
+msgstr "對局重播與嘗試時間線"
+
+msgid "Match Replay & Board Archive"
+msgstr "對局重播與棋盤封存"
+
+msgid "Match Rules"
+msgstr "對局規則"
+
+msgid "Match each item to its respective category or count!"
+msgstr "將每個項目配對到其對應的類別或計數！"
+
+msgid "Match ended with 0 points scored!"
+msgstr "比賽結束，得分為0分！"
+
+msgid "Match finished!"
+msgstr "比賽結束！"
+
+msgid "Matched"
+msgstr "已配對"
+
+msgid "Matching did not produce a target."
+msgstr "配對未產生目標。"
+
+msgid "Mayor"
+msgstr "市長"
+
+msgid "Mayor (Self-Pardon)"
+msgstr "市長（自我赦免）"
+
+msgid "Mayor Veto (Pardon Executed)"
+msgstr "市長否決（赦免已執行）"
+
+msgid "Mayor Veto / Cancel Vote"
+msgstr "市長否決 / 取消投票"
+
+msgid "Mayor Veto:"
+msgstr "市長否決："
+
+msgid "Me"
+msgstr "Me"
+
+msgid "Medium (10 <= N <= 22)"
+msgstr "中等（10 <= N <= 22）"
+
+msgid "Mention Player"
+msgstr "提及玩家"
+
+msgid "Mention {name} ({status})"
+msgstr "提及 {name}（{status}）"
+
+msgid "Message room..."
+msgstr "訊息房間..."
+
+msgid "Message..."
+msgstr "訊息..."
+
+msgid "Mid-Game Only"
+msgstr "僅限遊戲中期"
+
+msgid "Mid-Game Roles &amp; Spirits"
+msgstr "遊戲中期的角色 &amp; 靈魂"
 
 msgid "Midgame Arrivals:"
-msgstr "Midgame Arrivals:"
+msgstr "中途加入者："
+
+msgid "Minority Evil"
+msgstr "少數邪惡陣營"
+
+msgid "Mix (Word DB + Fun Web Prompts)"
+msgstr "混合（詞庫 + 趣味網路提示）"
+
+msgid "Mixed Variety"
+msgstr "混合多樣"
+
+msgid "Moderator Vote Controls — Pick a player and suspect below, or tap a pill & seat on the table:"
+msgstr "主持人投票控制 — 在下方選擇玩家與嫌疑人，或點擊桌面上的膠囊與座位："
+
+msgid "Moderator — Type oral clue spoken by {player} (or pick speaker):"
+msgstr "主持人 — 輸入由 {player} 口述的口頭線索（或選擇發言者）："
+
+msgid "Morning Dawn Report"
+msgstr "清晨黎明報告"
+
+msgid "Most Attempts:"
+msgstr "最多嘗試次數："
+
+msgid "Move Clockwise (Seat +1)"
+msgstr "順時針移動（座位 +1）"
+
+msgid "Move Counter-Clockwise (Seat &minus;1)"
+msgstr "逆時針移動（座位 &minus;1）"
+
+msgid "Move earlier in circle"
+msgstr "在圓圈中向前移動"
+
+msgid "Move later in circle"
+msgstr "在圓圈中向後移動"
+
+msgid "Move..."
+msgstr "移動..."
+
+msgid "Movie"
+msgstr "電影"
+
+msgid "Multi-Device"
+msgstr "多裝置"
+
+msgid "Multi-Device is ON. Click to switch to Single Device Couch Mode."
+msgstr "多裝置模式已開啟。點擊切換到單裝置沙發模式。"
+
+msgid "Multi-vote allowed (players can raise hands for multiple candidates)."
+msgstr "允許多票（玩家可以為多個候選人舉手）。"
+
+msgid "Must play in strictly ascending order (1 ➔ 100)"
+msgstr "必須嚴格按升序作答（1 ➔ 100）"
+
+msgid "Mute Gazette Submissions"
+msgstr "靜音公報投稿"
+
+msgid "Mute player from posting in Gazette for the rest of this round"
+msgstr "在本輪剩餘時間內禁止該玩家在公報中發文"
+
+msgid "Mute player from posting in Gazette for this round"
+msgstr "禁止該玩家在本輪公報中發文"
+
+msgid "Muted for this round"
+msgstr "本輪已被禁言"
+
+msgid "My Card"
+msgstr "我的卡牌"
+
+msgid "My Personal Reconnect Secret Link (Private to You)"
+msgstr "我的個人重連密鑰連結（僅您可見）"
+
+msgid "My Role"
+msgstr "我的角色"
+
+msgid "My Seat QR"
+msgstr "我的座位QR碼"
+
+msgid "My Seat Reconnect QR"
+msgstr "我的座位重連QR碼"
+
+msgid "My Wishlist & Preferences"
+msgstr "我的願望清單與偏好設定"
+
+msgid "Mythic 20"
+msgstr "Mythic 20"
+
+msgid "NO ONE is eliminated"
+msgstr "沒有人被淘汰"
+
+msgid "NO WORD (Blank Card)"
+msgstr "無詞（空白牌）"
+
+msgid "NO WORD — BLUFF!"
+msgstr "無詞——虛張聲勢！"
+
+msgid "NOMINATED"
+msgstr "被提名"
+
+msgid "NOT"
+msgstr "不是"
+
+msgid "Narrow / Sudden Death (N <= 8)"
+msgstr "窄幅/突然死亡（人數 ≤ 8）"
+
+msgid "Nature & Wildlife"
+msgstr "自然與野生動物"
+
+msgid "Needs vote"
+msgstr "需要投票"
+
+msgid "Nervous"
+msgstr "緊張"
+
+msgid "Neutral"
+msgstr "中立"
+
+msgid "Neutral & Solo Alignments"
+msgstr "中立與獨立陣營"
+
+msgid "Neutral &amp; Solo Alignments"
+msgstr "中立與獨立陣營"
+
+msgid "Neutral Team"
+msgstr "中立陣營"
+
+msgid "New AI Theme"
+msgstr "新AI主題"
+
+msgid "New Game (Deal Word & Redraw Impostor)"
+msgstr "新遊戲（分配詞語與更換冒名者）"
+
+msgid "New Game / Redraw"
+msgstr "新遊戲 / 重新抽牌"
+
+msgid "New Game Lobby"
+msgstr "新遊戲大廳"
+
+msgid "New Lobby"
+msgstr "新大廳"
+
+msgid "New Player Joined Mid-Game!"
+msgstr "新玩家中途加入！"
+
+msgid "New Prompt"
+msgstr "新提示"
+
+msgid "New version detected on server: {version}"
+msgstr "伺服器偵測到新版本：{version}"
+
+msgid "New version detected on server: {ver}"
+msgstr "伺服器偵測到新版本：{ver}"
+
+msgid "Next"
+msgstr "下一個"
+
+msgid "Next Player ➔"
+msgstr "下一位玩家 ➔"
+
+msgid "Next Question Card"
+msgstr "下一張問題卡"
+
+msgid "Next Round"
+msgstr "下一輪"
+
+msgid "Next Stage"
+msgstr "下一階段"
+
+msgid "Next Stage →"
+msgstr "下一階段 →"
 
 msgid "Next day"
-msgstr "Next day"
+msgstr "隔天"
 
 msgid "Night"
-msgstr "Night"
+msgstr "夜晚"
+
+msgid "Night Action:"
+msgstr "夜間行動："
+
+msgid "Night Casualties &amp; Status Changes (Click ✕ to Cancel):"
+msgstr "夜間傷亡與狀態變更（點擊 ✕ 取消）："
+
+msgid "Night Phase — Eyes Closed"
+msgstr "夜晚階段 — 請閉眼"
+
+msgid "Night Stage Director"
+msgstr "夜間階段主持人"
+
+msgid "Night falls. Everyone close your eyes."
+msgstr "夜幕降臨，請所有人閉上眼睛。"
+
+msgid "No"
+msgstr "No"
 
 msgid "No Active Lupus Games Right Now"
-msgstr "No Active Lupus Games Right Now"
+msgstr "目前沒有進行中的狼人殺遊戲"
+
+msgid "No Collisions (10 pts each)"
+msgstr "無衝突（每項10分）"
 
 msgid "No Instagram crop generated yet."
-msgstr "No Instagram crop generated yet."
+msgstr "尚未產生 Instagram 裁切圖。"
+
+msgid "No Theme (Hide Category Hint)"
+msgstr "無主題（隱藏類別提示）"
+
+msgid "No Time Limit"
+msgstr "無時間限制"
+
+msgid "No Time Limits (Casual)"
+msgstr "無時間限制（休閒）"
+
+msgid "No active game state to copy."
+msgstr "沒有可複製的活躍遊戲狀態。"
+
+msgid "No active game state to export."
+msgstr "沒有可匯出的活躍遊戲狀態。"
+
+msgid "No answer"
+msgstr "未作答"
+
+msgid "No answers locked in yet — be #1!"
+msgstr "還沒有任何人提交答案——來當第一名吧！"
+
+msgid "No answers were submitted this round."
+msgstr "本輪無人提交答案。"
+
+msgid "No candidates on the ballot."
+msgstr "選票上沒有候選人。"
+
+msgid "No cards played yet. When you feel your number is the lowest remaining, click 'Place on Timeline'!"
+msgstr "尚未出牌。當你覺得自己的數字是剩餘中最低時，點擊「放到時間軸上」！"
+
+msgid "No clue"
+msgstr "無線索"
+
+msgid "No clue given"
+msgstr "未給出線索"
+
+msgid "No clue logged"
+msgstr "未記錄線索"
+
+msgid "No clues published yet."
+msgstr "尚未發布任何線索。"
+
+msgid "No completed Codenames boards yet. Finish a board or end it early to see the full keycard replay here."
+msgstr "尚無已完成的機密代號棋盤。完成棋盤或提前結束即可在此查看完整的密碼卡重播。"
+
+msgid "No custom categories added yet."
+msgstr "尚未新增自訂類別。"
+
+msgid "No dictionary definition available."
+msgstr "查無字典定義。"
+
+msgid "No execution took place today."
+msgstr "今天沒有執行任何操作。"
+
+msgid "No guess attempts recorded in this round."
+msgstr "本輪沒有記錄到猜測嘗試。"
+
+msgid "No living candidates available."
+msgstr "沒有可用的在世候選人。"
+
+msgid "No matching players"
+msgstr "沒有比對的玩家"
+
+msgid "No messages yet. Send a message to chat silently with the Game Master."
+msgstr "暫無訊息。發送訊息與遊戲主持人悄悄聊天。"
+
+msgid "No one"
+msgstr "沒有人"
+
+msgid "No one was eliminated today."
+msgstr "今天沒有人被淘汰。"
+
+msgid "No pending bulletin submissions from players."
+msgstr "玩家沒有待處理的公告提交。"
+
+msgid "No phone or extra account needed — plays on this device!"
+msgstr "無需手機或額外帳號——直接在這個裝置上玩！"
+
+msgid "No players currently hovering in Limbo."
+msgstr "目前沒有玩家在候場區等待。"
+
+msgid "No players have joined the lobby yet. Have players join or click '⚡ Demo 10' first!"
+msgstr "還沒有玩家加入大廳。請先讓玩家加入，或點擊「⚡ 示範 10」！"
+
+msgid "No players have joined yet. Share the QR code above!"
+msgstr "還沒有玩家加入。分享上方的 QR Code 吧！"
+
+msgid "No players in room yet!"
+msgstr "房間裡還沒有玩家！"
+
+msgid "No players seated yet."
+msgstr "還沒有玩家入座。"
+
+msgid "No players seated."
+msgstr "沒有玩家入座。"
+
+msgid "No players were nominated. Return to Nominations to nominate candidates."
+msgstr "沒有玩家被提名。返回提名環節來提名候選人。"
+
+msgid "No powers · Vote during day"
+msgstr "無技能 · 白天投票"
+
+msgid "No private messages with {name} yet."
+msgstr "與 {name} 還沒有私訊。"
+
+msgid "No roles available"
+msgstr "沒有可用角色"
+
+msgid "No roles selected yet. Pick a preset above or tap roles to add!"
+msgstr "尚未選擇角色。請在上方選擇一個預設，或點擊角色來新增！"
+
+msgid "No round history recorded yet."
+msgstr "尚未記錄回合歷史。"
+
+msgid "No taps"
+msgstr "無點擊"
+
+msgid "No target assigned"
+msgstr "未指派目標"
+
+msgid "No turns logged."
+msgstr "未記錄任何回合。"
+
+msgid "No typing! Say your answers out loud in order, or count down and shout together!"
+msgstr "不要打字！按順序大聲說出你的答案，或者倒數後一起喊出來！"
+
+msgid "No wishlist notes entered yet."
+msgstr "尚未輸入願望清單備註。"
+
+msgid "No wishlist notes entered yet. Tell them to add hints!"
+msgstr "尚未輸入願望清單備註。讓他們新增一些提示吧！"
+
+msgid "No wishlist yet"
+msgstr "尚無心願單"
+
+msgid "Nobody"
+msgstr "沒有人"
+
+msgid "Nominated"
+msgstr "已提名"
+
+msgid "Nominations"
+msgstr "提名"
+
+msgid "Nominee"
+msgstr "被提名人"
+
+msgid "None"
+msgstr "無"
+
+msgid "None (No execution yesterday)"
+msgstr "無（昨天未執行）"
+
+msgid "None (Unarmed)"
+msgstr "無（赤手空拳）"
+
+msgid "None selected"
+msgstr "未選取"
+
+msgid "None selected (1-time power)"
+msgstr "未選取（一次性能力）"
+
+msgid "Not locked in yet — type fast for the 1st Unique speed bonus!"
+msgstr "尚未鎖定 — 快速輸入即可獲得首個獨特速度獎勵！"
+
+msgid "Not pointing"
+msgstr "未指認"
+
+msgid "Notable Events:"
+msgstr "重要事件："
+
+msgid "Note"
+msgstr "備註"
+
+msgid "Notes"
+msgstr "筆記"
+
+msgid "Notes cleared"
+msgstr "筆記已清除"
+
+msgid "Noun"
+msgstr "名詞"
+
+msgid "Number of times dealt in games"
+msgstr "遊戲中被發出的次數"
+
+msgid "OFF"
+msgstr "關閉"
+
+msgid "Objective:"
+msgstr "目標："
+
+msgid "Obscure"
+msgstr "晦澀"
+
+msgid "Obscurity / Rarity Bonus (+50 pts)"
+msgstr "冷門/稀有加成（+50分）"
+
+msgid "Obsessive Partner"
+msgstr "偏執伴侶"
+
+msgid "Off"
+msgstr "關"
+
+msgid "Official 400-word 5×5 team deduction board with Wikisaurus Spymaster AI clues, private Keycard toggle, and oral/table play."
+msgstr "官方400詞 5×5 團隊推理棋盤，具備 Wikisaurus 間諜首腦 AI 線索、隱私密碼卡切換以及口頭/桌面實體玩法。"
+
+msgid "Official Classic 400 Words"
+msgstr "官方經典400詞"
+
+msgid "Official Nominee on trial"
+msgstr "正式候選人受審中"
+
+msgid "Offline"
+msgstr "離線"
+
+msgid "On Night 1, the GM will wake you to silently point at a group of 2–3 players to scan for evil presence!"
+msgstr "在第一個夜晚，GM將喚醒你，讓你悄悄指向2-3名玩家來掃描邪惡勢力！"
+
+msgid "On Timeline"
+msgstr "按時間軸"
+
+msgid "On this page"
+msgstr "在此頁面上"
+
+msgid "One-word clue..."
+msgstr "一詞線索..."
+
+msgid "Online"
+msgstr "線上"
+
+msgid "Only emojis allowed — text characters were ignored."
+msgstr "僅允許輸入表情符號 — 文字字元已被忽略。"
+
+msgid "Only living players may vote to execute."
+msgstr "只有存活的玩家可以投票處決。"
+
+msgid "Only you can see this"
+msgstr "只有你能看到這個"
 
 msgid "Open"
-msgstr "Open"
+msgstr "開放"
 
 msgid "Open (Lobby)"
-msgstr "Open (Lobby)"
+msgstr "開放（大廳）"
 
 msgid "Open GM Cockpit"
-msgstr "Open GM Cockpit"
+msgstr "開啟主持人控制台"
+
+msgid "Open GM Controls & Settings"
+msgstr "開啟GM控制面板和設定"
+
+msgid "Open Generator"
+msgstr "開啟產生器"
+
+msgid "Open In-game Chat & Answers"
+msgstr "開啟遊戲內聊天和回答"
+
+msgid "Open Player Link"
+msgstr "開啟玩家連結"
+
+msgid "Open Player Tab"
+msgstr "開啟玩家標籤頁"
+
+msgid "Open Tab"
+msgstr "開啟標籤頁"
+
+msgid "Open slot"
+msgstr "空位"
+
+msgid "Open the Discussion & Voting phase early?"
+msgstr "提前進入討論與投票階段？"
+
+msgid "Opening..."
+msgstr "正在開啟……"
+
+msgid "Operative"
+msgstr "特務"
+
+msgid "Operative Seconds (0=∞)"
+msgstr "特務思考秒數（0=∞）"
+
+msgid "Operatives"
+msgstr "特務們"
+
+msgid "Operatives are Guessing"
+msgstr "特務正在猜測"
+
+msgid "Operatives are choosing cards for this round."
+msgstr "特務正在選擇本輪的卡牌。"
+
+msgid "Operatives are guessing!"
+msgstr "特務正在猜測！"
+
+msgid "Opponent team is guessing. Wait for them to pass or make an incorrect tap."
+msgstr "對手團隊正在猜測。請等待他們放棄或點擊錯誤。"
+
+msgid "Optional clue / hint..."
+msgstr "可選線索/提示……"
+
+msgid "Optional clue for card"
+msgstr "卡片的可選線索"
+
+msgid "Optional next category..."
+msgstr "可選的下一個類別……"
+
+msgid "Optional: Log Individual Player Votes (Ballot Helper)"
+msgstr "可選：記錄每位玩家的投票（選票助手）"
+
+msgid "Optional: type custom 1st category..."
+msgstr "可選：輸入自訂第一類別……"
+
+msgid "Or pick from list:"
+msgstr "或從列表中選擇："
 
 msgid "Or type your own custom prompt/phrase..."
-msgstr "Or type your own custom prompt/phrase..."
+msgstr "或輸入自訂提示詞/短語..."
+
+msgid "Oral Spymaster Mode (Mod Logging)"
+msgstr "口述間諜首腦模式（主持人記錄）"
+
+msgid "Oral Table"
+msgstr "口頭桌"
+
+msgid "Oral Table (Living Room Adjudication)"
+msgstr "口頭桌（客廳裁決）"
+
+msgid "Oral Table — Say Out Loud"
+msgstr "口頭桌——大聲說出來"
+
+msgid "Order sequence 1 to 10: Pick ANY capsule and select its predicted rank position!"
+msgstr "按1到10排序：選擇任意膠囊並選擇其預測排名位置！"
+
+msgid "Organizer Controls"
+msgstr "組織者控制"
 
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
-msgstr "Original camera RAW file (CR3, ARW, NEF, etc.)"
+msgstr "原始相機 RAW 檔案（CR3、ARW、NEF 等）"
 
 msgid "Other"
-msgstr "Other"
+msgstr "其他"
 
 msgid "Outdoors"
-msgstr "Outdoors"
+msgstr "戶外"
+
+msgid "Override Capsule Outcome"
+msgstr "覆蓋膠囊結果"
+
+msgid "PASS"
+msgstr "跳過"
+
+msgid "PHASE:"
+msgstr "階段："
+
+msgid "PICK"
+msgstr "選擇"
+
+msgid "POISON WORD"
+msgstr "毒詞"
+
+msgid "PRESS & HOLD TO PEEK"
+msgstr "按住以偷看"
+
+msgid "PUBLIC MAYOR HOLDS IMMUNITY!"
+msgstr "民選市長擁有豁免權！"
+
+msgid "Pack uncovered citizen role:"
+msgstr "Pack未揭示的市民角色："
+
+msgid "Packmates:"
+msgstr "同夥："
 
 msgid "Page Not Found — Marco Silva"
-msgstr "Page Not Found — Marco Silva"
+msgstr "找不到頁面 — Marco Silva"
+
+msgid "Pairing Exclusions"
+msgstr "配對排除"
+
+msgid "Pardoning {name}"
+msgstr "赦免 {name}"
+
+msgid "Participant Name"
+msgstr "參與者姓名"
+
+msgid "Participant Wishlist Status"
+msgstr "參與者願望清單狀態"
+
+msgid "Participating Host Controls (Zero-Spoiler)"
+msgstr "參戰主持人控制台（零劇透）"
+
+msgid "Pass"
+msgstr "跳過"
+
+msgid "Pass & Bank"
+msgstr "跳過並存分"
+
+msgid "Pass & Bank Points"
+msgstr "跳過並存分數"
+
+msgid "Pass / Wrong"
+msgstr "跳過 / 錯誤"
+
+msgid "Pass Turn (Mod)"
+msgstr "跳過回合（主持人）"
+
+msgid "Pass the Smartbox to"
+msgstr "將智慧盒傳給"
 
 msgid "Password"
-msgstr "Password"
+msgstr "密碼"
 
 msgid "Password Protected"
-msgstr "Password Protected"
+msgstr "密碼保護"
+
+msgid "Password included"
+msgstr "包含密碼"
 
 msgid "Past & Finished Games"
-msgstr "Past & Finished Games"
+msgstr "以往及已結束的遊戲"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Pause Timer"
+msgstr "暫停計時器"
+
+msgid "Pause/Resume Timer"
+msgstr "暫停/繼續計時器"
+
+msgid "Peek secret role"
+msgstr "偷看祕密角色"
+
+msgid "Peeking"
+msgstr "偷看中"
 
 msgid "Pending"
-msgstr "Pending"
+msgstr "待處理"
+
+msgid "Pending Review"
+msgstr "待審核"
+
+msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
+msgstr "滲透測試方法、網路安全評估、漏洞掃描。"
+
+msgid "Person & Character"
+msgstr "人物與角色"
+
+msgid "Personal Player QR"
+msgstr "個人玩家 QR 碼"
+
+msgid "Personal QR"
+msgstr "個人 QR 碼"
+
+msgid "Personal Reconnect QR"
+msgstr "個人重新連線QR碼"
+
+msgid "Personal Seat Reconnect"
+msgstr "個人座位重新連線"
+
+msgid "Personal Secret Seat:"
+msgstr "個人祕密座位："
+
+msgid "Phase Actions:"
+msgstr "階段操作："
+
+msgid "Phase:"
+msgstr "階段："
+
+msgid "Photo"
+msgstr "相片"
+
+msgid "Photo Gallery"
+msgstr "相簿"
 
 msgid "Photography"
-msgstr "Photography"
+msgstr "攝影"
+
+msgid "Phrase"
+msgstr "短語"
+
+msgid "Phrase / Idiom"
+msgstr "短語/成語"
+
+msgid "Physical Table Seating"
+msgstr "實體桌位安排"
+
+msgid "Pick 1 word and a number of cards. Your Operatives must guess based on your clue."
+msgstr "選擇 1 個詞與卡片數量。你的特務必須根據你的線索進行猜測。"
+
+msgid "Pick Player Color"
+msgstr "選擇玩家顏色"
+
+msgid "Pick Winner"
+msgstr "選出獲勝者"
+
+msgid "Pick a covered capsule to test your answer!"
+msgstr "選擇一個蓋住的膠囊來驗證你的答案！"
+
+msgid "Pick a random player to ask first and go clockwise or counter-clockwise around the physical table."
+msgstr "隨機選擇一位玩家先提問，然後按順時針或逆時針方向圍繞實體桌進行。"
 
 msgid "Pick the name others at the table know you by."
-msgstr "Pick the name others at the table know you by."
+msgstr "選擇桌上其他人熟悉的名字。"
+
+msgid "Pick where you think this item ranks in sequence (1 to N)."
+msgstr "猜出你認為該物品在序列中的排名（1到N）。"
+
+msgid "Pick your game, language, and room settings — share the link or QR code when ready."
+msgstr "選擇遊戲、語言與房間設定 — 準備好後分享連結或 QR 碼。"
+
+msgid "Pictionary"
+msgstr "你畫我猜"
+
+msgid "Place & Landmark"
+msgstr "地點與地標"
+
+msgid "Place at"
+msgstr "放置在"
+
+msgid "Place at #1"
+msgstr "放置在第1名"
+
+msgid "Place at #1 (Lowest)"
+msgstr "排在第 #1 位（最低）"
+
+msgid "Place on Timeline"
+msgstr "新增至時間軸"
+
+msgid "Plain Villager"
+msgstr "普通村民"
+
+msgid "Plain Villager / Civilian"
+msgstr "普通村民 / 平民"
+
+msgid "Play Again"
+msgstr "再玩一次"
+
+msgid "Play Again (Back to Lobby)"
+msgstr "再玩一次（返回大廳）"
+
+msgid "Play Again (Return to Lobby)"
+msgstr "再玩一次（返回大廳）"
+
+msgid "Play all cards without running out of lives to clear the levels!"
+msgstr "在不耗盡生命的情況下打出所有卡牌，通關所有關卡！"
+
+msgid "Play together on this single device! Pass it around like the physical Smartbox wheel. Add couch players below."
+msgstr "在這臺設備上一起玩！像實體 Smartbox 轉盤一樣傳遞。在下方新增同屏玩家。"
+
+msgid "Player"
+msgstr "玩家"
+
+msgid "Player 2"
+msgstr "玩家 2"
+
+msgid "Player 3"
+msgstr "玩家 3"
+
+msgid "Player 4"
+msgstr "玩家 4"
+
+msgid "Player Actions"
+msgstr "玩家操作"
+
+msgid "Player Attempts ({count}):"
+msgstr "玩家嘗試次數（{count}）："
+
+msgid "Player Pointers (Live)"
+msgstr "玩家指標（即時）"
 
 msgid "Player Profile & Personal QR"
-msgstr "Player Profile & Personal QR"
+msgstr "玩家個人檔案與個人 QR 碼"
+
+msgid "Player QR"
+msgstr "玩家 QR 碼"
+
+msgid "Player Reconnect"
+msgstr "玩家重新連線"
+
+msgid "Player Reconnect QR"
+msgstr "玩家重新連線 QR 碼"
+
+msgid "Player is currently muted for this round"
+msgstr "該玩家本輪已被靜音"
+
+msgid "Player is muted from Gazette for this round"
+msgstr "該玩家本輪被 Gazette 禁語"
+
+msgid "Player name"
+msgstr "玩家名稱"
+
+msgid "Player name..."
+msgstr "玩家名稱..."
+
+msgid "Player not found in this room."
+msgstr "在此房間中未找到該玩家。"
+
+msgid "Player seat not found."
+msgstr "未找到玩家座位。"
+
+msgid "Player token not found for this room"
+msgstr "未找到此房間的玩家權杖"
+
+msgid "Player's Turn"
+msgstr "輪到該玩家了"
+
+msgid "Players"
+msgstr "玩家"
+
+msgid "Players & Scoreboard"
+msgstr "玩家與計分板"
+
+msgid "Players & Scores"
+msgstr "玩家與得分"
+
+msgid "Players are crafting their emoji submissions..."
+msgstr "玩家們正在製作他們的表情符號提交……"
+
+msgid "Players at Table:"
+msgstr "桌上的玩家："
+
+msgid "Players in Room"
+msgstr "房間中的玩家"
+
+msgid "Players in Room:"
+msgstr "房間中的玩家："
+
+msgid "Players point fingers · GM registers action"
+msgstr "玩家們用手指指認 · GM 記錄操作"
+
+msgid "Players tap their choice secretly on their phones (or you can ask nominee-by-nominee above). Once everyone has voted, click"
+msgstr "玩家在手機上祕密選擇（你也可以在上方逐一詢問被提名者）。當所有人投票後，點擊"
+
+msgid "Playing out loud at the table?"
+msgstr "在大聲在桌上玩？"
+
+msgid "Please choose who they guess is the Angel."
+msgstr "請選擇他們猜誰是天使。"
 
 msgid "Please enter a player name."
-msgstr "Please enter a player name."
+msgstr "請輸入玩家名稱。"
 
 msgid "Please enter a valid room code."
-msgstr "Please enter a valid room code."
+msgstr "請輸入有效的房間代碼。"
+
+msgid "Please enter at least 5 characters for your category."
+msgstr "請為您的類別輸入至少5個字元。"
+
+msgid "Please enter at least 5 characters for your question or category."
+msgstr "請為您的問題或類別輸入至少5個字元。"
+
+msgid "Please fill out the scale theme and both 1 & 100 anchors."
+msgstr "請填寫量表主題以及兩端（1和100）的錨點。"
+
+msgid "Please select a living player for the Martyrdom live grenade."
+msgstr "請選擇一名存活的玩家作為殉道者的活手榴彈。"
+
+msgid "Please select a living player for your live grenade."
+msgstr "請選擇一名存活的玩家作為您的活手榴彈。"
+
+msgid "Please select a player to message."
+msgstr "請選擇要發送訊息的玩家。"
+
+msgid "Please select a player to poison."
+msgstr "請選擇要被下毒的玩家。"
+
+msgid "Please select a player to revive."
+msgstr "請選擇要復活的玩家。"
+
+msgid "Please select a player."
+msgstr "請選擇一名玩家。"
+
+msgid "Please select a target."
+msgstr "請選擇一個目標。"
+
+msgid "Please select both Player X and Target Y."
+msgstr "請選擇玩家X和目標Y。"
+
+msgid "Please wait for the game master to deal roles."
+msgstr "請等待遊戲主持人分配角色。"
+
+msgid "Please write a message before submitting."
+msgstr "請在提交前寫一則訊息。"
+
+msgid "Point"
+msgstr "分"
+
+msgid "Point & discuss, then click \"🔍 Reveal Word (Consensus)\" on the agreed suspect!"
+msgstr "指認並討論，然後點擊「🔍 揭示詞語（共識）」來指認商定的嫌疑人！"
+
+msgid "Point Finger at Player"
+msgstr "指向玩家"
+
+msgid "Point silently at the Detective"
+msgstr "默默地指向偵探"
+
+msgid "Point your phone camera here to join immediately, or open:"
+msgstr "將手機攝影機對準此處即可立即加入，或開啟："
+
+msgid "Pointed by: {voters}"
+msgstr "被投者：{voters}"
+
+msgid "Pointing at"
+msgstr "指向"
+
+msgid "Pointing → {target}"
+msgstr "指向 → {target}"
+
+msgid "Points to Win Match"
+msgstr "積分贏得比賽"
+
+msgid "Poison Potion (Living Players only)"
+msgstr "毒藥藥水（僅限存活玩家）"
+
+msgid "Poison Word (Impostor / Drunk)"
+msgstr "毒詞（偽裝者 / 醉漢）"
+
+msgid "Poison Word Mode"
+msgstr "毒詞模式"
+
+msgid "Poisoned Citizen (\"The Drunk\" + Blank Impostor)"
+msgstr "被毒殺的市民（\"酒鬼\" + Blank Impositor）"
+
+msgid "Poisoned Citizen (\"The Drunk\"):"
+msgstr "被毒殺的市民（\"酒鬼\"）："
+
+msgid "Pop Culture & Movies"
+msgstr "流行文化與電影"
+
+msgid "Populate or append player roster"
+msgstr "填充或附加玩家名單"
 
 msgid "Portuguese · Helsinki, Finland"
-msgstr "Portuguese · Helsinki, Finland"
+msgstr "葡萄牙語 · 芬蘭赫爾辛基"
+
+msgid "Position already revealed"
+msgstr "位置已揭示"
+
+msgid "Post Anonymously"
+msgstr "匿名發布"
+
+msgid "Postgraduate Diploma in Cybersecurity — University of the Algarve (Universidade do Algarve)"
+msgstr "網路安全研究所文憑 — 阿爾加維大學（Universidade do Algarve）"
+
+msgid "Pre-Game Setup &amp; Role Deck"
+msgstr "遊戲前設定 &amp; 角色牌組"
+
+msgid "Pre-assign Role: {name}"
+msgstr "預設角色：{name}"
+
+msgid "Pre-assign role for this player"
+msgstr "為此玩家預設角色"
+
+msgid "Pre-assigned: {names}"
+msgstr "已預設：{names}"
+
+msgid "Prediction (Guessing 'No' also scores points)"
+msgstr "預測（猜「否」也能得分）"
+
+msgid "Prediction scoring active: guess whether each item is True or False!"
+msgstr "計分預測已啟用：猜測每個項目是true還是false！"
+
+msgid "Preset:"
+msgstr "預設："
+
+msgid "Preset: Standard"
+msgstr "預設：標準"
+
+msgid "Preset: {label}"
+msgstr "預設：{label}"
+
+msgid "Prev Stage"
+msgstr "上一階段"
+
+msgid "Previous"
+msgstr "上一頁"
 
 msgid "Previous day"
-msgstr "Previous day"
+msgstr "前一天"
 
 msgid "Price for the RAW file download."
-msgstr "Price for the RAW file download."
+msgstr "RAW 檔案下載價格。"
+
+msgid "Primary English prompt text"
+msgstr "主要英文提示文字"
+
+msgid "Prime Live Grenade Revenge"
+msgstr "即時手榴彈復仇大師"
+
+msgid "Prioritize Custom Room Categories"
+msgstr "優先顯示自訂房間分類"
 
 msgid "Privacy Policy"
-msgstr "Privacy Policy"
+msgstr "隱私權政策"
 
 msgid "Privacy Policy - Homelab Telegram Bot"
-msgstr "Privacy Policy - Homelab Telegram Bot"
+msgstr "隱私權政策 - Homelab Telegram Bot"
 
 msgid "Privacy Policy - Homelab Telegram Bot - Marco Silva"
-msgstr "Privacy Policy - Homelab Telegram Bot - Marco Silva"
+msgstr "隱私權政策 - Homelab Telegram Bot - Marco Silva"
 
 msgid "Privacy shield keeps cards concealed from prying eyes at the table."
-msgstr "Privacy shield keeps cards concealed from prying eyes at the table."
+msgstr "防窺遮罩可防止牌局桌上的窺視。"
+
+msgid "Private"
+msgstr "私密"
+
+msgid "Private 1-on-1 whispers between Host and players"
+msgstr "主持人與玩家之間的一對一私聊"
+
+msgid "Private guesses"
+msgstr "私密猜測"
+
+msgid "Private to you"
+msgstr "僅你可見"
+
+msgid "Pro Tip:"
+msgstr "小貼士："
+
+msgid "Problem-oriented recipes"
+msgstr "問題導向食譜"
+
+msgid "Proceed to Defense"
+msgstr "進入辯護階段"
+
+msgid "Proceed to Final Ballot"
+msgstr "進入最終投票"
+
+msgid "Proceed to Next Level"
+msgstr "進入下一關"
+
+msgid "Proceed to Night Phase"
+msgstr "進入夜晚階段"
 
 msgid "Processing"
-msgstr "Processing"
+msgstr "處理中"
+
+msgid "Progressive (Lvl 1=1, Lvl 2=2...)"
+msgstr "遞進式（等級1=1，等級2=2…）"
+
+msgid "Promote to Game Master / Narrator"
+msgstr "提升為遊戲主持人/敘述者"
+
+msgid "Prompt"
+msgstr "提示"
+
+msgid "Prompt Pacing"
+msgstr "提示節奏"
+
+msgid "Prompt Pack"
+msgstr "提示包"
+
+msgid "Prompt Tool"
+msgstr "Prompt Tool"
+
+msgid "Prompt or category must be at least 5 characters."
+msgstr "提示或類別至少需要5個字元。"
+
+msgid "Proper Noun"
+msgstr "專有名詞"
+
+msgid "Propose Card Swap"
+msgstr "提議換牌"
+
+msgid "Propose a question prompt or 10 trivia items to be added to the deck!"
+msgstr "提出一個問題提示或10個知識題，添加到牌組中！"
+
+msgid "Propose swap with another card"
+msgstr "提議與另一張牌交換"
+
+msgid "Proposed Swap:"
+msgstr "提議的交換："
+
+msgid "Proposed by"
+msgstr "提議者"
+
+msgid "Provide text or a URL."
+msgstr "提供文字或 URL。"
 
 msgid "Public"
-msgstr "Public"
+msgstr "公開"
+
+msgid "Public (Immune)"
+msgstr "公開（免疫）"
+
+msgid "Public (Instant)"
+msgstr "公開（即時）"
+
+msgid "Public Martyrdom:"
+msgstr "公開殉道："
+
+msgid "Public Mayor"
+msgstr "公開市長"
+
+msgid "Public Mayor:"
+msgstr "公開市長："
+
+msgid "Public guesses"
+msgstr "公開猜測"
+
+msgid "Publish Clue"
+msgstr "發布線索"
+
+msgid "Published Gazette"
+msgstr "已發布公報"
+
+msgid "Pure Werewolves vs Plain Villagers (No powers)"
+msgstr "純狼人對普通村民（無技能）"
+
+msgid "Push Detective Identity to Watson's Screen"
+msgstr "將偵探身份推送到華生的螢幕"
+
+msgid "Push Secret Result to Detective's Screen"
+msgstr "將祕密結果推送到偵探的螢幕"
+
+msgid "Put your head down and close your eyes. Listen to the Game Master's voice."
+msgstr "低下頭，閉上眼睛。聽遊戲主持人的聲音。"
+
+msgid "Q:"
+msgstr "Q:"
+
+msgid "Question / Table Context (Optional):"
+msgstr "問題/表格上下文（可選）："
+
+msgid "Question Prompt"
+msgstr "問題提示"
+
+msgid "Question Type Filter"
+msgstr "問題類型篩選"
+
+msgid "Question submitted for review!"
+msgstr "問題已提交審核！"
+
+msgid "Question submitted successfully! Queued for review."
+msgstr "問題提交成功！已加入審核佇列。"
+
+msgid "Question submitted! It has been queued in the deck curation dashboard."
+msgstr "問題已提交！已加入牌組管理面板的佇列中。"
+
+msgid "Quick Action Tells"
+msgstr "快速行動暗示"
+
+msgid "Quick Add:"
+msgstr "快速新增："
+
+msgid "Quick Role Presets:"
+msgstr "快速角色預設："
+
+msgid "Quiet"
+msgstr "安靜"
+
+msgid "Quirky & Everyday"
+msgstr "古怪與日常"
 
 msgid "RAW available for purchase"
-msgstr "RAW available for purchase"
+msgstr "可購買 RAW"
 
 msgid "RAW file"
-msgstr "RAW file"
+msgstr "RAW 檔案"
 
 msgid "RAW price"
-msgstr "RAW price"
+msgstr "RAW 價格"
+
+msgid "RUNOFF REVOTE"
+msgstr "決勝重投"
+
+msgid "RUNOFF REVOTE (1st Tie Resolution)"
+msgstr "決勝重投（首次平局解決）"
+
+msgid "Raise Arm to Nominate {name}"
+msgstr "舉手提名{name}"
+
+msgid "Raise Hand"
+msgstr "舉手"
+
+msgid "Raised Hands Nominations:"
+msgstr "舉手提名："
+
+msgid "Random / Clear Pre-assignment"
+msgstr "隨機 / 清除預分配"
+
+msgid "Random / Unassigned"
+msgstr "隨機 / 未分配"
+
+msgid "Random Cardinality"
+msgstr "隨機基數"
+
+msgid "Rank It!"
+msgstr "Rank It!"
+
+msgid "Rank It! (ito)"
+msgstr "Rank It! (ito)"
+
+msgid "Re-Draw Matches"
+msgstr "重新抽取對陣"
+
+msgid "Re-Judging..."
+msgstr "重新評審中..."
+
+msgid "Re-roll starter and direction"
+msgstr "重新隨機起始玩家和方向"
+
+msgid "Read upcoming calendar events to present daily briefings and schedule summaries."
+msgstr "讀取即將發生的行事曆事件，以呈現每日簡報和日程摘要。"
 
 msgid "Reading"
-msgstr "Reading"
+msgstr "閱讀"
+
+msgid "Ready for Level"
+msgstr "準備就緒等級"
 
 msgid "Real-time multiplayer browser party games. No accounts required — just jump in and play with friends."
-msgstr "Real-time multiplayer browser party games. No accounts required — just jump in and play with friends."
+msgstr "即時多人網頁派對遊戲。無需註冊帳號 — 隨時加入與好友同樂。"
+
+msgid "Recipient"
+msgstr "接收者"
+
+msgid "Reconnect QR"
+msgstr "重新連線QR碼"
+
+msgid "Reconnecting..."
+msgstr "正在重新連線..."
+
+msgid "Reconnection & Room Tools"
+msgstr "重連與房間工具"
+
+msgid "Red"
+msgstr "紅色"
+
+msgid "Red Left"
+msgstr "紅隊剩餘"
+
+msgid "Red Team"
+msgstr "紅隊"
+
+msgid "Red Team Wins!"
+msgstr "紅隊獲勝！"
+
+msgid "Redraw Board"
+msgstr "重設圖板"
+
+msgid "Redraw Category & Letter"
+msgstr "重新抽取類別和字母"
+
+msgid "Redraw new secret words and pick a new Impostor for this round?"
+msgstr "重新抽取新的秘密詞語並為本輪選擇新的冒名者？"
+
+msgid "Reference"
+msgstr "參考"
+
+msgid "Refreshing game to latest version..."
+msgstr "正在將遊戲更新到最新版本..."
 
 msgid "Regenerate 4:5 Instagram crops for selected photos"
-msgstr "Regenerate 4:5 Instagram crops for selected photos"
+msgstr "為所選相片重新產生 4:5 Instagram 裁切圖"
+
+msgid "Reject"
+msgstr "拒絕"
+
+msgid "Rejected"
+msgstr "已拒絕"
+
+msgid "Release to hide"
+msgstr "放開以隱藏"
+
+msgid "Reload & Sync Latest Version"
+msgstr "重新載入並同步最新版本"
+
+msgid "Reloading fresh assets in 1 second..."
+msgstr "1秒後重新載入新資源..."
+
+msgid "Remaining Lives:"
+msgstr "剩餘生命："
+
+msgid "Remaining Phase Time"
+msgstr "剩餘階段時間"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Remove 1 hand"
+msgstr "移除1隻手"
+
+msgid "Remove 1 role"
+msgstr "移除1個角色"
+
+msgid "Remove 1 vote"
+msgstr "移除1票"
+
+msgid "Remove Player"
+msgstr "移除玩家"
+
+msgid "Remove player"
+msgstr "移除玩家"
+
+msgid "Remove silence spell"
+msgstr "移除沉默咒"
+
+msgid "Remove this Dawn Override?"
+msgstr "要移除此黎明覆寫嗎？"
+
+msgid "Remove this participant from the room?"
+msgstr "要將此參與者移出房間嗎？"
+
+msgid "Remove {name} from the room?"
+msgstr "將{name}移出房間？"
+
+msgid "Remove {name} from the table?"
+msgstr "將{name}移出桌位？"
+
+msgid "Removed from Table"
+msgstr "已從桌位移除"
+
+msgid "Removed player"
+msgstr "已移除玩家"
+
+msgid "Rename Player"
+msgstr "重新命名玩家"
+
+msgid "Rename player"
+msgstr "重新命名玩家"
+
+msgid "Rename yourself"
+msgstr "重新命名自己"
 
 msgid "Replay"
-msgstr "Replay"
+msgstr "重播"
 
 msgid "Reroll"
-msgstr "Reroll"
+msgstr "重新擲骰"
+
+msgid "Reset"
+msgstr "重設"
+
+msgid "Reset all game rules and settings back to standard schema defaults?"
+msgstr "将所有游戏规则和设置重设为标准结构默认值？"
+
+msgid "Reset all variables back to standard schema defaults"
+msgstr "将所有變數重設為標準結構預設值"
+
+msgid "Reset current voting session back to fresh state?"
+msgstr "將目前投票工作階段重設為全新狀態？"
+
+msgid "Reset to Defaults"
+msgstr "重設為預設值"
+
+msgid "Resolve night actions and wake the town?"
+msgstr "結算夜間行動並喚醒小鎮？"
+
+msgid "Results"
+msgstr "結果"
+
+msgid "Resume"
+msgstr "繼續"
+
+msgid "Retract"
+msgstr "收回"
 
 msgid "Return as %(name)s"
-msgstr "Return as %(name)s"
+msgstr "以 %(name)s 身分返回"
+
+msgid "Return from current voting stage back to Nominations?"
+msgstr "從目前投票階段返回提名階段？"
+
+msgid "Return this room back to the lobby? Assignments will be cleared."
+msgstr "將此房間退回大廳？分配將被清除。"
+
+msgid "Return to Games"
+msgstr "返回遊戲"
+
+msgid "Return to Lobby"
+msgstr "返回大廳"
+
+msgid "Reveal"
+msgstr "揭曉"
+
+msgid "Reveal & Verify Timeline"
+msgstr "揭示並驗證時間軸"
+
+msgid "Reveal (Word #{num})"
+msgstr "揭示（第 {num} 個詞）"
+
+msgid "Reveal Answers Now"
+msgstr "立即揭示答案"
 
 msgid "Reveal Roles on Death:"
-msgstr "Reveal Roles on Death:"
+msgstr "死亡時公開身分："
+
+msgid "Reveal Word (Consensus)"
+msgstr "揭示詞語（共識）"
+
+msgid "Reveal all cards and verify the ascending order now?"
+msgstr "現在翻開所有卡牌並驗證升序排列嗎？"
+
+msgid "Reveal {name}'s Word"
+msgstr "揭示 {name} 的詞語"
+
+msgid "Revealed Value:"
+msgstr "已揭示的值："
+
+msgid "Revealed by:"
+msgstr "揭示者："
+
+msgid "Reverse the table seating order (Clockwise <-> Counter-Clockwise)?"
+msgstr "反轉桌次順序（順時針 ↔ 逆時針）？"
+
+msgid "Review player headlines &amp; read approved scoops at dawn"
+msgstr "檢視玩家標題並在黎明時閱讀已批准的獨家新聞"
+
+msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
+msgstr "審查完整的 Stop! 回合、類別契合的邊緣情況以及相同創意的重複項"
+
+msgid "Reviewing the full round, subtle edge cases, and same-idea collisions"
+msgstr "審查完整回合、細微的邊緣情況以及相同創意的衝突"
+
+msgid "Revive Potion (Souls in Limbo only)"
+msgstr "復活藥水（僅限煉獄中的靈魂）"
+
+msgid "Revive player back to alive"
+msgstr "將玩家復活至存活狀態"
+
+msgid "Revive: {r} | Poison: {k}"
+msgstr "復活: {r} | 毒殺: {k}"
+
+msgid "Ring"
+msgstr "戒指"
+
+msgid "Ring Table"
+msgstr "圓桌"
+
+msgid "Ring Table with GM Podium"
+msgstr "帶 GM 講台的圓桌"
+
+msgid "Risk management matrices, compliance auditing, business continuity planning."
+msgstr "風險管理矩陣、合規審計、業務連續性規劃。"
+
+msgid "Role"
+msgstr "角色"
+
+msgid "Role Dead (Bluff Pause)"
+msgstr "角色死亡（暫停虛張聲勢）"
+
+msgid "Role Encyclopedia &amp; Guide"
+msgstr "角色百科與指南"
+
+msgid "Role Guide"
+msgstr "角色指南"
+
+msgid "Role Hidden"
+msgstr "身分隱藏"
+
+msgid "Role Unassigned"
+msgstr "角色未分配"
+
+msgid "Role is dead:"
+msgstr "該角色已死亡："
+
+msgid "Role:"
+msgstr "角色："
+
+msgid "Roles"
+msgstr "角色"
+
+msgid "Roles Cheat Sheet"
+msgstr "角色速查表"
+
+msgid "Roles Configured: {total}"
+msgstr "已配置角色：{total}"
+
+msgid "Roles Guide"
+msgstr "角色指南"
+
+msgid "Roles are hidden (names & status only). Tap to reveal roles."
+msgstr "角色隱藏（僅顯示名稱和狀態）。點擊以揭示角色。"
+
+msgid "Roles are visible. Tap to hide roles (names & status only)."
+msgstr "角色可見。點擊可隱藏角色（僅姓名和狀態）。"
+
+msgid "Roles in Play"
+msgstr "遊戲中的角色"
+
+msgid "Roles, phases, and interface are localized in %(lang)s."
+msgstr "身分、階段與介面已在地化為 %(lang)s。"
+
+msgid "Roles: Visible"
+msgstr "角色：可見"
+
+msgid "Room"
+msgstr "房間"
 
 msgid "Room Chat"
-msgstr "Room Chat"
+msgstr "房間聊天"
+
+msgid "Room Chat & Activity Feed"
+msgstr "房間聊天與動態"
+
+msgid "Room Chat & Events"
+msgstr "房間聊天與事件"
+
+msgid "Room Chat & Log"
+msgstr "房間聊天與記錄"
 
 msgid "Room Code"
-msgstr "Room Code"
+msgstr "房間代碼"
 
 msgid "Room Code:"
-msgstr "Room Code:"
+msgstr "房間代碼:"
+
+msgid "Room Feed & Chat"
+msgstr "房間動態與聊天"
+
+msgid "Room Invite QR"
+msgstr "房間邀請二維碼"
+
+msgid "Room Join QR"
+msgstr "房間加入二維碼"
+
+msgid "Room Join QR Code"
+msgstr "房間加入二維碼"
+
+msgid "Room Lobby"
+msgstr "房間大廳"
 
 msgid "Room Password"
-msgstr "Room Password"
+msgstr "房間密碼"
 
 msgid "Room Password (optional)"
-msgstr "Room Password (optional)"
+msgstr "房間密碼（選填）"
+
+msgid "Room QR"
+msgstr "房間二維碼"
+
+msgid "Room QR Code"
+msgstr "房間二維碼"
 
 msgid "Room Setup"
-msgstr "Room Setup"
+msgstr "房間設定"
 
 msgid "Room Title"
-msgstr "Room Title"
+msgstr "房間標題"
+
+msgid "Room chat message"
+msgstr "房間聊天訊息"
 
 msgid "Room code '%(code)s' was not found or is no longer active."
-msgstr "Room code '%(code)s' was not found or is no longer active."
+msgstr "找不到房間代碼「%(code)s」或該房間已失效。"
+
+msgid "Room code copied to clipboard!"
+msgstr "房間代碼已複製到剪貼簿！"
+
+msgid "Room not found."
+msgstr "找不到房間。"
 
 msgid "Rooms"
-msgstr "Rooms"
+msgstr "房間"
 
 msgid "Rooms are created on demand and stay active for 24 hours. Start a new game session and invite your group!"
-msgstr "Rooms are created on demand and stay active for 24 hours. Start a new game session and invite your group!"
+msgstr "房間按需建立並保留 24 小時。開啟新遊戲局並邀請好友吧！"
+
+msgid "Roster"
+msgstr "名單"
+
+msgid "Roster filled!"
+msgstr "名單已滿！"
+
+msgid "Rotate Player Each Round"
+msgstr "每輪輪換玩家"
+
+msgid "Rotate Spymasters each new board"
+msgstr "每局新圖板輪換隊長"
 
 msgid "Round"
-msgstr "Round"
+msgstr "回合"
+
+msgid "Round Answers (Sorted by Speed)"
+msgstr "本輪答案（按速度排序）"
+
+msgid "Round Clues"
+msgstr "本輪線索"
+
+msgid "Round Complete"
+msgstr "本輪結束"
+
+msgid "Round Prompt"
+msgstr "本輪提示"
+
+msgid "Round Results & Clashes"
+msgstr "本輪結果與衝突"
+
+msgid "Round Robin"
+msgstr "循環賽"
+
+msgid "Round Starting"
+msgstr "本輪開始"
+
+msgid "Round Timeline"
+msgstr "本輪時間線"
+
+msgid "Round complete — review all answers and scores below."
+msgstr "本輪結束——請在下方查看所有答案和分數。"
+
+msgid "Round complete!"
+msgstr "本輪結束！"
+
+msgid "Round {cur}/{total}"
+msgstr "第 {cur}/{total} 輪"
+
+msgid "Round {loop}"
+msgstr "第 {loop} 輪"
+
+msgid "Round {num} of {max}"
+msgstr "第 {num} 輪，共 {max} 輪"
+
+msgid "Round {n}"
+msgstr "第{n}輪"
+
+msgid "Round {round}"
+msgstr "第{round}輪"
+
+msgid "Round {round}/{max} — Describe: \"{prompt}\" with emojis!"
+msgstr "第{round}輪／共{max}輪——用emoji描述：「{prompt}」！"
+
+msgid "Round {round}/{max} — Guess now!"
+msgstr "第{round}/{max}輪 — 現在猜！"
+
+msgid "Round {round}/{max} — Guess {player}'s {category}!"
+msgstr "第{round}/{max}輪 — 猜{player}的{category}！"
+
+msgid "Round {round}/{max} — Judge {player} is choosing a prompt"
+msgstr "第{round}/{max}輪 — {player}正在選擇題目"
+
+msgid "Round {round}/{max} — {player}'s turn ({category})"
+msgstr "第{round}/{max}輪 — {player}的回合（{category}）"
+
+msgid "Round-by-Round Breakdown"
+msgstr "逐輪詳解"
+
+msgid "Round-by-Round Game Replay"
+msgstr "逐輪遊戲回放"
 
 msgid "Round-by-Round Replay & Attempt Log"
-msgstr "Round-by-Round Replay & Attempt Log"
+msgstr "逐輪重播與嘗試記錄"
+
+msgid "Round:"
+msgstr "回合:"
+
+msgid "Rounds"
+msgstr "輪數"
+
+msgid "Rounds (0=∞)"
+msgstr "輪數（0=∞）"
+
+msgid "Rounds (Clue Cycles)"
+msgstr "輪次（線索循環）"
+
+msgid "Rule question"
+msgstr "規則問題"
+
+msgid "Rule: If a second tie occurs, NO ONE gets eliminated today!"
+msgstr "規則：如果再次出現平票，今天沒有人被淘汰！"
+
+msgid "Rules"
+msgstr "規則"
 
 msgid "Running"
-msgstr "Running"
+msgstr "運行中"
+
+msgid "Rush (s)"
+msgstr "衝刺（秒）"
+
+msgid "SAY IT OUT LOUD!"
+msgstr "大聲說出來！"
+
+msgid "SECOND TIE — TOWN SPARED!"
+msgstr "第二次平票 — 鎮民安全！"
+
+msgid "SENT TO LIMBO"
+msgstr "被送入靈薄獄"
+
+msgid "SILENCED TODAY!"
+msgstr "今天被禁言！"
+
+msgid "SOLO JESTER VICTORY!"
+msgstr "獨奏小丑勝利！"
+
+msgid "STOP!"
+msgstr "停！"
+
+msgid "STOP! Trigger Rule"
+msgstr "停！觸發規則"
+
+msgid "SUCCESS!"
+msgstr "成功！"
+
+msgid "SUSPECT CARD REVEALED — WRONG WORD!"
+msgstr "懷疑卡揭示 — 錯誤的词！"
+
+msgid "Saboteur Intel:"
+msgstr "破壞者情報："
+
+msgid "Saboteur Wolf"
+msgstr "破壞者狼人"
+
+msgid "Saboteur Wolf (Mutes &amp; Steals)"
+msgstr "破壞者狼人（禁言&amp;偷取）"
+
+msgid "Safe"
+msgstr "安全"
+
+msgid "Sample Valid Answers:"
+msgstr "有效答案示例："
+
+msgid "Save Exclusions"
+msgstr "保存排除項"
+
+msgid "Save My Wishlist"
+msgstr "儲存我的心願單"
 
 msgid "Save Name"
-msgstr "Save Name"
+msgstr "儲存名稱"
+
+msgid "Save Settings"
+msgstr "儲存設定"
+
+msgid "Save your secret link so you can return or switch devices without losing your seat."
+msgstr "儲存您的祕密連結，以便您可以返回或切換裝置而不失去您的座位。"
+
+msgid "Saved (Edit to Update)"
+msgstr "已儲存（編輯以更新）"
+
+msgid "Saved on server: \"{answer}\". Edit anytime before time runs out."
+msgstr "已儲存到伺服器：「{answer}」。可在時間結束前隨時編輯。"
+
+msgid "Saved!"
+msgstr "已儲存！"
+
+msgid "Saving \"{answer}\"..."
+msgstr "正在儲存「{answer}」..."
+
+msgid "Saving..."
+msgstr "正在儲存..."
+
+msgid "Say something to group..."
+msgstr "說一些關於分組的話..."
+
+msgid "Say something..."
+msgstr "說點什麼..."
+
+msgid "Scan Evaluation:"
+msgstr "掃描評估："
+
+msgid "Scan all joined player names and automatically pre-assign roles that match their names (e.g. Doctor, Werewolf, Detective)?"
+msgstr "掃描所有已加入的玩家名稱，並自動預分配與其名稱相符的角色（例如：醫生、狼人、偵探）？"
+
+msgid "Scan on another device to reclaim your Spymaster/Operative seat cleanly."
+msgstr "在其他裝置上掃描即可直接恢復你的特務隊長/特務席位。"
+
+msgid "Scan on this player's phone to restore their seat or switch devices:"
+msgstr "掃描此玩家的手機以恢復其座位或切換裝置："
+
+msgid "Scan player names and pre-assign matching roles (e.g. Doctor, Werewolf)"
+msgstr "掃描玩家名稱並預分配相符的角色（例如：醫生、狼人）"
+
+msgid "Scan this QR code on the player's phone to join as this player:"
+msgstr "用玩家的手機掃描此QR碼以該玩家身分加入："
 
 msgid "Scan this QR code with any phone camera to join immediately:"
-msgstr "Scan this QR code with any phone camera to join immediately:"
+msgstr "使用手機相機掃描此 QR 碼立即加入："
+
+msgid "Scan this personal QR code to switch devices without losing your secret card:"
+msgstr "掃描此個人 QR 碼可在不丟失底牌的情況下切換裝置："
 
 msgid "Scan this to move your session and score to another phone or browser:"
-msgstr "Scan this to move your session and score to another phone or browser:"
+msgstr "掃描此 QR 碼將你的工作階段與得分轉移到其他手機或瀏覽器："
+
+msgid "Scan to Join"
+msgstr "掃描加入"
+
+msgid "Scan to Join Room"
+msgstr "掃描加入房間"
+
+msgid "Scan with any phone camera or share the link to join this room:"
+msgstr "用手機攝影機掃描或分享連結加入此房間："
+
+msgid "Scan with any phone camera or share the link to join:"
+msgstr "用手機攝影機掃描或分享連結加入："
+
+msgid "Scan with camera or share the code:"
+msgstr "用攝影機掃描或分享代碼："
+
+msgid "Scan with phone camera or share room code"
+msgstr "用手機攝影機掃描或分享房間代碼"
+
+msgid "Scan with phone camera to join this room:"
+msgstr "用手機攝影機掃描加入此房間："
+
+msgid "Scattergories Cancel Out (0 pts)"
+msgstr "Scattergories 取消出局（0分）"
+
+msgid "Scoreboard"
+msgstr "計分板"
 
 msgid "Search emoji by name (e.g. fire, crown, heart)..."
-msgstr "Search emoji by name (e.g. fire, crown, heart)..."
+msgstr ""
+
+msgid "Search emoji by name, synonym, typo, or language (e.g. fire, crown, fogo, φωτιά)..."
+msgstr "透過名稱、同義詞、錯字或語言搜尋表情符號（例如 fire、crown、fogo、φωτιά）..."
+
+msgid "Seat"
+msgstr "座位"
+
+msgid "Seat #{num}: {name}"
+msgstr "座位 #{num}：{name}"
+
+msgid "Seat QR"
+msgstr "座位QR碼"
+
+msgid "Seated clockwise / left-to-right around your table"
+msgstr "按順時針/從左到右圍坐在桌旁"
+
+msgid "Seating Stage"
+msgstr "入座階段"
+
+msgid "Secret Assassin"
+msgstr "祕密刺客"
+
+msgid "Secret Ballot (votes hidden until GM reveals)"
+msgstr "秘密投票（票數在主持人公布前隱藏）"
+
+msgid "Secret Ballot ({cast}/{living} Cast)"
+msgstr "秘密投票（{cast}/{living} 位玩家）"
+
+msgid "Secret Buddy"
+msgstr "神祕夥伴"
+
+msgid "Secret Card"
+msgstr "神祕牌"
+
+msgid "Secret Link:"
+msgstr "神祕連結："
+
+msgid "Secret Santa"
+msgstr "神祕耶誕老人"
+
+msgid "Secret Santa & Target Matcher"
+msgstr "神祕耶誕老人與目標配對器"
+
+msgid "Secret Santa Draw"
+msgstr "神祕耶誕老人抽籤"
+
+msgid "Secret Word"
+msgstr "神祕詞語"
+
+msgid "Secret cards will reveal simultaneously for everyone."
+msgstr "神祕牌將同時為所有人翻開。"
+
+msgid "Secret inspection result pushed to Detective's device!"
+msgstr "祕密檢查結果已推送至偵探的裝置！"
+
+msgid "Secure software development lifecycle (SSDLC), threat modeling, and defense-in-depth principles."
+msgstr "安全軟體開發生命週期（SSDLC）、威脅建模和縱深防禦原則。"
+
+msgid "Security standards and frameworks (ISO 27001, NIST CSF, NIS2, GDPR)."
+msgstr "安全標準與框架（ISO 27001、NIST CSF、NIS2、GDPR）。"
+
+msgid "Select"
+msgstr "選擇"
+
+msgid "Select 2 Lovers"
+msgstr "選擇2名情侶"
+
+msgid "Select 2-3 Players to Scan"
+msgstr "選擇2-3名玩家進行掃描"
+
+msgid "Select Rank / Position"
+msgstr "選擇排名/位置"
+
+msgid "Select a player to chat"
+msgstr "選擇一名玩家聊天"
+
+msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
+msgstr "選擇此參與者不應被分配送禮對象的人（例如配偶、室友或兄弟姐妹）。"
+
+msgid "Select living player to poison"
+msgstr "選擇要下毒的存活玩家"
+
+msgid "Select soul in Limbo to restore to life"
+msgstr "選擇靈薄獄中的靈魂使其復活"
+
+msgid "Select which timeline card you would like to swap with:"
+msgstr "選擇您想要與之交換的時間線牌："
+
+msgid "Selected"
+msgstr "已選擇"
+
+msgid "Semantic topic hints"
+msgstr "語意主題提示"
+
+msgid "Send"
+msgstr "傳送"
+
+msgid "Send Clue"
+msgstr "發送線索"
 
 msgid "Send Instagram carousel pack to Telegram"
-msgstr "Send Instagram carousel pack to Telegram"
+msgstr "傳送 Instagram 輪播包至 Telegram"
+
+msgid "Send a discreet private question or note to the Game Master without alerting other players."
+msgstr "向遊戲主持人發送一個不引人注意的私密問題或備註，而不引起其他玩家的注意。"
+
+msgid "Send chat message"
+msgstr "發送聊天訊息"
+
+msgid "Send to Gazette"
+msgstr "發送至公報"
+
+msgid "Send to Limbo"
+msgstr "送入靈薄獄"
+
+msgid "Senior Cybersecurity Software Developer"
+msgstr "進階網路安全軟體開發工程師"
+
+msgid "Serial Killer"
+msgstr "連環殺手"
+
+msgid "Serial Killer Kill"
+msgstr "連環殺手擊殺"
+
+msgid "Serial Killer Solo Victory"
+msgstr "連環殺手單獨勝利"
+
+msgid "Serial Killer Solo:"
+msgstr "連環殺手單獨勝利："
 
 msgid "Server Error — Marco Silva"
-msgstr "Server Error — Marco Silva"
+msgstr "伺服器錯誤 — Marco Silva"
 
 msgid "Set"
-msgstr "Set"
+msgstr "設定"
+
+msgid "Set Status (GM):"
+msgstr "設定狀態（法官）："
+
+msgid "Set Status: Alive / Revive"
+msgstr "設定狀態：存活 / 復活"
+
+msgid "Set Status: Dead"
+msgstr "設定狀態：死亡"
+
+msgid "Set Status: Limbo"
+msgstr "設定狀態：靈薄獄"
+
+msgid "Setting up teams..."
+msgstr "正在設定隊伍..."
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Share"
+msgstr "分享"
+
+msgid "Share Room QR Code"
+msgstr "分享房間二維碼"
+
+msgid "Shared Clash (5 pts each)"
+msgstr "共用衝突（每人5分）"
+
+msgid "Shift Left"
+msgstr "左移"
+
+msgid "Shift Right"
+msgstr "右移"
+
+msgid "Short origin note for idioms/phrases"
+msgstr "成語/短語的簡短來源說明"
+
+msgid "Show Numbers"
+msgstr "顯示數字"
+
+msgid "Show Private Reconnect QR"
+msgstr "顯示私人重連二維碼"
+
+msgid "Show Reconnect QR"
+msgstr "顯示重連二維碼"
+
+msgid "Show Role & Word"
+msgstr "顯示身分與詞語"
+
+msgid "Show Room QR Code for Joining"
+msgstr "顯示加入房間的二維碼"
+
+msgid "Show Spymaster Keycard"
+msgstr "顯示特務隊長密鑰卡"
+
+msgid "Show Summary"
+msgstr "顯示總結"
+
+msgid "Show Theme / Category Hint on Cards"
+msgstr "在卡牌上顯示主題/類別提示"
+
+msgid "Show this number"
+msgstr "顯示此數字"
+
+msgid "Signal the Detective silently:"
+msgstr "暗中向偵探發信號："
+
+msgid "Silence / Unsilence Player"
+msgstr "禁言/解除禁言玩家"
+
+msgid "Silence Player (GM):"
+msgstr "禁言玩家（法官）："
+
+msgid "Silence Player for Day"
+msgstr "白天禁言"
+
+msgid "Silence player for the day"
+msgstr "當天禁言該玩家"
+
+msgid "Silenced"
+msgstr "已禁言"
+
+msgid "Silenced tomorrow:"
+msgstr "明天將被禁言："
+
+msgid "Silencer"
+msgstr "禁言者"
+
+msgid "Silencer (Mutes 1/day)"
+msgstr "靜默者（每天禁言1人）"
+
+msgid "Silencer Mute"
+msgstr "靜默者禁言"
 
 msgid "Silent Phase"
-msgstr "Silent Phase"
+msgstr "沈默階段"
+
+msgid "Silver Bullet (Safe shot)"
+msgstr "銀彈（安全射擊）"
+
+msgid "Silver Bullets (Safe shot)"
+msgstr "銀彈（安全射擊）"
+
+msgid "Silver bullets safe; hold fire 2 rounds to earn silver!"
+msgstr "銀彈安全；堅持不開槍2輪即可獲得銀彈！"
+
+msgid "Simple"
+msgstr "簡單"
+
+msgid "Simple (No Powers)"
+msgstr "簡單（無特殊能力）"
+
+msgid "Simple Plurality"
+msgstr "簡單多數制"
+
+msgid "Simple Plurality (Single Stage)"
+msgstr "簡單多數制（單階段）"
+
+msgid "Single Device (Couch)"
+msgstr "單一裝置（本地同螢幕）"
 
 msgid "Skills"
-msgstr "Skills"
+msgstr "技能"
+
+msgid "Skip / Next Phase"
+msgstr "跳過 / 下一階段"
+
+msgid "Skip Turn"
+msgstr "跳過回合"
+
+msgid "Skipped / Timeout"
+msgstr "已跳過 / 超時"
 
 msgid "Slain players enter Limbo once instead of dying directly. If they guess who the Angel is, they are resurrected!"
-msgstr "Slain players enter Limbo once instead of dying directly. If they guess who the Angel is, they are resurrected!"
+msgstr "被淘汰的玩家不會直接出局，而是進入一次虛空（Limbo）。若猜中誰是天使即可復活！"
+
+msgid "Slow connection — confirmation delayed. You can tap Update again."
+msgstr "网络连接缓慢——确认延迟。您可以再次点击更新。"
+
+msgid "Slug of the photologue gallery to embed."
+msgstr "要嵌入的相簿縮寫路徑。"
+
+msgid "Slug of the photologue photo to embed."
+msgstr "要嵌入的照片縮寫路徑。"
+
+msgid "SmartN"
+msgstr "SmartN"
+
+msgid "SmartN Game Lobby"
+msgstr "SmartN 遊戲大廳"
+
+msgid "Smartbox Capsules"
+msgstr "智能盲盒"
+
+msgid "Sniper"
+msgstr "狙擊手"
+
+msgid "Sniper Danger Shot"
+msgstr "狙擊手危險射擊"
+
+msgid "Sniper Shot:"
+msgstr "狙擊手射擊："
+
+msgid "Social deduction with Poison Words, Lethal Taboo traps, Last-Chance Steal, and Participating Game Master."
+msgstr "融合了毒詞陷阱、致命禁忌、最後搶奪機會以及主持人同樂的陣營推理遊戲。"
+
+msgid "Solo Win"
+msgstr "獨自獲勝"
+
+msgid "Song"
+msgstr "歌曲"
+
+msgid "Sort all players alphabetically around the table?"
+msgstr "按字母順序列出桌上所有玩家？"
 
 msgid "Spanish"
-msgstr "Spanish"
+msgstr "西班牙語"
+
+msgid "Speaker (oral clue):"
+msgstr "發言者（口頭線索）："
 
 msgid "Speaking"
-msgstr "Speaking"
+msgstr "正在發言"
+
+msgid "Special Evil Roles:"
+msgstr "邪惡陣營特殊角色："
+
+msgid "Special Town Roles:"
+msgstr "特殊鎮民角色："
+
+msgid "Spectating / poisoned out — watching the table vote"
+msgstr "旁觀 / 被毒殺出局——觀看桌上投票"
+
+msgid "Spectating or waiting for cards..."
+msgstr "旁觀中或等待發牌..."
+
+msgid "Spectator"
+msgstr "旁觀者"
+
+msgid "Spectator / Non-Player"
+msgstr "旁觀者 / 非玩家"
 
 msgid "Spectator Mode (Skip my turns)"
-msgstr "Spectator Mode (Skip my turns)"
+msgstr "觀戰模式（略過我的回合）"
+
+msgid "Spectral Message to the Town"
+msgstr "給鎮民的幽靈訊息"
+
+msgid "Spectral clue sent to Game Master for review!"
+msgstr "幽靈線索已發送給遊戲主持人審核！"
+
+msgid "Speed Blitz"
+msgstr "極速閃擊"
+
+msgid "Spending Budget / Limit"
+msgstr "消費預算/限額"
+
+msgid "Spicy / Adult Party Prompts (18+)"
+msgstr "火辣/成人派對提示（18+）"
+
+msgid "Spoke"
+msgstr "輻條"
+
+msgid "Spoken word (optional)..."
+msgstr "Muntlig beskrivning (valfritt)..."
+
+msgid "Spymaster"
+msgstr "間諜隊長"
+
+msgid "Spymaster Seconds (0=∞)"
+msgstr "間諜隊長時間（秒，0=∞）"
+
+msgid "Spymaster is thinking of a clue..."
+msgstr "間諜隊長正在思考線索..."
+
+msgid "Stage 1: Town Nominations"
+msgstr "階段1：小鎮提名"
+
+msgid "Stage 2: Accused Defense Speeches"
+msgstr "階段2：被指控者辯護發言"
+
+msgid "Stage 3: Final Execution Ballot (Simultaneous Hidden Vote or Table Inquiry)"
+msgstr "階段3：最終處決投票（同時秘密投票或桌面詢問）"
 
 msgid "Staggering Doctor:"
-msgstr "Staggering Doctor:"
+msgstr "搖擺醫生："
+
+msgid "Standard"
+msgstr "標準"
+
+msgid "Standard (25–33% Evil)"
+msgstr "標準（25–33%邪惡）"
+
+msgid "Standard (Classic)"
+msgstr "標準（經典）"
+
+msgid "Standard (Only 'Yes' scores points)"
+msgstr "標準模式（只有「是」能得分）"
+
+msgid "Standard (Secret Anti-Clash)"
+msgstr "標準模式（秘密反衝突）"
+
+msgid "Standard Lupus (Balanced Defaults)"
+msgstr "標準狼人身分（平衡預設值）"
+
+msgid "Standard Timed (90s / 90s)"
+msgstr "標準限時（90秒 / 90秒）"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Start Codenames"
+msgstr "開始機密代號"
+
+msgid "Start Game"
+msgstr "開始遊戲"
+
+msgid "Start Game (Deal Roles &amp; Night 1)"
+msgstr "開始遊戲（分配角色&amp;第一夜）"
+
+msgid "Start Level 1"
+msgstr "開始第 1 關"
+
+msgid "Start Match"
+msgstr "開始對戰"
+
+msgid "Start New Game (Move Players to New Lobby)"
+msgstr "開始新遊戲（將所有玩家移至新大廳）"
+
+msgid "Start Random Order"
+msgstr "開始隨機排序"
+
+msgid "Start SmartN Match"
+msgstr "開始 SmartN 比賽"
+
+msgid "Start Stop! Match"
+msgstr "開始 Stop! 比賽"
+
+msgid "Start Voting Early"
+msgstr "提前開始投票"
+
+msgid "Start a new game lobby? Current players and seating order will be transferred to a new room."
+msgstr "要開始一個新遊戲大廳嗎？目前玩家和座位順序將被轉移到新房間。"
+
+msgid "Start the game to record round events."
+msgstr "開始遊戲以記錄回合事件。"
+
+msgid "Starting"
+msgstr "正在開始"
+
+msgid "Starting Game..."
+msgstr "正在開始遊戲……"
+
+msgid "Starting Letter"
+msgstr "起始字母"
+
+msgid "Starting Letter:"
+msgstr "起始字母："
+
+msgid "Starting Lives (Hearts):"
+msgstr "初始生命數（紅心）："
+
+msgid "Starting Next Round..."
+msgstr "即將開始下一輪……"
 
 msgid "Starting Role Deck Preset"
-msgstr "Starting Role Deck Preset"
+msgstr "起始身分牌組預設"
+
+msgid "Starting Round..."
+msgstr "正在開始本輪……"
+
+msgid "Starting..."
+msgstr "正在開始……"
+
+msgid "Starts with \"{letter}\"..."
+msgstr "以「{letter}」開頭……"
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "Status:"
+msgstr "狀態："
+
+msgid "Stay Silent"
+msgstr "保持沉默"
+
+msgid "Steal Guess"
+msgstr "搶答猜測"
+
+msgid "Steal Guess:"
+msgstr "搶答猜測:"
+
+msgid "Steal Timer (s, 0 = ∞)"
+msgstr "搶答計時器（秒，0 = ∞）"
+
+msgid "Steal Win!"
+msgstr "搶答勝利！"
+
+msgid "Step 1 of 1"
+msgstr "第 1 步，共 1 步"
+
+msgid "Step through the nominees on the ballot and toggle who is voting to eliminate each one."
+msgstr "逐一檢視選票上的入選者，切換選擇由誰來投票淘汰每一位入選者。"
+
+msgid "Step {cur} of {total}"
+msgstr "第 {cur} 步，共 {total} 步"
 
 msgid "Step-by-step night stages, bluffing calls, and voting manager."
-msgstr "Step-by-step night stages, bluffing calls, and voting manager."
+msgstr "分步黑夜階段、吹牛舉報與投票管理。"
+
+msgid "Stop!"
+msgstr "Stop!"
+
+msgid "Stop! — Category & Letter Speed Race"
+msgstr "Stop! — kategori- och bokstavsras"
+
+msgid "Strike: {name}"
+msgstr "出局：{name}"
 
 msgid "Submit"
-msgstr "Submit"
+msgstr "提交"
+
+msgid "Submit Category"
+msgstr "提交類別"
+
+msgid "Submit Clue"
+msgstr "提交線索"
+
+msgid "Submit Guess"
+msgstr "提交猜測"
+
+msgid "Submit Player Vote"
+msgstr "提交玩家投票"
+
+msgid "Submit Question"
+msgstr "提交問題"
+
+msgid "Submit Suggestion"
+msgstr "提交建議"
+
+msgid "Submit Your Best Emojis for \"{prompt}\":"
+msgstr "為「{prompt}」提交你最好的 emoji："
+
+msgid "Submit a headline, tip, or suspicion. The Game Master will review and publish it at the start of the day:"
+msgstr "提交一則新聞標題、提示或懷疑。遊戲主持人將在白天開始時審核並發布："
+
+msgid "Submit for Review"
+msgstr "提交審核"
+
+msgid "Submitted"
+msgstr "已提交"
+
+msgid "Submitting to Game Master..."
+msgstr "正在提交給遊戲主持人……"
+
+msgid "Subtract 1 minute"
+msgstr "減少 1 分鐘"
+
+msgid "Successor (Inheritor) — Waiting in the Wings"
+msgstr "繼任者（繼承者）——候場中"
+
+msgid "Successor (Inherits on Death)"
+msgstr "繼任者（死亡時繼承）"
+
+msgid "Sudden Death (Strict Narrow)"
+msgstr "突然死亡（嚴格窄域）"
+
+msgid "Suggest Prompt"
+msgstr "建議題目"
+
+msgid "Suggest Question"
+msgstr "建議問題"
+
+msgid "Suggest a Category or Question"
+msgstr "建議一個類別或問題"
+
+msgid "Suggest a Question"
+msgstr "建議一個問題"
+
+msgid "Suggest a Question for the Deck"
+msgstr "為牌組建議一個問題"
+
+msgid "Suggest a Ranking Scale"
+msgstr "建議一個排名量表"
+
+msgid "Suggest a SmartN Question"
+msgstr "建議一個 SmartN 問題"
+
+msgid "Suggestion received! Thank you!"
+msgstr "已收到建議！謝謝！"
+
+msgid "Summary"
+msgstr "摘要"
+
+msgid "Superpowers"
+msgstr "超能力"
+
+msgid "Suppressing &amp; stealing role of {name}"
+msgstr "抑制並竊取 {name} 的角色"
+
+msgid "Suppressing {name}"
+msgstr "正在抑制 {name}"
+
+msgid "Survived"
+msgstr "存活"
+
+msgid "Survived + Bonus"
+msgstr "存活 + 獎勵"
+
+msgid "Sus"
+msgstr "可疑"
+
+msgid "Swap"
+msgstr "交換"
+
+msgid "Swap card"
+msgstr "交換卡牌"
+
+msgid "Switch between Couch Pass & Play and Multi-Device"
+msgstr "在同機傳遞模式與多裝置模式之間切換"
+
+msgid "Switch game phase to {phase}?"
+msgstr "將遊戲階段切換為 {phase}？"
+
+msgid "Switched to Couch Pass & Play Mode"
+msgstr "已切換到同機傳遞模式"
+
+msgid "Switched to Multi-Device Mode"
+msgstr "已切換到多裝置模式"
+
+msgid "Sync All Screens"
+msgstr "同步所有螢幕"
+
+msgid "Synchronized across all player screens"
+msgstr "已在所有玩家螢幕上同步"
+
+msgid "Synchronized start across all phones"
+msgstr "已在所有手機上同步開始"
+
+msgid "Synonyms accepted"
+msgstr "同義詞已接受"
+
+msgid "System Version"
+msgstr "系統版本"
+
+msgid "TABLE CENTER"
+msgstr "桌面中央"
+
+msgid "THRESHOLD MET!"
+msgstr "已達到閾值！"
+
+msgid "TIME REMAINING"
+msgstr "剩餘時間"
+
+msgid "TOP SECRET TARGET"
+msgstr "絕密目標"
+
+msgid "TOPIC"
+msgstr "話題"
+
+msgid "TOWN AT PEACE"
+msgstr "小鎮恢復和平"
+
+msgid "TOWN REACHED PEACE"
+msgstr "小鎮已實現和平"
+
+msgid "TRUE / YES"
+msgstr "真 / 是"
+
+msgid "TV Show"
+msgstr "電視節目"
+
+msgid "Table"
+msgstr "桌子"
+
+msgid "Table Consensus (Point, Discuss & Reveal 1 Suspect)"
+msgstr "桌面共識（指認、討論並揭示一名嫌疑人）"
+
+msgid "Table Discussion & Event Log"
+msgstr "桌面討論與事件記錄"
+
+msgid "Table Gathering"
+msgstr "桌面收集"
+
+msgid "Table Vote (Word #{num})"
+msgstr "桌面投票（詞 #{num}）"
+
+msgid "Table of contents"
+msgstr "目錄"
 
 msgid "Table-First Lupus Highlights"
-msgstr "Table-First Lupus Highlights"
+msgstr "桌面優先 Lupus 亮點"
 
 msgid "Table-first Werewolf & Mafia party game. Zero account logins required. Each player uses their phone for secret roles and voting while you run the room as Game Master."
-msgstr "Table-first Werewolf & Mafia party game. Zero account logins required. Each player uses their phone for secret roles and voting while you run the room as Game Master."
+msgstr "以桌面面對面為先的狼人殺與黑手黨派對遊戲。無需註冊登入帳號。主持人掌控全場，玩家只需透過手機查看秘密身分並進行投票。"
 
 msgid "Table-first hybrid party game. Zero accounts or logins required. Players join via QR code, and you run the game as Game Master."
-msgstr "Table-first hybrid party game. Zero accounts or logins required. Players join via QR code, and you run the game as Game Master."
+msgstr "桌面優先的混合型派對遊戲。無需註冊或登入帳號。玩家掃描 QR 碼加入，你作為遊戲主持人掌控全場。"
 
 msgid "Table-first party game with secret roles, live voting, Town Gazette, and GM director cockpit."
-msgstr "Table-first party game with secret roles, live voting, Town Gazette, and GM director cockpit."
+msgstr "具備秘密身分、即時投票、城鎮公報及主持人控制台的桌面優先派對遊戲。"
+
+msgid "Tactile push-your-luck trivia wheel with 10 hidden answers per card. Open correct capsules to fill your basket, pass & bank your points, or risk busting! Play online or couch pass-and-play."
+msgstr "觸覺推運問答輪盤，每張卡片有 10 個隱藏答案。打開正確的膠囊來填滿你的籃子、過牌並儲存分數，或冒險爆掉！可線上遊玩或在沙發上輪流傳遞遊玩。"
+
+msgid "Take Back to Hand"
+msgstr "收回手中"
+
+msgid "Take back into hand"
+msgstr "收回手中"
+
+msgid "Tally Votes &amp; Resolve Execution"
+msgstr "計票並執行處決"
+
+msgid "Tally Votes Now"
+msgstr "立即計票"
+
+msgid "Tally the final votes and resolve the execution outcome now?"
+msgstr "現在統計最終票數並確定處決結果嗎？"
+
+msgid "Tally votes and reveal the accused player's word now?"
+msgstr "現在計票並揭示被指控玩家的詞語嗎？"
+
+msgid "Tap a nominee on your screen to cast your secret execution vote (or abstain). Votes stay hidden until the GM locks & reveals!"
+msgstr "點擊你畫面上的候選人投出處決票（或棄權）。投票將保持隱藏，直到遊戲主持人鎖定並揭曉！"
+
+msgid "Tap a seat to point at who you suspect while discussing!"
+msgstr "點擊座位指出你在討論中懷疑的人！"
+
+msgid "Tap a seat to point at who you suspect!"
+msgstr "點擊座位指出你懷疑的人！"
+
+msgid "Tap a suspect's seat to log vote for {name}"
+msgstr "點擊嫌疑人的座位記錄對 {name} 的投票"
+
+msgid "Tap any other seat on the table to vote!"
+msgstr "點擊桌上的任何其他座位進行投票！"
+
+msgid "Tap any role below to pre-assign it immediately (deal respects pre-assignments):"
+msgstr "點擊下方任意角色立即預先分配（發牌會尊重預先分配）："
+
+msgid "Tap anywhere to hide"
+msgstr "點擊任意位置隱藏"
+
+msgid "Tap cards on the board as players make their guesses out loud."
+msgstr "當玩家大聲猜詞時，點擊棋盤上的卡牌。"
+
+msgid "Tap cards on the board that match the clue. When finished or uncertain, tap End Guessing Turn."
+msgstr "點擊棋盤上與線索相符的卡牌。推測完畢或不確定時，點擊「結束猜測回合」。"
 
 msgid "Tap emojis below..."
-msgstr "Tap emojis below..."
+msgstr ""
+
+msgid "Tap table seats or buttons below to toggle raised arm for {name}:"
+msgstr "點擊桌面座位或下方按鈕切換 {name} 的舉手狀態："
+
+msgid "Tap to hide"
+msgstr "點擊隱藏"
+
+msgid "Tap to insert"
+msgstr "點擊插入"
+
+msgid "Tap to override answer outcome"
+msgstr "點擊覆蓋答案結果"
+
+msgid "Tap to override outcome"
+msgstr "點擊覆蓋結果"
+
+msgid "Tap to peek"
+msgstr "點擊查看"
+
+msgid "Tap to point 👉"
+msgstr "點擊指向 👉"
+
+msgid "Tap to tag suspected role"
+msgstr "點擊標記可疑角色"
+
+msgid "Target Action:"
+msgstr "目標行動："
+
+msgid "Target Capsule"
+msgstr "目標膠囊"
+
+msgid "Target Levels:"
+msgstr "目標等級："
+
+msgid "Targets"
+msgstr "目標"
+
+msgid "Targets have been assigned! Check your envelope below."
+msgstr "目標已分配！請查看下方的信封。"
 
 msgid "Techy"
-msgstr "Techy"
+msgstr "科技風"
 
 msgid "Terms of Service"
-msgstr "Terms of Service"
+msgstr "服務條款"
 
 msgid "Terms of Service - Homelab Telegram Bot"
-msgstr "Terms of Service - Homelab Telegram Bot"
+msgstr "服務條款 - Homelab Telegram Bot"
 
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
-msgstr "Terms of Service - Homelab Telegram Bot - Marco Silva"
+msgstr "服務條款 - Homelab Telegram Bot - Marco Silva"
+
+msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
+msgstr "感謝！您的問題已提交並進入審核佇列。經遊戲主持人批准後，它將出現在活躍遊戲輪換中！"
+
+msgid "That is NOT the Common Word — {name} is the Impostor! However, they still have one chance to figure out the Common Word below:"
+msgstr "那**不是**共同詞——{name} 是冒名者！不過，他們仍有一次機會猜出下面的共同詞："
+
+msgid "The <strong>Homelab Telegram Bot</strong> is a private personal productivity assistant developed by Marco Silva. It integrates with Google Calendar to help authorized users view their personal schedule and add calendar entries directly via Telegram."
+msgstr "<strong>Homelab Telegram Bot</strong> 是由 Marco Silva 開發的私人個人生產力助理。它整合了 Google Calendar，幫助授權使用者透過 Telegram 檢視個人行程並直接新增行事曆項目。"
 
 msgid "The Doctor / Guard cannot protect the same person two consecutive nights."
-msgstr "The Doctor / Guard cannot protect the same person two consecutive nights."
+msgstr "醫生 / 守衛不能連續兩晚保護同一個人。"
+
+msgid "The Game Master has locked and revealed everyone's vote!"
+msgstr "遊戲主持人已鎖定並公開了所有人的投票！"
+
+msgid "The Gull"
+msgstr "海鷗"
+
+msgid "The Gull (Infection Bite)"
+msgstr "海鷗（感染撕咬）"
+
+msgid "The Homelab Telegram Bot and its integrations (including Google Calendar sync) are provided on an \"as is\" and \"as available\" basis without warranties of any kind, either express or implied, including fitness for a particular purpose or continuous uptime."
+msgstr "Homelab Telegram 機器人及其整合功能（包括 Google 日曆同步）係以「現狀」及「可用」狀態提供，不附帶任何形式之明示或默示保證，包括特定用途適用性或持續正常運作之保證。"
+
+msgid "The Host taps"
+msgstr "主持人點擊"
+
+msgid "The Jester"
+msgstr "小丑"
+
+msgid "The ME"
+msgstr "我"
+
+msgid "The ME (Elimination Match)"
+msgstr "我（淘汰賽）"
+
+msgid "The ME Rotation"
+msgstr "我的輪轉"
+
+msgid "The ME — Secret Selection"
+msgstr "我 — Hemlig val"
+
+msgid "The ME's Forbidden Word"
+msgstr "我的禁詞"
+
+msgid "The Public Mayor received the most votes, but <strong>holds executive immunity and cannot be voted out</strong> by the town! The execution fails and town gathers peacefully for nightfall."
+msgstr "公眾市長獲得了最多票數，但<strong>擁有行政豁免權，不能被鎮民投票淘汰</strong>！處決失敗，鎮民和平地聚集等待夜幕降臨。"
+
+msgid "The Public Mayor received the most votes, but {immune} by the town!"
+msgstr "公眾市長獲得了最多票數，但被鎮民{immune}！"
+
+msgid "The Wolf Cub was killed! Your pack strikes with TWO KILLS tonight!"
+msgstr "小狼被殺了！你的狼群今晚有兩次擊殺機會！"
+
+msgid "The developer reserves the right to modify or discontinue this personal bot service at any time without notice."
+msgstr "開發者保留隨時修改或終止此個人機器人服務的權利，恕不另行通知。"
+
+msgid "The group ran out of lives. Better luck next time!"
+msgstr "團隊的生命用完了。下次好運！"
+
+msgid "The interface uses %(lang)s, while game content falls back to English because full vocabulary data is unavailable."
+msgstr "由於完整詞彙資料暫不可用，介面語言使用 %(lang)s，遊戲內容將降級顯示為英文。"
+
+msgid "The page you're looking for doesn't exist."
+msgstr "您要尋找的頁面不存在。"
+
+msgid "The runoff vote resulted in a second tie. By town law, {none} today!"
+msgstr "決選投票再次平局。根據鎮法，今天{none}！"
+
+msgid "The runoff vote resulted in a second tie. Per town rule, <strong>NO ONE gets eliminated today!</strong> The town gathers in peace and prepares for nightfall."
+msgstr "決選投票再次平局。根據鎮規，<strong>今天沒有人被淘汰！</strong>鎮民們和平地聚集，準備迎接夜幕降臨。"
+
+msgid "The team ran out of lives."
+msgstr "隊伍的生命用完了。"
+
+msgid "The town was deadlocked! Ballot is restricted to tied candidates."
+msgstr "小鎮陷入僵局！選票僅限於平局的候選人。"
+
+msgid "Their Turn"
+msgstr "他們的回合"
+
+msgid "Their Wishlist & Preferences:"
+msgstr "their wishlist and preferences:"
+
+msgid "Theme"
+msgstr "主題"
 
 msgid "Theme & Terms"
-msgstr "Theme & Terms"
+msgstr "主題與詞彙"
+
+msgid "Theme / Category"
+msgstr "主題/類別"
+
+msgid "Theme / Scale Question:"
+msgstr "主題/量表問題："
+
+msgid "Theme Pack:"
+msgstr "主題包："
+
+msgid "They Figured Out the Common Word (Impostor Wins)"
+msgstr "他們猜出了共同詞語（冒名者獲勝）"
+
+msgid "Thing"
+msgstr "事物"
+
+msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
+msgstr "快速搶答：選一個合理的答案，但房間裡其他人絕對想不到！"
+
+msgid "This route serves a separate WebGPU + WebAssembly audio-reactive visuals application\n  deployed externally at the Ingress layer (or locally by setting <code>VISUALS_WEB_DIR</code>)."
+msgstr "此路由提供獨立的 WebGPU + WebAssembly 音頻響應視覺效果應用\n 該應用在 Ingress 層外部部署（或通過設置 <code>VISUALS_WEB_DIR</code> 在本地部署）。"
+
+msgid "Threshold:"
+msgstr "門檻："
+
+msgid "Threshold: {count} votes needed (50%). You can raise your hand for multiple candidates!"
+msgstr "門檻：需要 {count} 票（50%）。你可以為多位候選人舉手！"
+
+msgid "Throw Confetti"
+msgstr "撒彩紙"
+
+msgid "Throw victory confetti"
+msgstr "撒勝利彩紙"
+
+msgid "Tie! {names} win with {score} points!"
+msgstr "平局！{names} 以 {score} 分獲勝！"
+
+msgid "Tied vote runoff! If another tie occurs, {none} today."
+msgstr "投票平局決戰！如果再次出現平局，{none}。"
+
+msgid "Tight (4 <= N <= 12)"
+msgstr "緊湊（4 <= N <= 12）"
+
+msgid "Time Limit Preset"
+msgstr "時間限制預設"
+
+msgid "Time Up"
+msgstr "時間到"
+
+msgid "Time is up! Answers are locked. Revealing round..."
+msgstr "時間到！答案已鎖定。揭曉本輪..."
+
+msgid "Time is up! Locked answer: \"{answer}\". Revealing round..."
+msgstr "時間到！鎖定的答案是：「{answer}」。揭曉本輪..."
+
+msgid "Timed (45s / 30s / 15s)"
+msgstr "計時（45秒 / 30秒 / 15秒）"
+
+msgid "Timer"
+msgstr "計時器"
+
+msgid "Timer (0=off)"
+msgstr "計時器（0=關閉）"
+
+msgid "Timer per Round"
+msgstr "每輪計時"
+
+msgid "Tip"
+msgstr "提示"
+
+msgid "Tip:"
+msgstr "提示："
+
+msgid "Tip: Tap any player in the U-table / Ring below to pick them!"
+msgstr "提示：點擊下方 U 型桌 / 環形桌中的任意玩家即可選擇他們！"
+
+msgid "Tip: Type @ to mention a player, or tap the quick emoji buttons above."
+msgstr "提示：輸入 @ 可提及某位玩家，或點擊上方的快捷表情按鈕。"
+
+msgid "Tip: Use [+] / [-] for physical hand raises, or tap table seats directly."
+msgstr "提示：使用 [+] / [-] 進行實體舉手，或直接點擊桌位。"
+
+msgid "Today's Published Gazette (Read Aloud to Village):"
+msgstr "今日公報的公布（向村莊朗讀）："
+
+msgid "Today's Published Gazette:"
+msgstr "今日公布的公報："
 
 msgid "Toggle"
-msgstr "Toggle"
+msgstr "切換"
+
+msgid "Toggle Collision / Unique"
+msgstr "切換碰撞 / 唯一"
+
+msgid "Toggle Single Device Mode"
+msgstr "切換單設備模式"
+
+msgid "Toggle Spectator Mode"
+msgstr "切換觀戰模式"
+
+msgid "Toggle collision vs unique status"
+msgstr "切換碰撞與唯一狀態"
+
+msgid "Too many requests. Please slow down."
+msgstr "請求過多，請放慢速度。"
+
+msgid "Top 2 Nominees"
+msgstr "兩強提名"
+
+msgid "Topic"
+msgstr "話題"
+
+msgid "Topic Deck Filter"
+msgstr "話題牌組篩選"
+
+msgid "Topic Pack"
+msgstr "主題包"
+
+msgid "Touch & Hold to Peek Role"
+msgstr "觸碰並按住以查看身分"
+
+msgid "Touch or click and hold. Release to hide instantly!"
+msgstr "觸碰或點擊並按住，放開即立即隱藏！"
+
+msgid "Town"
+msgstr "鎮民"
+
+msgid "Town / Villagers Victory"
+msgstr "鎮民勝利"
+
+msgid "Town Gazette"
+msgstr "小鎮公報"
+
+msgid "Town Gazette Desk"
+msgstr "小鎮公報台"
+
+msgid "Town Gazette Published:"
+msgstr "小鎮公報已發布："
 
 msgid "Town Gazette:"
-msgstr "Town Gazette:"
+msgstr "城鎮公報："
+
+msgid "Town Ghost (Town Spirit)"
+msgstr "鎮靈（鎮民之魂）"
+
+msgid "Town Ghost:"
+msgstr "鎮靈："
+
+msgid "Town Nominations"
+msgstr "鎮民提名"
+
+msgid "Town Victory"
+msgstr "鎮民勝利"
 
 msgid "Town Voting"
-msgstr "Town Voting"
+msgstr "城鎮投票"
+
+msgid "Transfer Host"
+msgstr "轉讓房主"
+
+msgid "Transfer Room Host"
+msgstr "轉讓房間房主"
+
+msgid "Transfer Room Host privileges to {name}?"
+msgstr "將房間房主權限轉讓給{name}？"
+
+msgid "Transfer host role to this player?"
+msgstr "將此玩家設為房主？"
+
+msgid "Traveler (Confirmed Good)"
+msgstr "旅人（已確認好人）"
+
+msgid "Trial & Voting:"
+msgstr "審判與投票："
+
+msgid "Turn Sequence"
+msgstr "回合順序"
+
+msgid "Turn Timer (s, 0 = ∞)"
+msgstr "回合計時器（秒，0 = ∞）"
+
+msgid "Turn Timers"
+msgstr "回合計時器"
+
+msgid "Tutorials"
+msgstr "教學"
+
+msgid "Two-Stage (50% Threshold)"
+msgstr "兩階段（50%閾值）"
+
+msgid "Two-Stage (Top 2 Nominees)"
+msgstr "兩階段（前兩名候選人）"
+
+msgid "Type @ or tap below"
+msgstr "輸入 @ 或點擊下方"
+
+msgid "Type REVEAL to confirm:"
+msgstr "輸入 REVEAL 確認："
+
+msgid "Type a guess (e.g. France) or chat..."
+msgstr "輸入猜測（如法國）或聊天..."
 
 msgid "Type a message or guess..."
-msgstr "Type a message or guess..."
+msgstr "輸入訊息或猜測..."
+
+msgid "Type a message..."
+msgstr "輸入訊息..."
+
+msgid "Type a private reply to this player... (Press Enter)"
+msgstr "輸入對此玩家的私密回覆...（按 Enter 鍵發送）"
+
+msgid "Type a whisper below or pick a quick response."
+msgstr "在下方輸入悄悄話或選擇快捷回覆。"
+
+msgid "Type an answer starting with the letter..."
+msgstr "輸入一個以指定字母開頭的答案..."
+
+msgid "Type an answer starting with {letter} and press Lock In!"
+msgstr "輸入一個以{letter}開頭的答案並點擊鎖定！"
+
+msgid "Type at least one spoken answer first for the AI Judge to check."
+msgstr "請先至少輸入一個口頭答案，以便AI裁判進行評判。"
+
+msgid "Type clue or what was said orally..."
+msgstr "輸入線索或口頭所說的內容..."
+
+msgid "Type forbidden secret word..."
+msgstr "輸入禁止的機密詞..."
+
+msgid "Type private message to Host... (Press Enter)"
+msgstr "輸入給主持人的私訊...（按 Enter 鍵發送）"
+
+msgid "Type the Common Word to steal the win..."
+msgstr "輸入共同詞語來搶佔勝利..."
+
+msgid "Type your answer here..."
+msgstr "在此輸入你的答案..."
 
 msgid "Type your guess (or use the chat box)..."
-msgstr "Type your guess (or use the chat box)..."
+msgstr "輸入你的猜測（或使用聊天框）..."
+
+msgid "Type your guess and press Enter..."
+msgstr "輸入你的猜測並按 Enter 鍵..."
+
+msgid "Type your spectral clue here..."
+msgstr "在此輸入你的幽靈線索..."
+
+msgid "Typo & Fuzzy Clash Protection"
+msgstr "錯字與模糊比對衝突保護"
+
+msgid "U-Table"
+msgstr "U-Table"
+
+msgid "UI Only"
+msgstr "僅限 UI"
+
+msgid "UNTIMED"
+msgstr "不計時"
+
+msgid "Un-nominate"
+msgstr "撤銷提名"
+
+msgid "Unable to load player QR code."
+msgstr "無法載入玩家 QR 碼。"
+
+msgid "Unarmed"
+msgstr "赤手空拳"
+
+msgid "Unassigned"
+msgstr "未分配"
+
+msgid "Unassigned (Lobby)"
+msgstr "未指派（大廳）"
+
+msgid "Under no circumstances shall the developer be liable for any indirect, incidental, or consequential damages resulting from the use or inability to use this personal service."
+msgstr "在任何情況下，開發者均不對因使用或無法使用本個人服務而導致的任何間接、附帶或衍生性損害承擔責任。"
+
+msgid "Undercover Blind (Impostor thinks they are Citizen)"
+msgstr "臥底盲注（內鬼認為自己是平民）"
+
+msgid "Undercover Informed (Impostor knows Poison Word)"
+msgstr "臥底知情（內鬼知道毒詞）"
+
+msgid "Understanding-oriented architecture"
+msgstr "理解導向架構"
+
+msgid "Understood"
+msgstr "明白了"
+
+msgid "Unique"
+msgstr "獨特"
+
+msgid "Unique + Obscure"
+msgstr "獨特＋冷門"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Unlimited"
+msgstr "無限制"
 
 msgid "Unlock Room"
-msgstr "Unlock Room"
+msgstr "解鎖房間"
+
+msgid "Unmute"
+msgstr "取消靜音"
+
+msgid "Unmute Gazette Submissions"
+msgstr "取消靜音公報投稿"
+
+msgid "Unrevealed"
+msgstr "未揭示"
+
+msgid "Unsaved changes — saved on server: \"{answer}\". Click Update Answer to save."
+msgstr "未儲存的變更 — 已儲存到伺服器：\"{answer}\"。點擊更新答案以儲存。"
+
+msgid "Unset Target"
+msgstr "取消設定目標"
+
+msgid "Unsilence Player (GM):"
+msgstr "解除玩家禁言（遊戲管理員）："
+
+msgid "Unsilence Player for Day"
+msgstr "本日解除禁言"
+
+msgid "Untimed"
+msgstr "不計時"
+
+msgid "Untimed (Host controls)"
+msgstr "不限時（主持人控制）"
+
+msgid "Untimed (Relaxed Couch Mode)"
+msgstr "不計時（輕鬆沙發模式）"
+
+msgid "Untitled"
+msgstr "無標題"
+
+msgid "Unverified"
+msgstr "未驗證"
+
+msgid "Update Answer"
+msgstr "更新答案"
+
+msgid "Update Settings"
+msgstr "更新設定"
+
+msgid "Update Wishlist"
+msgstr "更新願望清單"
+
+msgid "Update your wishlist items..."
+msgstr "更新你的願望清單項目……"
+
+msgid "Updated %(updated)s"
+msgstr "已於 %(updated)s 更新"
+
+msgid "Updates live for your Secret Santa."
+msgstr "你的祕密 Santa 即時更新中。"
+
+msgid "Updating Game Version"
+msgstr "正在更新遊戲版本"
 
 msgid "Use Prompt"
-msgstr "Use Prompt"
+msgstr "使用提示詞"
+
+msgid "Use power tonight?"
+msgstr "今晚要使用技能嗎？"
+
+msgid "Use this insight to lead daytime deduction."
+msgstr "利用這條線索來主導白天的推理。"
+
+msgid "Use your emoji keyboard or tap emojis below..."
+msgstr "使用表情符號鍵盤或點擊下方的表情符號..."
+
+msgid "Used Limbo"
+msgstr "已使用 Limbo"
+
+msgid "User Submission"
+msgstr "使用者投稿"
+
+msgid "VICTORY"
+msgstr "勝利"
+
+msgid "VICTORY!"
+msgstr "勝利！"
+
+msgid "VOTING TO ELIMINATE (Tap to Remove)"
+msgstr "投票淘汰（點擊移除）"
+
+msgid "Valid"
+msgstr "有效"
+
+msgid "Validate (Correct +1 pt)"
+msgstr "驗證（正確 +1 分）"
+
+msgid "Validate Answer"
+msgstr "驗證答案"
+
+msgid "Validate a player's typo, foreign word, or verbal answer directly onto a covered capsule."
+msgstr "直接在已被覆蓋的膠囊上驗證玩家的拼寫錯誤、外來詞或口頭回答。"
+
+msgid "Verb"
+msgstr "動詞"
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
-msgstr "Vertical focal point: 0=top, 50=center, 100=bottom."
+msgstr "垂直焦點：0=頂部，50=置中，100=底部。"
+
+msgid "Veto"
+msgstr "否決"
+
+msgid "Victim 1:"
+msgstr "受害者 1："
+
+msgid "Victim 2:"
+msgstr "受害者 2："
+
+msgid "Victory"
+msgstr "勝利"
+
+msgid "Victory Condition Met:"
+msgstr "勝利條件已達成："
+
+msgid "View Cockpit"
+msgstr "檢視駕駛艙"
+
+msgid "View all roles reference & rules"
+msgstr "檢視所有角色參考和規則"
+
+msgid "View interactive round-by-round replay breakdown"
+msgstr "檢視逐輪互動式回放詳情"
+
+msgid "Viewing this will reveal EVERYONE's secret assignments. This completely spoils the surprise for you!"
+msgstr "檢視此內容將揭示所有人的祕密分配。這將完全破壞你的驚喜！"
+
+msgid "Vigilante / Sniper"
+msgstr "義警 / sniper"
+
+msgid "Villager"
+msgstr "村民"
 
 msgid "Villagers, Wolves, Seer"
-msgstr "Villagers, Wolves, Seer"
+msgstr "村民、狼人、預言家"
+
+msgid "Visuals asset not found"
+msgstr "未找到視覺資源"
+
+msgid "Visuals bundle not configured"
+msgstr "視覺資源包未設定"
+
+msgid "Visuals — Marco Silva"
+msgstr "視覺作品 — Marco Silva"
+
+msgid "Vote Timer (s, 0 = ∞)"
+msgstr "投票計時器（秒，0 = ∞）"
+
+msgid "Vote for player:"
+msgstr "投票給玩家："
+
+msgid "Vote to Eliminate {name}"
+msgstr "投票淘汰 {name}"
+
+msgid "Vote to Execute"
+msgstr "投票處決"
+
+msgid "Voted"
+msgstr "已投票"
+
+msgid "Voted (Change)"
+msgstr "已投票（變更）"
+
+msgid "Voted by:"
+msgstr "投票者："
+
+msgid "Votes Revealed!"
+msgstr "票數公開！"
+
+msgid "Votes on {name}:"
+msgstr "對 {name} 的投票："
+
+msgid "Votes to Eliminate"
+msgstr "淘汰票數"
+
+msgid "Votes:"
+msgstr "票數："
 
 msgid "Voting"
-msgstr "Voting"
+msgstr "投票"
+
+msgid "Voting Style"
+msgstr "投票方式"
+
+msgid "WOLF RAMPAGE ACTIVE!"
+msgstr "狼人暴走已啟動！"
+
+msgid "Wait for All Players / Timer"
+msgstr "等待所有玩家 / 計時器"
+
+msgid "Wait for Dawn"
+msgstr "等待黎明"
+
+msgid "Wait for the Game Master to call your Limbo guessing stage during the night."
+msgstr "在夜晚階段，等待遊戲主持人口頭宣布你的靈界猜測環節。"
+
+msgid "Waiting Successor"
+msgstr "等待繼任者"
+
+msgid "Waiting for 'The ME' to secretly lock in the forbidden word... Get ready to NOT say it!"
+msgstr "等待「那個 ME」秘密鎖定禁語……準備好不要說出來！"
+
+msgid "Waiting for Clue..."
+msgstr "正在等待線索..."
+
+msgid "Waiting for GM"
+msgstr "等待 GM"
+
+msgid "Waiting for Host to configure teams and start the board..."
+msgstr "正在等待房主配置隊伍並開啟棋盤..."
+
+msgid "Waiting for Host to start the match..."
+msgstr "等待主持人開始比賽……"
+
+msgid "Waiting for Judge {player} to set the prompt..."
+msgstr "等待評審 {player} 設定提示……"
+
+msgid "Waiting for host to start next level..."
+msgstr "等待主持人開始下一關……"
+
+msgid "Waiting for moderator consensus..."
+msgstr "等待管理員達成共識……"
+
+msgid "Waiting for other players to submit their guesses without saying your word..."
+msgstr "等待其他玩家在不說出你的詞語的情況下提交他們的猜測……"
+
+msgid "Waiting for players to join..."
+msgstr "等待玩家加入……"
+
+msgid "Waiting for role assignment from the Game Master before you can submit to the Gazette."
+msgstr "等待遊戲主持人分配角色後，你才能向公報投稿。"
+
+msgid "Waiting for role assignment."
+msgstr "等待角色分配。"
+
+msgid "Waiting for the Game Master to set roles and start the game..."
+msgstr "等待遊戲主持人設定角色並開始遊戲……"
+
+msgid "Waiting for the Host to start the match... You can add custom categories in the meantime!"
+msgstr "等待主持人開始比賽……在此期間您可以新增自訂類別！"
+
+msgid "Waiting for the host to start the game..."
+msgstr "等待主持人開始遊戲……"
+
+msgid "Waiting for {player} — or type your oral clue below:"
+msgstr "等待 {player} —— 或在下方輸入你的口頭線索："
+
+msgid "Waiting for {player}'s clue... ({cyc})"
+msgstr "等待 {player} 的線索...（{cyc}）"
+
+msgid "Waiting in Lobby..."
+msgstr "正在大廳等待..."
+
+msgid "Waiting to see if the caught Impostor can figure out the Common Word..."
+msgstr "正在等待被抓住的冒名者猜出共同詞語……"
+
+msgid "Wake Town"
+msgstr "喚醒小鎮"
+
+msgid "Wake Up Town &amp; Announce Dawn!"
+msgstr "喚醒小鎮並宣布黎明！"
+
+msgid "Want to add more ideas? Updating your wishlist syncs immediately with your Secret Santa!"
+msgstr "想新增更多想法？更新你的願望清單會立即與你的祕密Santa同步！"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Watson"
+msgstr "華生"
+
+msgid "Watson (Detective Helper)"
+msgstr "華生（偵探助手）"
+
+msgid "Watson Identification Guide:"
+msgstr "華生識別指南："
+
+msgid "We do not store your calendar contents on external servers. OAuth access and refresh tokens are stored securely and encrypted in a private, self-hosted homelab environment with strict firewall isolation and access controls. No calendar data is retained beyond immediate display."
+msgstr "我們不會在外部伺服器上儲存您的行事曆內容。OAuth存取權杖和重新整理權杖均安全加密儲存在私有的自主託管家庭實驗室環境中，配備嚴格的防火牆隔離和存取控制。除即時顯示外，不保留任何行事曆資料。"
+
+msgid "We're working on it. Please try again later."
+msgstr "我們正在處理。請稍後再試。"
+
+msgid "Web Party Prompt"
+msgstr "網頁派對提示"
+
+msgid "Werewolf"
+msgstr "狼人"
 
 msgid "Werewolf / Lupus"
 msgstr "Werewolf / Lupus"
 
+msgid "Werewolf / Mafioso"
+msgstr "狼人 / Mafioso"
+
+msgid "Werewolves Victory"
+msgstr "狼人生涯勝利"
+
+msgid "When you connect your Google Account, the bot requests access to the <code>https://www.googleapis.com/auth/calendar</code> scope. This access is used strictly to:"
+msgstr "當你連接Google帳戶時，機器人會請求存取 <code>https://www.googleapis.com/auth/calendar</code> 權限範圍。此存取權限僅用於："
+
 msgid "Whether focus coordinates were automatically calculated via edge saliency."
-msgstr "Whether focus coordinates were automatically calculated via edge saliency."
+msgstr "是否透過邊緣顯著性自動計算了焦點座標。"
+
+msgid "Whispering with"
+msgstr "正在與……耳語"
+
+msgid "Who in Limbo?"
+msgstr "誰在Limbo中？"
+
+msgid "Who nominates"
+msgstr "誰提名"
+
+msgid "Who votes to ELIMINATE"
+msgstr "誰投票淘汰"
+
+msgid "Who votes to ELIMINATE {target}?"
+msgstr "誰投票淘汰 {target}？"
+
+msgid "Who wants to nominate {target}?"
+msgstr "誰想提名 {target}？"
+
+msgid "Wikisaurus / Wiktionary semantic neighbors"
+msgstr "Wikisaurus / Wiktionary 語義近義詞"
+
+msgid "Wikisaurus AI Clue Suggestions (tap to pre-fill)"
+msgstr "Wikisaurus AI 線索建議（點擊自動填入）"
+
+msgid "Win only if everyone else dies!"
+msgstr "只有當其他所有人都死亡時才能獲勝！"
+
+msgid "Winner"
+msgstr "贏家"
+
+msgid "Winner reached target points!"
+msgstr "贏家達到目標分數！"
+
+msgid "Winner:"
+msgstr "贏家："
+
+msgid "Wins"
+msgstr "獲勝次數"
+
+msgid "Wins the SmartN Match!"
+msgstr "贏得SmartN比賽！"
+
+msgid "Wishlist"
+msgstr "願望清單"
+
+msgid "Wishlist ready"
+msgstr "心願單已就緒"
+
+msgid "Witch"
+msgstr "女巫"
+
+msgid "Witch (Revive/Poison)"
+msgstr "女巫（復活/毒藥）"
+
+msgid "Witch Poison"
+msgstr "女巫毒藥"
+
+msgid "Witch Poison:"
+msgstr "女巫毒藥："
+
+msgid "Witch Potions (2 Separate Powers)"
+msgstr "女巫藥劑（兩種獨立能力）"
+
+msgid "Witch Revive"
+msgstr "女巫解藥"
+
+msgid "Witch Revive:"
+msgstr "女巫解藥："
+
+msgid "Wolf Cub"
+msgstr "小狼"
+
+msgid "Wolf Cub (Double Kill)"
+msgstr "小狼（雙重擊殺）"
+
+msgid "Wolf Cub Slain! Double Kill Rampage Active:"
+msgstr "小狼被殺！雙殺狂暴已啟動："
+
+msgid "Wolf Hunter"
+msgstr "獵狼者"
+
+msgid "Wolf Hunter Strike:"
+msgstr "獵狼者打擊："
+
+msgid "Wolf Victim"
+msgstr "狼的受害者"
+
+msgid "Wolves + Detective + Doctor + Angel + Sniper + Villagers"
+msgstr "狼人 + 偵探 + 醫生 + 天使 + 狙擊手 + 村民"
+
+msgid "Wolves + Detective + Doctor + Villagers"
+msgstr "狼人 + 偵探 + 醫生 + 村民"
+
+msgid "Wolves Kill"
+msgstr "狼人擊殺"
+
+msgid "Wolves Victim 1:"
+msgstr "狼人受害者1："
+
+msgid "Wolves Victim 2:"
+msgstr "狼人受害者2："
+
+msgid "Wolves Victim:"
+msgstr "狼人受害者："
+
+msgid "Word"
+msgstr "單字"
+
+msgid "Word #{num} Reveal"
+msgstr "揭曉第{num}個詞"
+
+msgid "Word & sentence prompt generator for classic pen-and-paper drawing rounds with friends."
+msgstr "專為與好友進行經典紙筆畫畫遊戲打造的詞語與句子提示產生器。"
+
+msgid "Word DB"
+msgstr "詞庫"
+
+msgid "Word DB Category"
+msgstr "詞庫分類"
+
+msgid "Word Database Categories"
+msgstr "詞庫分類"
+
+msgid "Word Impostor"
+msgstr "Word Impostor"
+
+msgid "Word Pack"
+msgstr "詞庫包"
 
 msgid "Work Experience"
-msgstr "Work Experience"
+msgstr "工作經歷"
 
 msgid "Writing"
-msgstr "Writing"
+msgstr "正在撰寫"
+
+msgid "Wrong"
+msgstr "錯誤"
+
+msgid "Wrong Guess / Pass (Citizens Win)"
+msgstr "猜錯/跳過（平民獲勝）"
+
+msgid "YOU ARE ON TRIAL!"
+msgstr "你正在受審！"
+
+msgid "YOU WERE BITTEN!"
+msgstr "你被咬了！"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "Yes/No Scoring Mode"
+msgstr "是/否計分模式"
+
+msgid "Yesterday's executed player:"
+msgstr "昨天被處決的玩家："
+
+msgid "You"
+msgstr "你"
+
+msgid "You Pointed Here ✓"
+msgstr "你指向了這裡 ✓"
+
+msgid "You agree to use this service exclusively for lawful personal scheduling and homelab management. Abuse, automated denial of service, or unauthorized attempts to access internal infrastructure are strictly prohibited."
+msgstr "您同意將此服務僅用於合法的個人日程安排和家庭實驗室管理。嚴禁濫用、自動化拒絕服務攻擊或未授權訪問內部基礎設施的行為。"
+
+msgid "You are 'The ME' for this round! Pick a forbidden word that others will try to guess or think of. If anyone matches your word, you trap them and earn +100 bonus points each!"
+msgstr "本輪您是「那個我」！選一個禁語，其他人會試著猜出或想到它。如果有人跟您選了一樣的詞，您就困住他們，每人獲得 +100 額外積分！"
+
+msgid "You are Secret Santa for:"
+msgstr "你是以下玩家的祕密耶誕老人："
+
+msgid "You are dead and cannot participate in town nominations."
+msgstr "你已經死亡，無法參與小鎮提名。"
+
+msgid "You are dead and cannot raise your arm."
+msgstr "你已經死亡，無法舉手。"
+
+msgid "You are giving a gift to:"
+msgstr "你要送禮物給："
+
+msgid "You are in Limbo!"
+msgstr "你處於靈薄獄中！"
+
+msgid "You are observing the battle. The moment any player permanently falls, you will immediately inherit their role, faction, and abilities! If a lover dies, you will step in as the new partner and avert heartbreak!"
+msgstr "你正在旁觀戰鬥。一旦有任何玩家永久倒下，你將立即繼承其角色、陣營和能力！如果情侶死亡，你將作為新伴侶介入，避免心碎！"
+
+msgid "You are pointing at {target} — discuss & reach table consensus!"
+msgstr "你正指向 {target} ——討論並達成桌上共識！"
+
+msgid "You are the Game Master / Narrator!"
+msgstr "你是遊戲主持人/敘述者！"
+
+msgid "You are the clue-giver"
+msgstr "你是給出線索的人"
+
+msgid "You can still update it before STOP!"
+msgstr "你可以在停止之前更新它！"
+
+msgid "You can submit another once this one is approved or rejected."
+msgstr "當這個被批准或被拒絕後，你可以再提交一個。"
+
+msgid "You cannot say your numbers or do math hints! You express your number through hints matching the theme (e.g. for dangerous animals: 12 is 'a grumpy badger', 95 is 'a Godzilla with armor')."
+msgstr "您不能说出自己的数字或使用数学提示！您必须通过与主题相关的提示来表达您的数字（例如：对于危险动物：12是「一只暴躁的獾」，95是「一只穿盔甲的哥吉拉」）。"
+
+msgid "You cannot speak, whisper, or gesture during daytime discussion! (You are still permitted to cast votes)."
+msgstr "在白天討論期間你不能說話、耳語或做手勢！（你仍然可以投票）。"
+
+msgid "You do not have vote-canceling powers in this game."
+msgstr "在本遊戲中你沒有取消投票的權力。"
+
+msgid "You guessed it!"
+msgstr "你猜對了！"
+
+msgid "You have 30 seconds to address the town and defend your innocence. Speak clearly to the room!"
+msgstr "你有30秒時間向鎮民發言並證明自己的清白。請清晰地向大家發言！"
+
+msgid "You have been given full control to lead and narrate this game."
+msgstr "你已被授予完全控制權來主持和敘述本局遊戲。"
+
+msgid "You have been muted by the Game Master for the rest of this round."
+msgstr "你已被遊戲主持人禁言，直到本輪結束。"
+
+msgid "You have been removed from this table by the Game Master."
+msgstr "你已被遊戲主持人移除此桌。"
+
+msgid "You have fewer than 3 players at the table. Start anyway for testing?"
+msgstr "桌上的玩家少於3人。仍要繼續開始以進行測試嗎？"
+
+msgid "You have one chance to return to the living. Can you guess who the <strong>Angel</strong> is?"
+msgstr "你有一次機會回到陽間。你能猜出<strong>天使</strong>是誰嗎？"
+
+msgid "You have {total} roles configured for {players} players.\\n\\nAuto-fit the deck to {players} players now?"
+msgstr "你已為 {players} 名玩家配置了 {total} 個角色。\\n\\n現在自動適配牌組至 {players} 名玩家？"
+
+msgid "You hold official executive immunity! You cannot be voted out by town execution, and your daytime vote counts double (2x)."
+msgstr "你擁有官方行政豁免權！你不能被小鎮處決投票淘汰，且你的白天投票計為雙倍（2倍）。"
+
+msgid "You may revoke the bot's access to your Google Account at any time by visiting <a href=\"https://myaccount.google.com/permissions\" target=\"_blank\" rel=\"noopener\">Google Account Permissions</a>. Upon revocation, the bot will immediately lose all ability to access your Google Calendar."
+msgstr "您可以隨時通過訪問<a href=\"https://myaccount.google.com/permissions\" target=\"_blank\" rel=\"noopener\">Google 帳號權限</a>來撤銷該機器人对您 Google 帳戶的訪問權限。撤銷後，該機器人將立即失去訪問您 Google 日曆的所有能力。"
 
 msgid "You need an authorized key to access this page."
-msgstr "You need an authorized key to access this page."
+msgstr "存取此頁面需要獲得授權的金鑰。"
+
+msgid "You possess the executive veto power to cancel an execution vote at night (limit: once per person)."
+msgstr "你擁有行政否決權，可以在夜間取消一次處決投票（限制：每人一次）。"
+
+msgid "You voted for {target} (tap another seat to change)"
+msgstr "你投票給了 {target}（點擊其他座位可變更）"
+
+msgid "You were attacked by Werewolves and infected. You are now secretly a Werewolf! Play to help the wolves win!"
+msgstr "You were attacked by Werewolves and infected. You are now secretly a Werewolf! Play to help the wolves win!"
+
+msgid "You were eliminated by The ME! Spectating remaining rounds..."
+msgstr "您被「那個我」淘汰了！正在觀賽剩餘回合……"
+
+msgid "You were eliminated! Drop your live grenade to take down one player with you into the grave:"
+msgstr "你被淘汰了！扔下你的活手榴彈，拉一個玩家陪你一起下葬："
+
+msgid "Your Bound Lover"
+msgstr "你的綁定的戀人"
+
+msgid "Your Detective is: #{seat} {name} (Protect them!)"
+msgstr "你的偵探是：#{seat} {name}（保護他們！）"
+
+msgid "Your Detective:"
+msgstr "你的偵探："
 
 msgid "Your Name / Nickname"
-msgstr "Your Name / Nickname"
+msgstr "姓名 / 暱稱"
+
+msgid "Your Objective:"
+msgstr "你的目標："
+
+msgid "Your Operatives are deliberating. Keep a strict poker face — no reactions or hints!"
+msgstr "你的特工正在商議。請務必保持撲克臉——切勿做出任何反應或提示！"
 
 msgid "Your Personal Reconnect QR"
-msgstr "Your Personal Reconnect QR"
+msgstr "個人重新連線 QR 碼"
+
+msgid "Your Question or Category:"
+msgstr "你的問題或類別："
+
+msgid "Your Role"
+msgstr "你的角色"
+
+msgid "Your Seat"
+msgstr "你的座位"
+
+msgid "Your Secret Answer:"
+msgstr "你的祕密答案："
+
+msgid "Your Secret Hand"
+msgstr "你的祕密手牌"
 
 msgid "Your Secret Phrase"
-msgstr "Your Secret Phrase"
+msgstr "暗號密語"
+
+msgid "Your Spymaster"
+msgstr "你的間諜隊長"
+
+msgid "Your Turn to Guess!"
+msgstr "輪到你猜測了！"
+
+msgid "Your Turn, Spymaster!"
+msgstr "間諜隊長，輪到你了！"
+
+msgid "Your bound partner was executed by the town! You are overwhelmed with heartbreak and will perish at dawn unless a Successor steps in!"
+msgstr "你的綁定伴侶被鎮民處決了！你悲痛欲絕，將在黎明時死去，除非有繼任者接替！"
+
+msgid "Your bulletin is awaiting Game Master review:"
+msgstr "你的公告正在等待遊戲管理員審核："
+
+msgid "Your bulletin was submitted to the Gazette desk. Awaiting morning publication."
+msgstr "你的公告已提交至公報編輯部。等待早報刊登。"
+
+msgid "Your calendar data is never sold, shared, monetized, or transferred to third parties, advertisers, or external data brokers. It is used solely to provide personal assistant functionality to you."
+msgstr "你的行事曆資料絕不會出售、共用、變現或轉移給第三方、廣告商或外部資料經紀商。它僅用於向你提供個人助理功能。"
+
+msgid "Your emoji clue is locked in! Waiting for other players..."
+msgstr "你的表情線索已鎖定！等待其他玩家……"
+
+msgid "Your faction was defeated. Better luck next game!"
+msgstr "你的陣營失敗了。祝下一局好運！"
+
+msgid "Your faction won the game!"
+msgstr "你的陣營贏得了遊戲！"
+
+msgid "Your forbidden word is locked:"
+msgstr "你的禁詞已鎖定："
+
+msgid "Your identity is secret, and you vote with normal 1x weight."
+msgstr "你的身分保密，投票時使用正常的1倍權重。"
+
+msgid "Your secret card"
+msgstr "你的祕密卡牌"
+
+msgid "Your secret vote is locked on this nominee"
+msgstr "你的祕密選票已鎖定在這位候選人身上"
+
+msgid "Your turn to drop a clue! ({cyc})"
+msgstr "輪到你給出線索了！（{cyc}）"
+
+msgid "Your word"
+msgstr "你的詞語"
+
+msgid "Your word was not the Common Word! Figure out the Common Word to steal +3 points!"
+msgstr "你的詞不是共同詞！找出共同詞來竊取+3分！"
+
+msgid "Your word was not the Common Word! Type the Common Word before time runs out to steal +3 points!"
+msgstr "你的詞不是共同詞！在時間耗盡前輸入共同詞來竊取+3分！"
+
+msgid "Zero collisions! Everyone gave a distinct answer!"
+msgstr "零衝突！每個人都給出了不同的答案！"
+
+msgid "accused"
+msgstr "指控"
+
+msgid "actions"
+msgstr "操作"
 
 msgid "adjective"
-msgstr "adjective"
+msgstr "形容詞"
 
 msgid "ago"
-msgstr "ago"
+msgstr "前"
 
 msgid "alive"
-msgstr "alive"
+msgstr "存活"
 
 msgid "all"
-msgstr "all"
+msgstr "全部"
 
 msgid "all categories"
-msgstr "all categories"
+msgstr "所有分類"
 
 msgid "all day"
-msgstr "all day"
+msgstr "整天"
+
+msgid "and publish their clue below."
+msgstr "並在下方發布線索。"
+
+msgid "animals"
+msgstr "動物"
 
 msgid "any"
-msgstr "any"
+msgstr "任意"
 
 msgid "aperture"
-msgstr "aperture"
+msgstr "光圈"
+
+msgid "assassin"
+msgstr "刺客"
+
+msgid "assignment:"
+msgstr "任務："
 
 msgid "auto focus detected"
-msgstr "auto focus detected"
+msgstr "偵測到自動對焦"
 
 msgid "available for sale"
-msgstr "available for sale"
+msgstr "可購買"
 
 msgid "best guess"
-msgstr "best guess"
+msgstr "最佳猜測"
 
 msgid "blog"
-msgstr "部落格"
+msgstr "blog"
+
+msgid "by"
+msgstr "by"
+
+msgid "by {author}"
+msgstr "作者：{author}"
 
 msgid "camera make"
-msgstr "camera make"
+msgstr "相機製造商"
 
 msgid "camera model"
-msgstr "camera model"
+msgstr "相機型號"
+
+msgid "cards placed on timeline"
+msgstr "放置在時間軸上的卡牌"
+
+msgid "cards to play"
+msgstr "要打出的牌"
 
 msgid "category:"
-msgstr "category:"
+msgstr "分類："
+
+msgid "chars"
+msgstr "字元"
+
+msgid "chat..."
+msgstr "chat..."
 
 msgid "chat:"
 msgstr "chat:"
 
+msgid "civilian"
+msgstr "平民"
+
+msgid "claimed"
+msgstr "已聲稱"
+
+msgid "clash(es)"
+msgstr "衝突次數"
+
+msgid "clash(es) detected, but your team survived with lives remaining!"
+msgstr "檢測到衝突，但你方的隊伍還有剩餘生命，存活了下來！"
+
+msgid "clash(es)!"
+msgstr "衝突！"
+
 msgid "clear"
-msgstr "clear"
+msgstr "清除"
 
 msgid "collective prep + hints"
-msgstr "collective prep + hints"
+msgstr "共同準備 + 提示"
 
 msgid "create"
-msgstr "create"
+msgstr "建立"
 
 msgid "create room"
-msgstr "create room"
+msgstr "建立房間"
 
 msgid "crop focus X (%)"
-msgstr "crop focus X (%)"
+msgstr "裁剪焦點 X (%)"
 
 msgid "crop focus Y (%)"
-msgstr "crop focus Y (%)"
+msgstr "裁剪焦點 Y (%)"
+
+msgid "current speaker"
+msgstr "當前發言者"
 
 msgid "cv"
-msgstr "履歷"
+msgstr "cv"
 
 msgid "date"
-msgstr "date"
+msgstr "日期"
+
+msgid "delayed vote"
+msgstr "延遲投票"
 
 msgid "description"
-msgstr "description"
+msgstr "描述"
 
 msgid "difficulty"
-msgstr "difficulty"
+msgstr "難度"
 
 msgid "difficulty:"
-msgstr "difficulty:"
+msgstr "難度："
+
+msgid "docs"
+msgstr "文件"
 
 msgid "download .ics"
-msgstr "download .ics"
+msgstr "下載 .ics"
+
+msgid "e.g. 'I do not trust Player #3, watch them carefully tonight!'"
+msgstr "例如："
+
+msgid "e.g. 20€ / $20"
+msgstr "例如：20€ / $20"
+
+msgid "e.g. 90s video games, Portuguese cities..."
+msgstr "例如：90年代電玩遊戲、葡萄牙城市……"
 
 msgid "e.g. 9B3A1C2D"
-msgstr "e.g. 9B3A1C2D"
+msgstr "例如 9B3A1C2D"
+
+msgid "e.g. A sleepy baby hamster"
+msgstr "例如：一隻睏倦的小倉鼠"
+
+msgid "e.g. A towering shadow demon with red eyes"
+msgstr "例如：一個擁有紅色眼睛的高大暗影惡魔"
+
+msgid "e.g. Caffeine"
+msgstr "例如：咖啡因"
+
+msgid "e.g. Coffee beans, warm socks, sci-fi books, gluten-free snacks..."
+msgstr "例如：咖啡豆、保暖襪子、科幻小說、無麩質零食……"
+
+msgid "e.g. Dec 24, 2026"
+msgstr "例如：2026年12月24日"
+
+msgid "e.g. Espresso"
+msgstr "例如：濃縮咖啡"
+
+msgid "e.g. Excuses for not replying to texts"
+msgstr "例如：不回覆簡訊的藉口"
+
+msgid "e.g. Grandma, Lucas, Dad..."
+msgstr "例如：奶奶、盧卡斯、爸爸……"
 
 msgid "e.g. Marco"
-msgstr "e.g. Marco"
+msgstr "例如 Marco"
+
+msgid "e.g. Matcha"
+msgstr "例如：抹茶"
+
+msgid "e.g. Scariest things to find in the dark"
+msgstr "例如：在黑暗中可能發現的最恐怖的東西"
+
+msgid "e.g. Which of these animals are marsupials?"
+msgstr "例如：這些動物中哪些是有袋類？"
+
+msgid "e.g., 90s Movies, Portuguese Food, Video Games..."
+msgstr "例如：90年代電影、葡萄牙美食、電玩遊戲……"
+
+msgid "e.g., 90s Music, Portuguese Culture, Anime..."
+msgstr "例如：90年代音樂、葡萄牙文化、動漫……"
+
+msgid "e.g., Does Avocado count here, or is it the same idea as another player?"
+msgstr "例如：酪梨在這裡算嗎，還是和其他玩家的思路相同？"
+
+msgid "e.g., Does a verbal answer count or why is this ranked here?"
+msgstr "例如：口頭回答算數嗎，或者為什麼這個排在這裡？"
+
+msgid "e.g., Does this count in Portuguese, or is it the same idea as another player?"
+msgstr "例如：這在葡萄牙語中算嗎，還是和其他玩家的思路相同？"
+
+msgid "e.g., European capital city that does not border the sea"
+msgstr "例如：不與海相鄰的歐洲首都城市"
+
+msgid "e.g., European country that borders at least 3 other countries"
+msgstr "例如：至少與3個其他國家接壤的歐洲國家"
+
+msgid "e.g., France, Germany, Spain"
+msgstr "例如：法國、德國、西班牙"
+
+msgid "e.g., Star Wars, Portuguese Food, 90s Tech..."
+msgstr "例如：星際大戰、葡萄牙菜、90年代科技……"
+
+msgid "e.g., Video Games, Travel Disasters, Italian Food..."
+msgstr "例如：電子遊戲、旅行災難、義大利美食……"
 
 msgid "easy"
-msgstr "easy"
+msgstr "簡單"
 
 msgid "emoji time:"
-msgstr "emoji time:"
+msgstr "表情符號時間："
 
 msgid "end"
-msgstr "end"
+msgstr "結束"
 
 msgid "enter password to view the calendar."
-msgstr "enter password to view the calendar."
+msgstr "輸入密碼以查看行事曆。"
+
+msgid "evil"
+msgstr "邪惡"
 
 msgid "extract event"
-msgstr "extract event"
+msgstr "擷取活動"
 
 msgid "focal length"
-msgstr "focal length"
+msgstr "焦距"
+
+msgid "food & drink"
+msgstr "美食與飲品"
 
 msgid "gallery"
-msgstr "gallery"
+msgstr "藝廊"
 
 msgid "gallery extension"
-msgstr "gallery extension"
+msgstr "相簿擴充"
 
 msgid "gallery extensions"
-msgstr "gallery extensions"
+msgstr "相簿擴充"
 
 msgid "gallery not found."
-msgstr "gallery not found."
+msgstr "找不到相簿。"
+
+msgid "game"
+msgstr "遊戲"
 
 msgid "games"
 msgstr "遊戲"
@@ -821,320 +7280,1061 @@ msgstr "遊戲"
 msgid "go"
 msgstr "go"
 
+msgid "good"
+msgstr "善良"
+
 msgid "guess"
-msgstr "guess"
+msgstr "猜測"
 
 msgid "guess time:"
-msgstr "guess time:"
+msgstr "猜測時間："
+
+msgid "guessed"
+msgstr "猜中"
+
+msgid "guesses"
+msgstr "猜測次數"
 
 msgid "hard"
-msgstr "hard"
+msgstr "困難"
+
+msgid "holds executive immunity and cannot be voted out"
+msgstr "擁有行政豁免權，不能被投票淘汰"
 
 msgid "home"
 msgstr "首頁"
 
 msgid "ics maker"
-msgstr "ics maker"
+msgstr "ics 製作器"
+
+msgid "innocent"
+msgstr "無辜"
+
+msgid "is Guessing"
+msgstr "正在猜測"
+
+msgid "is formulating a clue for their team."
+msgstr "正在為隊伍構思線索。"
+
+msgid "is formulating a clue. Stand by!"
+msgstr "正在構思線索，請稍候！"
+
+msgid "ito"
+msgstr "ito"
 
 msgid "join"
-msgstr "join"
+msgstr "加入"
+
+msgid "joined the room!"
+msgstr "加入了房間！"
 
 msgid "latest posts"
 msgstr "最新文章"
 
 msgid "latitude"
-msgstr "latitude"
+msgstr "緯度"
 
 msgid "lens"
-msgstr "lens"
+msgstr "鏡頭"
+
+msgid "lied"
+msgstr "撒了謊"
+
+msgid "lives"
+msgstr "存活"
+
+msgid "living players"
+msgstr "存活玩家"
+
+msgid "local"
+msgstr "本地"
 
 msgid "location"
-msgstr "location"
+msgstr "位置"
 
 msgid "location name"
-msgstr "location name"
+msgstr "地點名稱"
+
+msgid "logged by Mod"
+msgstr "由管理員記錄"
 
 msgid "longitude"
-msgstr "longitude"
+msgstr "經度"
 
 msgid "map view"
-msgstr "map view"
+msgstr "地圖檢視"
 
 msgid "medium"
-msgstr "medium"
+msgstr "中等"
 
 msgid "message (optional)"
-msgstr "message (optional)"
+msgstr "留言（選填）"
 
 msgid "mode"
-msgstr "mode"
+msgstr "模式"
 
 msgid "mode:"
-msgstr "mode:"
+msgstr "模式："
 
 msgid "movies"
-msgstr "movies"
+msgstr "電影"
+
+msgid "nervous"
+msgstr "緊張"
+
+msgid "neutral"
+msgstr "中立"
 
 msgid "new word"
-msgstr "new word"
+msgstr "新詞"
 
 msgid "next →"
-msgstr "next →"
+msgstr "下一頁 →"
 
 msgid "no active rooms. create one!"
-msgstr "no active rooms. create one!"
+msgstr "沒有活躍的房間。建立一個吧！"
 
 msgid "no galleries yet."
-msgstr "no galleries yet."
+msgstr "尚無相簿。"
 
 msgid "no posts yet."
-msgstr "no posts yet."
+msgstr "尚無文章。"
 
 msgid "noun"
-msgstr "noun"
+msgstr "名詞"
 
 msgid "older →"
-msgstr "older →"
+msgstr "上一頁 →"
+
+msgid "on the agreed suspect."
+msgstr "關於約定的嫌疑人。"
+
+msgid "online"
+msgstr "線上"
+
+msgid "or tap to toggle"
+msgstr "或點擊切換"
 
 msgid "original"
-msgstr "original"
+msgstr "原始"
+
+msgid "override"
+msgstr "覆蓋"
+
+msgid "participant"
+msgstr "參與者"
+
+msgid "participants"
+msgstr "參與者們"
 
 msgid "password"
-msgstr "password"
+msgstr "密碼"
 
 msgid "password (optional)"
-msgstr "password (optional)"
+msgstr "密碼（選填）"
 
 msgid "paste event details here..."
-msgstr "paste event details here..."
+msgstr "在此貼上活動詳細資訊..."
 
 msgid "paste text or a url with event details, and get an .ics file."
-msgstr "paste text or a url with event details, and get an .ics file."
+msgstr "貼上包含活動詳情的文字或網址，即可取得 .ics 檔案。"
+
+msgid "people & characters"
+msgstr "人物與角色"
 
 msgid "photo"
-msgstr "photo"
+msgstr "相片"
 
 msgid "photo extension"
-msgstr "photo extension"
+msgstr "照片擴充"
 
 msgid "photo extensions"
-msgstr "photo extensions"
+msgstr "照片擴充"
 
 msgid "photo map"
-msgstr "photo map"
+msgstr "相片地圖"
 
 msgid "photo not found."
-msgstr "photo not found."
+msgstr "找不到相片。"
 
 msgid "photos"
 msgstr "照片"
 
 msgid "photos (select multiple)"
-msgstr "photos (select multiple)"
+msgstr "相片（多選）"
+
+msgid "phrase"
+msgstr "短語"
 
 msgid "phrases"
-msgstr "phrases"
+msgstr "短語"
 
 msgid "pick your options, hit the button, draw!"
-msgstr "pick your options, hit the button, draw!"
+msgstr "選擇選項，點擊按鈕，開始畫！"
 
 msgid "pictionary"
 msgstr "pictionary"
+
+msgid "places & travel"
+msgstr "地點與旅行"
 
 msgid "planz"
 msgstr "planz"
 
 msgid "play again"
-msgstr "play again"
+msgstr "再玩一次"
 
 msgid "players"
-msgstr "players"
+msgstr "玩家"
+
+msgid "please enter your email"
+msgstr "請輸入您的電子郵件"
+
+msgid "pointing"
+msgstr "指向"
+
+msgid "posts tagged #%(tag_name)s"
+msgstr "標記為 #%(tag_name)s 的貼文"
 
 msgid "press the button to get a word"
-msgstr "press the button to get a word"
+msgstr "點擊按鈕獲取單字"
 
 msgid "private (hide guesses)"
-msgstr "private (hide guesses)"
+msgstr "私密（隱藏猜測）"
 
 msgid "processing status"
-msgstr "processing status"
+msgstr "處理狀態"
+
+msgid "pts"
+msgstr "分"
+
+msgid "pts at risk"
+msgstr "處於風險中的分數"
 
 msgid "public (show guesses)"
-msgstr "public (show guesses)"
+msgstr "公開（顯示猜測）"
+
+msgid "quiet"
+msgstr "安靜"
+
+msgid "remaining in hands"
+msgstr "手中剩餘"
 
 msgid "request"
-msgstr "request"
+msgstr "請求"
 
 msgid "rerolls:"
-msgstr "rerolls:"
+msgstr "重擲："
 
 msgid "reveal"
-msgstr "reveal"
+msgstr "揭曉"
+
+msgid "roles"
+msgstr "角色"
+
+msgid "room language"
+msgstr "房間語言"
 
 msgid "room password"
-msgstr "room password"
+msgstr "房間密碼"
 
 msgid "round robin"
-msgstr "round robin"
+msgstr "循環賽"
 
 msgid "rounds:"
-msgstr "rounds:"
+msgstr "回合："
+
+msgid "said the same thing!"
+msgstr "sa samma sak!"
+
+msgid "say their name out loud!)."
+msgstr "高聲說出他們的名字）。"
+
+msgid "seconds"
+msgstr "秒"
 
 msgid "send"
-msgstr "send"
+msgstr "發送"
 
 msgid "sentence"
-msgstr "sentence"
+msgstr "句子"
+
+msgid "set a secret trap word. Avoid matching it!"
+msgstr "設定一個祕密陷阱詞。避免匹配它！"
 
 msgid "shutter speed"
-msgstr "shutter speed"
+msgstr "快門速度"
 
 msgid "skip"
-msgstr "skip"
+msgstr "略過"
+
+msgid "so Watson knows who to protect (do"
+msgstr "這樣華生就知道要保護誰（做"
 
 msgid "songs"
-msgstr "songs"
+msgstr "歌曲"
 
 msgid "start"
-msgstr "start"
+msgstr "開始"
 
 msgid "start game"
-msgstr "start game"
+msgstr "開始遊戲"
+
+msgid "sus"
+msgstr "可疑"
 
 msgid "text"
-msgstr "text"
+msgstr "課文"
 
 msgid "things"
-msgstr "things"
+msgstr "物品"
+
+msgid "this player"
+msgstr "這位玩家"
 
 msgid "title"
-msgstr "title"
+msgstr "標題"
 
 msgid "title is required"
-msgstr "title is required"
+msgstr "標題為必填項"
 
 msgid "today"
-msgstr "today"
+msgstr "今天"
+
+msgid "too many attempts — please wait a minute"
+msgstr "嘗試次數過多——請等待一分鐘"
+
+msgid "too many requests — please wait a moment"
+msgstr "要求過多——請稍候片刻"
 
 msgid "tv shows"
-msgstr "tv shows"
+msgstr "電視節目"
 
 msgid "type"
-msgstr "type"
+msgstr "類型"
 
 msgid "upload"
-msgstr "upload"
+msgstr "上傳"
 
 msgid "upload photos"
-msgstr "upload photos"
+msgstr "上傳相片"
 
 msgid "url"
 msgstr "url"
 
 msgid "verb"
-msgstr "verb"
+msgstr "動詞"
+
+msgid "victim"
+msgstr "受害者"
 
 msgid "view full resolution ↗"
-msgstr "view full resolution ↗"
+msgstr "檢視完整解析度 ↗"
 
 msgid "view on map"
-msgstr "view on map"
+msgstr "在地圖上檢視"
+
+msgid "virtual"
+msgstr "虛擬"
+
+msgid "visuals"
+msgstr "視覺效果"
+
+msgid "voted"
+msgstr "已投票"
+
+msgid "votes needed"
+msgstr "所需票數"
 
 msgid "waiting for clue..."
-msgstr "waiting for clue..."
+msgstr "等待線索..."
 
 msgid "waiting for players..."
-msgstr "waiting for players..."
+msgstr "等待玩家..."
 
 msgid "watermarked"
-msgstr "watermarked"
+msgstr "已加浮水印"
 
 msgid "watermarked image"
-msgstr "watermarked image"
+msgstr "浮水印圖片"
 
 msgid "web"
-msgstr "web"
+msgstr "網頁"
 
 msgid "web-optimized image"
-msgstr "web-optimized image"
+msgstr "網頁最佳化圖片"
 
 msgid "week"
-msgstr "week"
+msgstr "週"
 
 msgid "what is %(a)s + %(b)s?"
-msgstr "what is %(a)s + %(b)s?"
+msgstr "%(a)s + %(b)s 等於多少？"
+
+msgid "with:"
+msgstr "與："
 
 msgid "word"
-msgstr "word"
+msgstr "單字"
 
 msgid "work in progress — check back soon."
-msgstr "work in progress — check back soon."
+msgstr "內容正在完善中 — 請稍後再來檢視。"
 
 msgid "wrong captcha"
-msgstr "wrong captcha"
+msgstr "驗證碼錯誤"
 
 msgid "wrong password"
-msgstr "wrong password"
+msgstr "密碼錯誤"
+
+msgid "yesterday's execution"
+msgstr "昨天的處決"
 
 msgid "your email"
-msgstr "your email"
+msgstr "電子信箱"
 
 msgid "your name"
-msgstr "your name"
+msgstr "姓名"
+
+msgid "{count} / {threshold} Needed"
+msgstr "{count} / {threshold} Krävs"
+
+msgid "{count} Nominated"
+msgstr "{count} 被提名"
+
+msgid "{count} cards"
+msgstr "{count} 張牌"
+
+msgid "{count} characters"
+msgstr "{count} 個字元"
+
+msgid "{count} hands"
+msgstr "{count} 手牌"
+
+msgid "{count} players"
+msgstr "{count} 位玩家"
+
+msgid "{danger} Danger Bullet(s), {silver} Silver Bullet(s)"
+msgstr "{danger} 危險子彈，{silver} 白銀子彈"
+
+msgid "{done}/{total} locked in"
+msgstr "{done}/{total} 已鎖定"
+
+msgid "{done}/{total} submitted"
+msgstr "{done}/{total} 已提交"
+
+msgid "{evil} of {total} evil"
+msgstr "{total} 中有 {evil} 個邪惡"
+
+msgid "{name} (Seat #{seat})"
+msgstr "{name}（座位 #{seat}）"
+
+msgid "{name} - Reconnect QR"
+msgstr "{name} - Omanslutnings-QR-kod"
+
+msgid "{name} had:"
+msgstr "{name} 擁有："
+
+msgid "{name} is 'The ME'"
+msgstr "{name} 是「那個天選之人」"
+
+msgid "{name} is speaking in their defense. Listen carefully!"
+msgstr "{name} är正在為自己辯護。仔細聽！"
+
+msgid "{name} was banished to Limbo!"
+msgstr "{name} wurde被流放到了林波！"
+
+msgid "{name} was executed by town decree."
+msgstr "{name} ble被鎮民處決了。"
+
+msgid "{name} was executed by town vote and won the game solo!"
+msgstr "{name} wurde被鎮民投票處決，並獨自贏得了遊戲！"
+
+msgid "{name} wins with {score} points!"
+msgstr "{name} 以 {score} 分获胜！"
+
+msgid "{n} Nominated"
+msgstr "{n} 個提名"
+
+msgid "{n} Pending"
+msgstr "{n} 個待定"
+
+msgid "{n} evil"
+msgstr "{n} 個邪惡"
+
+msgid "{n} good"
+msgstr "{n} 個善良"
+
+msgid "{n} hands"
+msgstr "{n} 手"
+
+msgid "{n} neutral"
+msgstr "{n} 個中立"
+
+msgid "{n} selected (need 2–3)"
+msgstr "已選擇 {n} 個（需要 2–3 個）"
+
+msgid "{player} is picking emojis..."
+msgstr "{player} 正在選擇表情符號……"
+
+msgid "{p} guesses {t}"
+msgstr "{p} gissar {t}"
+
+msgid "{role} Guide"
+msgstr "{role} 指南"
+
+msgid "{soul} guessed {target}"
+msgstr "{soul} gissade {target}"
+
+msgid "{voted} / {total} pointing · {timer}"
+msgstr "{voted} / {total} pekar · {timer}"
+
+msgid "{winner} Victory"
+msgstr "{winner} 勝利"
+
+msgid "× Kick"
+msgstr "× 踢出"
+
+msgid "— needs a role assigned!"
+msgstr "—— 需要分配一個角色！"
 
 msgid "— none —"
-msgstr "— none —"
+msgstr "— 無 —"
+
+msgid "“{answer}” does not start with {letter}! Type a word starting with {letter}."
+msgstr "「{answer}」不是以 {letter} 開頭的！請輸入一個以 {letter} 開頭的單詞。"
+
+msgid "ℹ️ No players currently in Limbo"
+msgstr "ℹ️ 目前沒有玩家在林波中"
+
+msgid "ℹ️ Nobody was executed yesterday. No victim available to pardon."
+msgstr "ℹ️ 昨天沒有人被處決。沒有可赦免的受害者。"
 
 msgid "← all galleries"
-msgstr "← all galleries"
+msgstr "← 所有相簿"
 
 msgid "← all posts"
-msgstr "← all posts"
+msgstr "← 所有文章"
 
 msgid "← back home"
-msgstr "← back home"
+msgstr "← 返回首頁"
 
 msgid "← galleries"
-msgstr "← galleries"
+msgstr "← 相簿"
 
 msgid "← newer"
-msgstr "← newer"
+msgstr "← 較新文章"
 
 msgid "← prev"
-msgstr "← prev"
+msgstr "← 上一頁"
 
 msgid "↓ Download PDF"
-msgstr "↓ Download PDF"
+msgstr "↓ 下載 PDF"
+
+msgid "↺ Counter-Clockwise (Left) ➔ Flip ↻"
+msgstr "↺ 逆時針（左） ➔ 翻轉 ↻"
+
+msgid "↻ Clockwise (Right) ➔ Flip ↺"
+msgstr "↻ 順時針（右） ➔ 翻轉 ↺"
+
+msgid "⏱️ 30s"
+msgstr "⏱️ 30秒"
+
+msgid "⏱️ Start 30s Speech"
+msgstr "⏱️ 開始30秒發言"
+
+msgid "⏳ Wait for dawn to resolve."
+msgstr "⏳ 等待黎明以進行結算。"
+
+msgid "⏳ Waiting for Players to Vote ({cast} / {total} Cast)"
+msgstr "⏳ 等待玩家投票（已投 {cast} / 共 {total} 票）"
+
+msgid "⏹ Stop"
+msgstr "⏹ 停止"
+
+msgid "☀️ Wake Town (Resolve Night)"
+msgstr "☀️ 喚醒小鎮（結算夜晚）"
+
+msgid "☠️ Casualties:"
+msgstr "☠️ 傷亡："
+
+msgid "☠️ Kill"
+msgstr "☠️ 擊殺"
+
+msgid "⚖️ Balanced (~25–33% Evil)"
+msgstr "⚖️ 均衡（約25–33%邪惡）"
+
+msgid "⚖️ True / False Only"
+msgstr "⚖️ 僅限真/假"
+
+msgid "⚖️ Veto Execution & Pardon Mayor (Self-Pardon)"
+msgstr "⚖️ 否決處決並赦免市長（自我赦免）"
+
+msgid "⚠️ Mayor has already vetoed this person (limit: 1 veto per person)."
+msgstr "⚠️ 市長已經否決過此人（每人限一次否決）。"
+
+msgid "⚠️ Need {diff} more role ({total} roles / {players} players)"
+msgstr "⚠️ 還需要 {diff} 個角色（{total} 個角色 / {players} 名玩家）"
+
+msgid "⚠️ Need {diff} more roles ({total} roles / {players} players)"
+msgstr "⚠️ 還需要 {diff} 個角色（{total} 個角色 / {players} 名玩家）"
+
+msgid "⚠️ Wolves may be too strong"
+msgstr "⚠️ 狼人可能太強了"
+
+msgid "⚠️ Wolves may be too weak"
+msgstr "⚠️ 狼人可能太弱了"
 
 msgid "⚡ Chaos & Specials (Alpha Wolf, Silencer, Detective, Doctor, Sniper, Mayor, Witch...)"
-msgstr "⚡ Chaos & Specials (Alpha Wolf, Silencer, Detective, Doctor, Sniper, Mayor, Witch...)"
+msgstr "⚡ 混亂與特殊角色（頭狼、禁言師、偵探、醫生、狙擊手、市長、女巫...）"
+
+msgid "⚡ Chaos 15 (Alpha Wolf, Silencer, Serial Killer, Cupid, Jester, Detective, Watson, Doctor, Bodyguard, Angel, Sniper, Witch, Mayor)"
+msgstr "⚡ 混亂15（頭狼、禁言者、連環殺手、丘比特、小丑、偵探、華生、醫生、保鏢、天使、狙擊手、女巫、市長）"
+
+msgid "⚡ Notable Events:"
+msgstr "⚡ 重要事件："
+
+msgid "✅ All Living Players Have Cast Their Ballot!"
+msgstr "✅ 所有存活的玩家都已投票！"
+
+msgid "✅ Approve"
+msgstr "✅ 批准"
+
+msgid "✅ Copied!"
+msgstr "✅ 已複製！"
+
+msgid "✅ Full Content + UI"
+msgstr "✅ 完整內容 + UI"
+
+msgid "✅ Perfect Match ({total} roles / {players} players)"
+msgstr "✅ 完美匹配（{total} 個角色 / {players} 名玩家）"
+
+msgid "✅ VETO ACTIVE (Pardoning {target})"
+msgstr "✅ 否決生效（正在赦免 {target}）"
+
+msgid "✅ Yes."
+msgstr "✅ 是。"
+
+msgid "✋ Raised Hands Nominations:"
+msgstr "✋ 舉手提名："
+
+msgid "✏️ Rename"
+msgstr "✏️ 重新命名"
 
 msgid "✏️ pictionary"
 msgstr "✏️ pictionary"
 
+msgid "✓ 2 ON"
+msgstr "✓ 2 開啟"
+
+msgid "✓ ON"
+msgstr "✓ ON"
+
+msgid "✓ request sent — i'll get back to you!"
+msgstr "✓ 請求已發送——我會回覆你！"
+
+msgid "✕ Cancel"
+msgstr "✕ 取消"
+
+msgid "✕ OFF"
+msgstr "✕ 關閉"
+
+msgid "✨ Auto-Fit Deck to {players} Players & Start"
+msgstr "✨ 自動適配 {players} 名玩家並開始"
+
+msgid "✨ Custom & User Submitted"
+msgstr "✨ 自訂與用戶提交"
+
+msgid "✨ Revived"
+msgstr "✨ 復活"
+
+msgid "❌ No."
+msgstr "❌ 不。"
+
+msgid "❌ Poison Potion already expended"
+msgstr "❌ 毒藥已使用"
+
+msgid "❌ Reject"
+msgstr "❌ 拒絕"
+
+msgid "❌ Revival Potion already expended"
+msgstr "❌ 解藥已使用"
+
+msgid "❌ {excess} extra role ({total} roles / {players} players)"
+msgstr "❌ {excess} 個多餘角色（{total} 個角色 / {players} 名玩家）"
+
+msgid "❌ {excess} extra roles ({total} roles / {players} players)"
+msgstr "❌ {excess} 個多餘角色（{total} 個角色 / {players} 名玩家）"
+
+msgid "❓ Can I use my ability tonight?"
+msgstr "❓ 我今晚可以使用我的技能嗎？"
+
+msgid "❓ Could you clarify your question?"
+msgstr "❓ 你能說明一下你的問題嗎？"
+
+msgid "➡️ Next Round"
+msgstr "➡️ 下一輪"
+
+msgid "⬅ Prev Player"
+msgstr "⬅ 上一位玩家"
+
+msgid "⭐ All ({n})"
+msgstr "⭐ 全部（{n}）"
+
+msgid "🌅 Dawn Report:"
+msgstr "🌅 黎明報告："
+
+msgid "🌍 Geography & Places"
+msgstr "🌍 地理與地名"
+
+msgid "🌐 UI Only (English Words)"
+msgstr "🌐 僅 UI（英文單字）"
+
+msgid "🌫️ Limbo"
+msgstr "🌫️ Limbo"
+
+msgid "🌫️ Who is currently in Limbo?"
+msgstr "🌫️ 誰目前在靈薄獄？"
+
+msgid "🌱 Revive"
+msgstr "🌱 復活"
+
+msgid "🍕 Culinary & Food"
+msgstr "🍕 烹飪與美食"
+
+msgid "🎁 Secret Santa"
+msgstr "🎁 祕密 santaclaus"
+
+msgid "🎁 Secret Santa & Target Matcher"
+msgstr "🎁 祕密 Santa Claus 與目標配對"
+
+msgid "🎤 SPEAKING NOW"
+msgstr "🎤 正在發言"
+
 msgid "🎨 Emojinary"
 msgstr "🎨 Emojinary"
+
+msgid "🎬 Pop Culture & Cinema"
+msgstr "🎬 流行文化與電影"
+
+msgid "🎭 Assign Role Manually"
+msgstr "🎭 手動分配角色"
+
+msgid "🎯 ASKING"
+msgstr "🎯 提問中"
+
+msgid "🎯 Ask Room"
+msgstr "🎯 向房間提問"
+
+msgid "🎯 Asking Room"
+msgstr "🎯 提問房間"
+
+msgid "🎯 Change Pre-assigned Role ({role})"
+msgstr "🎯 變更預分配角色（{role}）"
+
+msgid "🎯 Pre-assign"
+msgstr "🎯 預分配"
+
+msgid "🎯 Pre-assign Role"
+msgstr "🎯 預分配角色"
+
+msgid "🎯 Pre-assigned: {role}"
+msgstr "🎯 已預分配：{role}"
+
+msgid "🎯 Sniper ({d}D, {s}S)"
+msgstr "🎯 狙擊手（{d}D，{s}S）"
+
+msgid "🎯 TARGET"
+msgstr "🎯 目標"
+
+msgid "🎯 {n} Pre-assigned"
+msgstr "🎯 {n} 個已預分配"
+
+msgid "🎲 All Question Types (Mixed)"
+msgstr "🎲 所有問題類型（混合）"
+
+msgid "🎲 Mixed Variety"
+msgstr "🎲 混合多樣"
+
+msgid "🎲 Random"
+msgstr "🎲 隨機"
+
+msgid "🎲 Random / Unassigned"
+msgstr "🎲 隨機 / 未分配"
+
+msgid "🎲 Re-roll"
+msgstr "🎲 重新擲"
+
+msgid "🎴 Role"
+msgstr "🎴 角色"
+
+msgid "🏆 View Final Results"
+msgstr "🏆 查看最終結果"
+
+msgid "🏹 Hunter (Wolves Only) ⇄"
+msgstr "🏹 獵人（僅狼人）⇄"
 
 msgid "🐺 Lupus"
 msgstr "🐺 Lupus"
 
 msgid "🐺 Lupus Hub & Rooms"
-msgstr "🐺 Lupus Hub & Rooms"
+msgstr "🐺 Lupus 大廳與房間"
 
 msgid "🐺 create lupus"
-msgstr "🐺 create lupus"
+msgstr "🐺 建立 lupus"
+
+msgid "🐾 Nature & Wildlife"
+msgstr "🐾 自然與野生動物"
+
+msgid "🐾 Rampage: Victim 1: {n1} | Victim 2: {n2}"
+msgstr "🐾 狂暴：受害者1：{n1} | 受害者2：{n2}"
+
+msgid "👀 Quick rule question."
+msgstr "👀 快速規則問題。"
+
+msgid "👀 Visual / Eye-Contact Only (No target action required)"
+msgstr "👀 僅限視覺/眼神交流（無需目標行動）"
+
+msgid "👁️ Peek"
+msgstr "👁️ 偷看"
+
+msgid "👁️ Roles: Visible"
+msgstr "👁️ 角色：可見"
+
+msgid "👈 Select a player above or from the list to start whispering."
+msgstr "👈 請從上方或清單中選擇一位玩家開始耳語。"
+
+msgid "👉 Ask the Mayor silently if they wish to pardon <strong>{name}</strong> (1 veto per person). Nod = Veto, Shake = Pass."
+msgstr "👉 靜默地詢問市長是否希望赦免 <strong>{name}</strong>（每人一次否決權）。點頭 = 否決，搖頭 = 跳過。"
+
+msgid "👉 Point silently at Detective: #{seat} {name}"
+msgstr "👉 靜默地指向偵探：#{seat} {name}"
+
+msgid "👉 Voted by ({n}):"
+msgstr "👉 由（{n}）投票："
+
+msgid "👉 When your role is called, wake up silently and <strong>point your finger</strong> at your target. Do NOT touch or look at your phone."
+msgstr "👉 當唸到您的角色時，請無聲醒來並<strong>用手指指向</strong>您的目標。請勿觸碰或查看您的手機。"
+
+msgid "👍 EVIL / BAD"
+msgstr "👍邪惡／壞人"
+
+msgid "👍 Understood / Confirmed."
+msgstr "👍了解／確認。"
+
+msgid "👎 GOOD / INNOCENT"
+msgstr "👎善良／無辜"
+
+msgid "👑 Make GM"
+msgstr "👑設為遊戲管理員"
+
+msgid "👑 Mythic 20 (5 Wolves, Serial Killer, Cupid, Jester, Wolf Hunter, Detective, Watson, Doctor, Bodyguard, Angel, Witch, Sniper, Mayor, Martyrdom, Gull)"
+msgstr "👑神話20（5隻狼人、連環殺手、丘比特、小丑、狼人獵人、偵探、華生、醫生、保鏢、天使、女巫、狙擊手、市長、殉道者、蠢蛋）"
+
+msgid "👑 Promote {name} to be the Game Master / Narrator?\\n\\nThey will gain GM controls and an alert to open the GM cockpit on their screen."
+msgstr "👑 將 {name} 提升為遊戲主持人/旁白？\n\n他們將獲得GM控制權，並收到提示以在其螢幕上開啟GM主控台。"
+
+msgid "👑 You (Game Master)"
+msgstr "👑 你（遊戲主持人）"
+
+msgid "👨‍⚖️ <strong>Mayor was executed yesterday!</strong> The Mayor has executive power to cancel the vote, pardon themselves, and return alive! Ask silently if they wish to exercise self-pardon."
+msgstr "👨‍⚖️ <strong>市長昨天被處決了！</strong> 市長擁有行政權力，可以取消投票、赦免自己並存活下來！請私下詢問他們是否希望行使自我赦免。"
+
+msgid "👨‍⚖️ Hidden Mayor"
+msgstr "👨‍⚖️ 隱藏市長"
+
+msgid "👨‍⚖️ Public Mayor"
+msgstr "👨‍⚖️公開市長"
 
 msgid "👼 Limbo & Angel (Wolves + Detective + Doctor + Angel + Sniper + Villagers)"
-msgstr "👼 Limbo & Angel (Wolves + Detective + Doctor + Angel + Sniper + Villagers)"
+msgstr "👼 靈薄獄與天使（狼人 + 偵探 + 醫生 + 天使 + 狙擊手 + 村民）"
+
+msgid "💀 <strong>Mayor is dead:</strong> Call voice prompt aloud, pause 5–10s to keep dead roles secret, then click Next Stage."
+msgstr "💀 <strong>市長已死：</strong>大聲宣布語音提示，暫停5-10秒以保持死亡角色保密，然後點擊下一階段。"
+
+msgid "💀 Died"
+msgstr "💀 已死亡"
+
+msgid "💔 Heartbreak: Public"
+msgstr "💔 心碎：公開"
+
+msgid "💔 Heartbreak: Secret"
+msgstr "💔 心碎：祕密"
 
 msgid "💡 In Limbo games, role revelation strictly occurs on permanent death (\"death death\"), never while hovering in Limbo."
-msgstr "💡 In Limbo games, role revelation strictly occurs on permanent death (\"death death\"), never while hovering in Limbo."
+msgstr "💡 在靈薄獄對局中，角色身分僅在真正死亡（「徹底死亡」）時嚴格揭曉，處於靈薄獄徘徊狀態時絕不公開。"
+
+msgid "💡 SmartN"
+msgstr "💡 SmartN"
 
 msgid "💡 The deck adapts automatically to the number of players who join. You can fine-tune every role and good vs. bad balance live in the Pre-Game Lobby before starting."
-msgstr "💡 The deck adapts automatically to the number of players who join. You can fine-tune every role and good vs. bad balance live in the Pre-Game Lobby before starting."
+msgstr "💡 牌組會自動根據加入的玩家人數進行適配。開始遊戲前，您可以在賽前大廳即時微調每個角色以及陣營的善惡平衡。"
+
+msgid "💣 {name} fell and dropped a live grenade! Choose who blows up with them:"
+msgstr "💣 {name} 摔倒了，掉了一颗活手榴彈！選擇誰和他們一起爆炸："
+
+msgid "📊 Numbers & Metrics Only"
+msgstr "📊 僅數字與指標"
+
+msgid "📜 Exercise Official Veto (Pardon)"
+msgstr "📜 行使官方否決權（赦免）"
+
+msgid "📜 History & Inventions"
+msgstr "📜 歷史與發明"
+
+msgid "📢 Public Byline"
+msgstr "📢 公開署名"
+
+msgid "📱 QR"
+msgstr "📱 QR"
+
+msgid "🔇 Gazette Muted"
+msgstr "🔇 公報已靜音"
+
+msgid "🔇 Gazette Muted this round:"
+msgstr "🔇 本輪公報已靜音："
+
+msgid "🔇 Mute (Round)"
+msgstr "🔇 靜音（本輪）"
+
+msgid "🔇 Mute Gazette"
+msgstr "🔇 靜音公報"
+
+msgid "🔇 Muted"
+msgstr "🔇 已靜音"
+
+msgid "🔊 Unmute"
+msgstr "🔊 取消靜音"
+
+msgid "🔊 Unmute Gazette"
+msgstr "🔊 取消靜音公報"
+
+msgid "🔊 Unsilence"
+msgstr "🔊 解除沉默"
+
+msgid "🔊 Unsilence Player (Restore Voice)"
+msgstr "🔊 解除玩家沉默（恢復語音）"
+
+msgid "🔍 Detective:"
+msgstr "🔍 偵探："
+
+msgid "🔍 No settings matched your search query. Try clearing the filter."
+msgstr "🔍 沒有設定符合您的搜尋條件。請嘗試清除篩選器。"
+
+msgid "🔍 Search players..."
+msgstr "🔍 搜尋玩家..."
+
+msgid "🔍 Search settings (e.g. potion, bullet, timer, mayor, gazette)..."
+msgstr "🔍 搜尋設定（例如：藥水、子彈、計時器、市長、公報）..."
 
 msgid "🔍 Standard (Wolves + Detective/Seer + Doctor/Guard + Villagers)"
-msgstr "🔍 Standard (Wolves + Detective/Seer + Doctor/Guard + Villagers)"
+msgstr "🔍 標準（狼人 + 偵探/先知 + 醫生/守衛 + 村民）"
+
+msgid "🔒 <strong>Keep this screen open.</strong> As soon as the host starts the game, your secret role card will be dealt automatically!"
+msgstr "🔒 <strong>請保持此螢幕開啟。</strong> 一旦主持人開始遊戲，你的祕密角色牌將自動發出！"
+
+msgid "🔒 Hidden"
+msgstr "🔒 隱藏"
+
+msgid "🔒 Hide Votes Again"
+msgstr "🔒 再次隱藏投票"
+
+msgid "🔒 Role Hidden"
+msgstr "🔒 身分隱藏"
+
+msgid "🔒 Voter names hidden until locked &amp; revealed"
+msgstr "🔒 投票人姓名在鎖定並公開前保持隱藏"
+
+msgid "🔒 Votes Hidden (Secret Ballot)"
+msgstr "🔒 投票已隱藏（無記名投票）"
+
+msgid "🔓 Lock &amp; Reveal Who Voted for Who"
+msgstr "🔓 鎖定並公開誰投了誰"
+
+msgid "🔓 Votes Revealed to Room"
+msgstr "🔓 投票已向房間公開"
+
+msgid "🔢 1 to 10 Sequence / Order Only"
+msgstr "🔢 僅限1到10的排序"
+
+msgid "🔢 Rank It!"
+msgstr "🔢 Rank It!"
+
+msgid "🔢 Rank It! (ito)"
+msgstr "🔢 Rank It! (ito)"
+
+msgid "🔪 Solo Win ⇄"
+msgstr "🔪 獨自獲勝 ⇄"
+
+msgid "🕵️ Word Impostor"
+msgstr "🕵️ Word Impostor"
+
+msgid "🕵️ Word Impostor (Poison Word)"
+msgstr "🕵️ Word Impostor（毒詞模式）"
+
+msgid "🕶️ Anonymous"
+msgstr "🕶️ 匿名"
+
+msgid "🗞️ Town Gazette Published:"
+msgstr "🗞️ 小鎮公報已發布："
+
+msgid "🗳️ Trial & Voting:"
+msgstr "🗳️ 審判與投票："
+
+msgid "🙈 Roles: Hidden"
+msgstr "🙈 身份：隱藏"
+
+msgid "🚀 Auto-Fill {diff} Villager & Start"
+msgstr "🚀 自動填充 {diff} 位村民並開始"
+
+msgid "🚀 Auto-Fill {diff} Villagers & Start"
+msgstr "🚀 自動填充 {diff} 位村民並開始"
+
+msgid "🚀 Start Game (Needs Players in Room)"
+msgstr "🚀 開始遊戲（需要房間中有玩家）"
+
+msgid "🚀 Start Game ({players} Players & Night 1)"
+msgstr "🚀 開始遊戲（{players} 位玩家，第一夜）"
+
+msgid "🛑 Stop!"
+msgstr "🛑 Stop!"
+
+msgid "🛑 Stop! (Categories & Letter)"
+msgstr "🛑 Stop!（類別與字母）"
+
+msgid "🟢 Good: {g} ({gp}%) · 🔴 Evil: {e} ({ep}%) · 🟣 Neutral: {n}"
+msgstr "🟢 善良：{g}（{gp}%）· 🔴 邪惡：{e}（{ep}%）· 🟣 中立：{n}"
+
+msgid "🤐 Am I silenced or suppressed?"
+msgstr "🤐 我是被禁言還是被壓制了？"
+
+msgid "🤐 Don't Say"
+msgstr "🤐 Don't Say"
+
+msgid "🤐 Don't Say the Same Thing as Me"
+msgstr "🤐 別說和我一樣的話"
+
+msgid "🤐 Silence"
+msgstr "🤐 禁言"
+
+msgid "🤐 Silence Player (Mute for Day)"
+msgstr "🤐 禁言玩家（白天禁言）"
+
+msgid "🤐 Silenced"
+msgstr "🤐 已禁言"
+
+msgid "🤪 Quirky & Everyday"
+msgstr "🤪 古怪與日常"
+
+msgid "🤫 Please stay silent for now."
+msgstr "🤫 請暫時保持安靜。"
 
 msgid "🧑 Simple / Classic (No special powers — pure Wolves vs Villagers)"
-msgstr "🧑 Simple / Classic (No special powers — pure Wolves vs Villagers)"
+msgstr "🧑 簡單 / 經典（無特殊能力 — 純粹的狼人對決村民）"
+
+msgid "🧩 Codenames"
+msgstr "🧩 Codenames"
+
+msgid "🧩 Group Matching Only"
+msgstr "🧩 僅限分組配對"
+
+msgid "🩺 Watson:"
+msgstr "🩺 華生："

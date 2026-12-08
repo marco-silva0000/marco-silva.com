@@ -3,6 +3,7 @@
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
 from gamerooms.language_support import get_game_language_support
@@ -115,7 +116,7 @@ def player_reconnect(request, code, token):
     state = get_game(code)
     matched = find_player_by_token(state, token)
     if not matched:
-        raise Http404("Invalid player reconnect token.")
+        raise Http404(_("Invalid player reconnect token."))
 
     request.session[f"room_{code}"] = True
     existing_session_token = request.session.get(f"impostor_player_{code}")
@@ -137,7 +138,7 @@ def player_qr(request, code, token):
     state = get_game(code)
     matched = state.get("players", {}).get(token) or find_player_by_token(state, token)
     if not matched:
-        raise Http404("Player not found in this room.")
+        raise Http404(_("Player not found in this room."))
 
     reconnect_path = reverse(
         "gamerooms:impostor:reconnect",

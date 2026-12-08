@@ -5,8 +5,44 @@ msgstr ""
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 
+msgid "%(doc_title)s - Marco Silva Docs"
+msgstr "%(doc_title)s - Marco Silva ドキュメント"
+
+msgid "%(quadrant)s Overview"
+msgstr "%(quadrant)s 概要"
+
+msgid "(Current)"
+msgstr "（現在）"
+
+msgid "(No Veto)"
+msgstr "（拒否なし）"
+
+msgid "(Offline)"
+msgstr "（オフライン）"
+
+msgid "(Pre-assigned)"
+msgstr "（事前割り当て）"
+
+msgid "(Veto)"
+msgstr "（拒否）"
+
+msgid "(Will be dealt randomly)"
+msgstr "（ランダムに配られます）"
+
+msgid "(offline)"
+msgstr "（オフライン）"
+
+msgid "({n} new)"
+msgstr "（{n}件の新着）"
+
+msgid "(🕊️ Abstained)"
+msgstr "（🕊️ 棄権）"
+
 msgid "+ Create Room"
 msgstr "+ ルーム作成"
+
+msgid "+ Force Nominate"
+msgstr "＋強制指名"
 
 msgid "+ Host New Room"
 msgstr "+ 新しいルームを主催"
@@ -17,11 +53,98 @@ msgstr "+ 新規ゲーム"
 msgid "+ create room"
 msgstr "+ ルーム作成"
 
+msgid "+1m"
+msgstr "+1m"
+
+msgid "-- Choose Victim 1 --"
+msgstr "-- 標的1を選択 --"
+
+msgid "-- Choose Victim 2 --"
+msgstr "-- 標的2を選択 --"
+
+msgid "-- Choose player --"
+msgstr "-- プレイヤーを選択 --"
+
+msgid "-- Choose player or tap seat on table --"
+msgstr "-- プレイヤーを選択、またはテーブルの席をタップ --"
+
+msgid "-- Choose player to whisper --"
+msgstr "-- ささやきの相手を選択 --"
+
+msgid "-- Choose revenge victim --"
+msgstr "-- 復讐の標的を選択 --"
+
+msgid "-- Choose soul in Limbo to strike --"
+msgstr "-- 煉獄の魂を選んで攻撃 --"
+
+msgid "-- Choose victim to blow up --"
+msgstr "-- 爆発させる標的を選択 --"
+
+msgid "-- Guess Angel --"
+msgstr "-- 天使を当てる --"
+
+msgid "-- No Poison / Pass --"
+msgstr "-- 毒なし / パス --"
+
+msgid "-- No Revive / Pass --"
+msgstr "-- 復活なし / パス --"
+
+msgid "-- Player X --"
+msgstr "-- プレイヤーX --"
+
+msgid "-- Select a living player --"
+msgstr "-- 生存中のプレイヤーを選択 --"
+
+msgid "-- Target / Angel Y --"
+msgstr "-- ターゲット / 天使Y --"
+
+msgid "-1m"
+msgstr "-1m"
+
+msgid "0 Pre-assigned"
+msgstr "0 事前割り当て"
+
+msgid "0 characters"
+msgstr "0文字"
+
+msgid "0 selected (need 2–3)"
+msgstr "0件選択済み（2～3件必要）"
+
 msgid "0 — Secret (Closed graveyard, roles concealed until game over)"
 msgstr "0 — シークレット（非公開墓地、ゲーム終了まで役職非公開）"
 
+msgid "07/2019 – 08/2025 · Belfast, Northern Ireland, UK"
+msgstr "2019年7月〜2025年8月 · ベルファスト、北アイルランド、英国"
+
+msgid "08/2025 – Present · Remote · Helsinki, Finland"
+msgstr "2025年8月〜現在 · リモート · ヘルスィンキ、フィンランド"
+
+msgid "09/2009 – 09/2015 · Faro, Portugal"
+msgstr "2009年9月〜2015年9月 · ファロ、ポルトガル"
+
+msgid "09/2024 – 06/2025 · Faro, Portugal · EQF Level 7"
+msgstr "2024年9月〜2025年6月 · ファロ、ポルトガル · EQFレベル7"
+
+msgid "1 (Lowest / Weakest anchor example):"
+msgstr "1（最低／最も弱いアンカー例）："
+
+msgid "1 Card Each"
+msgstr "各プレイヤー1枚"
+
+msgid "1 at a time (unlimited)"
+msgstr "一度に1つ（無制限）"
+
+msgid "1 character"
+msgstr "1文字"
+
 msgid "1 day"
 msgstr "1日"
+
+msgid "1 max"
+msgstr "最大1"
+
+msgid "1 post per day"
+msgstr "1日1投稿"
 
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — 陣営のみ（「善」vs「悪」をアナウンス）"
@@ -29,8 +152,14 @@ msgstr "1 — 陣営のみ（「善」vs「悪」をアナウンス）"
 msgid "1. Acceptance of Terms"
 msgstr "1. 利用規約への同意"
 
+msgid "1. Nominations"
+msgstr "1. 指名"
+
 msgid "1. Overview"
 msgstr "1. 概要"
+
+msgid "1. Secret Numbers:"
+msgstr "1. シークレットナンバー："
 
 msgid "1. Teams & Roles Setup"
 msgstr "1. チーム＆役職設定"
@@ -38,11 +167,38 @@ msgstr "1. チーム＆役職設定"
 msgid "10 Minutes"
 msgstr "10分"
 
+msgid "10/2015 – 07/2019 · Faro, Algarve, Portugal"
+msgstr "2015年10月〜2019年7月 · ファロ、アルガルヴェ、ポルトガル"
+
+msgid "100 (Highest / Strongest anchor example):"
+msgstr "100（最高／最も強いアンカー例）："
+
+msgid "15 Players: 3 Wolves, SK, Cupid, Jester, Detective, Watson, Doctor, Bodyguard, Angel, Sniper, Witch, Mayor, Villager"
+msgstr "15人プレイ：狼3、SK、キューピッド、道化師、探偵、ワトソン、医者、ボディガード、天使、スナイパー、魔女、村長、村民"
+
+msgid "18+ NSFW"
+msgstr "18禁 NSFW"
+
+msgid "1=easy, 2=medium, 3=hard"
+msgstr "1=易しい、2=普通、3=難しい"
+
+msgid "1st Unique Answer"
+msgstr "最初のユニークな答え"
+
 msgid "1st guess ends round"
 msgstr "最初の回答でラウンド終了"
 
+msgid "2 Cards Each"
+msgstr "各プレイヤー2枚"
+
+msgid "2 columns"
+msgstr "2列"
+
 msgid "2 — Faction / Team (Announces \"Town\", \"Werewolves\", \"Neutral\")"
 msgstr "2 — 所属／チーム（「市民」、「人狼」、「第三陣営」をアナウンス）"
+
+msgid "2. Defense Speech"
+msgstr "2. ディフェンススピーチ"
 
 msgid "2. Information We Access"
 msgstr "2. 収集する情報"
@@ -53,8 +209,23 @@ msgstr "2. 許可された利用方法"
 msgid "2. Room & Table Settings (Host)"
 msgstr "2. ルーム＆テーブル設定（ホスト）"
 
+msgid "2. Subjective Spectrum:"
+msgstr "2. 主観的スペクトラム："
+
+msgid "20 Players: 5 Wolves, SK, Cupid, Jester, Wolf Hunter, Detective, Watson, Doctor, Bodyguard, Angel, Witch, Sniper, Mayor, Martyrdom, Gull, Villagers"
+msgstr "20人プレイ：狼5、SK、キューピッド、道化師、ウルフハンター、探偵、ワトソン、医者、ボディガード、天使、魔女、スナイパー、村長、殉教者、グール、村民"
+
+msgid "2nd / 3rd Unique"
+msgstr "2番目／3番目のユニーク"
+
+msgid "3 Cards Each"
+msgstr "各プレイヤー3枚"
+
 msgid "3 Minutes (Fast)"
 msgstr "3分（高速）"
+
+msgid "3 columns"
+msgstr "3列"
 
 msgid "3 day"
 msgstr "3日"
@@ -68,11 +239,41 @@ msgstr "3. データの保管とセキュリティ"
 msgid "3. Disclaimer of Warranties"
 msgstr "3. 保証の否認"
 
+msgid "3. Final Ballot"
+msgstr "3. 最終投票"
+
+msgid "3. Final Ballot / Revote"
+msgstr "3. 最終投票／再投票"
+
+msgid "3. NO Numbers Allowed:"
+msgstr "3. 数字は使用不可："
+
+msgid "3. RUNOFF REVOTE (1st Tie)"
+msgstr "3. 決選投票（1回目同点）"
+
+msgid "3... 2... 1... SHOUT!"
+msgstr "3…2…1…叫べ！"
+
 msgid "30 Seconds (Standard)"
 msgstr "30秒（標準）"
 
+msgid "30s Def"
+msgstr "30秒ディフェンス"
+
+msgid "30s Defense"
+msgstr "30秒ディフェンス"
+
+msgid "4 columns"
+msgstr "4列"
+
+msgid "4. Execution Outcome"
+msgstr "4. 処刑結果"
+
 msgid "4. Limitation of Liability"
 msgstr "4. 責任の制限"
+
+msgid "4. Play in Order:"
+msgstr "4. 順番にプレイ："
 
 msgid "4. Third-Party Sharing"
 msgstr "4. 第三者への共有"
@@ -89,11 +290,23 @@ msgstr "Instagram カルーセル用の 4:5 縦長トリミング（1080x1350）
 msgid "5 Minutes (Standard)"
 msgstr "5分（標準）"
 
+msgid "5 pts shared, First Steals, or 0 pts"
+msgstr "5ポイント共有、先取か0ポイント"
+
 msgid "5. Changes & Termination"
 msgstr "5. 変更および終了"
 
+msgid "5. Clashes:"
+msgstr "5. 衝突："
+
 msgid "5. Revoking Access & Data Deletion"
 msgstr "5. アクセスの取り消しとデータ削除"
+
+msgid "50% Living Threshold"
+msgstr "生存閾値50%"
+
+msgid "50% Threshold"
+msgstr "50%閾値"
 
 msgid "500 — something went wrong"
 msgstr "500 — 問題が発生しました"
@@ -101,11 +314,272 @@ msgstr "500 — 問題が発生しました"
 msgid "6. Contact"
 msgstr "6. お問い合わせ"
 
+msgid "6. Victory:"
+msgstr "6. 승리："
+
 msgid "60 Seconds"
 msgstr "60秒"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7分（じっくり）"
+
+msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
+msgstr "<strong>13ポイント</strong> / <strong>11ポイント</strong>（4位以降は10ポイント）"
+
+msgid "<strong>15 pts</strong> (10 + 5 speed bonus)"
+msgstr "<strong>15ポイント</strong>（10＋5スピードボーナス）"
+
+msgid "<strong>AI Integration</strong>: Architectural planning and feature prototyping for AI-assisted capabilities within the platform."
+msgstr "<strong>AI統合</strong>：プラットフォーム内のAI支援機能のためのアーキテクチャ設計と機能プロトタイピング。"
+
+msgid "<strong>Automated Testing</strong>: Designing end-to-end integration and system test suites using <strong>Robot Framework</strong>."
+msgstr "<strong>自動テスト</strong>：<strong>Robot Framework</strong>を使用したエンドツーエンドの統合およびシステムテストスイートの設計。"
+
+msgid "<strong>Computer Science & Software</strong>: Algorithms, data structures, object-oriented programming, operating systems, embedded systems C/C++."
+msgstr "<strong>コンピュータサイエンス＆ソフトウェア</strong>：アルゴリズム、データ構造、オブジェクト指向プログラミング、オペレーティングシステム、組込みシステムC/C++。"
+
+msgid "<strong>Dynamic Configuration</strong>: Implementing and managing Kubernetes <code>ConfigMaps</code> and secret injection patterns for runtime service configuration."
+msgstr "<strong>動的設定</strong>：ランタイムサービス設定のためのKubernetes <code>ConfigMaps</code>およびシークレット注入パターンの実装と管理。"
+
+msgid "<strong>Framework Uplifts & Modernization</strong>: Leading major framework uplifts, dependency modernization, and structural refactoring across platform services."
+msgstr "<strong>フレームワークアップグレードとモダナイゼーション</strong>：プラットフォームサービス全体の主要なフレームワークアップグレード、依存関係のモダナイゼーション、構造リファクタリングを主導。"
+
+msgid "<strong>Fullstack Web Apps</strong>: Built interactive frontends in <strong>Angular</strong> and <strong>React</strong>, backed by structured REST APIs using <strong>Django REST Framework (DRF)</strong>."
+msgstr "<strong>フルスタックWebアプリ</strong>：<strong>Django REST Framework (DRF)</strong>による構造化REST APIで裏付けられた<strong>Angular</strong>と<strong>React</strong>でのインタラクティブなフロントエンド構築。"
+
+msgid "<strong>High-Performance Reporting</strong>: Integrated automated reporting pipeline with <strong>Typst</strong> for high-quality, high-throughput PDF backend document generation."
+msgstr "<strong>高パフォーマンスレポート</strong>：高品質かつ高スループットのPDFバックエンド文書生成のための<strong>Typst</strong>による自動レポートパイプラインの統合。"
+
+msgid "<strong>Industrial Systems</strong>: Deployed mission-critical monitoring and control platforms for industrial factories, commercial automated farms, and municipal water treatment facilities."
+msgstr "<strong>産業システム</strong>：産業工場、商業自動農場、市水道処理施設向けのミッションクリティカルな監視・制御プラットフォームの展開。"
+
+msgid "<strong>Infrastructure & DevOps</strong>: Managed on-premise and cloud Linux server deployments, introducing containerization with <strong>Docker</strong> and <strong>Docker Compose</strong>."
+msgstr "<strong>インフラストラクチャ＆DevOps</strong>：<strong>Docker</strong>と<strong>Docker Compose</strong>によるコンテナ化の導入を含む、オンプレミスおよびクラウドLinuxサーバーデプロイメントの管理。"
+
+msgid "<strong>Internal Vulnerability Platform</strong>: Fullstack engineering of high-throughput internal platform used by security researchers and analysts to discover, triage, and score open-source software vulnerabilities."
+msgstr "<strong>内部脆弱性プラットフォーム</strong>：セキュリティ研究者やアナリストがオープンソースソフトウェアの脆弱性を発見、トリアージ、スコアリングするために使用する高スループット内部プラットフォームのフルスタックエンジニアリング。"
+
+msgid "<strong>Leadership & Agile</strong>: Served as technical project lead and certified/practicing Agile SCRUM Master across cross-functional engineering teams."
+msgstr "<strong>リーダーシップとアジャイル</strong>：クロスファンクショナルなエンジニアリングチームでの技術プロジェクトリードおよび認定/実践アジャイルスクラムマスターとして務めた。"
+
+msgid "<strong>LoRa & Hardware Integration</strong>: Managed long-range, low-power <strong>LoRa</strong> wireless networks and integrated remote telemetry sensors and PLCs."
+msgstr "<strong>LoRaおよびハードウェア統合</strong>：長距離・低電力<strong>LoRa</strong>ワイヤレスネットワークの管理およびリモートテレメトリセンサーとPLCの統合。"
+
+msgid "<strong>Machine Learning & AI</strong>: Neural networks, pattern recognition, regression models, supervised/unsupervised learning."
+msgstr "<strong>機械学習とAI</strong>：ニューラルネットワーク、パターン認識、回帰モデル、教師あり/教師なし学習。"
+
+msgid "<strong>Mentorship</strong>: Guided university interns and junior engineers through practical software engineering, code reviews, and Git collaboration."
+msgstr "<strong>メンタリング</strong>：大学生インターンやジュニアエンジニアの実践的なソフトウェアエンジニアリング、コードレビュー、Git共同作業を指導。"
+
+msgid "<strong>Microservices on Kubernetes</strong>: Architecting and maintaining Django microservices containerized and orchestrated on Kubernetes (<code>k8s</code> / <code>k3s</code>)."
+msgstr "<strong>Kubernetes上のマイクロサービス</strong>：Kubernetes（<code>k8s</code> / <code>k3s</code>）上でコンテナ化されオーケストレーションされたDjangoマイクロサービスのアーキテクチャ設計と保守。"
+
+msgid "<strong>Platform Architecture</strong>: Development on ESM (Ericsson Security Manager), managing complex security posture, compliance, and telemetry for large-scale telecommunications networks."
+msgstr "<strong>プラットフォームアーキテクチャ</strong>：ESM（Ericsson Security Manager）での開発、大規模通信ネットワークの複雑なセキュリティ体制、コンプライアンス、テレメトリの管理。"
+
+msgid "<strong>Real-Time IoT Backend</strong>: Engineered robust Python/Django backends utilizing <strong>Celery</strong> for distributed asynchronous workloads and <strong>Django Channels</strong> (WebSockets) for real-time telemetry streaming from industrial machinery."
+msgstr "<strong>リアルタイムIoTバックエンド</strong>：<strong>Celery</strong>による分散非同期処理と<strong>Django Channels</strong>（WebSocket）による産業機械からのリアルタイムテレメトリストリーミングを実現する堅牢なPython/Djangoバックエンドを開発。"
+
+msgid "<strong>SCA Analysis in Rust</strong>: Developed a dedicated Software Composition Analysis (SCA) checker tool written in <strong>Rust</strong> for performance-critical manifest and binary parsing."
+msgstr "<strong>RustによるSCA分析</strong>：パフォーマンスが重要なマニフェストおよびバイナリ解析のために<strong>Rust</strong>で書かれた専用ソフトウェア構成分析（SCA）チェッカーツールを開発。"
+
+msgid "<strong>Signals & Control Systems</strong>: Discrete-time signal processing (DSP), linear dynamical systems, digital filtering, control theory."
+msgstr "<strong>信号・制御システム</strong>：離散時間信号処理（DSP）、線形動力学系、デジタルフィルタリング、制御理論。"
+
+msgid "<strong>Standards Integration</strong>: Embedded industry cybersecurity standards (<strong>OWASP</strong>, <strong>CWE</strong>, <strong>CAPEC</strong>, <strong>CVSS</strong>) into daily tooling and automated workflows."
+msgstr "<strong>標準の統合</strong>：業界のサイバーセキュリティ標準（<strong>OWASP</strong>、<strong>CWE</strong>、<strong>CAPEC</strong>、<strong>CVSS</strong>）を日常のツールや自動化ワークフローに組み込みました。"
+
+msgid "<strong>Team Mentoring</strong>: Mentored team members on Python architecture, clean code practices, asynchronous programming, and REST API design."
+msgstr "<strong>チームメンタリング</strong>：チームメンバーにPythonアーキテクチャ、クリーンコード実践、非同期プログラミング、REST API設計について指導しました。"
+
+msgid "<strong>Telecommunications & Networks</strong>: RF and antenna design, modulation schemes, TCP/IP networking, wireless transmission systems, cellular network architectures."
+msgstr "<strong>通信・ネットワーク</strong>：RFおよびアンテナ設計、変調方式、TCP/IPネットワーク、無線送信システム、セルラーネットワークアーキテクチャ。"
+
+msgid "<strong>Testing Leadership</strong>: Introduced and built an extensive automated test suite from scratch using <strong>pytest</strong> and factory patterns, elevating code quality and reliability."
+msgstr "<strong>テストリーダーシップ</strong>：<strong>pytest</strong>とファクトリーパターンを用いてゼロから包括的な自動テストスイートを構築し、コード品質と信頼性を向上させました。"
+
+msgid "<strong>Unified Taxonomy System</strong>: Designed and implemented a unified taxonomy system categorizing security vulnerabilities, CWE/CAPEC patterns, and exploit vectors across diverse ecosystems."
+msgstr "<strong>統一タクソノミーシステム</strong>：多様なエコシステム全体でセキュリティ脆弱性、CWE/CAPECパターン、エクスプロイトベクターを分類する統一タクソノミーシステムを設計・実装しました。"
+
+msgid "<strong>{name}</strong> received the majority vote and was cast into Limbo! They hover between life and death and have one chance to guess the Angel to return to the living."
+msgstr "<strong>{name}</strong>は過半数の票を獲得し、 limboに送られました！生死の間でさまよい、生き返るために天使を当てるチャンスが一つあります。"
+
+msgid "<strong>{name}</strong> tricked the entire town into voting them out! The Jester achieves absolute solo triumph!"
+msgstr "<strong>{name}</strong>は町中全員をだまして追放された！道化師が見事なソロ勝利を収めました！"
+
+msgid "<strong>{name}</strong> was convicted and condemned by the town assembly!"
+msgstr "<strong>{name}</strong>は町の人々によって有罪宣告され、処刑されました！"
+
+msgid "A Martyr has fallen! Choose a victim to eliminate with the live grenade:"
+msgstr "殉教者が倒れました！手榴弾で排除する標的を選んでください："
+
+msgid "A new version of the website is ready. Synchronizing..."
+msgstr "ウェブサイトの新しいバージョンが準備完了です。同期中..."
+
+msgid "A random theme defines a scale from 1 (the lowest/weakest) to 100 (the highest/strongest)."
+msgstr "ランダムなテーマが1（最低/最弱）から100（最高/最強）までのスケールを定義します。"
+
+msgid "A spell binds your lips. You cannot speak, whisper, or signal until nightfall."
+msgstr "魔法があなたの唇を封じました。日没まで話すことも、ささやくことも、合図を送ることもできません。"
+
+msgid "ACTIVE"
+msgstr "進行中"
+
+msgid "AI"
+msgstr "AI"
+
+msgid "AI Answer Judge & Commentary"
+msgstr "AI回答ジャッジ＆解説"
+
+msgid "AI Category"
+msgstr "AIカテゴリ"
+
+msgid "AI Chat Answer Matching"
+msgstr "AIチャット回答マッチング"
+
+msgid "AI Check Duplicates"
+msgstr "AI重複チェック"
+
+msgid "AI Check Spoken Words"
+msgstr "AI発話ワードチェック"
+
+msgid "AI Clarification"
+msgstr "AI明確化"
+
+msgid "AI Custom Theme (Optional)"
+msgstr "AIカスタムテーマ（任意）"
+
+msgid "AI Detective Round Recap"
+msgstr "AI探偵ラウンド総括"
+
+msgid "AI Fact-Check"
+msgstr "AIファクトチェック"
+
+msgid "AI Fact-Check / Explain"
+msgstr "AIファクトチェック／解説"
+
+msgid "AI Generated"
+msgstr "AI生成"
+
+msgid "AI Host is thinking..."
+msgstr "AIホストが考えています..."
+
+msgid "AI Host:"
+msgstr "AIホスト："
+
+msgid "AI Judge is thinking..."
+msgstr "AIジャッジが考えています..."
+
+msgid "AI Judge:"
+msgstr "AIジャッジ："
+
+msgid "AI Narrator:"
+msgstr "AIナレーター："
+
+msgid "AI New Card (Reroll)"
+msgstr "AI新しいカード（再抽選）"
+
+msgid "AI Offline (Curated Deck)"
+msgstr "AIオフライン（キュレーション済みデッキ）"
+
+msgid "AI Offline (Fallback)"
+msgstr "AIオフライン（フォールバック）"
+
+msgid "AI Online"
+msgstr "AIオンライン"
+
+msgid "AI Online ({model})"
+msgstr "AIオンライン（{model}）"
+
+msgid "AI Re-Judge Round"
+msgstr "AI再判定ラウンド"
+
+msgid "AI Reveal Commentary"
+msgstr "AI公開コメンタリー"
+
+msgid "AI Round Commentary"
+msgstr "AI 라운드 코멘터리"
+
+msgid "AI Same-Idea / Multilingual Check:"
+msgstr "AI同一アイデア/多言語チェック："
+
+msgid "AI Semantic Clash Detection"
+msgstr "AI意味的衝突検出"
+
+msgid "AI Semantic Clash Detection (Synonyms & Translations)"
+msgstr "AI意味的衝突検出（同義語と翻訳）"
+
+msgid "AI Semantic Clash:"
+msgstr "AI意味的衝突："
+
+msgid "AI Semantic Last-Chance Steal Verification"
+msgstr "AIラストチャンススティール検証"
+
+msgid "AI Verified"
+msgstr "AI確認済み"
+
+msgid "AI Verified Steal"
+msgstr "AI確認済みスティール"
+
+msgid "AI is thinking..."
+msgstr "AIが考え中..."
+
+msgid "AI suggests +50 Bonus"
+msgstr "AIが+50ボーナスを提案"
+
+msgid "AI suggests Invalid"
+msgstr "AIが無効を提案"
+
+msgid "AI suggests Valid"
+msgstr "AIが有効を提案"
+
+msgid "AI-Generated Fresh Categories"
+msgstr "AI生成の新しいカテゴリ"
+
+msgid "AI-Generated Fresh Prompts"
+msgstr "AI生成の新しいプロンプト"
+
+msgid "AI-Generated Secret Word Pairs"
+msgstr "AI生成のシークレットワードペア"
+
+msgid "AI-Generated Spectrum Prompts"
+msgstr "AI生成スペクトラムプロンプト"
+
+msgid "AI-Generated Trivia Cards"
+msgstr "AI生成トリビアカード"
+
+msgid "AI: checking..."
+msgstr "AI：確認中..."
+
+msgid "ALIVE"
+msgstr "生存"
+
+msgid "ALL REVEALED ANSWERS"
+msgstr "すべての公開回答"
+
+msgid "ARM RAISED! (Tap to Lower)"
+msgstr "腕を挙げた！（タップで下げる）"
+
+msgid "ASKING"
+msgstr "質問中"
+
+msgid "ASSASSIN"
+msgstr "アサシン"
+
+msgid "Abstain (No Execution)"
+msgstr "棄権（処刑なし）"
+
+msgid "Abstained (Ballot Cast)"
+msgstr "棄権しました（投票済み）"
+
+msgid "Abstained:"
+msgstr "棄権："
+
+msgid "Accept"
+msgstr "承諾"
+
+msgid "Accepted English synonyms/variants"
+msgstr "英語の同義語・異形を受け入れ"
 
 msgid "Access Denied"
 msgstr "アクセスが拒否されました"
@@ -113,20 +587,68 @@ msgstr "アクセスが拒否されました"
 msgid "Accuse:"
 msgstr "告発:"
 
+msgid "Accused"
+msgstr "告発された"
+
+msgid "Accused Defense Speech"
+msgstr "被告の弁論"
+
+msgid "Action & Charade"
+msgstr "アクション＆チャラード"
+
+msgid "Action failed"
+msgstr "アクション失敗"
+
 msgid "Active"
 msgstr "進行中"
+
+msgid "Active Cards in Play"
+msgstr "プレイ中のアクティブカード"
 
 msgid "Active Clue"
 msgstr "現在のヒント"
 
+msgid "Active Deck:"
+msgstr "使用中のデッキ："
+
 msgid "Active Lupus Rooms"
 msgstr "アクティブな Lupus ルーム"
+
+msgid "Active Turn"
+msgstr "現在のターン"
 
 msgid "Add"
 msgstr "追加"
 
+msgid "Add +15s"
+msgstr "+15秒追加"
+
+msgid "Add 1 hand"
+msgstr "手を1枚追加"
+
+msgid "Add 1 minute"
+msgstr "1分追加"
+
+msgid "Add 1 vote"
+msgstr "投票を1件追加"
+
+msgid "Add Couch Player"
+msgstr "couchプレイヤーを追加"
+
+msgid "Add Couch Player Mid-Match"
+msgstr "試合中に couchプレイヤーを追加"
+
 msgid "Add Hint"
 msgstr "ヒントを追加"
+
+msgid "Add Offline / Couch Participant"
+msgstr "オフライン／couch参加者を追加"
+
+msgid "Add Offline Couch Player"
+msgstr "オフライン couchプレイヤーを追加"
+
+msgid "Add Offline Player"
+msgstr "オフラインプレイヤーを追加"
 
 msgid "Add Oral / Table Player"
 msgstr "口頭／テーブルプレイヤーを追加"
@@ -134,11 +656,20 @@ msgstr "口頭／テーブルプレイヤーを追加"
 msgid "Add Oral / Table Player (directly to a team)"
 msgstr "口頭／テーブルプレイヤーを追加（チームに直接追加）"
 
+msgid "Add Participant"
+msgstr "参加者を追加"
+
 msgid "Add Player"
 msgstr "プレイヤーを追加"
 
 msgid "Add Secret Custom Pair"
 msgstr "秘密のカスタムペアを追加"
+
+msgid "Add Status Change / Night Override:"
+msgstr "ステータス変更／ナイトオーバーライドを追加："
+
+msgid "Add a custom Citizens vs Poison Word card to the deck. When your card is drawn, you become the immune Round Director for that single round so you don't spoil it!"
+msgstr "デッキにカスタムの市民vs毒ワードカードを追加。あなたのカードが引かれたとき、その1ラウンドだけ免疫のあるラウンドディレクターになり、台無しにしません！"
 
 msgid "Add custom inside-joke words to be mixed into future boards dealt in this room."
 msgstr "このルームで今後配られるボードに混ぜる身内ネタ単語を追加します。"
@@ -146,20 +677,89 @@ msgstr "このルームで今後配られるボードに混ぜる身内ネタ単
 msgid "Add oral / table player name..."
 msgstr "口頭／テーブルプレイヤー名を入力..."
 
+msgid "Add someone who doesn't have a phone (kids, grandparents, or family members sharing this device)."
+msgstr "電話を持っていない人（子ども、祖父母、この端末を共有する家族）を追加してください。"
+
 msgid "Add to Deck"
 msgstr "デッキに追加"
+
+msgid "Add your own inside jokes, local topics, or creative prompts to mix into the room's category pool!"
+msgstr "ルームのカテゴリプールに混ぜるための独自の内輪ネタ、地域のトピック、創造的なプロンプトを追加しましょう！"
+
+msgid "Add-on & Mid-Game Roles"
+msgstr "アドオン＆ゲーム中ロール"
+
+msgid "Add-on &amp; Mid-Game Roles"
+msgstr "アドオン＆ゲーム中ロール"
+
+msgid "Added {count} player to roster!"
+msgstr "プレイヤー{count}人をロースターに追加しました！"
+
+msgid "Added {count} players to roster!"
+msgstr "プレイヤー{count}人をロースターに追加しました！"
+
+msgid "Adjective"
+msgstr "形容詞"
+
+msgid "Adjust focal point for 4:5 vertical Instagram crops. 0=top/left, 50=center, 100=bottom/right. Saving regenerates the crop automatically."
+msgstr "4:5縦型Instagram切り抜き用の焦点位置を調整します。0=上/左、50=中央、100=下/右。保存すると切り抜きが自動的に再生成されます。"
+
+msgid "Advance to Next Level"
+msgstr "次のレベルへ進む"
 
 msgid "Agents & Spymasters"
 msgstr "エージェント＆スパイマスター"
 
+msgid "Alive"
+msgstr "生存"
+
 msgid "All Active Rooms"
 msgstr "すべてのアクティブなルーム"
+
+msgid "All Cards (Standard N Answers)"
+msgstr "全カード（標準N回答）"
+
+msgid "All Evil"
+msgstr "すべての悪役"
 
 msgid "All Games"
 msgstr "すべてのゲーム"
 
+msgid "All Players' Revealed Roles"
+msgstr "全プレイヤーの公開された役職"
+
+msgid "All Roles Catalogue & Strategy"
+msgstr "全ロールカタログと戦略"
+
+msgid "All Roles Guide & Cheat Sheet"
+msgstr "全ロールガイド＆チートシート"
+
+msgid "All Themes (Show Category Hint)"
+msgstr "すべてのテーマ（カテゴリヒントを表示）"
+
+msgid "All answers have been revealed. Check the facts above!"
+msgstr "すべての回答が公開されました。上記の事実を確認してください！"
+
+msgid "All cards placed!"
+msgstr "すべてのカードが配置されました！"
+
+msgid "All cards were placed in perfect ascending order!"
+msgstr "すべてのカードが完全に昇順に配置されました！"
+
+msgid "All evil roles have been eliminated."
+msgstr "すべての悪役が排除されました。"
+
 msgid "All guesses & hints appear here"
 msgstr "すべての予想＆ヒントがここに表示されます"
+
+msgid "All player roles have been revealed to all participants on their screens."
+msgstr "すべてのプレイヤーの役職が参加者全員の画面に表示されました。"
+
+msgid "All players already in notes!"
+msgstr "すべてのプレイヤーはすでにメモにいます！"
+
+msgid "All players have fallen. There are no survivors."
+msgstr "すべてのプレイヤーが脱落しました。生存者は誰もいません。"
 
 msgid "Allow Host to log oral clues and tap cards for players at the table"
 msgstr "ホストが口頭の手がかりを記録し、テーブルのプレイヤーの代わりにカードをタップすることを許可する"
@@ -167,14 +767,164 @@ msgstr "ホストが口頭の手がかりを記録し、テーブルのプレイ
 msgid "Allow Player Custom Pair Deck"
 msgstr "プレイヤーのカスタムペアデッキを許可"
 
+msgid "Allow Players to Add Custom Categories"
+msgstr "プレイヤーがカスタムカテゴリを追加できるようにする"
+
 msgid "Allow custom words"
 msgstr "カスタムワードを許可"
 
 msgid "Allow players to add custom words"
 msgstr "プレイヤーによるカスタムワードの追加を許可"
 
+msgid "Alpha Wolf"
+msgstr "アルファウルフ"
+
+msgid "Alpha Wolf (Appears Good)"
+msgstr "アルファウルフ（善人に見える）"
+
+msgid "Already assigned to {names}"
+msgstr "すでに{names}に割り当てられています"
+
+msgid "Always callable (noop if Witch is dead, in Limbo, or suppressed)"
+msgstr "常に呼び出し可能（魔女が死亡、リンボにいる、または封じられている場合は何もしない）"
+
+msgid "Am I silenced?"
+msgstr "私はサイレンスされていますか？"
+
+msgid "Ammunition:"
+msgstr "弾薬："
+
+msgid "An error occurred."
+msgstr "エラーが発生しました。"
+
+msgid "Angel"
+msgstr "エンジェル"
+
+msgid "Angel (Limbo Revival)"
+msgstr "エンジェル（リンボ復活）"
+
+msgid "Angel Guess (GM):"
+msgstr "エンジェルゲス(GM)："
+
+msgid "Animal"
+msgstr "動物"
+
+msgid "Anonymous Informant"
+msgstr "匿名の情報提供者"
+
+msgid "Answer Count Filter"
+msgstr "回答数フィルター"
+
+msgid "Answer via Chat"
+msgstr "チャットで回答"
+
+msgid "Answering"
+msgstr "回答中"
+
+msgid "Anti-hivemind collision game powered by combinatorial linguistic prompts: answer secretly, avoid crashing with others, and score rarity bonuses!"
+msgstr "組合せ言語プロンプトで動くアンチ・ハイブマインド衝突ゲーム：秘密で答え、他者と衝突を避け、希少性ボーナスを獲得しよう！"
+
+msgid "Anyone can play their card onto the central timeline when they feel their card is the next lowest remaining."
+msgstr "自分のカードが残りの中で次の最小値だと思ったとき、誰든でもそのカードを中央のタイムラインに置けます。"
+
 msgid "Apply Creative Commons Attribution-NonCommercial-ShareAlike license and watermark."
 msgstr "Creative Commons 表示-非営利-継承（CC BY-NC-SA）ライセンスと透かしを適用します。"
+
+msgid "Apply Preset"
+msgstr "プリセットを適用"
+
+msgid "Apply settings preset '{preset}'? This will override rule variables with preset defaults."
+msgstr "設定プリセット「{preset}」を適用しますか？これによりルール変数がプリセットのデフォルト値で上書きされます。"
+
+msgid "Approve Swap"
+msgstr "スワップを承認"
+
+msgid "Approved (Active Deck)"
+msgstr "承認済み（アクティブデッキ）"
+
+msgid "Archived"
+msgstr "アーカイブ済み"
+
+msgid "Are you sure you want to clear your notepad?"
+msgstr "メモパッドを消去してよろしいですか？"
+
+msgid "Arm"
+msgstr "武器"
+
+msgid "Arm Raised"
+msgstr "武器を挙げた"
+
+msgid "Armed:"
+msgstr "武装中："
+
+msgid "Arms raised around table:"
+msgstr "テーブルを取り囲む挙げられた武器："
+
+msgid "Artist"
+msgstr "アーティスト"
+
+msgid "As a Ghost, you cannot vote or die, but you can transmit a secret spectral clue. The Game Master will review and announce it at dawn!"
+msgstr "ゴーストとして、投票も死ぬこともできませんが、秘密のスペクトラルなヒントを送ることができます。ゲームマスターが確認し、夜明けに発表します！"
+
+msgid "Ascending"
+msgstr "ascending"
+
+msgid "Ascending Timeline"
+msgstr "昇順タイムライン"
+
+msgid "Ask AI Judge"
+msgstr "AI判定者に質問"
+
+msgid "Ask AI Judge for Clarification"
+msgstr "AI判定者に明確化を求める"
+
+msgid "Ask AI Judge to re-verify this answer"
+msgstr "AI判定者にこの回答の再検証を依頼する"
+
+msgid "Ask AI for detailed clarification"
+msgstr "AIに詳細な明確化を求める"
+
+msgid "Ask AI for detailed clarification & edge-case reasoning"
+msgstr "AIに詳細な明確化とエッジケースの推論を求める"
+
+msgid "Ask AI to Clarify"
+msgstr "AIに明確化を依頼"
+
+msgid "Ask AI to Fact-Check / Explain This Capsule (Optional Note):"
+msgstr "AIにファクトチェック/このカプセルの説明を依頼（任意のメモ）："
+
+msgid "Ask Nominees One-by-One (Table Inquiry)"
+msgstr "指名者を一人ずつ尋ねる（テーブル調査）"
+
+msgid "Ask the Hacker to silently point at a group of 2–3 players. Tap the player buttons below or click their seats on the table:"
+msgstr "ハッカーに2〜3人のプレイヤーのグループを黙って指差すよう依頼してください。下のプレイヤーボタンをタップするか、テーブルの座席をクリックしてください："
+
+msgid "Asking AI..."
+msgstr "AIに質問中..."
+
+msgid "Assign Role Manually"
+msgstr "ロールを手動で割り当てる"
+
+msgid "Assign Role Now"
+msgstr "今すぐロールを割り当てる"
+
+msgid "Assign Role to Player"
+msgstr "プレイヤーにロールを割り当てる"
+
+msgid "Assign Role: {name}"
+msgstr "役職割り当て：{name}"
+
+msgid "Assigned"
+msgstr "割り当て済み"
+
+msgid "Assigned Recipient"
+msgstr "割り当てられた受取人"
+
+msgid "Attribute to Player"
+msgstr "プレイヤーに帰属"
+
+msgid "Auto-Assign"
+msgstr "自動割り当て"
 
 msgid "Auto-Balance"
 msgstr "自動バランス"
@@ -182,8 +932,35 @@ msgstr "自動バランス"
 msgid "Auto-Balance Teams"
 msgstr "チームを自動バランス"
 
+msgid "Auto-Fill Villagers"
+msgstr "村人を自動入力"
+
+msgid "Auto-saved"
+msgstr "自動保存されました"
+
 msgid "Auto-tally once all players have voted"
 msgstr "全員の投票完了時に自動集計"
+
+msgid "Autofill lobby with 10 demo test players named after their roles"
+msgstr "ロール名で名前付けされた10人のデモテストプレイヤーでロビーを自動入力"
+
+msgid "Autofill lobby with 10 demo test players named after their roles (Werewolf, Detective, Doctor...)?"
+msgstr "ロール名で名前付けされた10人のデモテストプレイヤー（ウールウルフ、探偵、医者...）でロビーを自動入力しますか？"
+
+msgid "Avoid the Mind Clash!"
+msgstr "マインドクラッシュを避けよう！"
+
+msgid "Awaiting Review"
+msgstr "レビュー待ち"
+
+msgid "Award or cancel +50 uniqueness bonus points"
+msgstr "+50ユニークネスボーナスポイントを進呈または取り消し"
+
+msgid "BANISHED TO LIMBO"
+msgstr "リンボへ追放された"
+
+msgid "BUST"
+msgstr "バスト"
 
 msgid "Back to Active Lupus Rooms"
 msgstr "アクティブな Lupus ルームに戻る"
@@ -194,8 +971,23 @@ msgstr "ロビーに戻る"
 msgid "Back to Lobby / Play Again"
 msgstr "ロビーに戻る／もう一度プレイ"
 
+msgid "Back to Nominations"
+msgstr "指名に戻る"
+
 msgid "Backspace"
 msgstr "Backspace"
+
+msgid "Bad / Werewolf Alignment"
+msgstr "悪役/ウールウルフ陣営"
+
+msgid "Bank current unbanked basket points and bow out safely for this card"
+msgstr "現在の未銀行化バスケットポイントを確認し、このカードでは安全に降りる"
+
+msgid "Between"
+msgstr "〜の間"
+
+msgid "Blitz / Speed Game (Fast Timers &amp; Extra Ammo)"
+msgstr "ブリッツ／スピードゲーム（高速タイマー&amp;追加弾薬）"
 
 msgid "Blue"
 msgstr "青い"
@@ -218,6 +1010,36 @@ msgstr "ボード完了"
 msgid "Board Ended"
 msgstr "ボード終了"
 
+msgid "Bodyguard"
+msgstr "ボディガード"
+
+msgid "Bodyguard (Sacrifice Save)"
+msgstr "ボディガード（犠牲セーブ）"
+
+msgid "Bodyguard Shield"
+msgstr "ボディガードシールド"
+
+msgid "Bodyguard Shields:"
+msgstr "ボディガードシールド："
+
+msgid "Bookmark this private link if you want to resume your seat later without re-entering your name. DO NOT send this link to friends!"
+msgstr "このプライベートリンクをブックマークしておけば、名前を再入力せずに後で席を再開できます。このリンクを友達に送らないでください！"
+
+msgid "Bound Lover:"
+msgstr "束の恋人们："
+
+msgid "Bound to {name}"
+msgstr "{name}に束縛されている"
+
+msgid "Broad (N >= 18)"
+msgstr "ブロード（N >= 18）"
+
+msgid "Broadcast"
+msgstr "配信"
+
+msgid "Broadcast announcement to all player screens..."
+msgstr "全プレイヤー画面に告知を配信中..."
+
 msgid "Browse Active Lupus Rooms"
 msgstr "アクティブな Lupus ルームを見る"
 
@@ -227,11 +1049,41 @@ msgstr "Hub を見る"
 msgid "Build Your Emoji Clue:"
 msgstr "絵文字ヒントを作成:"
 
+msgid "Build Your Initial Emoji Clue:"
+msgstr "最初の絵文字の手がかりを作ろう："
+
+msgid "Bullet"
+msgstr "バレット"
+
+msgid "Bullet Type:"
+msgstr "バレットタイプ："
+
+msgid "Bust"
+msgstr "バスト"
+
+msgid "By connecting to and using the <strong>Homelab Telegram Bot</strong>, you agree to these Terms of Service. This bot is a private personal productivity tool intended solely for Marco Silva and authorized household users."
+msgstr "<strong>Homelab Telegram Bot</strong>に接続して使用することにより、あなたはこの利用規約に同意したものとみなされます。このBotはMarco Silvaおよび承認された家族ユーザー専用のプライベートな生産性ツールです。"
+
+msgid "CARD"
+msgstr "カード"
+
 msgid "CC BY-NC-SA license"
 msgstr "CC BY-NC-SA ライセンス"
 
+msgid "CIRCULAR TURN ORDER"
+msgstr "サーキュラーターンオーダー"
+
+msgid "CITIZEN WORD"
+msgstr "シチズンワード"
+
+msgid "CLASH! Lower than previous"
+msgstr "CLASH！前回より低い"
+
 msgid "CODE"
 msgstr "CODE"
+
+msgid "COLLISION DETECTED!"
+msgstr "衝突検出！"
 
 msgid "CTFs"
 msgstr "CTFs"
@@ -239,8 +1091,146 @@ msgstr "CTFs"
 msgid "Calendar navigation"
 msgstr "カレンダーナビゲーション"
 
+msgid "Call the voice prompt aloud, pause for 5–10s to keep dead roles secret, then click Next Stage."
+msgstr "音声プロンプトを声に出して読み上げ、5〜10秒待って役職なしのプレイヤーを隠したままにし、その後「次のステージ」をクリックしてください。"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Cancel / Close"
+msgstr "キャンセル／閉じる"
+
+msgid "Cancel this recorded night action?"
+msgstr "この記録された夜間アクションをキャンセルしますか？"
+
+msgid "Cancel: OFF"
+msgstr "キャンセル：OFF"
+
+msgid "Cancel: ON"
+msgstr "キャンセル：ON"
+
+msgid "Capsule"
+msgstr "カプセル"
+
+msgid "Card"
+msgstr "カード"
+
+msgid "Card Completed!"
+msgstr "カード完了！"
+
+msgid "Card List"
+msgstr "カードリスト"
+
+msgid "Card Review"
+msgstr "カードレビュー"
+
+msgid "Cards Per Player:"
+msgstr "プレイヤーごとのカード枚数："
+
+msgid "Casualties:"
+msgstr "被害者："
+
 msgid "Category"
 msgstr "カテゴリー"
+
+msgid "Category & Letter Speed Race!"
+msgstr "カテゴリ＆文字スピードレース！"
+
+msgid "Category / Pack:"
+msgstr "カテゴリ／パック："
+
+msgid "Category Source Pack"
+msgstr "カテゴリソースパック"
+
+msgid "Category or Prompt:"
+msgstr "カテゴリまたはプロンプト："
+
+msgid "Category submitted for review!"
+msgstr "カテゴリがレビュー用に送信されました！"
+
+msgid "Category submitted! It has been queued in the deck curation dashboard."
+msgstr "カテゴリが送信されました！デックキュレーションダッシュボードでキューに追加されました。"
+
+msgid "Category:"
+msgstr "カテゴリー:"
+
+msgid "Caught Impostor attempting Last-Chance Steal!"
+msgstr "インポスターがラストチャンススティールを試みて捕らえられた！"
+
+msgid "Caution"
+msgstr "注意"
+
+msgid "Change Language / Idioma"
+msgstr "言語を変更 / Idioma"
+
+msgid "Change My Player Name"
+msgstr "プレイヤー名を変更する"
+
+msgid "Change color"
+msgstr "色を変更する"
+
+msgid "Change player name"
+msgstr "プレイヤー名を変更する"
+
+msgid "Change player status from {cur} to {next}?"
+msgstr "プレイヤーのステータスを{cur}から{next}に変更しますか？"
+
+msgid "Change your name"
+msgstr "名前を変更する"
+
+msgid "Changes update in real-time across all connected devices."
+msgstr "変更は接続されているすべてのデバイスにリアルタイムで反映されます。"
+
+msgid "Chaos / High Power (2x Potions &amp; Double Hits)"
+msgstr "カオス / 高パワー（ポーション2倍＆ダブルヒット）"
+
+msgid "Chaos / Specials"
+msgstr "カオス / スペシャル"
+
+msgid "Chaos 15"
+msgstr "カオス15"
+
+msgid "Chat"
+msgstr "チャット"
+
+msgid "Chat & Guess Room"
+msgstr "チャット＆当てクイズルーム"
+
+msgid "Chat (Spoiler Guard Active)"
+msgstr "チャット（スポイラー防止機能オン）"
+
+msgid "Chat with the room (secret phrase auto-protected)..."
+msgstr "ルームとチャット（秘密のフレーズは自動保護）..."
+
+msgid "Chat with:"
+msgstr "チャット相手："
+
+msgid "Check with each soul in Limbo one-by-one. If they wish to guess the Angel tonight, pick their guess below. If correct and the Angel lives, they return to life! If wrong, they pass away permanently."
+msgstr "林ボの各魂を一人ずつ確認します。今夜天使を当てたい場合は、以下の予想を選んでください。正解で天使が生存している場合、天使は命を取り戻します！外れた場合、永久に去ってしまいます。"
+
+msgid "Checking Duplicates..."
+msgstr "重複を確認中..."
+
+msgid "Checking..."
+msgstr "確認中..."
+
+msgid "Choose Play Mode"
+msgstr "プレイモードを選択"
+
+msgid "Choose Timeline Position"
+msgstr "タイムラインの位置を選択"
+
+msgid "Choose a color for your player badge and chat messages:"
+msgstr "プレイヤーバッジとチャットメッセージの色を選択してください："
+
+msgid "Circular Inquiry In Progress"
+msgstr "円形尋問が進行中"
+
+msgid "Circular Table Turn Order"
+msgstr "円卓の番順"
+
+msgid "Citizen Partner"
+msgstr "市民パートナー"
 
 msgid "Citizen Word (Majority)"
 msgstr "市民の単語（多数派）"
@@ -248,8 +1238,110 @@ msgstr "市民の単語（多数派）"
 msgid "Civilians, Mobsters, Cop"
 msgstr "市民、マフィア、警察"
 
+msgid "Claimed"
+msgstr "取得済み"
+
+msgid "Clarify"
+msgstr "明確にする"
+
+msgid "Clash"
+msgstr "Clash"
+
+msgid "Clash w/ {names}"
+msgstr "{names}とClash"
+
+msgid "Classic"
+msgstr "クラシック"
+
+msgid "Classic (0 pts on clash)"
+msgstr "クラシック（Clash時0点）"
+
 msgid "Classic + Extended Party Pack"
 msgstr "クラシック + 拡張パーティーパック"
+
+msgid "Classic Blank (Impostor has no word)"
+msgstr "クラシック・ブランク（インポスターには単語なし）"
+
+msgid "Classic Party"
+msgstr "クラシックパーティー"
+
+msgid "Clean (All Good)"
+msgstr "クリーン（全員良好）"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Clear Ballot"
+msgstr "投票用紙をクリア"
+
+msgid "Clear Roles"
+msgstr "役職をクリア"
+
+msgid "Clear all pre-assigned roles and set every player to Random?"
+msgstr "事前割り当てられたロールをすべて消去し、全プレイヤーをランダムに設定しますか？"
+
+msgid "Clear all pre-assigned roles so everyone is dealt a random role"
+msgstr "事前割り当てのロールをすべて消去して、全員にランダムなロールを配る"
+
+msgid "Clear announcement"
+msgstr "発表をクリア"
+
+msgid "Clear notepad"
+msgstr "メモ帳をクリア"
+
+msgid "Clear pre-assigned roles so the new lobby autogenerates random roles?\\n\\n(Click OK to clear roles for a fresh random deal, or Cancel to keep pre-assigned roles)"
+msgstr "事前割り当てのロールを消去して、新しいロビーでランダムロールを自動生成しますか？\\n\\n(OKをクリックするとロールを消去してランダムに再配布、キャンセルをクリックすると現在のロールを維持します)"
+
+msgid "Cleared"
+msgstr "クリアしました"
+
+msgid "Cleared!"
+msgstr "クリアしました！"
+
+msgid "Click avatar to customize color"
+msgstr "アバターをクリックして色をカスタマイズ"
+
+msgid "Click swatch to change color"
+msgstr "スウォッチをクリックして色を変更"
+
+msgid "Click to Open"
+msgstr "クリックして開く"
+
+msgid "Click to change color"
+msgstr "クリックして色を変更"
+
+msgid "Click to copy room code"
+msgstr "クリックしてルームコードをコピー"
+
+msgid "Click to switch between Public (Instant Grenade) and Hidden (Stealth Night Trap)"
+msgstr "クリックで公開（インスタントグレネード）と非表示（ステルスナイトトラップ）を切り替え"
+
+msgid "Click to switch between Public Mayor (immune to lynch, 2x vote) and Hidden Mayor (secret, 1x vote)"
+msgstr "クリックで公開市長（リンチ免責・投票2倍）と非表示市長（秘密・投票1倍）を切り替え"
+
+msgid "Click to switch between Serial Killer (Solo Win) and Wolf Hunter"
+msgstr "クリックでシリアルキラー（ソロ勝利）とウルフハンターを切り替え"
+
+msgid "Click to toggle power to cancel vote / pardon veto"
+msgstr "クリックで投票取消/赦免拒否の権限を切り替え"
+
+msgid "Clockwise"
+msgstr "時計回り"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close ({matches})"
+msgstr "閉じる（{matches}）"
+
+msgid "Close Chat"
+msgstr "チャットを閉じる"
+
+msgid "Close GM Menu"
+msgstr "GMメニューを閉じる"
+
+msgid "Close! Matched: {matches}"
+msgstr "閉じる！一致数：{matches}"
 
 msgid "Clue Phase"
 msgstr "ヒントフェーズ"
@@ -260,29 +1352,242 @@ msgstr "ヒント"
 msgid "Clues & Taps Log"
 msgstr "ヒント＆タップ履歴"
 
+msgid "Clues (Pass {cur}/{total})"
+msgstr "ヒント（パス {cur}/{total}）"
+
+msgid "Co-op"
+msgstr "coop"
+
 msgid "Cockpit"
 msgstr "コックピット"
 
 msgid "Codenames"
 msgstr "Codenames"
 
+msgid "Collapse notepad"
+msgstr "メモ帳を折りたたむ"
+
+msgid "Collapse/Expand"
+msgstr "折りたたむ／展開する"
+
+msgid "Collective Prep"
+msgstr "チーム共同準備"
+
+msgid "Collective Prep — Craft your initial emoji clue!"
+msgstr "チーム共同準備 — 最初の絵文字ヒントを作ろう！"
+
+msgid "Collision Mode"
+msgstr "衝突モード"
+
+msgid "Competitive / Mystery (Closed Graveyard &amp; Strict)"
+msgstr "競争型／ミステリー（クローズド・グレーブヤード＆厳格）"
+
+msgid "Complete guide for Game Masters and players. Includes win conditions, night actions, and gameplay tactics."
+msgstr "ゲームマスターとプレイヤー向けの完全ガイド。勝利条件、夜間のアクション、ゲームプレイの戦術を含みます。"
+
+msgid "Conceal role"
+msgstr "役職を隠す"
+
+msgid "Concise 1-line English gloss from Wiktionary"
+msgstr "Wiktionaryからの簡潔な1行英語解説"
+
 msgid "Conferences"
 msgstr "カンファレンス"
+
+msgid "Confetti"
+msgstr "紙吹雪"
+
+msgid "Confirm Master Reveal"
+msgstr "マスター公開を確認"
+
+msgid "Confirm that the caught Impostor figured out the Common Word (Impostor steals the win)?"
+msgstr "捕まったインポスターが共通ワードを当てたことを確認しますか？（インポスターが勝利を奪います）"
+
+msgid "Confirm that the caught Impostor guessed wrong or passed (Citizens win)?"
+msgstr "捕まったインポスターが間違えたかパスしたことを確認しますか？（市民の勝利）"
+
+msgid "Confirmed"
+msgstr "確認済み"
+
+msgid "Confirmed Good"
+msgstr "確認済みの良民"
+
+msgid "Congratulations! Your faction successfully claimed victory!"
+msgstr "おめでとうございます！あなたの陣営が見事な勝利を収めました！"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Connected Participants"
+msgstr "接続中の参加者"
+
+msgid "Connecting to game room..."
+msgstr "ゲームルームに接続中..."
+
+msgid "Connection lost — retrying when reconnected..."
+msgstr "接続が失われました — 再接続を再試行中..."
+
+msgid "Connection status"
+msgstr "接続状態"
+
+msgid "Consensus Mode"
+msgstr "コンセンサスモード"
+
+msgid "Consensus Pick: Accuse {name} and reveal their secret word?"
+msgstr "合意による選択：{name}を告発し、秘密のワードを公開しますか？"
 
 msgid "Content + UI"
 msgstr "コンテンツ + UI"
 
+msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
+msgstr "協力的タイムラインパーティーゲーム：秘密の数字1〜100を書き、テーマ別のスペクトラムヒントを出し、カード交換を交渉し、ぶつからずにタイムラインを昇順で公開しよう！"
+
+msgid "Copied notes!"
+msgstr "メモをコピーしました！"
+
+msgid "Copied!"
+msgstr "コピーしました！"
+
 msgid "Copy"
 msgstr "コピー"
+
+msgid "Copy Join Link"
+msgstr "参加リンクをコピー"
+
+msgid "Copy Link"
+msgstr "링크 복사"
+
+msgid "Copy My Reconnect Link"
+msgstr "再接続リンクをコピー"
+
+msgid "Copy Reconnect Link"
+msgstr "再接続リンクをコピー"
+
+msgid "Copy Room Link"
+msgstr "ルームリンクをコピー"
+
+msgid "Copy Secret Reconnect Link"
+msgstr "シフト再接続リンクをコピー"
+
+msgid "Copy Tape"
+msgstr "テープをコピー"
+
+msgid "Copy game tape JSON to clipboard for bug reports / test conversion"
+msgstr "バグ報告/テスト変換用にゲームテープJSONをクリップボードにコピー"
+
+msgid "Copy notes to clipboard"
+msgstr "メモをクリップボードにコピー"
+
+msgid "Copy this link to reconnect anytime:"
+msgstr "いつでも再接続するためのリンクをコピー："
+
+msgid "Core night killers"
+msgstr "中核の夜殺し役"
+
+msgid "Coroner's Leak (Town Gazette):"
+msgstr "医者のリーク（タウンガゼット）："
+
+msgid "Correct"
+msgstr "正しい"
+
+msgid "Couch"
+msgstr "ソファ"
+
+msgid "Couch & Online"
+msgstr "ソファ＆オンライン"
+
+msgid "Couch / Shared Device Envelope Selector:"
+msgstr "ソファ/共有デバイスエンベロープセレクター："
+
+msgid "Couch Pass & Play"
+msgstr "カウチパス＆プレイ"
+
+msgid "Couch Pass & Play is ON. Click to switch to Multi-Device."
+msgstr "カウチパス＆プレイがオンです。クリックしてマルチデバイスに切り替えます。"
+
+msgid "Couch: OFF"
+msgstr "ソファ：オフ"
+
+msgid "Couch: ON"
+msgstr "ソファ：オン"
+
+msgid "Could not load seat QR."
+msgstr "座席QRコードを読み込めませんでした。"
+
+msgid "Could not save answer."
+msgstr "回答を保存できませんでした。"
+
+msgid "Count players at table and balance roles before starting"
+msgstr "開始前にテーブルのプレイヤー数を確認し、役割をバランスさせてください"
+
+msgid "Counter-Clockwise"
+msgstr "反時計回り"
+
+msgid "Covered"
+msgstr "覆いかぶさっている"
 
 msgid "Create Lupus / Werewolf Room"
 msgstr "人狼（Lupus）ルームを作成"
 
+msgid "Create a new lobby room and move all connected players to it"
+msgstr "新しいロビールームを作成し、接続中のすべてのプレイヤーをそこに移動します"
+
+msgid "Create or update calendar events upon your explicit command in Telegram."
+msgstr "Telegramで明示的なコマンドによりカレンダーイベントを作成または更新します。"
+
 msgid "Create the First Lupus Room"
 msgstr "最初の狼ルームを作成"
 
+msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
+msgstr "暗号アルゴリズム、公開鍵基盤（PKI）、TLS/SSLプロトコル。"
+
+msgid "Culinary & Food"
+msgstr "料理＆グルメ"
+
+msgid "Cupid"
+msgstr "キューピッド"
+
+msgid "Cupid (Links Lovers)"
+msgstr "キューピッド（恋人をつなぐ）"
+
+msgid "Cupid (Matchmaker)"
+msgstr "キューピッド（仲人）"
+
+msgid "Cupid Lovers:"
+msgstr "キューピッドの恋人たち："
+
 msgid "Curated"
 msgstr "キュレーション"
+
+msgid "Curated Deck"
+msgstr "厳選されたデッキ"
+
+msgid "Current Deck Roster"
+msgstr "現在のデッキ一覧"
+
+msgid "Current Turn"
+msgstr "現在のターン"
+
+msgid "Current:"
+msgstr "現在："
+
+msgid "Currently Asking The Room"
+msgstr "ルームに質問中"
+
+msgid "Custom ({author})"
+msgstr "カスタム（{author}）"
+
+msgid "Custom AI Theme (Optional)"
+msgstr "カスタムAIテーマ（任意）"
+
+msgid "Custom Categories"
+msgstr "カスタムカテゴリ"
+
+msgid "Custom Categories Deck"
+msgstr "カスタムカテゴリデッキ"
+
+msgid "Custom Category"
+msgstr "カスタムカテゴリ"
 
 msgid "Custom Codenames Word"
 msgstr "カスタムコードネーム単語"
@@ -290,8 +1595,14 @@ msgstr "カスタムコードネーム単語"
 msgid "Custom Deck"
 msgstr "カスタムデッキ"
 
+msgid "Custom Match"
+msgstr "カスタムマッチ"
+
 msgid "Custom Seconds"
 msgstr "秒数カスタム"
+
+msgid "Custom Timers"
+msgstr "カスタムタイマー"
 
 msgid "Custom split keyboards (colemak + nvim)"
 msgstr "自作分割キーボード (colemak + nvim)"
@@ -299,17 +1610,83 @@ msgstr "自作分割キーボード (colemak + nvim)"
 msgid "Custom word..."
 msgstr "カスタム単語..."
 
+msgid "Cycle Status (Alive &rarr; Limbo &rarr; Dead)"
+msgstr "サイクル状態（生存 &rarr; リンボ &rarr; 死亡）"
+
+msgid "DEAD"
+msgstr "死亡"
+
+msgid "DEFEAT"
+msgstr "敗北"
+
+msgid "DMs"
+msgstr "DM"
+
+msgid "DRAW / NO SURVIVORS"
+msgstr "引き分け / 生存者なし"
+
+msgid "Danger & Spooky"
+msgstr "危険で不気味"
+
+msgid "Danger Bullet (Sniper dies if target is town)"
+msgstr "デンジャーバレット（標的が村人ならスナイパーが死亡）"
+
+msgid "Danger Bullets (Misses backfire on shooter)"
+msgstr "デンジャーバレット（ミスは射手に跳ね返る）"
+
 msgid "Date of the trip/shoot."
 msgstr "旅行/撮影の日付。"
+
+msgid "Dawn Readiness"
+msgstr "夜明けの準備"
+
+msgid "Dawn Report"
+msgstr "夜明け報告"
+
+msgid "Dawn Report:"
+msgstr "夜明け報告："
 
 msgid "Day"
 msgstr "昼"
 
+msgid "Day Conversation & Bluffing:"
+msgstr "昼の会話とブラフ："
+
+msgid "Day Tactics:"
+msgstr "昼の戦術："
+
+msgid "Day Trial &amp; Voting Director"
+msgstr "昼の裁判&amp;投票ディレクター"
+
 msgid "Day Trip"
 msgstr "日帰り旅行"
 
+msgid "Dead"
+msgstr "死亡"
+
+msgid "Deal Cards & Start Match"
+msgstr "カード配布&amp;マッチ開始"
+
 msgid "Deal Next Board"
 msgstr "次のボードを配る"
+
+msgid "Death Angel"
+msgstr "デスエンジェル"
+
+msgid "Death Angel Strike:"
+msgstr "デスエンジェルストライク："
+
+msgid "Deck Match"
+msgstr "デッキマッチ"
+
+msgid "Deck Size (Roles):"
+msgstr "デッキサイズ（役職）："
+
+msgid "Deep & Philosophical"
+msgstr "深遠＆哲学的"
+
+msgid "Defense"
+msgstr "ディフェンス"
 
 msgid "Defense Timer"
 msgstr "弁明タイマー"
@@ -317,23 +1694,209 @@ msgstr "弁明タイマー"
 msgid "Definition"
 msgstr "定義"
 
+msgid "Deflect suspicion & protect them from execution!"
+msgstr "疑いを逸らし、処刑から守ろう！"
+
+msgid "Delayed Vote"
+msgstr "遅延投票"
+
+msgid "Demo 10"
+msgstr "デモ10"
+
+msgid "Demo 22 (Todos os Papéis)"
+msgstr "デモ22（Todos os Papéis）"
+
+msgid "Deployment Version"
+msgstr "デプロイバージョン"
+
+msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
+msgstr "映画、曲、フレーズを絵文字でRound Robin、Collective Prep、Judge's Pickモードで表現しましょう。"
+
+msgid "Detective"
+msgstr "探偵"
+
+msgid "Detective / Seer"
+msgstr "探偵／予知者"
+
+msgid "Detective checked:"
+msgstr "探偵の確認結果："
+
+msgid "Detective's identity pushed to Watson's device!"
+msgstr "探偵の身元がWatsonのデバイスに送信されました！"
+
+msgid "Detonate Grenade"
+msgstr "グレネードを起爆"
+
+msgid "Dictionary examples in our Word Database for this Category & Letter:"
+msgstr "このカテゴリと文字の辞書データベース内の例："
+
+msgid "Direct Message Player"
+msgstr "プレイヤーにダイレクトメッセージ"
+
+msgid "Direct Messages with Players"
+msgstr "プレイヤーとのダイレクトメッセージ"
+
+msgid "Disagree with an answer? Toggle Valid/Veto to recalculate points live!"
+msgstr "回答に反対ですか？Valid/Vetoを切り替えてポイントを更新しましょう！"
+
+msgid "Discard current assignments and secretly re-draw new matches for everyone?"
+msgstr "現在の割り当てを破棄し、全員の新ペアを密かに引き直しますか？"
+
+msgid "Disconnected"
+msgstr "接続済み"
+
 msgid "Discuss clues or accuse suspects..."
 msgstr "ヒントを議論するか、容疑者を告発..."
+
+msgid "Discuss clues! Moderator will reveal when room agrees."
+msgstr "ヒントを話し合おう！部屋が同意したら司会者が明かすよ。"
+
+msgid "Discuss in Host Chat"
+msgstr "ホストチャットで議論"
 
 msgid "Discussion"
 msgstr "議論"
 
+msgid "Discussion & Consensus — Who is the Impostor?"
+msgstr "討論＆コンセンサス — 誰がインポスターか？"
+
+msgid "Discussion & Suspicion Vote ({count} voted)"
+msgstr "討論＆疑惑投票（{count}票）"
+
 msgid "Discussion Round Timer"
 msgstr "議論ラウンドタイマー"
+
+msgid "Disgruntled Ghost"
+msgstr "不満の幽霊"
+
+msgid "Disgruntled Ghost:"
+msgstr "不満の幽霊："
+
+msgid "Dismiss"
+msgstr "却下"
+
+msgid "Dismiss alert and keep playing"
+msgstr "アラート.dismissしてプレイ続行"
 
 msgid "Display Name"
 msgstr "表示名"
 
+msgid "Do NOT say your numbers out loud! Give hints based on the scale."
+msgstr "数字を声に出さないで！スケールに基づいてヒントを出そう。"
+
+msgid "Do you think this statement / item is True or False for the prompt?"
+msgstr "この主張やアイテムはプロンプトに対して正しいですか、それとも間違っていますか？"
+
+msgid "Docs"
+msgstr "ドキュメント"
+
+msgid "Doctor"
+msgstr "医者"
+
+msgid "Doctor / Guard"
+msgstr "医者／番人"
+
+msgid "Doctor Protect"
+msgstr "医者が保護"
+
+msgid "Doctor Protects:"
+msgstr "医者が保護中："
+
 msgid "Doctor Shields From Sniper:"
 msgstr "医師がスナイパーから保護:"
 
+msgid "Document pagination"
+msgstr "ドキュメントのページネーション"
+
+msgid "Documentation Hub"
+msgstr "ドキュメントハブ"
+
+msgid "Documentation Navigation (Diátaxis)"
+msgstr "ドキュメントナビゲーション（Diátaxis）"
+
+msgid "Documentation navigation"
+msgstr "ドキュメントナビゲーション"
+
+msgid "Documentation page not found."
+msgstr "ドキュメントページが見つかりません。"
+
+msgid "Don't Say the Same Thing as Me"
+msgstr "私と同じことは言わないで"
+
+msgid "Don't say what The ME says!"
+msgstr "The MEが言ったことを言わないで！"
+
 msgid "Done"
 msgstr "完了"
+
+msgid "Download Replay JSON"
+msgstr "リプレイJSONをダウンロード"
+
+msgid "Download complete replay JSON for simulation testing or bug reporting"
+msgstr "シミュレーションテストやバグ報告用の完全なリプレイJSONをダウンロード"
+
+msgid "Download complete reproducible game replay JSON"
+msgstr "完全に再現可能なゲームリプレイJSONをダウンロード"
+
+msgid "Draft Preview"
+msgstr "下書きプレビュー"
+
+msgid "Draw / All Perished"
+msgstr "引き分け／全員死亡"
+
+msgid "Draw Secret Matches"
+msgstr "シークレットマッチを抽選"
+
+msgid "Draw secret assignments for all participants now?"
+msgstr "今、すべての参加者のシークレット割り当てを行いますか？"
+
+msgid "Drawing..."
+msgstr "抽選中..."
+
+msgid "Drop Here"
+msgstr "ここにドロップ"
+
+msgid "Drop an Additional Emoji Hint for Guessers:"
+msgstr "推測者向けの追加絵文字ヒントを追加："
+
+msgid "Duplicate Answer Rule"
+msgstr "重複回答ルール"
+
+msgid "Duplicate Clash"
+msgstr "重複クラッシュ"
+
+msgid "ELIMINATED"
+msgstr "除外された"
+
+msgid "ELIMINATED!"
+msgstr "除外された！"
+
+msgid "EVIL"
+msgstr "悪"
+
+msgid "EVIL (BAD)"
+msgstr "悪（悪い側）"
+
+msgid "EXECUTED"
+msgstr "処刑された"
+
+msgid "EXECUTED BY TOWN VOTE"
+msgstr "村の投票により処刑された"
+
+msgid "Each nominated player has a timed opportunity to plead their innocence to the town."
+msgstr "指名された各プレイヤーには、村に対して自分の無実を訴える時間制限付きの機会が与えられます。"
+
+msgid "Each player secretly receives numbered cards from 1 to 100. Work together to play them into the central timeline in ascending order without ever revealing your exact number! Discuss and share clues based on the round's spectrum."
+msgstr "各プレイヤーは1〜100の番号カードを密かに受け取ります。自分の正確な番号を決して明かさないよう、協力して中央のタイムラインに昇順でカードを出しましょう!ラウンドのお題に沿って話し合い、ヒントを共有してください。"
+
+msgid "Easy Letters Only (Skip Q, X, Z)"
+msgstr "簡単な文字のみ（Q・X・Zを除く）"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Edit My Own Wishlist"
+msgstr "自分のウィッシュリストを編集する"
 
 msgid "Education"
 msgstr "学歴"
@@ -341,14 +1904,44 @@ msgstr "学歴"
 msgid "Electronics/embedded (some rust embedded)"
 msgstr "エレクトロニクス/組込み (Rust組込みなど)"
 
+msgid "Eliminated"
+msgstr "脱落"
+
+msgid "Eliminated (Spectating)"
+msgstr "脱落（観戦中）"
+
+msgid "Eliminated / Out"
+msgstr "脱落／退出"
+
+msgid "Emojinary"
+msgstr "Emojinary"
+
+msgid "Enable 18+ Spicy / NSFW Prompts (Adults Only)"
+msgstr "18+辛口／NSFWプロンプトを有効にする（成人向け）"
+
 msgid "Enable Last-Chance Impostor Steal"
 msgstr "インポスターのラストチャンス奪取を有効化"
 
 msgid "Enable Lethal Taboo Poison Word"
 msgstr "即死タブーNGワードを有効化"
 
+msgid "End"
+msgstr "終了"
+
 msgid "End Board"
 msgstr "ボードを終了"
+
+msgid "End Game"
+msgstr "ゲーム終了"
+
+msgid "End Game &amp; Announce Winners"
+msgstr "ゲームを終了し&amp;勝者を発表する"
+
+msgid "End Game / Declare Winner"
+msgstr "ゲーム終了／勝者を宣言"
+
+msgid "End Game Now"
+msgstr "今すぐゲーム終了"
 
 msgid "End Guessing Turn"
 msgstr "回答ターンを終了"
@@ -356,8 +1949,35 @@ msgstr "回答ターンを終了"
 msgid "End Match"
 msgstr "マッチを終了"
 
+msgid "End active game and create a new lobby (moves connected players)"
+msgstr "進行中のゲームを終了し、新しいロビーを作成します（接続中のプレイヤーが移動します）"
+
+msgid "End condition has been reached."
+msgstr "終了条件に達しました。"
+
+msgid "End current game and create a new lobby? All connected players will automatically move to the new room."
+msgstr "現在のゲームを終了して新しいロビーを作成しますか?接続中のすべてのプレイヤーは自動的に新しいルームに移動します。"
+
+msgid "End the current Stop! match and show final standings?"
+msgstr "現在のStop!の試合を終了し、最終順位を表示しますか?"
+
+msgid "End the game now and announce the final winners ({winner})?"
+msgstr "今すぐゲームを終了し、最終勝者({winner})を発表しますか?"
+
+msgid "End the game now and show final scores?"
+msgstr "今すぐゲームを終了し、最終スコアを表示しますか?"
+
+msgid "End the match and show final standings?"
+msgstr "試合を終了し、最終順位を表示しますか?"
+
+msgid "Endless / Until Defeat"
+msgstr "エンドレス／敗北まで"
+
 msgid "English"
 msgstr "英語"
+
+msgid "Enlarge QR"
+msgstr "QRコードを拡大"
 
 msgid "Enter Game"
 msgstr "ゲームに参加"
@@ -368,20 +1988,293 @@ msgstr "ルームに入る"
 msgid "Enter Room Code (e.g. 9B3A1C2D)"
 msgstr "ルームコードを入力 (例: 9B3A1C2D)"
 
+msgid "Enter both Citizen Word and Poison Word."
+msgstr "市民ワードと毒ワードの両方を入力してください。"
+
+msgid "Enter new player name for \"{name}\":"
+msgstr "「{name}」の新しいプレイヤー名を入力してください:"
+
+msgid "Enter offline player name:"
+msgstr "オフラインプレイヤーの名前を入力してください:"
+
+msgid "Enter player name (e.g. Alice, Bob, Dad)"
+msgstr "プレイヤー名を入力してください(例: アリス、ボブ、お父さん)"
+
+msgid "Enter winning faction or result (town, wolves, lovers, jester, serial_killer, tie):"
+msgstr "勝利陣営または結果を入力してください(town, wolves, lovers, jester, serial_killer, tie):"
+
+msgid "Enter your new player name:"
+msgstr "新しいプレイヤー名を入力してください:"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Estimated count of valid answers"
+msgstr "有効な回答の推定数"
+
+msgid "Evaluated scan:"
+msgstr "評価済みスキャン："
+
+msgid "Even Split"
+msgstr "完全同数"
+
+msgid "Event Theme & Settings (Organizer Controls)"
+msgstr "イベントテーマと設定（主催者コントロール）"
+
+msgid "Every player gets the same Category and Starting Letter. Be the fastest to lock in a UNIQUE answer!"
+msgstr "全プレイヤーに同じカテゴリと開始文字が与えられます。ユニークな答えを最も早く確定しよう！"
+
+msgid "Every player receives numbered cards from 1 to 100 without duplicates."
+msgstr "各プレイヤーは1〜100の番号付きカードを重複なく受け取ります。"
+
+msgid "Everyday Life"
+msgstr "日常生活"
+
+msgid "Everyone joins on their own phone or laptop via room code / QR. Each player acts on their own screen."
+msgstr "全員がルームコード／QR経由で自分のスマホやノートPCから参加します。各プレイヤーは自分の画面で操作します。"
+
+msgid "Everyone points & discusses to reach a consensus on who the Impostor is."
+msgstr "全員が指差しで議論し、誰がインポスターかを合意に至らせます。"
+
+msgid "Evil"
+msgstr "悪"
+
+msgid "Evil Team"
+msgstr "悪チーム"
+
+msgid "Evil Team (Werewolves / Mafia)"
+msgstr "悪チーム（ウールウルフ／マフィア）"
+
+msgid "Evil:"
+msgstr "悪："
+
+msgid "Exactly 10 Answers Only"
+msgstr "正確に10個の答えのみ"
+
+msgid "Exchange Date / Deadline"
+msgstr "交換日／締切"
+
+msgid "Excl"
+msgstr "除外"
+
+msgid "Exclusions for"
+msgstr "の除外設定"
+
+msgid "Exercise Mayor Executive Veto to cancel the day vote and pardon the eliminated player"
+msgstr "村長の行政拒否権を行使して日中の投票を取り消し、追放されたプレイヤーを許す"
+
+msgid "Exercise Mayor Executive Veto to cancel the day vote and pardon the eliminated player?"
+msgstr "村長の行政拒否権を行使して日中の投票を取り消し、追放されたプレイヤーを许しますか？"
+
+msgid "Exercise Official Veto (Pardon)"
+msgstr "公式拒否権を行使（赦免）"
+
+msgid "Exit Room"
+msgstr "ルームを出る"
+
+msgid "Exit to Games"
+msgstr "ゲームに戻る"
+
+msgid "Exit to Room List"
+msgstr "ルームリストに戻る"
+
+msgid "Expand notepad"
+msgstr "メモ帳を展開"
+
+msgid "Explanation"
+msgstr "説明"
+
 msgid "Export JSON"
 msgstr "JSONエクスポート"
+
+msgid "Export Replay"
+msgstr "リプレイを書き出す"
+
+msgid "Extension: %(title)s"
+msgstr "拡張: %(title)s"
+
+msgid "FAILED"
+msgstr "失敗"
+
+msgid "FALSE / NO"
+msgstr "偽／いいえ"
+
+msgid "Faction"
+msgstr "ファクション"
 
 msgid "Failed"
 msgstr "失敗"
 
+msgid "Failed to load QR code."
+msgstr "QRコードを読み込めませんでした。"
+
+msgid "Failed to load player QR code."
+msgstr "プレイヤーのQRコードを読み込めませんでした。"
+
+msgid "Failed to save suggestion: %(error)s"
+msgstr "提案の保存に失敗しました: %(error)s"
+
+msgid "Fast Countdown on 1st Answer"
+msgstr "1番目の回答で高速カウントダウン"
+
+msgid "Fast-paced Category & Letter race powered by our Word Database, chaotic party prompts, custom topics, and 1st-Unique speed bonuses."
+msgstr "ワードデータベース、カオスなパーティープロンプト、カスタムトピック、最初のユニークな回答へのスピードボーナスを搭載したテンポの良いカテゴリ＆文字レース。"
+
+msgid "Fastest Guess:"
+msgstr "最速の当て方："
+
+msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
+msgstr "この文字で始まる最速のユニークな回答は最大15ポイント獲得！"
+
+msgid "Fill"
+msgstr "入力"
+
+msgid "Fill remaining slots to match player count"
+msgstr "プレイヤー数に合わせて残りのスロットを埋めます"
+
+msgid "Fill remaining slots with Plain Villagers"
+msgstr "残りのスロットをプレーン・ヴィラジャーで埋める"
+
+msgid "Fill room with all 22 test players named in Portuguese after their roles"
+msgstr "ロール名の後にポルトガル語で名付けられた全22人のテストプレイヤーでルームを埋める"
+
+msgid "Final Ballot Inquiry"
+msgstr "最終投票の問い合わせ"
+
+msgid "Final Execution Ballot"
+msgstr "最終処刑投票用紙"
+
+msgid "Final Match Standings"
+msgstr "最終試合の順位"
+
+msgid "Final Standings"
+msgstr "最終結果"
+
+msgid "Final Status"
+msgstr "最終ステータス"
+
+msgid "Final Stop! Standings"
+msgstr "最終Stop!順位"
+
+msgid "Finalize Scores & Reveal"
+msgstr "スコアを確定して公開"
+
+msgid "Fine-tune all capacities, timers, voting thresholds, and mechanics"
+msgstr "すべての容量、タイマー、投票閾値、メカニクスを微調整する"
+
+msgid "Finish Match & Standings"
+msgstr "試合終了と順位"
+
 msgid "Finished"
 msgstr "終了"
+
+msgid "First Submitter Steals (10 vs 0 pts)"
+msgstr "最初の提出者が盗む（10対0ポイント）"
+
+msgid "Fit deck to exact number of players in lobby"
+msgstr "ロビーの正確なプレイヤー数にデッキを合わせる"
+
+msgid "Fit to Players"
+msgstr "プレイヤーに合わせる"
+
+msgid "Flawless Ascending Order!"
+msgstr "完璧な昇順！"
+
+msgid "Flawless Ascending!"
+msgstr "完璧な昇順！"
+
+msgid "Flip"
+msgstr "反転"
+
+msgid "Flip seating order (clockwise <-> counter-clockwise)"
+msgstr "座席の並び順を変更（時計回り <-> 反時計回り）"
+
+msgid "Focusing on {name}: \"{answer}\""
+msgstr "{name}に集中中：\"{answer}\""
+
+msgid "Food & Culinary"
+msgstr "食べ物＆料理"
+
+msgid "Food & Drink"
+msgstr "フード＆ドリンク"
+
+msgid "For questions regarding these Terms, contact <a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>."
+msgstr "これらの利用規約に関するご質問は、<a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a> までお問い合わせください。"
+
+msgid "Forbidden word chosen by {name}"
+msgstr "{name}が選んだ禁止ワード"
+
+msgid "Force Clash"
+msgstr "強制クラッシュ"
+
+msgid "Force Next Card / Skip"
+msgstr "次のカードを強制／スキップ"
+
+msgid "Force STOP & Reveal"
+msgstr "強制的にSTOPし公開"
+
+msgid "Force Unique"
+msgstr "強制的にユニーク"
+
+msgid "Force all connected devices (players and GM) to reload and fetch the latest website version"
+msgstr "すべての接続デバイス（プレイヤーとGM）を再読み込みして最新のウェブサイトバージョンを取得するように強制します"
+
+msgid "Force all connected devices and players to reload and fetch the latest website version?"
+msgstr "すべての接続デバイスとプレイヤーを再読み込みして最新のウェブサイトバージョンを取得するように強制しますか？"
+
+msgid "Forced Silence Active!"
+msgstr "強制サイレンス発動中！"
+
+msgid "Form a 2-vote block!"
+msgstr "2票のブロックを作ろう！"
+
+msgid "Framed as Evil:"
+msgstr "悪人として濡れ衣を着せられた："
+
+msgid "Framer"
+msgstr "フレイマー"
+
+msgid "Framer (Frames innocent)"
+msgstr "フレイマー（無実の人を濡れ衣に着せる）"
+
+msgid "Framer Frame Evil"
+msgstr "フレイマー 悪人濡れ衣"
+
+msgid "Full interface and target draw are available in %(lang)s."
+msgstr "完全なインターフェースとターゲット表は%(lang)sで利用できます。"
+
+msgid "Full special role blend"
+msgstr "フルスペシャルロールブレンド"
+
+msgid "Fullstack Developer"
+msgstr "フルスタック開発者"
+
+msgid "Fullstack Developer & SCRUM Master"
+msgstr "フルスタック開発者＆SCRUMマスター"
+
+msgid "Fun & Chaotic Web Prompts"
+msgstr "楽しい＆カオスなウェブプロンプト"
+
+msgid "Funnel (Broad -> Tight -> Narrow)"
+msgstr "ファネル（広→狭→極狭）"
+
+msgid "GAME OVER"
+msgstr "ゲームオーバー"
+
+msgid "GAME OVER: Winner is"
+msgstr "ゲームオーバー：勝者は"
+
+msgid "GEOGRAPHY"
+msgstr "地理"
 
 msgid "GM"
 msgstr "GM"
 
 msgid "GM Cockpit"
 msgstr "GMコックピット"
+
+msgid "GM Controls"
+msgstr "GMコントロール"
 
 msgid "GM Director Cockpit:"
 msgstr "GMディレクターコックピット:"
@@ -398,11 +2291,65 @@ msgstr "GM口頭モード: ON"
 msgid "GM Oral Spymaster Mode"
 msgstr "GM口頭スパイマスターモード"
 
+msgid "GO!"
+msgstr "GO！"
+
+msgid "GOOD (INNOCENT)"
+msgstr "良い（無実）"
+
+msgid "GUESS MODE — Type your guess here!"
+msgstr "推測モード — ここに推測を入力してください！"
+
+msgid "Game"
+msgstr "遊び"
+
+msgid "Game App Tabs"
+msgstr "ゲームアプリタブ"
+
+msgid "Game Chat"
+msgstr "ゲームチャット"
+
+msgid "Game Lobby & Rules"
+msgstr "ゲームロビー＆ルール"
+
+msgid "Game Master"
+msgstr "ゲームマスター"
+
+msgid "Game Master Cockpit"
+msgstr "ゲームマスターコックピット"
+
 msgid "Game Master Display Name"
 msgstr "ゲームマスターの表示名"
 
+msgid "Game Master Podium"
+msgstr "ゲームマスターポディウム"
+
+msgid "Game Master Secret Revelation:"
+msgstr "ゲームマスターの秘密の公開："
+
+msgid "Game Master Voice Prompt (Read aloud to table):"
+msgstr "ゲームマスター音声プロンプト（テーブル全員に読み上げ）："
+
+msgid "Game Mode"
+msgstr "ゲームモード"
+
 msgid "Game Over"
 msgstr "ゲームオーバー"
+
+msgid "Game Over (Out of Lives)"
+msgstr "ゲームオーバー（ライフ切れ）"
+
+msgid "Game Over!"
+msgstr "ゲームオーバー!"
+
+msgid "Game Prompt"
+msgstr "ゲームプロンプト"
+
+msgid "Game Prompts"
+msgstr "ゲームプロンプト集"
+
+msgid "Game Replay Timeline"
+msgstr "ゲームリプレイタイムライン"
 
 msgid "Game Rooms"
 msgstr "ゲームルーム"
@@ -410,23 +2357,140 @@ msgstr "ゲームルーム"
 msgid "Game Rules & Timers"
 msgstr "ゲームルール＆タイマー"
 
+msgid "Game Rules & Tunable Settings"
+msgstr "ゲームルールと調整可能な設定"
+
+msgid "Game Rules &amp; Tunable Settings"
+msgstr "ゲームルールと調整可能な設定"
+
+msgid "Game Settings & Preparation"
+msgstr "ゲーム設定と準備"
+
+msgid "Game Spirit:"
+msgstr "ゲームの精神："
+
+msgid "Game concluded."
+msgstr "ゲーム終了。"
+
 msgid "Game not found."
 msgstr "ゲームが見つかりません。"
 
 msgid "Game room does not exist."
 msgstr "ゲームルームが存在しません。"
 
+msgid "Game room not found."
+msgstr "ゲームルームが見つかりません。"
+
 msgid "Game words, clues, and interface are supported in %(lang)s."
 msgstr "ゲームの単語、ヒント、インターフェースは%(lang)sに対応しています。"
+
+msgid "Games"
+msgstr "ゲーム"
+
+msgid "Gather participants, write wishlist hints, configure exclusions, then draw secret targets!"
+msgstr "参加者を集め、ウィッシュリストの手がかりを書き、除外を設定してから、シークレットターゲットを引こう！"
+
+msgid "Gazette Mute (GM):"
+msgstr "gazetteミュート（GM）："
+
+msgid "Gazette Unmute (GM):"
+msgstr "gazetteミュート解除（GM）："
+
+msgid "General Mix"
+msgstr "ジェネラルミックス"
+
+msgid "Geography"
+msgstr "地理"
+
+msgid "Geography & Places"
+msgstr "地理と場所"
+
+msgid "Get Ready to Speak!"
+msgstr "話す準備はできた？"
+
+msgid "Get Ready — Level Starting!"
+msgstr "準備しよう — レベル開始！"
+
+msgid "Get Ready! Avoid the Mind Clash!"
+msgstr "準備しよう！マインドクラッシュに注意！"
+
+msgid "Get Ready..."
+msgstr "準備中..."
+
+msgid "Ghost/Limbo Post"
+msgstr "ゴースト/リンボポスト"
+
+msgid "Gift & Party"
+msgstr "ギフト＆パーティー"
+
+msgid "Give 30s defense"
+msgstr "30秒のディフェンスを与える"
 
 msgid "Give a One-Word Clue"
 msgstr "1単語のヒントを出す"
 
+msgid "Give a silent thumbs-up 👍 (Evil / Bad) or thumbs-down 👎 (Good / Innocent)."
+msgstr "サイレントで親指アップ👍（悪/バッド）または親指ダウン👎（善/イノセント）を出してください。"
+
+msgid "Give hints to whoever draws you! Favorite snacks, book genres, sizes, hobbies, allergies, or gift ideas."
+msgstr "あなたを引いた人にヒントをどうぞ！お気に入りのスナック、本のジャンル、サイズ、趣味、アレルギー、ギフトのアイデアなど。"
+
 msgid "Give indirect one-word clues without exposing the word or stepping on the hidden Lethal Taboo Poison Word. Even the Host plays blind without spoilers!"
 msgstr "単語そのものを漏らしたり、隠された即死タブーワードを踏むことなく、間接的な1単語のヒントを出してください。ホストもネタバレなしでプレイできます！"
 
+msgid "Giver"
+msgstr "ギバー"
+
+msgid "Go Directly to Ballot"
+msgstr "直接投票へ進む"
+
+msgid "Good"
+msgstr "善"
+
+msgid "Good / Civilians Alignment"
+msgstr "善陣営/市民陣営"
+
+msgid "Good Team"
+msgstr "善のチーム"
+
+msgid "Good Team (Town / Villagers)"
+msgstr "善のチーム（村人/村民）"
+
+msgid "Good:"
+msgstr "善："
+
+msgid "Got It"
+msgstr "わかった"
+
+msgid "Got it!"
+msgstr "わかった！"
+
+msgid "Grand Victory!"
+msgstr "大勝利！"
+
+msgid "Great match! Check out who conquered the hivemind!"
+msgstr "素晴らしい試合！誰が集合意識を制覇したか確認しよう！"
+
+msgid "Grief-Stricken Lover"
+msgstr "悲しめる恋人"
+
+msgid "Group [{names}]"
+msgstr "グループ [{names}]"
+
+msgid "Guess"
+msgstr "推理"
+
+msgid "Guess Angel"
+msgstr "当て推量エンジェル"
+
+msgid "Guess Angel (Player X → Player Y)"
+msgstr "当て推量エンジェル（プレイヤーX→プレイヤーY）"
+
 msgid "Guess the Citizen Word to steal the win..."
 msgstr "市民の単語を当てて逆転勝利を奪う..."
+
+msgid "Guess the numeric value, year, or metric for each item!"
+msgstr "各項目の数値、年、または指標を当ててみよう！"
 
 msgid "Guesses left"
 msgstr "残りの回答数"
@@ -434,20 +2498,125 @@ msgstr "残りの回答数"
 msgid "Guessing Phase"
 msgstr "回答フェーズ"
 
+msgid "Guide"
+msgstr "ガイド"
+
+msgid "Hacker"
+msgstr "ハッカー"
+
+msgid "Hacker (Analyst)"
+msgstr "ハッカー（アナリスト）"
+
+msgid "Hacker Intel:"
+msgstr "ハッカー情報："
+
+msgid "Hacker Mission:"
+msgstr "ハッカーの任務："
+
+msgid "Hacker Scan (Night Intelligence)"
+msgstr "ハックスキャン（夜間インテリジェンス）"
+
+msgid "Hacker Scan:"
+msgstr "ハックスキャン："
+
 msgid "Ham radio, UK foundation license"
 msgstr "アマチュア無線（英国Foundation免許）"
+
+msgid "Hand Raised"
+msgstr "手を挙げた"
+
+msgid "Hands Raised"
+msgstr "手を挙げた人々"
+
+msgid "Hands raised:"
+msgstr "手を挙げた人："
+
+msgid "Harsh (-50 pts penalty)"
+msgstr "厳しい（-50ポイント減点）"
+
+msgid "Haunting {name}"
+msgstr "{name}を付け狙う"
 
 msgid "Have an 8-character code from your Game Master? Enter it here to jump straight in:"
 msgstr "ゲームマスターから受け取った8文字のコードをお持ちですか？ここに入力してすぐに参加できます:"
 
+msgid "Have an awesome category or challenge? Submit it to the deck curation dashboard. Once approved by the Game Master, it joins the active rotation!"
+msgstr "素晴らしいカテゴリや課題はありませんか？デッキキュレーションダッシュボードに送信してください。ゲームマスターが承認すると、アクティブなローテーションに加わります！"
+
+msgid "Have an awesome question, category, or challenge? Submit it to the deck curation dashboard. Once approved by the Game Master, it joins the active rotation!"
+msgstr "素晴らしい質問、カテゴリ、課題はありませんか？デッキキュレーションダッシュボードに送信してください。ゲームマスターが承認すると、アクティブなローテーションに加わります！"
+
+msgid "Have friends scan this QR code or send them the link to join the room on their phones."
+msgstr "友達にこのQRコードをスキャンするか、リンクを送ってスマホからルームに参加してもらいましょう。"
+
+msgid "Have the caught Impostor guess the Common Word out loud (use the buttons below) or type their guess:"
+msgstr "捕まったインポスターに共通語を声で当ててもらう（下のボタンを使用）か、当てた言葉を入力してもらう："
+
+msgid "Heartbreak: Secret"
+msgstr "失恋：シークレット"
+
+msgid "Heartbroken"
+msgstr "心が砕けた"
+
+msgid "Here is how the roles work in this game. Browse while waiting for the host to deal cards."
+msgstr "このゲームでの役職の仕組みです。ホストがカードを配るのを待っている間に閲覧してください。"
+
+msgid "Hidden (Night Trap)"
+msgstr "隠し（夜間罠）"
+
+msgid "Hidden (Secret)"
+msgstr "隠し（シークレット）"
+
+msgid "Hidden (your card)"
+msgstr "非表示（あなたのカード）"
+
+msgid "Hidden Martyrdom (Stealth Trap):"
+msgstr "隠された殉教（ステルス罠）："
+
+msgid "Hidden Mayor:"
+msgstr "隠された市長："
+
+msgid "Hidden until reveal"
+msgstr "公開されるまで非表示"
+
+msgid "Hide"
+msgstr "非表示"
+
 msgid "Hide Keycard Overlay"
 msgstr "キーカードオーバーレイを隠す"
+
+msgid "Hide Numbers"
+msgstr "数字を非表示"
+
+msgid "Hide Role & Word"
+msgstr "役職と言葉を非表示"
+
+msgid "Hide this number"
+msgstr "この数字を非表示にする"
+
+msgid "Highest"
+msgstr "最高"
 
 msgid "Hiking and climbing"
 msgstr "ハイキングと登山"
 
+msgid "Hint"
+msgstr "ヒント"
+
+msgid "History & Inventions"
+msgstr "歴史と発明"
+
+msgid "History & Science"
+msgstr "歴史と科学"
+
 msgid "Hobbies"
 msgstr "趣味"
+
+msgid "Hold Another Vote Session"
+msgstr "別の投票セッションを開催する"
+
+msgid "Hold finger down · Releases to hide"
+msgstr "指を押し続ける · 離すと非表示になります"
 
 msgid "Hold-to-Peek Secret Roles:"
 msgstr "長押しで秘密の役職を確認:"
@@ -458,20 +2627,83 @@ msgstr "ホームオートメーションとホームラボ"
 msgid "Horizontal focal point: 0=left, 50=center, 100=right."
 msgstr "水平方向の焦点: 0=左、50=中央、100=右。"
 
+msgid "Host"
+msgstr "ホスト"
+
+msgid "Host Capsule Arbitration"
+msgstr "ホスト カプセル裁定"
+
+msgid "Host Chat"
+msgstr "ホストチャット"
+
 msgid "Host Controls"
 msgstr "ホスト操作"
+
+msgid "Host Decision"
+msgstr "ホストの判断"
+
+msgid "Host Direct Messages"
+msgstr "ホストのダイレクトメッセージ"
 
 msgid "Host Game Settings"
 msgstr "ホストゲーム設定"
 
+msgid "Host Live Living-Room Adjudication"
+msgstr "ホスト ライブ居間裁定"
+
+msgid "Host Match Settings"
+msgstr "ホスト マッチ設定"
+
 msgid "Host Room"
 msgstr "ホストルーム"
+
+msgid "Host is Always 'The ME'"
+msgstr "ホストは常に「THE ME」"
+
+msgid "Host revealed answers"
+msgstr "ホストが回答を公開しました"
+
+msgid "Host tools for couch pass & play mode. Couch players will not see these controls unless opened."
+msgstr "ソファリレー＆プレイモード用のホストツール。ソファプレイヤーは開かない限りこれらのコントロールを表示しません。"
+
+msgid "Host-controlled conclusion: Reveal all roles to players"
+msgstr "ホスト制御の結末：すべての役職をプレイヤーに公開する"
+
+msgid "Host:"
+msgstr "ホスト："
+
+msgid "How it works:"
+msgstr "仕組み："
+
+msgid "How to Play Rank It! (ito)"
+msgstr "Rank It!の遊び方（ito）"
+
+msgid "How to Play ito:"
+msgstr "itoの遊び方："
+
+msgid "How to Play this Role"
+msgstr "この役職の遊び方"
+
+msgid "How-To Guides"
+msgstr "使い方ガイド"
 
 msgid "I code, take pics and many other things"
 msgstr "コードを書き、写真を撮り、さまざまなことをしています"
 
+msgid "IMPOSTOR"
+msgstr "インポスター"
+
+msgid "IN LOBBY"
+msgstr "ロビーで"
+
 msgid "ISO"
 msgstr "ISO"
+
+msgid "If a played card is smaller than a previously played card, the group loses 1 Life (💔)!"
+msgstr "previouslyに playedされたカードより小さいカードをプレイした場合、グループはライフを1失います（💔）！"
+
+msgid "If eliminated, you will NOT detonate immediately. Instead, on the night immediately following your death, you will awaken in secret to trigger an explosive booby trap on your victim!"
+msgstr "排除された場合、即座には爆発しません。代わりに、死亡直後の夜に秘密裡に目覚め、標的に爆発的な仕掛けを仕掛けます！"
 
 msgid "If enabled, the Doctor's guard can save a wolf from being shot by the Sniper. (Disabled = sniper penetrates doctor guard)."
 msgstr "有効にすると、医師の護衛により狼がスナイパーに狙撃されるのを防ぐことができます。(無効 = スナイパーが医師の護衛を貫通)。"
@@ -479,11 +2711,77 @@ msgstr "有効にすると、医師の護衛により狼がスナイパーに狙
 msgid "If set, joining via QR code will auto-authenticate players automatically. (💡 Demo trick: GM name containing Marco and password test autofills 10 test players for live demo)."
 msgstr "設定されている場合、QRコード経由で参加するとプレイヤーが自動認証されます。(💡 デモ用の裏ワザ: GM名に「Marco」を含め、パスワードに「test」を指定すると、ライブデモ用にテストプレイヤー10名が自動入力されます)。"
 
+msgid "If their word is the Common Word, the Impostor wins! If it's the Wrong Word, they still get one chance to figure out the Common Word!"
+msgstr "相手のワードが共通ワードなら、インポスターの勝ちです！間違ったワードの場合でも、共通ワードを当てるチャンスがまだあります！"
+
+msgid "If you are eliminated, your grenade immediately blows them up with you in public!"
+msgstr "排除されると、手榴弾が即座に爆発し、あなたも含めて全員まとめて吹き飛びます！"
+
+msgid "If you have questions about this privacy policy, please contact Marco Silva at <a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>."
+msgstr "このプライバシーポリシーに関するご質問がある場合は、Marco Silvaまで<a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>までご連絡ください。"
+
+msgid "Important"
+msgstr "重要"
+
+msgid "In Lobby"
+msgstr "ロビーで"
+
 msgid "In Progress"
 msgstr "進行中"
 
+msgid "In Word DB"
+msgstr "ワードDB内"
+
+msgid "In every round, players receive a specific prompt. Submit your answer secretly. If anyone else says the same thing as you, you both crash with 0 points! Only unique, valid answers score points."
+msgstr "各ラウンドでプレイヤーに特定のお題が提示されます。回答を秘密裡に提出してください。他の誰かと同じ回答をした場合、二人とも0点で衝突します！ユニークで有効な回答のみが得点を獲得できます。"
+
+msgid "In this standalone Django instance, no local bundle is currently attached."
+msgstr "このスタンドアロンのDjangoインスタンスには、現在ローカルバンドルが添付されていません。"
+
+msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
+msgstr "インシデント検出、SIEMログ分析、封じ込め、マルウェア・トリアージ、およびデジタルフォレンジック。"
+
+msgid "Included in official 400-word Codenames deck"
+msgstr "公式400ワードCodenamesデッキに収録"
+
 msgid "Incorrect room password."
 msgstr "ルームパスワードが正しくありません。"
+
+msgid "Incredible coordination! Your team cleared all target levels!"
+msgstr "素晴らしい連携！チームはすべてのターゲットレベルをクリアしました！"
+
+msgid "Individual Ballot (Everyone Votes & Tally)"
+msgstr "個人投票用紙（全員が投票・集計）"
+
+msgid "Individual Player QR"
+msgstr "個人プレイヤーQR"
+
+msgid "Individual Votes"
+msgstr "個人投票"
+
+msgid "Infinite (Elimination / Host Ends)"
+msgstr "無制限（脱落制／ホストが終了）"
+
+msgid "Information-oriented specifications"
+msgstr "情報指向仕様"
+
+msgid "Innocent"
+msgstr "無実"
+
+msgid "Innocent Lover"
+msgstr "無実の恋人"
+
+msgid "Insert {name} ({faction})"
+msgstr "{name}（{faction}）を追加"
+
+msgid "Inspect Table & Seating"
+msgstr "テーブルと座席を確認"
+
+msgid "Inspect Timeline"
+msgstr "タイムラインを確認"
+
+msgid "Inspection Secret Result:"
+msgstr "調査シークレット結果："
 
 msgid "Instagram 4:5 Preview"
 msgstr "Instagram 4:5 プレビュー"
@@ -491,8 +2789,35 @@ msgstr "Instagram 4:5 プレビュー"
 msgid "Instagram 4:5 image"
 msgstr "Instagram 4:5 画像"
 
+msgid "Instant Cutthroat STOP! Button"
+msgstr "即時容赦なしSTOP!ボタン"
+
+msgid "Instantly draw secret gift targets, party assassin marks, or buddies! Zero-spoiler assignments, tap-and-hold privacy envelope for shared screens, wishlists, budget notes, and custom exclusions."
+msgstr "シークレットギフトのターゲット、パーティー・アサシンマーク、バディを即座に抽選！スポイラーゼロの割り当て、画面共有用のタップ＆ホールドプライバシー封筒、ウィッシュリスト、予算メモ、カスタム除外設定。"
+
+msgid "Invalid"
+msgstr "無効"
+
 msgid "Invalid Game Master secret key."
 msgstr "無効なゲームマスターシークレットキーです。"
+
+msgid "Invalid JSON object."
+msgstr "無効なJSONオブジェクトです。"
+
+msgid "Invalid JSON payload."
+msgstr "無効なJSONペイロードです。"
+
+msgid "Invalid player reconnect token."
+msgstr "無効なプレイヤー再接続トークンです。"
+
+msgid "Investigation Notepad"
+msgstr "捜査メモパッド"
+
+msgid "Invite"
+msgstr "招待"
+
+msgid "Invite Friends to Room"
+msgstr "ルームに友人を招待"
 
 msgid "Invite Players"
 msgstr "プレイヤーを招待"
@@ -506,6 +2831,24 @@ msgstr "招待用QR"
 msgid "It is not your turn to submit a clue."
 msgstr "あなたのヒント提出ターンではありません。"
 
+msgid "It is not your turn!"
+msgstr "あなたの番ではありません！"
+
+msgid "It's your turn! Type your clue:"
+msgstr "あなたの番です！ヒントを入力してください："
+
+msgid "Item Label"
+msgstr "アイテムラベル"
+
+msgid "Jester"
+msgstr "道化師"
+
+msgid "Jester (Wins if Lynched)"
+msgstr "道化師（リンチされたら勝利）"
+
+msgid "Jester Solo Victory"
+msgstr "道化師ソロ勝利"
+
 msgid "Join"
 msgstr "参加"
 
@@ -515,8 +2858,14 @@ msgstr "ゲームに参加"
 msgid "Join Lupus Game"
 msgstr "人狼ゲームに参加"
 
+msgid "Join QR"
+msgstr "QR参加"
+
 msgid "Join Red or Blue Team to begin"
 msgstr "開始するには赤または青チームに参加してください"
+
+msgid "Join SmartN"
+msgstr "SmartNに参加"
 
 msgid "Join as Operative"
 msgstr "工作員として参加"
@@ -530,23 +2879,107 @@ msgstr "スパイマスターとして参加"
 msgid "Join with Room Code"
 msgstr "ルームコードで参加"
 
+msgid "Jot down suspicions, tells, vote patterns, or defense contradictions..."
+msgstr "疑い、そぶりの兆候、投票パターン、または防御の矛盾を記録しましょう..."
+
+msgid "Judge's Pick"
+msgstr "審査員のお気に入り"
+
+msgid "Judging"
+msgstr "審査中"
+
 msgid "Kayak, surf, SUP, windsurf"
 msgstr "Kayak, surf, SUP, windsurf"
+
+msgid "Keep Playing"
+msgstr "プレイを続ける"
+
+msgid "Keep target revealed (for solitary viewing on personal phone)"
+msgstr "ターゲットを公開のままにする（個人のスマホで一人 viewing 用）"
+
+msgid "Keep this private! Only for this player to switch devices or restore their secret role. Do NOT share this to invite other players."
+msgstr "これは非公開で保管してください！このプレイヤーがデバイスを切り替えたりシークレットロールを復元するため専用です。他のプレイヤーを招待するためにこれを共有しないでください。"
+
+msgid "Keep this private! Only for you to switch devices or restore your personal Spymaster/Operative seat and cards. Do NOT share this to invite other players."
+msgstr "これは非公開で保管してください！ご自身がデバイスを切り替えたり、個人のスパイマスター/オペレーティブ席とカードを復元するため専用です。他のプレイヤーを招待するためにこれを共有しないでください。"
+
+msgid "Keep this private! Only for you to switch devices or restore your personal seat and scores. Do NOT share this to invite other players."
+msgstr "これは非公開で保管してください！ご自身がデバイスを切り替えたり、個人の席とスコアを復元するため専用です。他のプレイヤーを招待するためにこれを共有しないでください。"
+
+msgid "Keep this private! Only for you to switch devices or restore your personal seat and secret cards. Do NOT share this to invite other players."
+msgstr "これは非公開で保管してください！ご自身がデバイスを切り替えたり、個人の席とシークレットカードを復元するため専用です。他のプレイヤーを招待するためにこれを共有しないでください。"
+
+msgid "Keep this private! Only for you to switch devices without losing your cards."
+msgstr "これは非公開で保管してください！カードを失うことなくデバイスを切り替えるため専用です。"
+
+msgid "Kick"
+msgstr "キック"
+
+msgid "Kick Player"
+msgstr "プレイヤーをキック"
+
+msgid "Kick this player?"
+msgstr "このプレイヤーを追放しますか？"
+
+msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
+msgstr "共通の単語を当てる最後のチャンス！"
 
 msgid "LAST-CHANCE IMPOSTOR STEAL!"
 msgstr "インポスターのラストチャンス横取り！"
 
+msgid "LETHAL TABOO"
+msgstr "致命的タブー"
+
+msgid "LIMBO"
+msgstr "リンボ"
+
+msgid "LUPUS ROOM"
+msgstr "ループスルーム"
+
+msgid "LUPUS TABLE"
+msgstr "ループステーブル"
+
+msgid "Label"
+msgstr "ラベル"
+
+msgid "Language"
+msgstr "言語"
+
 msgid "Languages"
 msgstr "言語"
+
+msgid "Last guarded: {name}"
+msgstr "最後の保護者: {name}"
 
 msgid "Last updated: October 27, 2026"
 msgstr "最終更新: 2026年10月27日"
 
+msgid "Last-Chance Steal"
+msgstr "ラストチャンススティール"
+
 msgid "Latecomers join as Confirmed Travelers, Town Ghosts, or Successors."
 msgstr "遅れて参加したプレイヤーは、確認済みの旅人、町の亡霊、または後継者として参加します。"
 
+msgid "Latest blog posts from marco-silva.com"
+msgstr "marco-silva.com の最新ブログ記事"
+
+msgid "Latest photo galleries from Marco Silva"
+msgstr "Marco Silva の最新フォトライブラリ"
+
 msgid "Launch Lupus Room"
 msgstr "人狼ルームを起動"
+
+msgid "Leak Alignment"
+msgstr "陣営をリーク"
+
+msgid "Leak Full Role"
+msgstr "役職をフルリーク"
+
+msgid "Learning-oriented lessons"
+msgstr "学習指向のレッスン"
+
+msgid "Leave Game Room"
+msgstr "ゲームルームを出る"
 
 msgid "Leave empty for public join"
 msgstr "公開参加の場合は空欄のままにしてください"
@@ -554,17 +2987,74 @@ msgstr "公開参加の場合は空欄のままにしてください"
 msgid "Let this player scan on their phone to take over their personal Spymaster/Operative view."
 msgstr "このプレイヤーにスマートフォンでスキャンさせ、自分専用のスパイマスター/工作員画面を引き継がせます。"
 
+msgid "Lethal Taboo Poison Word is active — avoid obvious giveaways!"
+msgstr "致命的タブ毒語が有効です — 明白なヒントは避けてください！"
+
 msgid "Lethal Taboo Word (Optional instant elimination trap)"
 msgstr "即死タブーワード（任意の即時脱落トラップ）"
+
+msgid "Lethal Word"
+msgstr "致命語"
+
+msgid "Letter"
+msgstr "文字"
+
+msgid "Level"
+msgstr "レベル"
+
+msgid "Level Cleared!"
+msgstr "レベルクリア！"
+
+msgid "Level Completed with"
+msgstr "완료 레벨:"
+
+msgid "Level Survived!"
+msgstr "レベルサバイブ！"
+
+msgid "Levels"
+msgstr "レベル"
+
+msgid "Lie"
+msgstr "嘘つき"
 
 msgid "Limbo"
 msgstr "Limbo"
 
+msgid "Limbo & Angel"
+msgstr "リンボ＆エンジェル"
+
 msgid "Limbo & Angel Mechanic:"
 msgstr "リンボ＆エンジェル機能:"
 
+msgid "Limbo &amp; Angel"
+msgstr "リンボ＆エンジェル"
+
+msgid "Limbo Angel Guess:"
+msgstr "リンボエンジェルの推測："
+
 msgid "Limbo Resolution"
 msgstr "リンボの判定"
+
+msgid "Limbo Souls Guessing"
+msgstr "リンボの魂が推測中"
+
+msgid "Limbo Souls: Angel Guess"
+msgstr "リンボの魂：エンジェル推測"
+
+msgid "Linguistic Synthesizer"
+msgstr "言語シンセサイザー"
+
+msgid "Link Copied to Clipboard!"
+msgstr "リンクがクリップボードにコピーされました！"
+
+msgid "Link to this section"
+msgstr "このセクションへのリンク"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "List of canonical answers for validation"
+msgstr "検証用の正解リスト"
 
 msgid "Listen to"
 msgstr "聴く:"
@@ -572,11 +3062,41 @@ msgstr "聴く:"
 msgid "Listening"
 msgstr "リスニング中"
 
+msgid "Live"
+msgstr "ライブ"
+
+msgid "Live Activity Log"
+msgstr "ライブログ（アクティビティログ）"
+
 msgid "Live Chat & Guess Stream"
 msgstr "ライブチャット＆推理ストリーム"
 
+msgid "Live Events"
+msgstr "ライブイベント"
+
+msgid "Live Lock-In Order"
+msgstr "ライブ投票順"
+
+msgid "Live Room Chat"
+msgstr "ライブルームチャット"
+
+msgid "Live grenade is primed on:"
+msgstr "ライブグレネードの準備完了："
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "生存者と脱落者が朝の噂を投稿し、夜明けに読み上げられます。"
+
+msgid "Loading QR code..."
+msgstr "QRコードを読み込み中..."
+
+msgid "Loading Question..."
+msgstr "質問を読み込み中..."
+
+msgid "Loading prompt..."
+msgstr "プロンプトを読み込み中..."
+
+msgid "Loading..."
+msgstr "読み込み中..."
 
 msgid "Lobby"
 msgstr "ロビー"
@@ -584,8 +3104,59 @@ msgstr "ロビー"
 msgid "Lobby (Waiting for Players)"
 msgstr "ロビー（参加者待機中）"
 
+msgid "Lobby Hub"
+msgstr "ロビーハブ"
+
+msgid "Lobby — Waiting to start..."
+msgstr "ロビー — 開始待ち..."
+
+msgid "Lobby — {count} players ready (need 2+ to start, 3+ recommended)"
+msgstr "ロビー — {count}人のプレイヤー準備完了（開始には2人以上、3人以上推奨）"
+
+msgid "Localized translations {lang: text}"
+msgstr "ローカライズ翻訳 {lang: テキスト}"
+
+msgid "Lock &amp; Reveal Who Voted for Who"
+msgstr "誰が誰に投票したかロック＆公開"
+
+msgid "Lock Forbidden Word & Start Round"
+msgstr "禁止ワードを確定してラウンドを開始"
+
+msgid "Lock In"
+msgstr "確定する"
+
+msgid "Lock In Answer"
+msgstr "回答を確定する"
+
+msgid "Lock In Clue"
+msgstr "ヒントを確定する"
+
+msgid "Lock nominations and proceed to the Final Execution Vote?"
+msgstr "指名を確定し、最終処刑投票に進みますか？"
+
+msgid "Locked In"
+msgstr "確定済み"
+
+msgid "Locked in:"
+msgstr "確定済み："
+
 msgid "Log Clue for Table Spymaster"
 msgstr "卓上スパイマスターの手がかりを記録"
+
+msgid "Love conquered all! You and your lover survived together!"
+msgstr "恋がすべてを制した！あなたと恋人は無事に生き延びた！"
+
+msgid "Lover: {name}"
+msgstr "恋人: {name}"
+
+msgid "Lovers (2 Citizens)"
+msgstr "恋人たち（市民2人）"
+
+msgid "Lovers (2)"
+msgstr "恋人（2）"
+
+msgid "Lovers Victory"
+msgstr "恋人の勝利"
 
 msgid "Lupus / Werewolf"
 msgstr "人狼 / Werewolf"
@@ -596,6 +3167,12 @@ msgstr "人狼のアクティブルーム＆ハブ"
 msgid "Lupus Game"
 msgstr "人狼ゲーム"
 
+msgid "Lupus Game Night"
+msgstr "Lupus ゲームナイト"
+
+msgid "Lupus Night"
+msgstr "ルパスの夜"
+
 msgid "Lupus Party Game"
 msgstr "人狼パーティーゲーム"
 
@@ -605,11 +3182,110 @@ msgstr "タブラの人狼 - アクティブルーム＆ゲームハブ"
 msgid "Lupus in Tabula / Werewolf"
 msgstr "タブラの人狼 / 汝は人狼なりや？"
 
+msgid "MARTYRDOM: LIVE GRENADE ACTIVATED!"
+msgstr "殉教：ライブグレネード発動！"
+
+msgid "MAX"
+msgstr "最大"
+
+msgid "MAYOR HOLDS IMMUNITY!"
+msgstr "村長が_immunity_を保持！"
+
+msgid "MIN"
+msgstr "最小"
+
 msgid "Mafia"
 msgstr "Mafia"
 
+msgid "Majority Evil"
+msgstr "多数派悪役"
+
+msgid "Make Host"
+msgstr "ホストにする"
+
+msgid "Make Your Prediction"
+msgstr "予測をする"
+
+msgid "Manual Capsule Override"
+msgstr "手動カプセル上書き"
+
+msgid "Map of lang_code -> list of translated terms"
+msgstr "lang_code → 번역 용어 목록의 맵"
+
+msgid "Marco Silva - software engineer and photographer"
+msgstr "マルコ・シルバ — ソフトウェアエンジニア＆フォトグラファー"
+
+msgid "Marco Silva — Photo Galleries"
+msgstr "マルコ・シルバ — フォトギャラリー"
+
+msgid "Marco Silva's Blog"
+msgstr "マルコ・シルバのブログ"
+
+msgid "Marco Silva's CV"
+msgstr "マルコ・シルバの履歴書"
+
+msgid "Mark CORRECT (+1 pt)"
+msgstr "正解マーク（+1点）"
+
+msgid "Mark Invalid"
+msgstr "無効マーク"
+
+msgid "Mark Read"
+msgstr "既読にする"
+
+msgid "Mark Valid"
+msgstr "有効マーク"
+
+msgid "Mark WRONG (Bust)"
+msgstr "誤答マーク（バスト）"
+
+msgid "Mark Wrong (Bust)"
+msgstr "誤答マーク（バスト）"
+
+msgid "Mark dead"
+msgstr "死亡マーク"
+
+msgid "Mark dead immediately"
+msgstr "即座に死亡マーク"
+
+msgid "Martyr"
+msgstr "殉教者"
+
+msgid "Martyrdom"
+msgstr "殉教"
+
+msgid "Martyrdom Booby Trap:"
+msgstr "殉教の仕掛け罠："
+
+msgid "Martyrdom Detonate (Martyr X → Victim Y)"
+msgstr "殉教起爆（殉教者X → 犠牲者Y）"
+
+msgid "Martyrdom Detonation (GM):"
+msgstr "殉教起爆（GM）："
+
+msgid "Martyrdom Live Grenade Detonation!"
+msgstr "殉教者による手榴弾の実弾起爆！"
+
+msgid "Master Reveal (Emergency)"
+msgstr "マスター公開（緊急）"
+
+msgid "Master Reveal (Organizer Emergency)"
+msgstr "マスター公開（主催者の緊急）"
+
+msgid "Master in Electronics and Telecommunications Engineering (Coursework completed) — University of the Algarve (Universidade do Algarve)"
+msgstr "電子通信工学修士（講義修了）— アルガルヴェ大学（Universidade do Algarve）"
+
+msgid "Mastermind"
+msgstr "マインドマスター"
+
 msgid "Match Complete"
 msgstr "試合終了"
+
+msgid "Match Complete!"
+msgstr "試合終了!"
+
+msgid "Match Configuration"
+msgstr "対戦設定"
 
 msgid "Match Podium & Highlights"
 msgstr "対戦表彰台＆ハイライト"
@@ -623,23 +3299,230 @@ msgstr "対戦リプレイ＆ボードアーカイブ"
 msgid "Match Rules"
 msgstr "試合ルール"
 
+msgid "Match each item to its respective category or count!"
+msgstr "各アイテムを対応するカテゴリに合わせたり数えましょう！"
+
+msgid "Match ended with 0 points scored!"
+msgstr "試合は0点で終了しました！"
+
+msgid "Match finished!"
+msgstr "対戦終了！"
+
+msgid "Matched"
+msgstr "一致"
+
+msgid "Matching did not produce a target."
+msgstr "マッチングでターゲットが得られませんでした。"
+
+msgid "Mayor"
+msgstr "メイヤー"
+
+msgid "Mayor (Self-Pardon)"
+msgstr "メイヤー（自身特赦）"
+
+msgid "Mayor Veto (Pardon Executed)"
+msgstr "メイヤー拒否権（特赦実行）"
+
+msgid "Mayor Veto / Cancel Vote"
+msgstr "メイヤー拒否権／投票取消"
+
+msgid "Mayor Veto:"
+msgstr "メイヤー拒否権："
+
+msgid "Me"
+msgstr "Me"
+
+msgid "Medium (10 <= N <= 22)"
+msgstr "中級（10 <= N <= 22）"
+
+msgid "Mention Player"
+msgstr "プレイヤーメンション"
+
+msgid "Mention {name} ({status})"
+msgstr "{name}（{status}）をメンション"
+
+msgid "Message room..."
+msgstr "メッセージルーム..."
+
 msgid "Message..."
 msgstr "メッセージ..."
+
+msgid "Mid-Game Only"
+msgstr "ゲーム中のみ"
+
+msgid "Mid-Game Roles &amp; Spirits"
+msgstr "ゲーム中のロール&amp;精霊"
 
 msgid "Midgame Arrivals:"
 msgstr "途中参加者:"
 
+msgid "Minority Evil"
+msgstr "少数派の悪"
+
+msgid "Mix (Word DB + Fun Web Prompts)"
+msgstr "ミックス（ワードDB＋楽しいウェブプロンプト）"
+
+msgid "Mixed Variety"
+msgstr "様々な種類が混在"
+
 msgid "Moderator Vote Controls — Pick a player and suspect below, or tap a pill & seat on the table:"
 msgstr "進行役の投票操作 — 下からプレイヤーと容疑者を選択するか、テーブルのピルと座席をタップしてください:"
+
+msgid "Moderator — Type oral clue spoken by {player} (or pick speaker):"
+msgstr "モデレーター — {player}が話した口頭ヒントを入力（または発言者を選択）："
+
+msgid "Morning Dawn Report"
+msgstr "早朝の夜明け報告"
+
+msgid "Most Attempts:"
+msgstr "最多試行回数："
+
+msgid "Move Clockwise (Seat +1)"
+msgstr "時計回りに移動（席 +1）"
+
+msgid "Move Counter-Clockwise (Seat &minus;1)"
+msgstr "反時計回りに移動（席 &minus;1）"
+
+msgid "Move earlier in circle"
+msgstr "円の中で前に移動する"
+
+msgid "Move later in circle"
+msgstr "円の中で後に移動する"
 
 msgid "Move..."
 msgstr "移動..."
 
+msgid "Movie"
+msgstr "映画"
+
+msgid "Multi-Device"
+msgstr "マルチデバイス"
+
+msgid "Multi-Device is ON. Click to switch to Single Device Couch Mode."
+msgstr "マルチデバイスがオンです。クリックしてシングルデバイス・クッチモードに切り替えます。"
+
+msgid "Multi-vote allowed (players can raise hands for multiple candidates)."
+msgstr "複数投票が許可されています（プレイヤーは複数の候補者に手を挙げられます）。"
+
+msgid "Must play in strictly ascending order (1 ➔ 100)"
+msgstr "必ず昇順でプレイしなければなりません（1 ➔ 100）"
+
+msgid "Mute Gazette Submissions"
+msgstr "Gazzette投稿をミュートする"
+
+msgid "Mute player from posting in Gazette for the rest of this round"
+msgstr "このラウンドの残り時間、プレイヤーを Gazzetteへの投稿からミュートします"
+
+msgid "Mute player from posting in Gazette for this round"
+msgstr "このラウンド中、プレイヤーを Gazzetteへの投稿からミュートします"
+
+msgid "Muted for this round"
+msgstr "このラウンド中はミュートです"
+
+msgid "My Card"
+msgstr "マイカード"
+
+msgid "My Personal Reconnect Secret Link (Private to You)"
+msgstr "自分だけの再接続シークレットリンク（非公開）"
+
+msgid "My Role"
+msgstr "自分の役割"
+
+msgid "My Seat QR"
+msgstr "自分の席QR"
+
+msgid "My Seat Reconnect QR"
+msgstr "自分の席再接続QR"
+
+msgid "My Wishlist & Preferences"
+msgstr "私の希望リストと設定"
+
+msgid "Mythic 20"
+msgstr "ミシック20"
+
+msgid "NO ONE is eliminated"
+msgstr "誰も除外されません"
+
+msgid "NO WORD (Blank Card)"
+msgstr "単語なし（ブランクカード）"
+
+msgid "NO WORD — BLUFF!"
+msgstr "単語なし — ブラフ！"
+
+msgid "NOMINATED"
+msgstr "指名された"
+
+msgid "NOT"
+msgstr "ではない"
+
+msgid "Narrow / Sudden Death (N <= 8)"
+msgstr "狭い / サデンデス（N <= 8）"
+
+msgid "Nature & Wildlife"
+msgstr "自然と野生動物"
+
+msgid "Needs vote"
+msgstr "投票が必要です"
+
+msgid "Nervous"
+msgstr "緊張している"
+
+msgid "Neutral"
+msgstr "中立"
+
+msgid "Neutral & Solo Alignments"
+msgstr "中立とソロ陣営"
+
+msgid "Neutral &amp; Solo Alignments"
+msgstr "中立とソロ陣営"
+
+msgid "Neutral Team"
+msgstr "ニュートラルチーム"
+
+msgid "New AI Theme"
+msgstr "新しいAIテーマ"
+
+msgid "New Game (Deal Word & Redraw Impostor)"
+msgstr "新しいゲーム（ワード配付＆インポスター再抽選）"
+
 msgid "New Game / Redraw"
 msgstr "新しいゲーム / 引き直し"
 
+msgid "New Game Lobby"
+msgstr "新しいゲームロビー"
+
+msgid "New Lobby"
+msgstr "新しいロビー"
+
+msgid "New Player Joined Mid-Game!"
+msgstr "ゲーム中に新しいプレイヤーが参加しました！"
+
+msgid "New Prompt"
+msgstr "新しいプロンプト"
+
+msgid "New version detected on server: {version}"
+msgstr "サーバーで新しいバージョンを検出しました: {version}"
+
+msgid "New version detected on server: {ver}"
+msgstr "サーバーで新しいバージョンを検出しました: {ver}"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Next Player ➔"
+msgstr "次のプレイヤー ➔"
+
+msgid "Next Question Card"
+msgstr "次の質問カード"
+
 msgid "Next Round"
 msgstr "次のラウンド"
+
+msgid "Next Stage"
+msgstr "次のステージ"
+
+msgid "Next Stage →"
+msgstr "次のステージ →"
 
 msgid "Next day"
 msgstr "翌日"
@@ -647,11 +3530,71 @@ msgstr "翌日"
 msgid "Night"
 msgstr "夜"
 
+msgid "Night Action:"
+msgstr "夜間アクション："
+
+msgid "Night Casualties &amp; Status Changes (Click ✕ to Cancel):"
+msgstr "夜の被害＆状態変化（✕をクリックでキャンセル）："
+
+msgid "Night Phase — Eyes Closed"
+msgstr "夜フェーズ — 目を閉じてください"
+
+msgid "Night Stage Director"
+msgstr "ナイトステージディレクター"
+
+msgid "Night falls. Everyone close your eyes."
+msgstr "夜が訪れました。全員、目を閉じてください。"
+
+msgid "No"
+msgstr "No"
+
 msgid "No Active Lupus Games Right Now"
 msgstr "現在アクティブな人狼ゲームはありません"
 
+msgid "No Collisions (10 pts each)"
+msgstr "衝突なし（各10点）"
+
 msgid "No Instagram crop generated yet."
 msgstr "Instagram用クロップ画像はまだ生成されていません。"
+
+msgid "No Theme (Hide Category Hint)"
+msgstr "テーマなし（カテゴリヒントを非表示）"
+
+msgid "No Time Limit"
+msgstr "時間制限なし"
+
+msgid "No Time Limits (Casual)"
+msgstr "時間制限なし（カジュアル）"
+
+msgid "No active game state to copy."
+msgstr "コピーするアクティブなゲーム状態がありません。"
+
+msgid "No active game state to export."
+msgstr "エクスポートするアクティブなゲーム状態がありません。"
+
+msgid "No answer"
+msgstr "回答なし"
+
+msgid "No answers locked in yet — be #1!"
+msgstr "まだ回答が確定されていません — 第1位になりましょう！"
+
+msgid "No answers were submitted this round."
+msgstr "このラウンドでは回答が提出されませんでした。"
+
+msgid "No candidates on the ballot."
+msgstr "投票用紙に候補者がいません。"
+
+msgid "No cards played yet. When you feel your number is the lowest remaining, click 'Place on Timeline'!"
+msgstr ""
+
+msgid "No clue"
+msgstr "ヒントなし"
+
+msgid "No clue given"
+msgstr "ヒントは与えられませんでした"
+
+msgid "No clue logged"
+msgstr "ヒントが記録されませんでした"
 
 msgid "No clues published yet."
 msgstr "まだ手がかりは公開されていません。"
@@ -659,11 +3602,164 @@ msgstr "まだ手がかりは公開されていません。"
 msgid "No completed Codenames boards yet. Finish a board or end it early to see the full keycard replay here."
 msgstr "完了したコードネームのボードはまだありません。ボードを完了するか早期終了すると、ここで完全なキーカードのリプレイを確認できます。"
 
+msgid "No custom categories added yet."
+msgstr "カスタムカテゴリはまだ追加されていません。"
+
 msgid "No dictionary definition available."
 msgstr "辞書の定義が見つかりません。"
 
+msgid "No execution took place today."
+msgstr "今日は処刑はありませんでした。"
+
+msgid "No guess attempts recorded in this round."
+msgstr "このラウンドでは推測の試みは記録されていません。"
+
+msgid "No living candidates available."
+msgstr "生存している候補者はいません。"
+
+msgid "No matching players"
+msgstr "一致するプレイヤーがいません"
+
+msgid "No messages yet. Send a message to chat silently with the Game Master."
+msgstr "まだメッセージがありません。ゲームマスターと静かにチャットするためにメッセージを送ってください。"
+
+msgid "No one"
+msgstr "誰も"
+
+msgid "No one was eliminated today."
+msgstr "今日は誰も追放されませんでした。"
+
+msgid "No pending bulletin submissions from players."
+msgstr "プレイヤーからの未処理の速報提出はありません。"
+
+msgid "No phone or extra account needed — plays on this device!"
+msgstr "電話や追加アカウントは不要 — このデバイスで遊べます！"
+
+msgid "No players currently hovering in Limbo."
+msgstr "現在リムボに浮いているプレイヤーはいません。"
+
+msgid "No players have joined the lobby yet. Have players join or click '⚡ Demo 10' first!"
+msgstr "まだロビーに参加したプレイヤーがいません。プレイヤーを参加させるか、まず「⚡ デモ10」をクリックしてください！"
+
+msgid "No players have joined yet. Share the QR code above!"
+msgstr "まだプレイヤーが参加していません。上のQRコードを共有してください！"
+
+msgid "No players in room yet!"
+msgstr "まだルームにプレイヤーがいません！"
+
+msgid "No players seated yet."
+msgstr "まだ着席したプレイヤーがいません。"
+
+msgid "No players seated."
+msgstr "着席したプレイヤーはいません。"
+
+msgid "No players were nominated. Return to Nominations to nominate candidates."
+msgstr "指名されたプレイヤーはいません。候補者を指名するために nominations に戻ってください。"
+
+msgid "No powers · Vote during day"
+msgstr "能力なし · 昼に投票"
+
+msgid "No private messages with {name} yet."
+msgstr "{name}とのプライベートメッセージはまだありません。"
+
+msgid "No roles available"
+msgstr "利用可能なロールがありません"
+
+msgid "No roles selected yet. Pick a preset above or tap roles to add!"
+msgstr "まだロールが選択されていません。上でプリセットを選ぶか、ロールをタップして追加してください！"
+
+msgid "No round history recorded yet."
+msgstr "まだラウンド履歴が記録されていません。"
+
+msgid "No taps"
+msgstr "タップなし"
+
+msgid "No target assigned"
+msgstr "ターゲットが割り当てられていません"
+
 msgid "No turns logged."
 msgstr "記録されたターンはありません。"
+
+msgid "No typing! Say your answers out loud in order, or count down and shout together!"
+msgstr "タイピング禁止！答えを順番に声で言ってください、またはカウントダウンして一緒に叫びましょう！"
+
+msgid "No wishlist notes entered yet."
+msgstr "まだウィッシュリストのメモが入力されていません。"
+
+msgid "No wishlist notes entered yet. Tell them to add hints!"
+msgstr "まだウィッシュリストのメモが入力されていません。ヒントを追加するように伝えましょう！"
+
+msgid "No wishlist yet"
+msgstr "ウィッシュリストはまだありません"
+
+msgid "Nobody"
+msgstr "誰もいません"
+
+msgid "Nominated"
+msgstr "指名済み"
+
+msgid "Nominations"
+msgstr "指名"
+
+msgid "Nominee"
+msgstr "指名候補"
+
+msgid "None"
+msgstr "なし"
+
+msgid "None (No execution yesterday)"
+msgstr "なし（昨日は処刑なし）"
+
+msgid "None (Unarmed)"
+msgstr "なし（無武器）"
+
+msgid "None selected"
+msgstr "選択されていません"
+
+msgid "None selected (1-time power)"
+msgstr "未選択（1回限りのパワー）"
+
+msgid "Not locked in yet — type fast for the 1st Unique speed bonus!"
+msgstr "まだ確定していません — 最初のユニーク速度ボーナスのために素早く入力しよう！"
+
+msgid "Not pointing"
+msgstr "指差していない"
+
+msgid "Notable Events:"
+msgstr "重要なイベント："
+
+msgid "Note"
+msgstr "メモ"
+
+msgid "Notes"
+msgstr "メモ"
+
+msgid "Notes cleared"
+msgstr "メモを消去しました"
+
+msgid "Noun"
+msgstr "名詞"
+
+msgid "Number of times dealt in games"
+msgstr "ゲームでの配布回数"
+
+msgid "OFF"
+msgstr "OFF"
+
+msgid "Objective:"
+msgstr "目標："
+
+msgid "Obscure"
+msgstr "マイナー"
+
+msgid "Obscurity / Rarity Bonus (+50 pts)"
+msgstr "マイナー/レア度ボーナス（+50ポイント）"
+
+msgid "Obsessive Partner"
+msgstr "執着パートナー"
+
+msgid "Off"
+msgstr "オフ"
 
 msgid "Official 400-word 5×5 team deduction board with Wikisaurus Spymaster AI clues, private Keycard toggle, and oral/table play."
 msgstr "Wikisaurus スパイマスターAIによる手がかり提示、プライベートキーカード切り替え、口頭/テーブル対面プレイに対応した、公式400語 5×5 チーム推理ボード。"
@@ -671,11 +3767,35 @@ msgstr "Wikisaurus スパイマスターAIによる手がかり提示、プラ�
 msgid "Official Classic 400 Words"
 msgstr "公式クラシック400語"
 
+msgid "Official Nominee on trial"
+msgstr "審理中の公式指名候補"
+
+msgid "Offline"
+msgstr "オフライン"
+
+msgid "On Night 1, the GM will wake you to silently point at a group of 2–3 players to scan for evil presence!"
+msgstr "夜1にGMがあなたを起こし、悪の存在をスキャンするために2〜3人のプレイヤーのグループを黙って指差します！"
+
+msgid "On Timeline"
+msgstr "タイムライン上"
+
+msgid "On this page"
+msgstr "このページで"
+
 msgid "One-word clue..."
 msgstr "1単語の手がかり..."
 
+msgid "Online"
+msgstr "オンライン"
+
 msgid "Only emojis allowed — text characters were ignored."
 msgstr "絵文字のみ許可されています — テキスト文字は無視されました。"
+
+msgid "Only living players may vote to execute."
+msgstr "生存しているプレイヤーのみが処刑に投票できます。"
+
+msgid "Only you can see this"
+msgstr "あなただけがこの内容を見られます"
 
 msgid "Open"
 msgstr "募集中"
@@ -686,14 +3806,32 @@ msgstr "募集中（ロビー）"
 msgid "Open GM Cockpit"
 msgstr "GMコックピットを開く"
 
+msgid "Open GM Controls & Settings"
+msgstr "GMコントロールと設定を開く"
+
 msgid "Open Generator"
 msgstr "ジェネレーターを開く"
+
+msgid "Open In-game Chat & Answers"
+msgstr "ゲーム内チャットと回答を開く"
 
 msgid "Open Player Link"
 msgstr "プレイヤーリンクを開く"
 
+msgid "Open Player Tab"
+msgstr "プレイヤータブを開く"
+
+msgid "Open Tab"
+msgstr "タブを開く"
+
 msgid "Open slot"
 msgstr "空きスロット"
+
+msgid "Open the Discussion & Voting phase early?"
+msgstr "討論＆投票フェーズを早く開始しますか？"
+
+msgid "Opening..."
+msgstr "開いています..."
 
 msgid "Operative"
 msgstr "工作員"
@@ -716,11 +3854,44 @@ msgstr "工作員が推測しています！"
 msgid "Opponent team is guessing. Wait for them to pass or make an incorrect tap."
 msgstr "相手チームが推測中です。パスするか間違ったタップをするのをお待ちください。"
 
+msgid "Optional clue / hint..."
+msgstr "任意のヒント／ clue..."
+
+msgid "Optional clue for card"
+msgstr "カードの任意のヒント"
+
+msgid "Optional next category..."
+msgstr "任意の次のカテゴリ..."
+
+msgid "Optional: Log Individual Player Votes (Ballot Helper)"
+msgstr "任意：個人プレイヤー投票を記録（投票ヘルパー）"
+
+msgid "Optional: type custom 1st category..."
+msgstr "任意：カスタム第1カテゴリを入力..."
+
+msgid "Or pick from list:"
+msgstr "またはリストから選択："
+
 msgid "Or type your own custom prompt/phrase..."
 msgstr "またはカスタムプロンプト/フレーズを入力..."
 
 msgid "Oral Spymaster Mode (Mod Logging)"
 msgstr "口頭スパイマスターモード（モデレーター記録）"
+
+msgid "Oral Table"
+msgstr "オーラルテーブル"
+
+msgid "Oral Table (Living Room Adjudication)"
+msgstr "オーラルテーブル（リビング裁定）"
+
+msgid "Oral Table — Say Out Loud"
+msgstr "オーラルテーブル — 声に出して言う"
+
+msgid "Order sequence 1 to 10: Pick ANY capsule and select its predicted rank position!"
+msgstr "順位を1〜10に並べる：任意のカプセルを選び、予想される順位位置を選択！"
+
+msgid "Organizer Controls"
+msgstr "主催者コントロール"
 
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "元のカメラRAWファイル（CR3、ARW、NEFなど）"
@@ -731,11 +3902,59 @@ msgstr "その他"
 msgid "Outdoors"
 msgstr "アウトドア"
 
+msgid "Override Capsule Outcome"
+msgstr "カプセルの結果を上書き"
+
+msgid "PASS"
+msgstr "合格"
+
+msgid "PHASE:"
+msgstr "フェーズ："
+
+msgid "PICK"
+msgstr "ピック"
+
+msgid "POISON WORD"
+msgstr "ポイズンワード"
+
+msgid "PRESS & HOLD TO PEEK"
+msgstr "長押しで peek"
+
+msgid "PUBLIC MAYOR HOLDS IMMUNITY!"
+msgstr "市民 mayor は免疫保持中！"
+
+msgid "Pack uncovered citizen role:"
+msgstr "未公開の市民ロールを配役："
+
+msgid "Packmates:"
+msgstr "チームメイト："
+
 msgid "Page Not Found — Marco Silva"
 msgstr "ページが見つかりません — Marco Silva"
 
+msgid "Pairing Exclusions"
+msgstr "ペアリング除外"
+
+msgid "Pardoning {name}"
+msgstr "{name} を赦す"
+
+msgid "Participant Name"
+msgstr "参加者名"
+
+msgid "Participant Wishlist Status"
+msgstr "参加者ウィッシュリストのステータス"
+
 msgid "Participating Host Controls (Zero-Spoiler)"
 msgstr "参加ホスト用コントロール（ネタバレなし）"
+
+msgid "Pass"
+msgstr "パス"
+
+msgid "Pass & Bank"
+msgstr "パスしてバンク"
+
+msgid "Pass & Bank Points"
+msgstr "パスしてポイントバンク"
 
 msgid "Pass / Wrong"
 msgstr "パス / 不正解"
@@ -743,11 +3962,17 @@ msgstr "パス / 不正解"
 msgid "Pass Turn (Mod)"
 msgstr "ターンをパス（モデレーター）"
 
+msgid "Pass the Smartbox to"
+msgstr "Smartboxを渡す相手："
+
 msgid "Password"
 msgstr "パスワード"
 
 msgid "Password Protected"
 msgstr "パスワード保護"
+
+msgid "Password included"
+msgstr "パスワードを含む"
 
 msgid "Past & Finished Games"
 msgstr "過去・終了したゲーム"
@@ -758,8 +3983,26 @@ msgstr "一時停止"
 msgid "Pause Timer"
 msgstr "タイマーを一時停止"
 
+msgid "Pause/Resume Timer"
+msgstr "タイマーの一時停止/再開"
+
+msgid "Peek secret role"
+msgstr "秘密のロールを確認"
+
+msgid "Peeking"
+msgstr "確認中"
+
 msgid "Pending"
 msgstr "保留中"
+
+msgid "Pending Review"
+msgstr "審査待ち"
+
+msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
+msgstr "ペネトレーションテスト手法、ネットワークセキュリティ評価、脆弱性スキャン。"
+
+msgid "Person & Character"
+msgstr "人物＆キャラクター"
 
 msgid "Personal Player QR"
 msgstr "個人プレイヤーQR"
@@ -767,17 +4010,122 @@ msgstr "個人プレイヤーQR"
 msgid "Personal QR"
 msgstr "個人QR"
 
+msgid "Personal Reconnect QR"
+msgstr "個人再接続QR"
+
+msgid "Personal Seat Reconnect"
+msgstr "個人席再接続"
+
+msgid "Personal Secret Seat:"
+msgstr "個人のシークレットシート："
+
+msgid "Phase Actions:"
+msgstr "フェーズのアクション："
+
+msgid "Phase:"
+msgstr "フェーズ："
+
+msgid "Photo"
+msgstr "写真"
+
+msgid "Photo Gallery"
+msgstr "フォトライブラリ"
+
 msgid "Photography"
 msgstr "写真"
+
+msgid "Phrase"
+msgstr "フレーズ"
+
+msgid "Phrase / Idiom"
+msgstr "句／慣用句"
+
+msgid "Physical Table Seating"
+msgstr "実際のテーブル着席"
 
 msgid "Pick 1 word and a number of cards. Your Operatives must guess based on your clue."
 msgstr "単語1つとカードの枚数を選択してください。スパイはヒントをもとに推測する必要があります。"
 
+msgid "Pick Player Color"
+msgstr "プレイヤーの色を選択"
+
+msgid "Pick Winner"
+msgstr "勝者を選択"
+
+msgid "Pick a covered capsule to test your answer!"
+msgstr "答えを確かめるために覆われたカプセルを選んでください！"
+
+msgid "Pick a random player to ask first and go clockwise or counter-clockwise around the physical table."
+msgstr "最初に質問するランダムなプレイヤーを選び、実際のテーブルを時計回りまたは反時計回りに進めます。"
+
 msgid "Pick the name others at the table know you by."
 msgstr "テーブルの他のプレイヤーが呼ぶ名前を選択してください。"
 
+msgid "Pick where you think this item ranks in sequence (1 to N)."
+msgstr "このアイテムが順序の中で何番目だと考えるか選んでください（1～N）。"
+
 msgid "Pick your game, language, and room settings — share the link or QR code when ready."
 msgstr "ゲーム、言語、ルーム設定を選択してください — 準備ができたらリンクまたはQRコードを共有しましょう。"
+
+msgid "Pictionary"
+msgstr "ピクショナリー"
+
+msgid "Place & Landmark"
+msgstr "地名＆ランドマーク"
+
+msgid "Place at"
+msgstr "ここに置く"
+
+msgid "Place at #1"
+msgstr "1位に置く"
+
+msgid "Place at #1 (Lowest)"
+msgstr "#1位に配置（最下位）"
+
+msgid "Place on Timeline"
+msgstr "タイムラインに配置"
+
+msgid "Plain Villager"
+msgstr "プレーン・ビラージャー"
+
+msgid "Plain Villager / Civilian"
+msgstr "プレーン・ビラージャー / 市民"
+
+msgid "Play Again"
+msgstr "もう一度プレイ"
+
+msgid "Play Again (Back to Lobby)"
+msgstr "もう一度プレイ（ロビーに戻る）"
+
+msgid "Play Again (Return to Lobby)"
+msgstr "もう一度プレイ（ロビーに戻る）"
+
+msgid "Play all cards without running out of lives to clear the levels!"
+msgstr "ライフが尽きる前にすべてのカードを使ってレベルをクリアしよう！"
+
+msgid "Play together on this single device! Pass it around like the physical Smartbox wheel. Add couch players below."
+msgstr "この1台のデバイスで一緒に遊ぼう！フィジカルなSmartboxホイールのように回して渡そう。下方でカウチプレイヤーを追加してください。"
+
+msgid "Player"
+msgstr "プレイヤー"
+
+msgid "Player 2"
+msgstr "プレイヤー2"
+
+msgid "Player 3"
+msgstr "プレイヤー3"
+
+msgid "Player 4"
+msgstr "プレイヤー4"
+
+msgid "Player Actions"
+msgstr "プレイヤーのアクション"
+
+msgid "Player Attempts ({count}):"
+msgstr "プレイヤーの試行回数（{count}）："
+
+msgid "Player Pointers (Live)"
+msgstr "プレイヤーポインタ（ライブ）"
 
 msgid "Player Profile & Personal QR"
 msgstr "プレイヤープロフィールと個人QR"
@@ -785,14 +4133,68 @@ msgstr "プレイヤープロフィールと個人QR"
 msgid "Player QR"
 msgstr "プレイヤーQR"
 
+msgid "Player Reconnect"
+msgstr "プレイヤー再接続"
+
 msgid "Player Reconnect QR"
 msgstr "プレイヤー再接続QR"
+
+msgid "Player is currently muted for this round"
+msgstr "このラウンドではプレイヤーはミュート中です"
+
+msgid "Player is muted from Gazette for this round"
+msgstr "このラウンドではプレイヤーはGazetteからミュートされています"
+
+msgid "Player name"
+msgstr "プレイヤー名"
 
 msgid "Player name..."
 msgstr "プレイヤー名..."
 
+msgid "Player not found in this room."
+msgstr "このルームでプレイヤーが見つかりません。"
+
+msgid "Player seat not found."
+msgstr "プレイヤー席が見つかりません。"
+
+msgid "Player token not found for this room"
+msgstr "このルームのプレイヤートークンが見つかりません"
+
+msgid "Player's Turn"
+msgstr "プレイヤーのターン"
+
+msgid "Players"
+msgstr "プレイヤー"
+
+msgid "Players & Scoreboard"
+msgstr "プレイヤー＆スコアボード"
+
 msgid "Players & Scores"
 msgstr "プレイヤーとスコア"
+
+msgid "Players are crafting their emoji submissions..."
+msgstr "プレイヤーは絵文字の提出物を準備しています..."
+
+msgid "Players at Table:"
+msgstr "テーブル上のプレイヤー："
+
+msgid "Players in Room"
+msgstr "ルーム内のプレイヤー"
+
+msgid "Players in Room:"
+msgstr "ルーム内のプレイヤー："
+
+msgid "Players point fingers · GM registers action"
+msgstr "プレイヤーが指差し・GMがアクションを記録"
+
+msgid "Players tap their choice secretly on their phones (or you can ask nominee-by-nominee above). Once everyone has voted, click"
+msgstr "プレイヤーはスマートフォンで密かに選択します（または上で一人ずつ寻ねることもできます）。全員が投票したら、クリックしてください"
+
+msgid "Playing out loud at the table?"
+msgstr "テーブルで声を出して遊んでいますか？"
+
+msgid "Please choose who they guess is the Angel."
+msgstr "天使だと思う相手を選んでください。"
 
 msgid "Please enter a player name."
 msgstr "プレイヤー名を入力してください。"
@@ -800,20 +4202,152 @@ msgstr "プレイヤー名を入力してください。"
 msgid "Please enter a valid room code."
 msgstr "有効なルームコードを入力してください。"
 
+msgid "Please enter at least 5 characters for your category."
+msgstr "カテゴリは最低5文字入力してください。"
+
+msgid "Please enter at least 5 characters for your question or category."
+msgstr "質問またはカテゴリは最低5文字入力してください。"
+
+msgid "Please fill out the scale theme and both 1 & 100 anchors."
+msgstr "スケールのテーマと両方のアンカー（1と100）を入力してください。"
+
+msgid "Please select a living player for the Martyrdom live grenade."
+msgstr "殉教のライブグレネード用に生存プレイヤーを選択してください。"
+
+msgid "Please select a living player for your live grenade."
+msgstr "ライブグレネード用に生存プレイヤーを選択してください。"
+
+msgid "Please select a player to message."
+msgstr "メッセージを送るプレイヤーを選択してください。"
+
+msgid "Please select a player to poison."
+msgstr "毒を使うプレイヤーを選択してください。"
+
+msgid "Please select a player to revive."
+msgstr "復活させるプレイヤーを選択してください。"
+
+msgid "Please select a player."
+msgstr "プレイヤーを選択してください。"
+
+msgid "Please select a target."
+msgstr "ターゲットを選択してください。"
+
+msgid "Please select both Player X and Target Y."
+msgstr "プレイヤーXとターゲットYの両方を選択してください。"
+
+msgid "Please wait for the game master to deal roles."
+msgstr "ゲームマスターがロールを配るのを待ってください。"
+
+msgid "Please write a message before submitting."
+msgstr "送信する前にメッセージを書いてください。"
+
+msgid "Point"
+msgstr "ポイント"
+
+msgid "Point & discuss, then click \"🔍 Reveal Word (Consensus)\" on the agreed suspect!"
+msgstr "指差して話し合い、合意した容疑者の上で「🔍 単語を公開（コンセンサス）」をクリック！"
+
+msgid "Point Finger at Player"
+msgstr "プレイヤーを指差す"
+
+msgid "Point silently at the Detective"
+msgstr "黙って探偵を指差す"
+
+msgid "Point your phone camera here to join immediately, or open:"
+msgstr "今すぐ参加するにはここにスマートフォンのカメラを向けるか、以下を開いてください："
+
+msgid "Pointed by: {voters}"
+msgstr "指差した人: {voters}"
+
+msgid "Pointing at"
+msgstr "指差している"
+
+msgid "Pointing → {target}"
+msgstr "指差中 → {target}"
+
+msgid "Points to Win Match"
+msgstr "勝利するためにポイントを獲得"
+
+msgid "Poison Potion (Living Players only)"
+msgstr "毒薬（生存プレイヤーのみ）"
+
 msgid "Poison Word (Impostor / Drunk)"
 msgstr "毒の単語（インポスター / 酔っ払い）"
 
 msgid "Poison Word Mode"
 msgstr "毒単語モード"
 
+msgid "Poisoned Citizen (\"The Drunk\" + Blank Impostor)"
+msgstr "毒やられた市民（\"泥酔者\"＋空白インポスター）"
+
+msgid "Poisoned Citizen (\"The Drunk\"):"
+msgstr "毒やられた市民（\"泥酔者\"）："
+
+msgid "Pop Culture & Movies"
+msgstr "ポップカルチャー＆映画"
+
+msgid "Populate or append player roster"
+msgstr "プレイヤーリストを入力または追加"
+
 msgid "Portuguese · Helsinki, Finland"
 msgstr "ポルトガル語 · フィンランド、ヘルシンキ"
+
+msgid "Position already revealed"
+msgstr "ポジションは既に公開されています"
+
+msgid "Post Anonymously"
+msgstr "匿名で投稿する"
+
+msgid "Postgraduate Diploma in Cybersecurity — University of the Algarve (Universidade do Algarve)"
+msgstr "サイバーセキュリティ修士課程 — University of the Algarve（Universidade do Algarve）"
+
+msgid "Pre-Game Setup &amp; Role Deck"
+msgstr "ゲーム前の準備&amp;役職カード"
+
+msgid "Pre-assign Role: {name}"
+msgstr "役職を事前割り当て：{name}"
+
+msgid "Pre-assign role for this player"
+msgstr "このプレイヤーの役職を事前割り当て"
+
+msgid "Pre-assigned: {names}"
+msgstr "事前割り当て済み：{names}"
+
+msgid "Prediction (Guessing 'No' also scores points)"
+msgstr "予想（「いいえ」と推測してもポイント獲得）"
+
+msgid "Prediction scoring active: guess whether each item is True or False!"
+msgstr "予想スコアが有効：各項目が真か偽かを当てよう！"
+
+msgid "Preset:"
+msgstr "プリセット："
+
+msgid "Preset: Standard"
+msgstr "プリセット：標準"
+
+msgid "Preset: {label}"
+msgstr "プリセット：{label}"
+
+msgid "Prev Stage"
+msgstr "前のステージ"
+
+msgid "Previous"
+msgstr "前へ"
 
 msgid "Previous day"
 msgstr "前日"
 
 msgid "Price for the RAW file download."
 msgstr "RAWファイルダウンロードの価格。"
+
+msgid "Primary English prompt text"
+msgstr "主要な英語プロンプトテキスト"
+
+msgid "Prime Live Grenade Revenge"
+msgstr "Prime Live Grenade Revenge"
+
+msgid "Prioritize Custom Room Categories"
+msgstr "カスタムルームカテゴリを優先"
 
 msgid "Privacy Policy"
 msgstr "プライバシーポリシー"
@@ -827,17 +4361,155 @@ msgstr "プライバシーポリシー - Homelab Telegram Bot - Marco Silva"
 msgid "Privacy shield keeps cards concealed from prying eyes at the table."
 msgstr "プライバシーシールドにより、テーブルでの覗き見からカードを隠します。"
 
+msgid "Private"
+msgstr "プライベート"
+
+msgid "Private 1-on-1 whispers between Host and players"
+msgstr "ホストとプレイヤー間のプライベート1対1ささやき"
+
+msgid "Private guesses"
+msgstr "非公開の推測"
+
+msgid "Private to you"
+msgstr "あなた専用"
+
+msgid "Pro Tip:"
+msgstr "プロのヒント："
+
+msgid "Problem-oriented recipes"
+msgstr "問題解決型レシピ"
+
+msgid "Proceed to Defense"
+msgstr "防御フェーズへ進む"
+
+msgid "Proceed to Final Ballot"
+msgstr "最終投票へ進む"
+
+msgid "Proceed to Next Level"
+msgstr "次のレベルへ進む"
+
+msgid "Proceed to Night Phase"
+msgstr "夜フェーズへ進む"
+
 msgid "Processing"
 msgstr "処理中"
+
+msgid "Progressive (Lvl 1=1, Lvl 2=2...)"
+msgstr "漸増式（Lv1=1、Lv2=2...）"
+
+msgid "Promote to Game Master / Narrator"
+msgstr "ゲームマスター/ナレーターに昇格"
+
+msgid "Prompt"
+msgstr "プロンプト"
+
+msgid "Prompt Pacing"
+msgstr "プロンプトのペーシング"
+
+msgid "Prompt Pack"
+msgstr "プロンプトパック"
 
 msgid "Prompt Tool"
 msgstr "Prompt Tool"
 
+msgid "Prompt or category must be at least 5 characters."
+msgstr "プロンプトまたはカテゴリは5文字以上である必要があります。"
+
+msgid "Proper Noun"
+msgstr "固有名詞"
+
+msgid "Propose Card Swap"
+msgstr "カード交換を提案"
+
+msgid "Propose a question prompt or 10 trivia items to be added to the deck!"
+msgstr "デッキに追加する質問プロンプトやトリビア項目を10件提案してください！"
+
+msgid "Propose swap with another card"
+msgstr "別のカードとの交換を提案する"
+
+msgid "Proposed Swap:"
+msgstr "提案された交換："
+
+msgid "Proposed by"
+msgstr "提案者"
+
+msgid "Provide text or a URL."
+msgstr "テキストまたはURLを入力してください。"
+
 msgid "Public"
 msgstr "公開"
 
+msgid "Public (Immune)"
+msgstr "公開（免疫）"
+
+msgid "Public (Instant)"
+msgstr "公開（即時）"
+
+msgid "Public Martyrdom:"
+msgstr "公開 순교:"
+
+msgid "Public Mayor"
+msgstr "公開メイヤー"
+
+msgid "Public Mayor:"
+msgstr "公開メイヤー："
+
+msgid "Public guesses"
+msgstr "公開推測"
+
 msgid "Publish Clue"
 msgstr "ヒントを公開"
+
+msgid "Published Gazette"
+msgstr "発行済みガゼット"
+
+msgid "Pure Werewolves vs Plain Villagers (No powers)"
+msgstr "純粋な人狼vs無力村民（能力なし）"
+
+msgid "Push Detective Identity to Watson's Screen"
+msgstr "探偵の身元をワトソンの画面に送信する"
+
+msgid "Push Secret Result to Detective's Screen"
+msgstr "秘密の結果を探偵の画面に送信する"
+
+msgid "Put your head down and close your eyes. Listen to the Game Master's voice."
+msgstr "頭を下げて目を閉じてください。ゲームマスターの声に耳を傾けてください。"
+
+msgid "Q:"
+msgstr "Q:"
+
+msgid "Question / Table Context (Optional):"
+msgstr "質問/テーブルの文脈（任意）："
+
+msgid "Question Prompt"
+msgstr "質問プロンプト"
+
+msgid "Question Type Filter"
+msgstr "質問タイプフィルター"
+
+msgid "Question submitted for review!"
+msgstr "レビューのために質問が送信されました！"
+
+msgid "Question submitted successfully! Queued for review."
+msgstr "質問が正常に送信されました！レビュー用にキューに入りました。"
+
+msgid "Question submitted! It has been queued in the deck curation dashboard."
+msgstr "質問が送信されました！デッキキュレーションダッシュボードでキューに入れられました。"
+
+msgid "Quick Action Tells"
+msgstr "クイックアクションのティルス"
+
+msgid "Quick Add:"
+msgstr "クイック追加："
+
+msgid "Quick Role Presets:"
+msgstr "クイックロールプリセット："
+
+msgid "Quiet"
+msgstr "静か"
+
+msgid "Quirky & Everyday"
+msgstr "個性的＆日常"
 
 msgid "RAW available for purchase"
 msgstr "RAW購入可能"
@@ -848,11 +4520,68 @@ msgstr "RAWファイル"
 msgid "RAW price"
 msgstr "RAW価格"
 
+msgid "RUNOFF REVOTE"
+msgstr "決選投票再実施"
+
+msgid "RUNOFF REVOTE (1st Tie Resolution)"
+msgstr "決選再投票（第1同点解決）"
+
+msgid "Raise Arm to Nominate {name}"
+msgstr "{name}を指名するには手を挙げてください"
+
+msgid "Raise Hand"
+msgstr "手を挙げる"
+
+msgid "Raised Hands Nominations:"
+msgstr "手を挙げた指名："
+
+msgid "Random / Clear Pre-assignment"
+msgstr "ランダム／事前割り当てをクリア"
+
+msgid "Random / Unassigned"
+msgstr "ランダム／未割当"
+
+msgid "Random Cardinality"
+msgstr "ランダム基数"
+
+msgid "Rank It!"
+msgstr "Rank It!"
+
+msgid "Rank It! (ito)"
+msgstr "Rank It! (ito)"
+
+msgid "Re-Draw Matches"
+msgstr "対戦を再抽選"
+
+msgid "Re-Judging..."
+msgstr "再審査中..."
+
+msgid "Re-roll starter and direction"
+msgstr "先手と方向をやり直す"
+
+msgid "Read upcoming calendar events to present daily briefings and schedule summaries."
+msgstr "今後のカレンダーイベントを読み取り、毎日のブリーフィングやスケジュールの概要を表示します。"
+
 msgid "Reading"
 msgstr "読書"
 
+msgid "Ready for Level"
+msgstr "レベル準備完了"
+
 msgid "Real-time multiplayer browser party games. No accounts required — just jump in and play with friends."
 msgstr "リアルタイムマルチプレイヤーブラウザパーティゲーム。アカウント不要 — すぐに参加して友達と遊べます。"
+
+msgid "Recipient"
+msgstr "recipient"
+
+msgid "Reconnect QR"
+msgstr "再接続QR"
+
+msgid "Reconnecting..."
+msgstr "再接続中..."
+
+msgid "Reconnection & Room Tools"
+msgstr "再接続＆ルームツール"
 
 msgid "Red"
 msgstr "赤"
@@ -869,8 +4598,89 @@ msgstr "赤チームの勝利！"
 msgid "Redraw Board"
 msgstr "ボードを引き直す"
 
+msgid "Redraw Category & Letter"
+msgstr "カテゴリと文字を再抽選"
+
+msgid "Redraw new secret words and pick a new Impostor for this round?"
+msgstr "このラウンドのために新しいシークレットワードを再抽選し、新しいインポスターを選びますか？"
+
+msgid "Reference"
+msgstr "参照"
+
+msgid "Refreshing game to latest version..."
+msgstr "ゲームを最新バージョンに更新中..."
+
 msgid "Regenerate 4:5 Instagram crops for selected photos"
 msgstr "選択した写真の4:5 Instagramクロップを再生成"
+
+msgid "Reject"
+msgstr "拒否"
+
+msgid "Rejected"
+msgstr "拒否されました"
+
+msgid "Release to hide"
+msgstr "離して非表示にする"
+
+msgid "Reload & Sync Latest Version"
+msgstr "再読み込みして最新バージョンを同期"
+
+msgid "Reloading fresh assets in 1 second..."
+msgstr "1秒後に新しいアセットを再読み込みします..."
+
+msgid "Remaining Lives:"
+msgstr "残りライフ："
+
+msgid "Remaining Phase Time"
+msgstr "残りフェーズ時間"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Remove 1 hand"
+msgstr "手を1枚捨てる"
+
+msgid "Remove 1 role"
+msgstr "役職を1つ削除"
+
+msgid "Remove 1 vote"
+msgstr "投票を1つ削除"
+
+msgid "Remove Player"
+msgstr "プレイヤーを削除"
+
+msgid "Remove player"
+msgstr "プレイヤーを削除する"
+
+msgid "Remove silence spell"
+msgstr "サイレンスの呪いを解除"
+
+msgid "Remove this Dawn Override?"
+msgstr "この夜明け無効化を削除しますか？"
+
+msgid "Remove this participant from the room?"
+msgstr "この参加者をルームから削除しますか？"
+
+msgid "Remove {name} from the room?"
+msgstr "{name}をルームから削除しますか？"
+
+msgid "Remove {name} from the table?"
+msgstr "{name}をテーブルから除外しますか？"
+
+msgid "Removed from Table"
+msgstr "テーブルから除外されました"
+
+msgid "Removed player"
+msgstr "プレイヤーを削除しました"
+
+msgid "Rename Player"
+msgstr "プレイヤー名を変更"
+
+msgid "Rename player"
+msgstr "プレイヤーの名前を変更する"
+
+msgid "Rename yourself"
+msgstr "自分の名前を変更する"
 
 msgid "Replay"
 msgstr "リプレイ"
@@ -878,29 +4688,176 @@ msgstr "リプレイ"
 msgid "Reroll"
 msgstr "再ロール"
 
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Reset all game rules and settings back to standard schema defaults?"
+msgstr "すべてのゲームルールと設定を標準スキーマのデフォルトにリセットしますか？"
+
+msgid "Reset all variables back to standard schema defaults"
+msgstr "すべての変数を標準スキーマのデフォルトにリセットする"
+
+msgid "Reset current voting session back to fresh state?"
+msgstr "現在の投票セッションを新しい状態にリセットしますか？"
+
+msgid "Reset to Defaults"
+msgstr "デフォルトにリセット"
+
+msgid "Resolve night actions and wake the town?"
+msgstr "夜のアクションを解決し、町を目覚めさせますか？"
+
+msgid "Results"
+msgstr "結果"
+
 msgid "Resume"
 msgstr "再開"
+
+msgid "Retract"
+msgstr "取り消す"
 
 msgid "Return as %(name)s"
 msgstr "%(name)s として戻る"
 
+msgid "Return from current voting stage back to Nominations?"
+msgstr "現在の投票段階を指名段階に戻しますか？"
+
+msgid "Return this room back to the lobby? Assignments will be cleared."
+msgstr "このルームをロビーに戻しますか？割り当てはクリアされます。"
+
+msgid "Return to Games"
+msgstr "ゲームに戻る"
+
+msgid "Return to Lobby"
+msgstr "ロビーに戻る"
+
 msgid "Reveal"
 msgstr "公開"
+
+msgid "Reveal & Verify Timeline"
+msgstr "タイムラインを公開・検証する"
+
+msgid "Reveal (Word #{num})"
+msgstr "公開（単語 #{num}）"
+
+msgid "Reveal Answers Now"
+msgstr "今すぐ解答を発表"
 
 msgid "Reveal Roles on Death:"
 msgstr "死亡時に役職を公開："
 
+msgid "Reveal Word (Consensus)"
+msgstr "単語を公開（合意による）"
+
+msgid "Reveal all cards and verify the ascending order now?"
+msgstr "すべてのカードを公開し、昇順を確認しますか？"
+
+msgid "Reveal {name}'s Word"
+msgstr "{name}の単語を公開"
+
+msgid "Revealed Value:"
+msgstr "公開された値："
+
+msgid "Revealed by:"
+msgstr "공개자:"
+
+msgid "Reverse the table seating order (Clockwise <-> Counter-Clockwise)?"
+msgstr "テーブルの着席順序を反転しますか（時計回り ↔ 反時計回り）？"
+
+msgid "Review player headlines &amp; read approved scoops at dawn"
+msgstr "プレイヤーの見出しを確認し、夜明けに承認済みスクープを読む"
+
+msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
+msgstr "Stop!の全ラウンド、カテゴリ適合のエッジケース、および同一アイデアの重複を確認中"
+
+msgid "Reviewing the full round, subtle edge cases, and same-idea collisions"
+msgstr "全ラウンド、微妙なエッジケース、および同一アイデアの衝突を確認中"
+
+msgid "Revive Potion (Souls in Limbo only)"
+msgstr "復活ポーション（limboにある魂のみ）"
+
+msgid "Revive player back to alive"
+msgstr "プレイヤーを生存状態に戻す"
+
+msgid "Revive: {r} | Poison: {k}"
+msgstr "復活: {r} | 毒: {k}"
+
+msgid "Ring"
+msgstr "リング"
+
+msgid "Ring Table"
+msgstr "リングテーブル"
+
+msgid "Ring Table with GM Podium"
+msgstr "GM壇上のリングテーブル"
+
+msgid "Risk management matrices, compliance auditing, business continuity planning."
+msgstr "リスク管理マトリクス、コンプライアンス監査、事業継続計画。"
+
+msgid "Role"
+msgstr "ロール"
+
+msgid "Role Dead (Bluff Pause)"
+msgstr "死亡ロール（ブラフ一時停止）"
+
+msgid "Role Encyclopedia &amp; Guide"
+msgstr "ロール百科事典 &amp; ガイド"
+
+msgid "Role Guide"
+msgstr "ロールガイド"
+
 msgid "Role Hidden"
 msgstr "役職非公開"
+
+msgid "Role Unassigned"
+msgstr "ロール未割り当て"
+
+msgid "Role is dead:"
+msgstr "ロールは死亡しました:"
+
+msgid "Role:"
+msgstr "ロール:"
+
+msgid "Roles"
+msgstr "ロール"
+
+msgid "Roles Cheat Sheet"
+msgstr "ロールチートシート"
+
+msgid "Roles Configured: {total}"
+msgstr "設定済みロール: {total}"
+
+msgid "Roles Guide"
+msgstr "ロールガイド"
+
+msgid "Roles are hidden (names & status only). Tap to reveal roles."
+msgstr "ロールは非表示です（名前とステータスのみ）。タップしてロールを公開してください。"
+
+msgid "Roles are visible. Tap to hide roles (names & status only)."
+msgstr "ロールが公開中です。タップしてロールを非表示に（名前とステータスのみ）。"
+
+msgid "Roles in Play"
+msgstr "プレイ中のロール"
 
 msgid "Roles, phases, and interface are localized in %(lang)s."
 msgstr "役職、フェーズ、インターフェースは %(lang)s にローカライズされています。"
 
+msgid "Roles: Visible"
+msgstr "ロール：公開中"
+
+msgid "Room"
+msgstr "ルーム"
+
 msgid "Room Chat"
 msgstr "ルームチャット"
 
+msgid "Room Chat & Activity Feed"
+msgstr "ルームチャット＆アクティビティフィード"
+
 msgid "Room Chat & Events"
 msgstr "ルームチャット＆イベント"
+
+msgid "Room Chat & Log"
+msgstr "ルームチャット＆ログ"
 
 msgid "Room Code"
 msgstr "ルームコード"
@@ -908,11 +4865,32 @@ msgstr "ルームコード"
 msgid "Room Code:"
 msgstr "ルームコード:"
 
+msgid "Room Feed & Chat"
+msgstr "ルームフィード＆チャット"
+
+msgid "Room Invite QR"
+msgstr "ルーム招待QR"
+
+msgid "Room Join QR"
+msgstr "ルーム参加QR"
+
+msgid "Room Join QR Code"
+msgstr "ルーム参加QRコード"
+
+msgid "Room Lobby"
+msgstr "ルームロビー"
+
 msgid "Room Password"
 msgstr "ルームパスワード"
 
 msgid "Room Password (optional)"
 msgstr "ルームパスワード（任意）"
+
+msgid "Room QR"
+msgstr "ルームQR"
+
+msgid "Room QR Code"
+msgstr "ルームQRコード"
 
 msgid "Room Setup"
 msgstr "ルーム設定"
@@ -920,8 +4898,17 @@ msgstr "ルーム設定"
 msgid "Room Title"
 msgstr "ルーム名"
 
+msgid "Room chat message"
+msgstr "ルームチャットメッセージ"
+
 msgid "Room code '%(code)s' was not found or is no longer active."
 msgstr "ルームコード '%(code)s' は見つからないか、有効期限が切れています。"
+
+msgid "Room code copied to clipboard!"
+msgstr "ルームコードがクリップボードにコピーされました！"
+
+msgid "Room not found."
+msgstr "ルームが見つかりません。"
 
 msgid "Rooms"
 msgstr "ルーム"
@@ -929,29 +4916,212 @@ msgstr "ルーム"
 msgid "Rooms are created on demand and stay active for 24 hours. Start a new game session and invite your group!"
 msgstr "ルームはリクエストに応じて作成され、24時間有効です。新しいゲームセッションを開始して仲間を招待しましょう！"
 
+msgid "Roster"
+msgstr "ロースター"
+
+msgid "Roster filled!"
+msgstr "ロースターが埋まりました！"
+
+msgid "Rotate Player Each Round"
+msgstr "各ラウンドでプレイヤーをローテーション"
+
 msgid "Rotate Spymasters each new board"
 msgstr "新しいボードごとにスパイマスターを交代"
 
 msgid "Round"
 msgstr "ラウンド"
 
+msgid "Round Answers (Sorted by Speed)"
+msgstr "ラウンドの回答（速度順）"
+
 msgid "Round Clues"
 msgstr "ラウンドのヒント"
+
+msgid "Round Complete"
+msgstr "ラウンド完了"
+
+msgid "Round Prompt"
+msgstr "ラウンドプロンプト"
+
+msgid "Round Results & Clashes"
+msgstr "ラウンド結果と競合"
+
+msgid "Round Robin"
+msgstr "総当たり（ラウンドロビン）"
+
+msgid "Round Starting"
+msgstr "ラウンド開始"
+
+msgid "Round Timeline"
+msgstr "ラウンドタイムライン"
+
+msgid "Round complete — review all answers and scores below."
+msgstr "ラウンド完了 — 以下のすべての回答とスコアを確認してください。"
+
+msgid "Round complete!"
+msgstr "ラウンド完了！"
+
+msgid "Round {cur}/{total}"
+msgstr "ラウンド {cur}/{total}"
+
+msgid "Round {loop}"
+msgstr "ラウンド {loop}"
+
+msgid "Round {num} of {max}"
+msgstr "ラウンド {num}/{max}"
+
+msgid "Round {n}"
+msgstr "ラウンド {n}"
+
+msgid "Round {round}"
+msgstr "ラウンド {round}"
+
+msgid "Round {round}/{max} — Describe: \"{prompt}\" with emojis!"
+msgstr "ラウンド {round}/{max} — 「{prompt}」を絵文字で表現しよう！"
+
+msgid "Round {round}/{max} — Guess now!"
+msgstr "ラウンド {round}/{max} — さあ当てよう！"
+
+msgid "Round {round}/{max} — Guess {player}'s {category}!"
+msgstr "ラウンド {round}/{max} — {player}の{category}を当てよう！"
+
+msgid "Round {round}/{max} — Judge {player} is choosing a prompt"
+msgstr "ラウンド {round}/{max} — {player}がプロンプトを選んでいます"
+
+msgid "Round {round}/{max} — {player}'s turn ({category})"
+msgstr "ラウンド {round}/{max} — {player}の番です（{category}）"
+
+msgid "Round-by-Round Breakdown"
+msgstr "ラウンド別詳細分析"
+
+msgid "Round-by-Round Game Replay"
+msgstr "ラウンド別ゲームリプレイ"
 
 msgid "Round-by-Round Replay & Attempt Log"
 msgstr "ラウンドごとのリプレイ＆試行ログ"
 
+msgid "Round:"
+msgstr "ラウンド:"
+
+msgid "Rounds"
+msgstr "ラウンド数"
+
+msgid "Rounds (0=∞)"
+msgstr "ラウンド数（0=∞）"
+
 msgid "Rounds (Clue Cycles)"
 msgstr "ラウンド（ヒントサイクル）"
+
+msgid "Rule question"
+msgstr "ルール質問"
+
+msgid "Rule: If a second tie occurs, NO ONE gets eliminated today!"
+msgstr "ルール：同点が2回発生した場合、今日は誰も追放されません！"
+
+msgid "Rules"
+msgstr "ルール"
 
 msgid "Running"
 msgstr "実行中"
 
+msgid "Rush (s)"
+msgstr "スプリント（秒）"
+
+msgid "SAY IT OUT LOUD!"
+msgstr "大きな声で言おう！"
+
+msgid "SECOND TIE — TOWN SPARED!"
+msgstr "2回目の同点 — 村はセーブされた！"
+
+msgid "SENT TO LIMBO"
+msgstr "リンボーへ送られた"
+
+msgid "SILENCED TODAY!"
+msgstr "今日は沈黙！"
+
+msgid "SOLO JESTER VICTORY!"
+msgstr "ソロ道化師の勝利！"
+
+msgid "STOP!"
+msgstr "ストップ！"
+
+msgid "STOP! Trigger Rule"
+msgstr "STOP! トリガールール"
+
+msgid "SUCCESS!"
+msgstr "成功！"
+
+msgid "SUSPECT CARD REVEALED — WRONG WORD!"
+msgstr "容疑カード公開 — 間違ったワード！"
+
+msgid "Saboteur Intel:"
+msgstr "サボタージュ情報："
+
+msgid "Saboteur Wolf"
+msgstr "サボタールウルフ"
+
+msgid "Saboteur Wolf (Mutes &amp; Steals)"
+msgstr "サボタールウルフ（ミュート＆スティール）"
+
+msgid "Safe"
+msgstr "安全"
+
+msgid "Sample Valid Answers:"
+msgstr "有効な回答例："
+
+msgid "Save Exclusions"
+msgstr "除外設定を保存"
+
+msgid "Save My Wishlist"
+msgstr "ウィッシュリストを保存する"
+
 msgid "Save Name"
 msgstr "名前を保存"
 
+msgid "Save Settings"
+msgstr "設定を保存する"
+
+msgid "Save your secret link so you can return or switch devices without losing your seat."
+msgstr "席を失わずに戻ったりデバイスを変更したりできるように、シークレットリンクを保存してください。"
+
+msgid "Saved (Edit to Update)"
+msgstr "保存済み（編集で更新）"
+
+msgid "Saved on server: \"{answer}\". Edit anytime before time runs out."
+msgstr "サーバーに保存されました：「{answer}」。時間内にいつでも編集できます。"
+
+msgid "Saved!"
+msgstr "保存しました！"
+
+msgid "Saving \"{answer}\"..."
+msgstr "「{answer}」を保存中..."
+
+msgid "Saving..."
+msgstr "保存中..."
+
+msgid "Say something to group..."
+msgstr "グループに何か話しかけてください..."
+
+msgid "Say something..."
+msgstr "何か話してください..."
+
+msgid "Scan Evaluation:"
+msgstr "スキャン評価："
+
+msgid "Scan all joined player names and automatically pre-assign roles that match their names (e.g. Doctor, Werewolf, Detective)?"
+msgstr "参加しているプレイヤーの名前をスキャンし、名前に一致するロール（例：医者、人狼、探偵）を自動的に割り当てますか？"
+
 msgid "Scan on another device to reclaim your Spymaster/Operative seat cleanly."
 msgstr "別のデバイスでスキャンして、スパイマスター／オペレーティブの席にシームレスに戻れます。"
+
+msgid "Scan on this player's phone to restore their seat or switch devices:"
+msgstr "このプレイヤーの席を復元するかデバイスを切り替えるために、このプレイヤーの電話番号をスキャンしてください："
+
+msgid "Scan player names and pre-assign matching roles (e.g. Doctor, Werewolf)"
+msgstr "プレイヤー名をスキャンして一致するロールを事前割り当て（例：医者、人狼）"
+
+msgid "Scan this QR code on the player's phone to join as this player:"
+msgstr "このQRコードをプレイヤーの携帯電話でスキャンして、このプレイヤーとして参加してください："
 
 msgid "Scan this QR code with any phone camera to join immediately:"
 msgstr "スマホのカメラでこのQRコードをスキャンしてすぐに参加："
@@ -962,17 +5132,164 @@ msgstr "この個人QRコードをスキャンして、秘密カードを失う�
 msgid "Scan this to move your session and score to another phone or browser:"
 msgstr "これをスキャンして、セッションとスコアを別のスマートフォンまたはブラウザに移行します："
 
+msgid "Scan to Join"
+msgstr "スキャンして参加"
+
+msgid "Scan to Join Room"
+msgstr "スキャンしてルームに参加"
+
+msgid "Scan with any phone camera or share the link to join this room:"
+msgstr "任意のスマートフォンのカメラでスキャンするか、リンクを共有してこのルームに参加してください："
+
+msgid "Scan with any phone camera or share the link to join:"
+msgstr "任意のスマートフォンのカメラでスキャンするか、リンクを共有して参加してください："
+
+msgid "Scan with camera or share the code:"
+msgstr "カメラでスキャンするか、コードを共有してください："
+
+msgid "Scan with phone camera or share room code"
+msgstr "携帯カメラでスキャンするか、ルームコードを共有してください"
+
+msgid "Scan with phone camera to join this room:"
+msgstr "このルームに参加するには、携帯電話のカメラでスキャンしてください："
+
+msgid "Scattergories Cancel Out (0 pts)"
+msgstr "Scattergories カットアウト（0点）"
+
+msgid "Scoreboard"
+msgstr "スコアボード"
+
 msgid "Search emoji by name (e.g. fire, crown, heart)..."
 msgstr ""
 
 msgid "Search emoji by name, synonym, typo, or language (e.g. fire, crown, fogo, φωτιά)..."
 msgstr "絵文字を名前、同義語、誤字、言語で検索（例: fire, crown, fogo, φωτιά）..."
 
+msgid "Seat"
+msgstr "席"
+
+msgid "Seat #{num}: {name}"
+msgstr "席 #{num}：{name}"
+
+msgid "Seat QR"
+msgstr "席QR"
+
+msgid "Seated clockwise / left-to-right around your table"
+msgstr "テーブルを時計回り／左から右に座っています"
+
+msgid "Seating Stage"
+msgstr "着席ステージ"
+
+msgid "Secret Assassin"
+msgstr "シークレット・アサシン"
+
+msgid "Secret Ballot (votes hidden until GM reveals)"
+msgstr "秘密投票（GMが公開するまで票数は非表示）"
+
+msgid "Secret Ballot ({cast}/{living} Cast)"
+msgstr "秘密投票（{cast}/{living} 役者）"
+
+msgid "Secret Buddy"
+msgstr "シークレットバディ"
+
+msgid "Secret Card"
+msgstr "シークレットカード"
+
+msgid "Secret Link:"
+msgstr "シークレットリンク："
+
+msgid "Secret Santa"
+msgstr "シークレットサンタ"
+
+msgid "Secret Santa & Target Matcher"
+msgstr "シークレットサンタ＆ターゲットマッチャー"
+
+msgid "Secret Santa Draw"
+msgstr "シークレットサンタ抽選"
+
+msgid "Secret Word"
+msgstr "シークレットワード"
+
+msgid "Secret cards will reveal simultaneously for everyone."
+msgstr "シークレットカードは全員同時に公開されます。"
+
+msgid "Secret inspection result pushed to Detective's device!"
+msgstr "秘密調査結果が探偵のデバイスに送信されました！"
+
+msgid "Secure software development lifecycle (SSDLC), threat modeling, and defense-in-depth principles."
+msgstr "安全なソフトウェア開発ライフサイクル（SSDLC）、脅威モデル化、および多層防御の原則。"
+
+msgid "Security standards and frameworks (ISO 27001, NIST CSF, NIS2, GDPR)."
+msgstr "セキュリティ標準およびフレームワーク（ISO 27001、NIST CSF、NIS2、GDPR）。"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Select 2 Lovers"
+msgstr "恋人を2人選択"
+
+msgid "Select 2-3 Players to Scan"
+msgstr "スキャンするプレイヤーを2〜3人選択"
+
+msgid "Select Rank / Position"
+msgstr "ランク／ポジションを選択"
+
+msgid "Select a player to chat"
+msgstr "チャットするプレイヤーを選択してください"
+
+msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
+msgstr "この参加者がギフトを渡してはいけない相手を選択してください（例：配偶者、ルームメイト、兄弟）。"
+
+msgid "Select living player to poison"
+msgstr "毒を使う生存プレイヤーを選択"
+
+msgid "Select soul in Limbo to restore to life"
+msgstr "林ぼの中の魂を生き返らせるために選択"
+
+msgid "Select which timeline card you would like to swap with:"
+msgstr "交換したいタイムラインカードを選択してください："
+
+msgid "Selected"
+msgstr "選択済み"
+
+msgid "Semantic topic hints"
+msgstr "セマンティックトピックヒント"
+
 msgid "Send"
 msgstr "送信"
 
+msgid "Send Clue"
+msgstr "ヒントを送る"
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Instagram カルーセルパックを Telegram に送信"
+
+msgid "Send a discreet private question or note to the Game Master without alerting other players."
+msgstr "他のプレイヤーに知られずに、ゲームマスターにこっそりプライベートな質問やメモを送ります。"
+
+msgid "Send chat message"
+msgstr "チャットメッセージを送信"
+
+msgid "Send to Gazette"
+msgstr "gazette に送る"
+
+msgid "Send to Limbo"
+msgstr "林boに送る"
+
+msgid "Senior Cybersecurity Software Developer"
+msgstr "シニアサイバーセキュリティソフトウェア開発者"
+
+msgid "Serial Killer"
+msgstr "シリアルキラー"
+
+msgid "Serial Killer Kill"
+msgstr "シリアルキラーのキル"
+
+msgid "Serial Killer Solo Victory"
+msgstr "シリアルキラー単独勝利"
+
+msgid "Serial Killer Solo:"
+msgstr "シリアルキラー単独："
 
 msgid "Server Error — Marco Silva"
 msgstr "サーバーエラー — Marco Silva"
@@ -980,29 +5297,179 @@ msgstr "サーバーエラー — Marco Silva"
 msgid "Set"
 msgstr "設定"
 
+msgid "Set Status (GM):"
+msgstr "ステータス設定（GM）："
+
+msgid "Set Status: Alive / Revive"
+msgstr "ステータス設定：生存／復活"
+
+msgid "Set Status: Dead"
+msgstr "ステータス設定：死亡"
+
+msgid "Set Status: Limbo"
+msgstr "ステータス設定：リンボ"
+
 msgid "Setting up teams..."
 msgstr "チームを設定中..."
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Share"
+msgstr "共有"
+
+msgid "Share Room QR Code"
+msgstr "部屋のQRコードを共有"
+
+msgid "Shared Clash (5 pts each)"
+msgstr "共有クラッシュ（各5ポイント）"
+
+msgid "Shift Left"
+msgstr "左に移動"
+
+msgid "Shift Right"
+msgstr "右に移動"
+
+msgid "Short origin note for idioms/phrases"
+msgstr "イディオム/フレーズの簡単な語源メモ"
+
+msgid "Show Numbers"
+msgstr "数字を表示"
+
+msgid "Show Private Reconnect QR"
+msgstr "非公開再接続QRを表示"
+
+msgid "Show Reconnect QR"
+msgstr "再接続QRを表示"
 
 msgid "Show Role & Word"
 msgstr "役職と単語を表示"
 
+msgid "Show Room QR Code for Joining"
+msgstr "参加用の部屋QRコードを表示"
+
 msgid "Show Spymaster Keycard"
 msgstr "スパイマスターのキーカードを表示"
+
+msgid "Show Summary"
+msgstr "サマリーを表示"
+
+msgid "Show Theme / Category Hint on Cards"
+msgstr "カードにテーマ/カテゴリヒントを表示"
+
+msgid "Show this number"
+msgstr "この数字を表示"
+
+msgid "Signal the Detective silently:"
+msgstr "探偵に静かに合図する："
+
+msgid "Silence / Unsilence Player"
+msgstr "プレイヤーをミュート/ミュート解除"
+
+msgid "Silence Player (GM):"
+msgstr "プレイヤーをミュート（GM）："
+
+msgid "Silence Player for Day"
+msgstr "プレイヤーを今日中ミュートにする"
+
+msgid "Silence player for the day"
+msgstr "プレイヤーを一日ミュートにする"
+
+msgid "Silenced"
+msgstr "ミュート済み"
+
+msgid "Silenced tomorrow:"
+msgstr "明日ミュート予定："
+
+msgid "Silencer"
+msgstr "サイレンサー"
+
+msgid "Silencer (Mutes 1/day)"
+msgstr "サイレンサー（1日1回ミュート）"
+
+msgid "Silencer Mute"
+msgstr "サイレンサーミュート"
 
 msgid "Silent Phase"
 msgstr "サイレントフェーズ"
 
+msgid "Silver Bullet (Safe shot)"
+msgstr "銀の弾丸（安全な射撃）"
+
+msgid "Silver Bullets (Safe shot)"
+msgstr "銀の弾丸（安全な射撃）"
+
+msgid "Silver bullets safe; hold fire 2 rounds to earn silver!"
+msgstr "銀の弾丸は安全です。2ラウンドを耐えると銀を獲得できます！"
+
+msgid "Simple"
+msgstr "シンプル"
+
+msgid "Simple (No Powers)"
+msgstr "シンプル（能力なし）"
+
+msgid "Simple Plurality"
+msgstr "単純多数決"
+
+msgid "Simple Plurality (Single Stage)"
+msgstr "単純多数決（単一段階）"
+
+msgid "Single Device (Couch)"
+msgstr "シングルデバイス（クッチ）"
+
 msgid "Skills"
 msgstr "スキル"
+
+msgid "Skip / Next Phase"
+msgstr "スキップ／次のフェーズ"
 
 msgid "Skip Turn"
 msgstr "ターンをスキップ"
 
+msgid "Skipped / Timeout"
+msgstr "スキップ／タイムアウト"
+
 msgid "Slain players enter Limbo once instead of dying directly. If they guess who the Angel is, they are resurrected!"
 msgstr "討伐されたプレイヤーは直接死亡せず、一度リンボに入ります。天使が誰かを当てれば復活できます！"
 
+msgid "Slow connection — confirmation delayed. You can tap Update again."
+msgstr "接続が遅い — 確認が遅れています。更新ボタンをもう一度タップできます。"
+
+msgid "Slug of the photologue gallery to embed."
+msgstr "埋め込むフォトログギャラリーのスラッグ。"
+
+msgid "Slug of the photologue photo to embed."
+msgstr "埋め込むフォトログ写真のスラッグ。"
+
+msgid "SmartN"
+msgstr "SmartN"
+
+msgid "SmartN Game Lobby"
+msgstr "SmartNゲームロビー"
+
+msgid "Smartbox Capsules"
+msgstr "Smartboxカプセル"
+
+msgid "Sniper"
+msgstr "スナイパー"
+
+msgid "Sniper Danger Shot"
+msgstr "スナイパー危険射撃"
+
+msgid "Sniper Shot:"
+msgstr "スナイパー射撃："
+
 msgid "Social deduction with Poison Words, Lethal Taboo traps, Last-Chance Steal, and Participating Game Master."
 msgstr "毒の単語、致命的なタブートラップ、ラストチャンススティール、そしてゲームマスターも参加可能な正体隠匿ゲーム。"
+
+msgid "Solo Win"
+msgstr "ソロ勝利"
+
+msgid "Song"
+msgstr "曲"
+
+msgid "Sort all players alphabetically around the table?"
+msgstr "全プレイヤーをテーブル上でアルファベット順に並べますか？"
 
 msgid "Spanish"
 msgstr "スペイン語"
@@ -1013,6 +5480,18 @@ msgstr "スピーカー（口頭ヒント）:"
 msgid "Speaking"
 msgstr "発言中"
 
+msgid "Special Evil Roles:"
+msgstr "特殊悪役ロール："
+
+msgid "Special Town Roles:"
+msgstr "特殊村人ロール："
+
+msgid "Spectating / poisoned out — watching the table vote"
+msgstr "観戦中／毒で除外 — テーブルの投票を見守っています"
+
+msgid "Spectating or waiting for cards..."
+msgstr "観戦中またはカードを待っています..."
+
 msgid "Spectator"
 msgstr "観戦者"
 
@@ -1021,6 +5500,27 @@ msgstr "観戦者 / プレイヤー外"
 
 msgid "Spectator Mode (Skip my turns)"
 msgstr "観戦モード（自分のターンをスキップ）"
+
+msgid "Spectral Message to the Town"
+msgstr "村への幽霊メッセージ"
+
+msgid "Spectral clue sent to Game Master for review!"
+msgstr "ゲームマスターにレビューのためスペクトラルなヒントが送信されました！"
+
+msgid "Speed Blitz"
+msgstr "スピードブリッツ"
+
+msgid "Spending Budget / Limit"
+msgstr "支出予算／上限"
+
+msgid "Spicy / Adult Party Prompts (18+)"
+msgstr "スパイシー／大人向けパーティープロンプト（18+）"
+
+msgid "Spoke"
+msgstr "演説した"
+
+msgid "Spoken word (optional)..."
+msgstr "スピーチ（任意）..."
 
 msgid "Spymaster"
 msgstr "スパイマスター"
@@ -1031,26 +5531,122 @@ msgstr "スパイマスターの秒数（0=無制限）"
 msgid "Spymaster is thinking of a clue..."
 msgstr "スパイマスターがヒントを考えています..."
 
+msgid "Stage 1: Town Nominations"
+msgstr "ステージ1：村の指名"
+
+msgid "Stage 2: Accused Defense Speeches"
+msgstr "ステージ2：容疑者の弁護スピーチ"
+
+msgid "Stage 3: Final Execution Ballot (Simultaneous Hidden Vote or Table Inquiry)"
+msgstr "ステージ3：最終処刑投票（同時秘密投票またはテーブル確認）"
+
 msgid "Staggering Doctor:"
 msgstr "ふらつく医師:"
+
+msgid "Standard"
+msgstr "標準"
+
+msgid "Standard (25–33% Evil)"
+msgstr "標準（エビル25〜33%）"
+
+msgid "Standard (Classic)"
+msgstr "標準（クラシック）"
+
+msgid "Standard (Only 'Yes' scores points)"
+msgstr "標準（「はい」のみ得点）"
+
+msgid "Standard (Secret Anti-Clash)"
+msgstr "標準（シークレット反衝突）"
+
+msgid "Standard Lupus (Balanced Defaults)"
+msgstr "標準ルパス（バランスデフォルト）"
 
 msgid "Standard Timed (90s / 90s)"
 msgstr "標準タイマー（90秒 / 90秒）"
 
+msgid "Start"
+msgstr "開始"
+
 msgid "Start Codenames"
 msgstr "コードネームを開始"
+
+msgid "Start Game"
+msgstr "ゲーム開始"
+
+msgid "Start Game (Deal Roles &amp; Night 1)"
+msgstr "ゲーム開始（役職配布＆夜1）"
+
+msgid "Start Level 1"
+msgstr "レベル1を開始"
 
 msgid "Start Match"
 msgstr "マッチを開始"
 
+msgid "Start New Game (Move Players to New Lobby)"
+msgstr "新しいゲームを開始（プレイヤーを新しいロビーに移動）"
+
+msgid "Start Random Order"
+msgstr "ランダム順序で開始"
+
+msgid "Start SmartN Match"
+msgstr "SmartNマッチを開始"
+
+msgid "Start Stop! Match"
+msgstr "Stop!マッチを開始"
+
 msgid "Start Voting Early"
 msgstr "早めに投票を開始"
+
+msgid "Start a new game lobby? Current players and seating order will be transferred to a new room."
+msgstr "新しいゲームロビーを開始しますか？現在のプレイヤーと着席順が新しいルームに移動されます。"
+
+msgid "Start the game to record round events."
+msgstr "ラウンドのイベントを記録するためにゲームを開始してください。"
+
+msgid "Starting"
+msgstr "開始中"
+
+msgid "Starting Game..."
+msgstr "ゲームを開始中..."
+
+msgid "Starting Letter"
+msgstr "開始文字"
+
+msgid "Starting Letter:"
+msgstr "開始文字："
+
+msgid "Starting Lives (Hearts):"
+msgstr "初期ライフ（ハート）："
+
+msgid "Starting Next Round..."
+msgstr "次のラウンドを開始中..."
 
 msgid "Starting Role Deck Preset"
 msgstr "初期役職デッキプリセット"
 
+msgid "Starting Round..."
+msgstr "ラウンドを開始中..."
+
+msgid "Starting..."
+msgstr "開始中..."
+
+msgid "Starts with \"{letter}\"..."
+msgstr "「{letter}」で始まる言葉は？"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "Status:"
+msgstr "ステータス："
+
+msgid "Stay Silent"
+msgstr "沈黙を守る"
+
 msgid "Steal Guess"
 msgstr "横取り推測"
+
+msgid "Steal Guess:"
+msgstr "横取り推測:"
 
 msgid "Steal Timer (s, 0 = ∞)"
 msgstr "横取りタイマー（秒、0 = ∞）"
@@ -1058,20 +5654,197 @@ msgstr "横取りタイマー（秒、0 = ∞）"
 msgid "Steal Win!"
 msgstr "横取り勝利！"
 
+msgid "Step 1 of 1"
+msgstr "ステップ1/1"
+
+msgid "Step through the nominees on the ballot and toggle who is voting to eliminate each one."
+msgstr "投票用紙の候補者を1人ずつ確認し、各候補を排除する投票者を選択してください。"
+
+msgid "Step {cur} of {total}"
+msgstr "ステップ{cur}/{total}"
+
 msgid "Step-by-step night stages, bluffing calls, and voting manager."
 msgstr "段階的な夜フェーズ、ブラフ判定、投票マネージャー。"
+
+msgid "Stop!"
+msgstr "ストップ！"
+
+msgid "Stop! — Category & Letter Speed Race"
+msgstr "ストップ！— カテゴリ＆文字スピードレース"
+
+msgid "Strike: {name}"
+msgstr "ストライク: {name}"
 
 msgid "Submit"
 msgstr "送信"
 
+msgid "Submit Category"
+msgstr "カテゴリを送信"
+
 msgid "Submit Clue"
 msgstr "ヒントを送信"
+
+msgid "Submit Guess"
+msgstr "推測を送信"
 
 msgid "Submit Player Vote"
 msgstr "プレイヤーの投票を送信"
 
+msgid "Submit Question"
+msgstr "質問を送信"
+
+msgid "Submit Suggestion"
+msgstr "提案を送信"
+
+msgid "Submit Your Best Emojis for \"{prompt}\":"
+msgstr "「{prompt}」に最適な絵文字を送信してください："
+
+msgid "Submit a headline, tip, or suspicion. The Game Master will review and publish it at the start of the day:"
+msgstr "見出し、ヒント、または疑念を送信してください。ゲームマスターが確認し、日の始まりに公開します："
+
+msgid "Submit for Review"
+msgstr "審査に提出"
+
+msgid "Submitted"
+msgstr "送信済み"
+
+msgid "Submitting to Game Master..."
+msgstr "ゲームマスターに送信中..."
+
+msgid "Subtract 1 minute"
+msgstr "1分引く"
+
+msgid "Successor (Inheritor) — Waiting in the Wings"
+msgstr "後継者（相続人）— 控室で待機中"
+
+msgid "Successor (Inherits on Death)"
+msgstr "後継者（死亡時に継承）"
+
+msgid "Sudden Death (Strict Narrow)"
+msgstr "サデンデス（厳格・狭義）"
+
+msgid "Suggest Prompt"
+msgstr "プロンプトを提案"
+
+msgid "Suggest Question"
+msgstr "質問を提案"
+
+msgid "Suggest a Category or Question"
+msgstr "カテゴリや質問を提案する"
+
+msgid "Suggest a Question"
+msgstr "質問を提案する"
+
+msgid "Suggest a Question for the Deck"
+msgstr "デッキ用の質問を提案する"
+
+msgid "Suggest a Ranking Scale"
+msgstr "ランキングスケールを提案する"
+
+msgid "Suggest a SmartN Question"
+msgstr "SmartNの質問を提案する"
+
+msgid "Suggestion received! Thank you!"
+msgstr "提案を受け取りました！ありがとうございます！"
+
+msgid "Summary"
+msgstr "サマリー"
+
+msgid "Superpowers"
+msgstr "スーパーパワー"
+
+msgid "Suppressing &amp; stealing role of {name}"
+msgstr "{name}の役職を封じ、奪う"
+
+msgid "Suppressing {name}"
+msgstr "{name}を封じる"
+
+msgid "Survived"
+msgstr "生存"
+
+msgid "Survived + Bonus"
+msgstr "生存＋ボーナス"
+
+msgid "Sus"
+msgstr "疑わしい"
+
+msgid "Swap"
+msgstr "スワップ"
+
+msgid "Swap card"
+msgstr "カードをスワップ"
+
+msgid "Switch between Couch Pass & Play and Multi-Device"
+msgstr "Couch Pass & PlayとMulti-Deviceを切り替える"
+
+msgid "Switch game phase to {phase}?"
+msgstr "ゲームフェーズを{phase}に変更しますか？"
+
+msgid "Switched to Couch Pass & Play Mode"
+msgstr "Couch Pass & Playモードに切り替えました"
+
+msgid "Switched to Multi-Device Mode"
+msgstr "Multi-Deviceモードに切り替えました"
+
+msgid "Sync All Screens"
+msgstr "全画面を同期"
+
+msgid "Synchronized across all player screens"
+msgstr "すべてのプレイヤー画面で同期されました"
+
+msgid "Synchronized start across all phones"
+msgstr "すべての端末で同期開始"
+
+msgid "Synonyms accepted"
+msgstr "同義語が承認されました"
+
+msgid "System Version"
+msgstr "システムバージョン"
+
+msgid "TABLE CENTER"
+msgstr "テーブルセンター"
+
+msgid "THRESHOLD MET!"
+msgstr "閾値達成！"
+
+msgid "TIME REMAINING"
+msgstr "残り時間"
+
+msgid "TOP SECRET TARGET"
+msgstr "トップシークレット目標"
+
+msgid "TOPIC"
+msgstr "トピック"
+
+msgid "TOWN AT PEACE"
+msgstr "街は平和です"
+
+msgid "TOWN REACHED PEACE"
+msgstr "街は平和に到達しました"
+
+msgid "TRUE / YES"
+msgstr "TRUE / YES"
+
+msgid "TV Show"
+msgstr "テレビ番組"
+
+msgid "Table"
+msgstr "テーブル"
+
+msgid "Table Consensus (Point, Discuss & Reveal 1 Suspect)"
+msgstr "テーブルコンセンサス（ポイント、議論し、容疑者を1人公開）"
+
 msgid "Table Discussion & Event Log"
 msgstr "テーブルディスカッション＆イベントログ"
+
+msgid "Table Gathering"
+msgstr "机の収集"
+
+msgid "Table Vote (Word #{num})"
+msgstr "机での投票（単語 #{num}）"
+
+msgid "Table of contents"
+msgstr "目次"
 
 msgid "Table-First Lupus Highlights"
 msgstr "テーブル第一 Lupus ハイライト"
@@ -1085,8 +5858,47 @@ msgstr "テーブル第一のハイブリッドパーティーゲーム。アカ
 msgid "Table-first party game with secret roles, live voting, Town Gazette, and GM director cockpit."
 msgstr "秘密の役職、リアルタイム投票、町官報、GMディレクターコックピットを備えたテーブル第一のパーティーゲーム。"
 
+msgid "Tactile push-your-luck trivia wheel with 10 hidden answers per card. Open correct capsules to fill your basket, pass & bank your points, or risk busting! Play online or couch pass-and-play."
+msgstr "各カードに10個の隠された答えがある、手触り感ある運試しクイズホイール。正しいカプセルを開いてバスケットを埋め、ポイントを受け継ぐか、それとも破綻のリスクを賭けるか！オンラインまたは画面リレーでプレイ。"
+
+msgid "Take Back to Hand"
+msgstr "手札に戻す"
+
+msgid "Take back into hand"
+msgstr "手札に戻す"
+
+msgid "Tally Votes &amp; Resolve Execution"
+msgstr "票数を集計して処刑を解決する"
+
 msgid "Tally Votes Now"
 msgstr "今すぐ開票"
+
+msgid "Tally the final votes and resolve the execution outcome now?"
+msgstr "最終票数を集計し、今すぐ処刑結果を確定しますか？"
+
+msgid "Tally votes and reveal the accused player's word now?"
+msgstr "票数を集計し、被疑者のワードを今すぐ公開しますか？"
+
+msgid "Tap a nominee on your screen to cast your secret execution vote (or abstain). Votes stay hidden until the GM locks & reveals!"
+msgstr "画面上の指名ボタンをタップして、秘密の処刑投票を行います（棄権も可）。GMがロックして公開するまで投票は非表示です！"
+
+msgid "Tap a seat to point at who you suspect while discussing!"
+msgstr "議論中に疑わしい相手を指し示すため、座席をタップ！"
+
+msgid "Tap a seat to point at who you suspect!"
+msgstr "疑わしい相手を指し示すため、座席をタップ！"
+
+msgid "Tap a suspect's seat to log vote for {name}"
+msgstr "{name}への投票を記録するには、容疑者の座席をタップしてください"
+
+msgid "Tap any other seat on the table to vote!"
+msgstr "他の座席をタップして投票しましょう！"
+
+msgid "Tap any role below to pre-assign it immediately (deal respects pre-assignments):"
+msgstr "以下のロールをタップして即座に事前割り当てを行います（ディールは事前割り当てを尊重します）："
+
+msgid "Tap anywhere to hide"
+msgstr "タップして非表示にする"
 
 msgid "Tap cards on the board as players make their guesses out loud."
 msgstr "プレイヤーが声に出して推測したら、ボード上のカードをタップします。"
@@ -1097,8 +5909,44 @@ msgstr "ヒントに一致するボード上のカードをタップします。
 msgid "Tap emojis below..."
 msgstr ""
 
+msgid "Tap table seats or buttons below to toggle raised arm for {name}:"
+msgstr "{name}の手を挙げる状態を切り替えるには、テーブルの座席または下のボタンをタップしてください："
+
+msgid "Tap to hide"
+msgstr "タップして非表示"
+
+msgid "Tap to insert"
+msgstr "タップして挿入"
+
+msgid "Tap to override answer outcome"
+msgstr "回答の結果を上書きするにはタップしてください"
+
+msgid "Tap to override outcome"
+msgstr "結果を上書きするにはタップしてください"
+
+msgid "Tap to peek"
+msgstr "タップして peek"
+
+msgid "Tap to point 👉"
+msgstr "タップして指差す 👉"
+
+msgid "Tap to tag suspected role"
+msgstr "容疑のロールにタグを付けるにはタップしてください"
+
+msgid "Target Action:"
+msgstr "対象アクション："
+
+msgid "Target Capsule"
+msgstr "対象カプセル"
+
+msgid "Target Levels:"
+msgstr "対象レベル："
+
 msgid "Targets"
 msgstr "ターゲット"
+
+msgid "Targets have been assigned! Check your envelope below."
+msgstr "ターゲットが割り当てられました！下の封筒を確認してください。"
 
 msgid "Techy"
 msgstr "テクノロジー"
@@ -1112,29 +5960,269 @@ msgstr "利用規約 - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "利用規約 - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
+msgstr "ありがとうございます！ご質問は送信され、レビュー待ちキューに入りました。ゲームマスターが承認すると、アクティブなゲームローテーションに表示されます！"
+
+msgid "That is NOT the Common Word — {name} is the Impostor! However, they still have one chance to figure out the Common Word below:"
+msgstr "それは共通語ではありません — {name}がインポスターです！ただし、以下の共通語を当てる最後のチャンスはまだあります："
+
+msgid "The <strong>Homelab Telegram Bot</strong> is a private personal productivity assistant developed by Marco Silva. It integrates with Google Calendar to help authorized users view their personal schedule and add calendar entries directly via Telegram."
+msgstr "<strong>Homelab Telegram Bot</strong>は、Marco Silvaが開発したプライベートな個人用生産性アシスタントです。Google Calendarと連携し、許可されたユーザーが個人のスケジュールを確認したり、Telegramから直接カレンダー項目を追加したりできます。"
+
 msgid "The Doctor / Guard cannot protect the same person two consecutive nights."
 msgstr "医師 / 警備員は2晩連続で同じ人を守ることはできません。"
+
+msgid "The Game Master has locked and revealed everyone's vote!"
+msgstr "ゲームマスターが全員の投票をロックして公開しました！"
+
+msgid "The Gull"
+msgstr "カモメ"
+
+msgid "The Gull (Infection Bite)"
+msgstr "カモメ（感染咬傷）"
+
+msgid "The Homelab Telegram Bot and its integrations (including Google Calendar sync) are provided on an \"as is\" and \"as available\" basis without warranties of any kind, either express or implied, including fitness for a particular purpose or continuous uptime."
+msgstr "Homelab Telegram Botとその統合機能（Google Calendar同期を含む）は、「現状のまま」「利用可能な限り」のベースで提供され、明示・黙示を問わず、特定の目的への適合性或び継続的な稼働を含むあらゆる保証はありません。"
+
+msgid "The Host taps"
+msgstr "ホストがタップ"
+
+msgid "The Jester"
+msgstr "道化師"
+
+msgid "The ME"
+msgstr "Mine"
+
+msgid "The ME (Elimination Match)"
+msgstr "Mine（탈락전）"
+
+msgid "The ME Rotation"
+msgstr "Mineローテーション"
+
+msgid "The ME — Secret Selection"
+msgstr "Mine — 秘密の選択"
+
+msgid "The ME's Forbidden Word"
+msgstr "Mineの禁じられた言葉"
+
+msgid "The Public Mayor received the most votes, but <strong>holds executive immunity and cannot be voted out</strong> by the town! The execution fails and town gathers peacefully for nightfall."
+msgstr "市民の村長が最多得票を獲得しましたが、<strong>行政上の不撓不屈権があり、村による投票で追放することはできません！</strong>処刑は失敗し、村は平和に夜を迎えます。"
+
+msgid "The Public Mayor received the most votes, but {immune} by the town!"
+msgstr "市民の村長が最多得票を獲得しましたが、村によって{immune}です！"
+
+msgid "The Wolf Cub was killed! Your pack strikes with TWO KILLS tonight!"
+msgstr "ウルフキャブが殺されました！あなたの群れは今晩2回のキルで襲撃します！"
+
+msgid "The developer reserves the right to modify or discontinue this personal bot service at any time without notice."
+msgstr "開発者はこの個人ボットサービスをいつでも予告なしに変更または終了させる権利を留保します。"
+
+msgid "The group ran out of lives. Better luck next time!"
+msgstr "チームのライフが尽きました。次回はもっと運が良いように！"
 
 msgid "The interface uses %(lang)s, while game content falls back to English because full vocabulary data is unavailable."
 msgstr "完全な語彙データが利用できないため、インターフェースには %(lang)s を使用し、ゲームコンテンツは英語にフォールバックします。"
 
+msgid "The page you're looking for doesn't exist."
+msgstr "お探しのページは存在しません。"
+
+msgid "The runoff vote resulted in a second tie. By town law, {none} today!"
+msgstr "決選投票で再び同点になりました。村の法律により、今日は{none}です！"
+
+msgid "The runoff vote resulted in a second tie. Per town rule, <strong>NO ONE gets eliminated today!</strong> The town gathers in peace and prepares for nightfall."
+msgstr "決選投票で再び同点になりました。村の規則により、<strong>今日は誰も追放されません！</strong>村は平和に集まり、夜に備えます。"
+
+msgid "The team ran out of lives."
+msgstr "チームのライフが尽きました。"
+
+msgid "The town was deadlocked! Ballot is restricted to tied candidates."
+msgstr "村がデッドロックに陥りました！投票は同点の候補者に限定されます。"
+
+msgid "Their Turn"
+msgstr "相手のターン"
+
+msgid "Their Wishlist & Preferences:"
+msgstr "彼らのウィッシュリスト＆好み："
+
+msgid "Theme"
+msgstr "テーマ"
+
 msgid "Theme & Terms"
 msgstr "テーマ＆用語"
+
+msgid "Theme / Category"
+msgstr "テーマ／カテゴリ"
+
+msgid "Theme / Scale Question:"
+msgstr "テーマ／尺度質問："
+
+msgid "Theme Pack:"
+msgstr "テーマパック："
+
+msgid "They Figured Out the Common Word (Impostor Wins)"
+msgstr "共通の単語を特定しました（インポスターの勝利）"
+
+msgid "Thing"
+msgstr "もの"
+
+msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
+msgstr "早く考えてください：正解だが、他の誰も思いつかない答えを選んでください！"
+
+msgid "This route serves a separate WebGPU + WebAssembly audio-reactive visuals application\n  deployed externally at the Ingress layer (or locally by setting <code>VISUALS_WEB_DIR</code>)."
+msgstr "このルートは、Ingressレイヤーで外部にデプロイされた（または<code>VISUALS_WEB_DIR</code>を設定してローカルで動作する）別のWebGPU + WebAssemblyオーディオリアクティブビジュアルアプリケーションを提供します。"
+
+msgid "Threshold:"
+msgstr "基準値："
+
+msgid "Threshold: {count} votes needed (50%). You can raise your hand for multiple candidates!"
+msgstr "基準値：{count}票が必要（50%）。複数の候補者に手を挙げることができます！"
+
+msgid "Throw Confetti"
+msgstr "紙吹雪を投げる"
+
+msgid "Throw victory confetti"
+msgstr "勝利の紙吹雪を投げる"
+
+msgid "Tie! {names} win with {score} points!"
+msgstr "引き分け！{names}が{score}点で勝利！"
+
+msgid "Tied vote runoff! If another tie occurs, {none} today."
+msgstr "同点決選投票！さらに同点が発生した場合、今日は{none}。"
+
+msgid "Tight (4 <= N <= 12)"
+msgstr "狭い（4 <= N <= 12）"
 
 msgid "Time Limit Preset"
 msgstr "制限時間プリセット"
 
+msgid "Time Up"
+msgstr "時間切れ"
+
+msgid "Time is up! Answers are locked. Revealing round..."
+msgstr "時間切れです！回答が確定しました。ラウンドを開示中..."
+
+msgid "Time is up! Locked answer: \"{answer}\". Revealing round..."
+msgstr "時間切れです！確定した回答：「{answer}」。ラウンドを開示中..."
+
+msgid "Timed (45s / 30s / 15s)"
+msgstr "タイム付き（45秒 / 30秒 / 15秒）"
+
+msgid "Timer"
+msgstr "タイマー"
+
+msgid "Timer (0=off)"
+msgstr "タイマー（0=オフ）"
+
+msgid "Timer per Round"
+msgstr "ラウンドごとのタイマー"
+
+msgid "Tip"
+msgstr "ヒント"
+
+msgid "Tip:"
+msgstr "ヒント："
+
+msgid "Tip: Tap any player in the U-table / Ring below to pick them!"
+msgstr "ヒント：下のUテーブル／リングでプレイヤーをタップして選択できます！"
+
+msgid "Tip: Type @ to mention a player, or tap the quick emoji buttons above."
+msgstr "ヒント：@を入力してプレイヤーをメンションするか、上のクイック絵文字ボタンをタップしてください。"
+
+msgid "Tip: Use [+] / [-] for physical hand raises, or tap table seats directly."
+msgstr "ヒント：物理的な手挙げには[+] / [-]を使い、直接テーブルの席をタップすることもできます。"
+
+msgid "Today's Published Gazette (Read Aloud to Village):"
+msgstr "本日発行の公報（村読み上げ）："
+
+msgid "Today's Published Gazette:"
+msgstr "本日発行の公報："
+
 msgid "Toggle"
 msgstr "切り替え"
+
+msgid "Toggle Collision / Unique"
+msgstr "衝突／ユニーク切替"
+
+msgid "Toggle Single Device Mode"
+msgstr "シングルデバイスモード切替"
 
 msgid "Toggle Spectator Mode"
 msgstr "観戦モードの切り替え"
 
+msgid "Toggle collision vs unique status"
+msgstr "衝突vsユニーク状態を切り替え"
+
+msgid "Too many requests. Please slow down."
+msgstr "リクエストが多すぎます。少し待ってから再試行してください。"
+
+msgid "Top 2 Nominees"
+msgstr "上位2名の候補者"
+
+msgid "Topic"
+msgstr "トピック"
+
+msgid "Topic Deck Filter"
+msgstr "トピックカードフィルター"
+
+msgid "Topic Pack"
+msgstr "トピックパック"
+
+msgid "Touch & Hold to Peek Role"
+msgstr "タッチしてロールを確認"
+
+msgid "Touch or click and hold. Release to hide instantly!"
+msgstr "タッチまたはクリックして長押し。離すと即座に非表示になります！"
+
+msgid "Town"
+msgstr "村"
+
+msgid "Town / Villagers Victory"
+msgstr "村/村民の勝利"
+
+msgid "Town Gazette"
+msgstr "村の gazette"
+
+msgid "Town Gazette Desk"
+msgstr "村内ニュースデスク"
+
+msgid "Town Gazette Published:"
+msgstr "村内ニュース発行日："
+
 msgid "Town Gazette:"
 msgstr "町官報:"
 
+msgid "Town Ghost (Town Spirit)"
+msgstr "村の幽霊（村の精霊）"
+
+msgid "Town Ghost:"
+msgstr "村の幽霊："
+
+msgid "Town Nominations"
+msgstr "村の指名"
+
+msgid "Town Victory"
+msgstr "村の勝利"
+
 msgid "Town Voting"
 msgstr "町の投票"
+
+msgid "Transfer Host"
+msgstr "ホストを引き継ぐ"
+
+msgid "Transfer Room Host"
+msgstr "ルームホストを引き継ぐ"
+
+msgid "Transfer Room Host privileges to {name}?"
+msgstr "ルームホストの権限を{name}に引き継ぎますか？"
+
+msgid "Transfer host role to this player?"
+msgstr "このプレイヤーにホスト役を引き継ぎますか？"
+
+msgid "Traveler (Confirmed Good)"
+msgstr "旅人（善人確定）"
+
+msgid "Trial & Voting:"
+msgstr "審理と投票："
 
 msgid "Turn Sequence"
 msgstr "ターンの順序"
@@ -1145,23 +6233,119 @@ msgstr "ターンタイマー（秒、0 = ∞）"
 msgid "Turn Timers"
 msgstr "ターンタイマー"
 
+msgid "Tutorials"
+msgstr "チュートリアル"
+
+msgid "Two-Stage (50% Threshold)"
+msgstr "二段階（50%基準）"
+
+msgid "Two-Stage (Top 2 Nominees)"
+msgstr "二段階（上位2名の指名者）"
+
+msgid "Type @ or tap below"
+msgstr "@と入力するか下からタップ"
+
+msgid "Type REVEAL to confirm:"
+msgstr "REVEALと入力して確認："
+
+msgid "Type a guess (e.g. France) or chat..."
+msgstr "推測を入力（例：フランス）またはチャット..."
+
 msgid "Type a message or guess..."
 msgstr "メッセージまたは推測を入力..."
+
+msgid "Type a message..."
+msgstr "メッセージを入力..."
+
+msgid "Type a private reply to this player... (Press Enter)"
+msgstr "このプレイヤーへのプライベート返信を入力...（Enterキーを押してください）"
+
+msgid "Type a whisper below or pick a quick response."
+msgstr "下にささやきを入力するか、クイック応答を選択してください。"
+
+msgid "Type an answer starting with the letter..."
+msgstr "指定された文字で始まる答えを入力してください..."
+
+msgid "Type an answer starting with {letter} and press Lock In!"
+msgstr "{letter}から始まる答えを入力して、Lock In!を押してください！"
+
+msgid "Type at least one spoken answer first for the AI Judge to check."
+msgstr "AI判定が確認できるように、まず少なくとも1つの音声回答を入力してください。"
 
 msgid "Type clue or what was said orally..."
 msgstr "ヒントまたは口頭で言われた内容を入力..."
 
+msgid "Type forbidden secret word..."
+msgstr "禁止された秘密の単語を入力してください..."
+
+msgid "Type private message to Host... (Press Enter)"
+msgstr "ホストへのプライベートメッセージを入力してください...（Enterキーを押してください）"
+
+msgid "Type the Common Word to steal the win..."
+msgstr "勝利を奪うための共通ワードを入力してください..."
+
+msgid "Type your answer here..."
+msgstr "ここに回答を入力してください..."
+
 msgid "Type your guess (or use the chat box)..."
 msgstr "推測を入力（またはチャットボックスを使用）..."
+
+msgid "Type your guess and press Enter..."
+msgstr "推測を入力してEnterキーを押してください..."
+
+msgid "Type your spectral clue here..."
+msgstr "スペクトラルなヒントをここに入力してください..."
+
+msgid "Typo & Fuzzy Clash Protection"
+msgstr "タイプミス＆ファジークラッシュ保護"
+
+msgid "U-Table"
+msgstr "U-テーブル"
 
 msgid "UI Only"
 msgstr "UIのみ"
 
+msgid "UNTIMED"
+msgstr "時間無制限"
+
+msgid "Un-nominate"
+msgstr "指名取り消し"
+
 msgid "Unable to load player QR code."
 msgstr "プレイヤーのQRコードを読み込めません。"
 
+msgid "Unarmed"
+msgstr "無装備"
+
 msgid "Unassigned"
 msgstr "未割り当て"
+
+msgid "Unassigned (Lobby)"
+msgstr "未割り当て（ロビー）"
+
+msgid "Under no circumstances shall the developer be liable for any indirect, incidental, or consequential damages resulting from the use or inability to use this personal service."
+msgstr "いかなる場合においても、開発者は本個人サービスの使用または使用不能に起因する間接的・付随的・結果的損害に対して責任を負いません。"
+
+msgid "Undercover Blind (Impostor thinks they are Citizen)"
+msgstr "アンダーカバー・ブラインド（インポスターが市民だと思っている）"
+
+msgid "Undercover Informed (Impostor knows Poison Word)"
+msgstr "アンダーカバー・インフォームド（インポスターが毒ワードを知っている）"
+
+msgid "Understanding-oriented architecture"
+msgstr "概念指向アーキテクチャ"
+
+msgid "Understood"
+msgstr "理解しました"
+
+msgid "Unique"
+msgstr "ユニーク"
+
+msgid "Unique + Obscure"
+msgstr "ユニーク＋難解"
+
+msgid "Unknown"
+msgstr "不明"
 
 msgid "Unlimited"
 msgstr "無制限"
@@ -1169,23 +6353,152 @@ msgstr "無制限"
 msgid "Unlock Room"
 msgstr "ルームのロック解除"
 
+msgid "Unmute"
+msgstr "ミュート解除"
+
+msgid "Unmute Gazette Submissions"
+msgstr "gazette投稿のミュート解除"
+
+msgid "Unrevealed"
+msgstr "未公開"
+
+msgid "Unsaved changes — saved on server: \"{answer}\". Click Update Answer to save."
+msgstr "未保存の変更 — サーバーに保存済み: \"{answer}\"。「回答を更新」をクリックして保存してください。"
+
+msgid "Unset Target"
+msgstr "ターゲット解除"
+
+msgid "Unsilence Player (GM):"
+msgstr "プレイヤーのミュート解除（GM）："
+
+msgid "Unsilence Player for Day"
+msgstr "プレイヤーを日中ミュート解除"
+
 msgid "Untimed"
 msgstr "時間無制限"
+
+msgid "Untimed (Host controls)"
+msgstr "制限なし（ホストが管理）"
 
 msgid "Untimed (Relaxed Couch Mode)"
 msgstr "時間無制限（リラックスソファモード）"
 
+msgid "Untitled"
+msgstr "無題"
+
+msgid "Unverified"
+msgstr "未確認"
+
+msgid "Update Answer"
+msgstr "回答を更新"
+
+msgid "Update Settings"
+msgstr "設定を更新"
+
+msgid "Update Wishlist"
+msgstr "ウィッシュリストを更新"
+
+msgid "Update your wishlist items..."
+msgstr "ウィッシュリストのアイテムを更新してください..."
+
+msgid "Updated %(updated)s"
+msgstr "%(updated)s が更新されました"
+
+msgid "Updates live for your Secret Santa."
+msgstr "Secret Santaのアップデートが有効です。"
+
+msgid "Updating Game Version"
+msgstr "ゲームバージョンを更新中"
+
 msgid "Use Prompt"
 msgstr "プロンプトを使用"
+
+msgid "Use power tonight?"
+msgstr "今夜は力を使いますか？"
+
+msgid "Use this insight to lead daytime deduction."
+msgstr "この情報を活用して昼間の推理を導きましょう。"
 
 msgid "Use your emoji keyboard or tap emojis below..."
 msgstr "絵文字キーボードを使用するか、下の絵文字をタップしてください..."
 
+msgid "Used Limbo"
+msgstr "リンボ使用済み"
+
+msgid "User Submission"
+msgstr "ユーザー投稿"
+
+msgid "VICTORY"
+msgstr "勝利"
+
+msgid "VICTORY!"
+msgstr "勝利！"
+
+msgid "VOTING TO ELIMINATE (Tap to Remove)"
+msgstr "追放投票（タップで削除）"
+
+msgid "Valid"
+msgstr "有効"
+
+msgid "Validate (Correct +1 pt)"
+msgstr "検証する（正解 +1点）"
+
+msgid "Validate Answer"
+msgstr "回答を検証する"
+
+msgid "Validate a player's typo, foreign word, or verbal answer directly onto a covered capsule."
+msgstr "プレイヤーの誤字、外国語、または口頭での回答を覆われたカプセルに直接検証してください。"
+
+msgid "Verb"
+msgstr "動詞"
+
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "垂直フォーカルポイント: 0=上、50=中央、100=下。"
 
+msgid "Veto"
+msgstr "拒否権"
+
+msgid "Victim 1:"
+msgstr "被害者1："
+
+msgid "Victim 2:"
+msgstr "被害者2："
+
+msgid "Victory"
+msgstr "勝利"
+
+msgid "Victory Condition Met:"
+msgstr "勝利条件達成："
+
+msgid "View Cockpit"
+msgstr "コックピットを表示"
+
+msgid "View all roles reference & rules"
+msgstr "すべての役職リファレンスとルールを表示"
+
+msgid "View interactive round-by-round replay breakdown"
+msgstr "インタラクティブなラウンドごとのリプレイ詳細を表示"
+
+msgid "Viewing this will reveal EVERYONE's secret assignments. This completely spoils the surprise for you!"
+msgstr "これを表示すると、全員の秘密の任務が明らかになります。あなたにとって驚きが完全に台無しになります！"
+
+msgid "Vigilante / Sniper"
+msgstr "自警団員／スナイパー"
+
+msgid "Villager"
+msgstr "村人"
+
 msgid "Villagers, Wolves, Seer"
 msgstr "村人、狼、占い師"
+
+msgid "Visuals asset not found"
+msgstr "ビジュアルアセットが見つかりません"
+
+msgid "Visuals bundle not configured"
+msgstr "ビジュアルバンドルが構成されていません"
+
+msgid "Visuals — Marco Silva"
+msgstr "ビジュアル — Marco Silva"
 
 msgid "Vote Timer (s, 0 = ∞)"
 msgstr "投票タイマー（秒、0 = ∞）"
@@ -1193,32 +6506,281 @@ msgstr "投票タイマー（秒、0 = ∞）"
 msgid "Vote for player:"
 msgstr "プレイヤーに投票:"
 
+msgid "Vote to Eliminate {name}"
+msgstr "{name}を追放する投票をする"
+
+msgid "Vote to Execute"
+msgstr "処刑する投票をする"
+
+msgid "Voted"
+msgstr "投票済み"
+
+msgid "Voted (Change)"
+msgstr "投票済み（変更）"
+
+msgid "Voted by:"
+msgstr "投票者："
+
+msgid "Votes Revealed!"
+msgstr "投票結果公開！"
+
+msgid "Votes on {name}:"
+msgstr "{name}への投票："
+
+msgid "Votes to Eliminate"
+msgstr "追放する投票"
+
+msgid "Votes:"
+msgstr "投票："
+
 msgid "Voting"
 msgstr "投票中"
+
+msgid "Voting Style"
+msgstr "投票スタイル"
+
+msgid "WOLF RAMPAGE ACTIVE!"
+msgstr "ウルフランページ発動中！"
+
+msgid "Wait for All Players / Timer"
+msgstr "全プレイヤー／タイマーを待つ"
+
+msgid "Wait for Dawn"
+msgstr "夜明けを待つ"
+
+msgid "Wait for the Game Master to call your Limbo guessing stage during the night."
+msgstr "夜にゲームマスターがリムボの推測フェーズを始めるのを待ってください。"
+
+msgid "Waiting Successor"
+msgstr "後継者を待っています"
+
+msgid "Waiting for 'The ME' to secretly lock in the forbidden word... Get ready to NOT say it!"
+msgstr "『THE ME』が禁じられた言葉をこっそり選ぶのを待っています…それを言わないように準備してください！"
 
 msgid "Waiting for Clue..."
 msgstr "ヒントを待っています..."
 
+msgid "Waiting for GM"
+msgstr "GMを待っています"
+
 msgid "Waiting for Host to configure teams and start the board..."
 msgstr "ホストがチームを設定してボードを開始するのを待っています..."
+
+msgid "Waiting for Host to start the match..."
+msgstr "ホストが試合を開始するのを待っています..."
+
+msgid "Waiting for Judge {player} to set the prompt..."
+msgstr "審査員 {player} がプロンプトを設定するのを待っています..."
+
+msgid "Waiting for host to start next level..."
+msgstr "ホストが次のレベルを開始するのを待っています..."
+
+msgid "Waiting for moderator consensus..."
+msgstr "モデレーターの合意形成を待っています..."
+
+msgid "Waiting for other players to submit their guesses without saying your word..."
+msgstr "他のプレイヤーがあなたの単語を言わずに推測を送信するのを待っています..."
+
+msgid "Waiting for players to join..."
+msgstr "プレイヤーの参加を待っています..."
+
+msgid "Waiting for role assignment from the Game Master before you can submit to the Gazette."
+msgstr "Gazzette に投稿する前に、ゲームマスターからの役割割り当てを待っています。"
+
+msgid "Waiting for role assignment."
+msgstr "役割の割り当てを待っています。"
+
+msgid "Waiting for the Game Master to set roles and start the game..."
+msgstr "ゲームマスターが役割を設定してゲームを開始するのを待っています..."
+
+msgid "Waiting for the Host to start the match... You can add custom categories in the meantime!"
+msgstr "ホストが試合を開始するのを待っています... その間にカスタムカテゴリーを追加できます！"
+
+msgid "Waiting for the host to start the game..."
+msgstr "ホストがゲームを開始するのを待っています..."
+
+msgid "Waiting for {player} — or type your oral clue below:"
+msgstr "{player}を待っています — または口頭ヒントを下に入力してください："
+
+msgid "Waiting for {player}'s clue... ({cyc})"
+msgstr "{player}のヒントを待っています...({cyc})"
 
 msgid "Waiting in Lobby..."
 msgstr "ロビーで待機中..."
 
+msgid "Waiting to see if the caught Impostor can figure out the Common Word..."
+msgstr "捕まった成りすましが共通の単語を当てられるか見届け中です..."
+
+msgid "Wake Town"
+msgstr "街を awaken する"
+
+msgid "Wake Up Town &amp; Announce Dawn!"
+msgstr "街を起こして&amp;夜明けを告げよう！"
+
+msgid "Want to add more ideas? Updating your wishlist syncs immediately with your Secret Santa!"
+msgstr "もっとアイデアを追加したい？ウィッシュリストを更新すると、シークレット・サンタと即座に同期されます！"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Watson"
+msgstr "ワトソン"
+
+msgid "Watson (Detective Helper)"
+msgstr "ワトソン（探偵ヘルパー）"
+
+msgid "Watson Identification Guide:"
+msgstr "ワトソン識別ガイド："
+
+msgid "We do not store your calendar contents on external servers. OAuth access and refresh tokens are stored securely and encrypted in a private, self-hosted homelab environment with strict firewall isolation and access controls. No calendar data is retained beyond immediate display."
+msgstr "カレンダーの内容を外部サーバーに保存することはありません。OAuthアクセスおよびリフレッシュトークンは、厳格なファイアウォール分離とアクセス制御が施されたプライベートなセルフホスト型ホームラボ環境で安全に暗号化されて保存されます。即時表示以外のカレンダーデータは保持されません。"
+
+msgid "We're working on it. Please try again later."
+msgstr "現在対応中です。後でもう一度お試しください。"
+
+msgid "Web Party Prompt"
+msgstr "ウェブパーティープロンプト"
+
+msgid "Werewolf"
+msgstr "ウルフマン"
+
 msgid "Werewolf / Lupus"
 msgstr "Werewolf / Lupus"
+
+msgid "Werewolf / Mafioso"
+msgstr "ウルフマン/マフィオソ"
+
+msgid "Werewolves Victory"
+msgstr "ウルフマンの勝利"
+
+msgid "When you connect your Google Account, the bot requests access to the <code>https://www.googleapis.com/auth/calendar</code> scope. This access is used strictly to:"
+msgstr "Googleアカウントを接続すると、ボットが<code>https://www.googleapis.com/auth/calendar</code>スコープへのアクセスを要求します。このアクセスは以下の目的にのみ使用されます："
 
 msgid "Whether focus coordinates were automatically calculated via edge saliency."
 msgstr "エッジサリエンスによってフォーカス座標が自動計算されたかどうか。"
 
+msgid "Whispering with"
+msgstr "とささやいている"
+
+msgid "Who in Limbo?"
+msgstr "誰がリンボーにいる？"
+
+msgid "Who nominates"
+msgstr "誰が指名するか"
+
+msgid "Who votes to ELIMINATE"
+msgstr "誰が排除(ELIMINATE)に投票するか"
+
+msgid "Who votes to ELIMINATE {target}?"
+msgstr "誰が{target}を排除(ELIMINATE)するかに投票しますか？"
+
+msgid "Who wants to nominate {target}?"
+msgstr "誰が{target}を指名したいと思いますか？"
+
+msgid "Wikisaurus / Wiktionary semantic neighbors"
+msgstr "Wikisaurus / Wiktionary 意味的隣接語"
+
 msgid "Wikisaurus AI Clue Suggestions (tap to pre-fill)"
 msgstr "Wikisaurus AI ヒント提案（タップして事前入力）"
+
+msgid "Win only if everyone else dies!"
+msgstr "他全員が死んだ場合のみ勝利！"
+
+msgid "Winner"
+msgstr "勝者"
+
+msgid "Winner reached target points!"
+msgstr "勝者が目標ポイントに到達しました！"
+
+msgid "Winner:"
+msgstr "勝者："
 
 msgid "Wins"
 msgstr "勝利数"
 
+msgid "Wins the SmartN Match!"
+msgstr "SmartNマッチに勝利！"
+
+msgid "Wishlist"
+msgstr "ウィッシュリスト"
+
+msgid "Wishlist ready"
+msgstr "ウィッシュリストの準備ができました"
+
+msgid "Witch"
+msgstr "魔女"
+
+msgid "Witch (Revive/Poison)"
+msgstr "魔女（復活/毒）"
+
+msgid "Witch Poison"
+msgstr "魔女の毒"
+
+msgid "Witch Poison:"
+msgstr "魔女の毒："
+
+msgid "Witch Potions (2 Separate Powers)"
+msgstr "魔女のポーション（2つの別々の力）"
+
+msgid "Witch Revive"
+msgstr "魔女の復活"
+
+msgid "Witch Revive:"
+msgstr "魔女の復活："
+
+msgid "Wolf Cub"
+msgstr "ウールフカブ"
+
+msgid "Wolf Cub (Double Kill)"
+msgstr "ウールフカブ（ダブルキル）"
+
+msgid "Wolf Cub Slain! Double Kill Rampage Active:"
+msgstr "ウールフカブ撃破！ダブルキル乱舞発動中："
+
+msgid "Wolf Hunter"
+msgstr "ウールハンター"
+
+msgid "Wolf Hunter Strike:"
+msgstr "ウールハンターの急所攻撃："
+
+msgid "Wolf Victim"
+msgstr "ウールの犠牲者"
+
+msgid "Wolves + Detective + Doctor + Angel + Sniper + Villagers"
+msgstr "ウール＋探偵＋医者＋天使＋スナイパー＋村人"
+
+msgid "Wolves + Detective + Doctor + Villagers"
+msgstr "ウール＋探偵＋医者＋村人"
+
+msgid "Wolves Kill"
+msgstr "ウールの襲撃"
+
+msgid "Wolves Victim 1:"
+msgstr "ウールの犠牲者1："
+
+msgid "Wolves Victim 2:"
+msgstr "ウールの犠牲者2："
+
+msgid "Wolves Victim:"
+msgstr "ウールの犠牲者："
+
+msgid "Word"
+msgstr "単語"
+
+msgid "Word #{num} Reveal"
+msgstr "単語 #{num} 公開"
+
 msgid "Word & sentence prompt generator for classic pen-and-paper drawing rounds with friends."
 msgstr "友達との定番の紙とペンのお絵かきラウンド向け、お題＆文章ジェネレーター。"
+
+msgid "Word DB"
+msgstr "単語データベース"
+
+msgid "Word DB Category"
+msgstr "単語データベースカテゴリ"
+
+msgid "Word Database Categories"
+msgstr "単語データベースカテゴリ"
 
 msgid "Word Impostor"
 msgstr "Word Impostor"
@@ -1232,17 +6794,164 @@ msgstr "職歴"
 msgid "Writing"
 msgstr "執筆中"
 
+msgid "Wrong"
+msgstr "誤り"
+
+msgid "Wrong Guess / Pass (Citizens Win)"
+msgstr "誤った推測／パス（市民の勝利）"
+
+msgid "YOU ARE ON TRIAL!"
+msgstr "あなたは裁判中です！"
+
+msgid "YOU WERE BITTEN!"
+msgstr "咬まれた！"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "Yes/No Scoring Mode"
+msgstr "はい/いいえスコアリングモード"
+
+msgid "Yesterday's executed player:"
+msgstr "昨日処刑されたプレイヤー："
+
+msgid "You"
+msgstr "あなた"
+
+msgid "You Pointed Here ✓"
+msgstr "あなたがここを指しました ✓"
+
+msgid "You agree to use this service exclusively for lawful personal scheduling and homelab management. Abuse, automated denial of service, or unauthorized attempts to access internal infrastructure are strictly prohibited."
+msgstr "本サービスを合法的な個人のスケジュール管理およびホームラボ管理の目的にのみ使用することに同意するものとします。濫用、自動サービス拒否、または内部インフラへの不正アクセスの試みは固く禁じられています。"
+
+msgid "You are 'The ME' for this round! Pick a forbidden word that others will try to guess or think of. If anyone matches your word, you trap them and earn +100 bonus points each!"
+msgstr "このラウンドではあなたが「THE ME」です！他の人が当てようとするか思いつくような禁止ワードを選んでください。誰かがあなたのワードに一致すると、その人を罠にかけ、一人につき+100ボーナスポイントを獲得できます！"
+
+msgid "You are Secret Santa for:"
+msgstr "あなたは次の人のシークレット・サンタです："
+
+msgid "You are dead and cannot participate in town nominations."
+msgstr "あなたは死亡しており、村の指名に参加することはできません。"
+
+msgid "You are dead and cannot raise your arm."
+msgstr "あなたは死亡しており、手を挙げることはできません。"
+
+msgid "You are giving a gift to:"
+msgstr "あなたは贈り物をする相手："
+
+msgid "You are in Limbo!"
+msgstr "あなたはリンボにいます！"
+
+msgid "You are observing the battle. The moment any player permanently falls, you will immediately inherit their role, faction, and abilities! If a lover dies, you will step in as the new partner and avert heartbreak!"
+msgstr "あなたは戦闘を見守っています。どのプレイヤーが完全に脱落した瞬間、すぐにその役割、陣営、能力を継承します！恋人が死んだ場合、あなたは新しいパートナーとして立会い、悲劇を防ぎます！"
+
+msgid "You are pointing at {target} — discuss & reach table consensus!"
+msgstr "あなたは{target}を指しています — 議論してテーブルの合意に達してください！"
+
+msgid "You are the Game Master / Narrator!"
+msgstr "あなたはゲームマスター／ナレーターです！"
+
+msgid "You are the clue-giver"
+msgstr "あなたはヒントを出す人です"
+
+msgid "You can still update it before STOP!"
+msgstr "STOP!と呼ばれる前にまだ更新できます。"
+
+msgid "You can submit another once this one is approved or rejected."
+msgstr "これが承認または却下されたら、別のものを送信できます。"
+
+msgid "You cannot say your numbers or do math hints! You express your number through hints matching the theme (e.g. for dangerous animals: 12 is 'a grumpy badger', 95 is 'a Godzilla with armor')."
+msgstr "数字を言ったり計算ヒントを出したりすることはできません！テーマに合ったヒントで数字を表します（例：危険な動物の場合：12は「気性の荒れなしんぬん」、95は「鎧をまとったゴジラ」）。"
+
+msgid "You cannot speak, whisper, or gesture during daytime discussion! (You are still permitted to cast votes)."
+msgstr "昼間の議論中は話したり、ささやいたり、ジェスチャーをしたりすることはできません！（投票は引き続き可能です）。"
+
+msgid "You do not have vote-canceling powers in this game."
+msgstr "このゲームでは投票取り消しの権限はありません。"
+
+msgid "You guessed it!"
+msgstr "当てました！"
+
+msgid "You have 30 seconds to address the town and defend your innocence. Speak clearly to the room!"
+msgstr "村に対して弁明し、無実を証明するための時間は30秒です。部屋にはっきり話してください！"
+
+msgid "You have been given full control to lead and narrate this game."
+msgstr "このゲームを進行しナレーションするために完全な制御が与えられました。"
+
+msgid "You have been muted by the Game Master for the rest of this round."
+msgstr "このラウンドの残り時間、ゲームマスターによってミュートされました。"
+
+msgid "You have been removed from this table by the Game Master."
+msgstr "このテーブルからゲームマスターによって除外されました。"
+
+msgid "You have fewer than 3 players at the table. Start anyway for testing?"
+msgstr "テーブルにプレイヤーが3人未満です。テストのために開始しますか？"
+
+msgid "You have one chance to return to the living. Can you guess who the <strong>Angel</strong> is?"
+msgstr "生き返るチャンスが1回あります。<strong>天使</strong>が誰であるか当てられますか？"
+
+msgid "You have {total} roles configured for {players} players.\\n\\nAuto-fit the deck to {players} players now?"
+msgstr "{players}人のプレイヤー用に{total}のロールが設定されています。\\n\\n今すぐデッキを{players}人に自動調整しますか？"
+
+msgid "You hold official executive immunity! You cannot be voted out by town execution, and your daytime vote counts double (2x)."
+msgstr "あなたは公式の実行権免責を保持しています！村の実行による投票で追放されることはなく、昼間の投票は2倍の価値があります（2x）。"
+
+msgid "You may revoke the bot's access to your Google Account at any time by visiting <a href=\"https://myaccount.google.com/permissions\" target=\"_blank\" rel=\"noopener\">Google Account Permissions</a>. Upon revocation, the bot will immediately lose all ability to access your Google Calendar."
+msgstr "<a href=\"https://myaccount.google.com/permissions\" target=\"_blank\" rel=\"noopener\">Googleアカウントの権限</a>にアクセスすることで、いつでもボットのGoogleアカウントへのアクセスを取り消すことができます。取り消し後、ボットはGoogleカレンダーへのすべてのアクセスを直ちに失います。"
+
 msgid "You need an authorized key to access this page."
 msgstr "このページにアクセスするには承認されたキーが必要です。"
 
+msgid "You possess the executive veto power to cancel an execution vote at night (limit: once per person)."
+msgstr "夜間に実行投票を無効にする行政拒否権を保持しています（制限：1人につき1回）。"
+
+msgid "You voted for {target} (tap another seat to change)"
+msgstr "{target}に投票しました（変更する場合は他の席をタップ）"
+
+msgid "You were attacked by Werewolves and infected. You are now secretly a Werewolf! Play to help the wolves win!"
+msgstr "人狼に襲われ、感染しました。あなたは今は秘密の人狼です！人狼陣営の勝利のために戦いましょう！"
+
+msgid "You were eliminated by The ME! Spectating remaining rounds..."
+msgstr "排除されました！残りのラウンドを見学中..."
+
+msgid "You were eliminated! Drop your live grenade to take down one player with you into the grave:"
+msgstr "排除されました！手榴弾を投げて、もう一人のプレイヤーと一緒に墓へ送り届けましょう："
+
+msgid "Your Bound Lover"
+msgstr "あなたの束縛された恋人"
+
+msgid "Your Detective is: #{seat} {name} (Protect them!)"
+msgstr "あなた探偵は：#{seat} {name} （彼/女を守りましょう！）"
+
+msgid "Your Detective:"
+msgstr "あなたの探偵："
+
 msgid "Your Name / Nickname"
 msgstr "名前 / ニックネーム"
+
+msgid "Your Objective:"
+msgstr "あなたの目標："
 
 msgid "Your Operatives are deliberating. Keep a strict poker face — no reactions or hints!"
 msgstr "スパイたちが協議中です。ポーカーフェイスを保ちましょう。リアクションやヒントは厳禁です！"
 
 msgid "Your Personal Reconnect QR"
 msgstr "個人再接続用QR"
+
+msgid "Your Question or Category:"
+msgstr "あなたの質問またはカテゴリー："
+
+msgid "Your Role"
+msgstr "あなたの役割"
+
+msgid "Your Seat"
+msgstr "あなたの座席"
+
+msgid "Your Secret Answer:"
+msgstr "あなたの秘密の答え："
+
+msgid "Your Secret Hand"
+msgstr "あなたの秘密の手札"
 
 msgid "Your Secret Phrase"
 msgstr "シークレットフレーズ"
@@ -1255,6 +6964,57 @@ msgstr "あなたの推理の番です！"
 
 msgid "Your Turn, Spymaster!"
 msgstr "スパイマスターの番です！"
+
+msgid "Your bound partner was executed by the town! You are overwhelmed with heartbreak and will perish at dawn unless a Successor steps in!"
+msgstr "あなたの束縛されたパートナーが村によって処刑されました！深い悲しみに暮れ、後継者が現れない限り夜明けに消えてしまいます！"
+
+msgid "Your bulletin is awaiting Game Master review:"
+msgstr "あなたの掲示板はゲームマスターの審査待ちです："
+
+msgid "Your bulletin was submitted to the Gazette desk. Awaiting morning publication."
+msgstr "あなたの掲示板は Gazzette 編集部 に提出されました。朝の発行をお待ちください。"
+
+msgid "Your calendar data is never sold, shared, monetized, or transferred to third parties, advertisers, or external data brokers. It is used solely to provide personal assistant functionality to you."
+msgstr "カレンダーデータは決して販売、共有、収益化されず、第三者、広告主、外部データブローカーに譲渡されることはありません。あなたへのパーソナルアシスタント機能を提供するためにのみ使用されます。"
+
+msgid "Your emoji clue is locked in! Waiting for other players..."
+msgstr "絵文字のヒントが確定しました！他のプレイヤーを待っています..."
+
+msgid "Your faction was defeated. Better luck next game!"
+msgstr "あなたのチームは敗北しました。次のゲームでは運が向くでしょう！"
+
+msgid "Your faction won the game!"
+msgstr "あなたのチームが勝利しました！"
+
+msgid "Your forbidden word is locked:"
+msgstr "あなたの禁止ワードがロックされています："
+
+msgid "Your identity is secret, and you vote with normal 1x weight."
+msgstr "あなたの正体は秘密であり、通常の1倍の重みで投票します。"
+
+msgid "Your secret card"
+msgstr "あなたの秘密のカード"
+
+msgid "Your secret vote is locked on this nominee"
+msgstr "あなたの秘密の投票はこの候補者に確定しました"
+
+msgid "Your turn to drop a clue! ({cyc})"
+msgstr "ヒントを出す番です！（{cyc}）"
+
+msgid "Your word"
+msgstr "あなたのワード"
+
+msgid "Your word was not the Common Word! Figure out the Common Word to steal +3 points!"
+msgstr "あなたのワードは共通ワードではありませんでした！共通ワードを見つけて+3ポイントを盗みましょう！"
+
+msgid "Your word was not the Common Word! Type the Common Word before time runs out to steal +3 points!"
+msgstr "あなたのワードは共通ワードではありませんでした！時間内に共通ワードを入力して+3ポイントを盗みましょう！"
+
+msgid "Zero collisions! Everyone gave a distinct answer!"
+msgstr "衝突ゼロ！全員が異なる答えを出しました！"
+
+msgid "accused"
+msgstr "容疑者"
 
 msgid "actions"
 msgstr "アクション"
@@ -1289,6 +7049,12 @@ msgstr "指定なし"
 msgid "aperture"
 msgstr "絞り値"
 
+msgid "assassin"
+msgstr "暗殺者"
+
+msgid "assignment:"
+msgstr "お題："
+
 msgid "auto focus detected"
 msgstr "オートフォーカス検出済み"
 
@@ -1301,17 +7067,50 @@ msgstr "ベストアンサー"
 msgid "blog"
 msgstr "blog"
 
+msgid "by"
+msgstr "by"
+
+msgid "by {author}"
+msgstr "{author} 作"
+
 msgid "camera make"
 msgstr "カメラメーカー"
 
 msgid "camera model"
 msgstr "カメラモデル"
 
+msgid "cards placed on timeline"
+msgstr "タイムラインに置かれたカード"
+
+msgid "cards to play"
+msgstr "プレイするカード"
+
 msgid "category:"
 msgstr "カテゴリー:"
 
+msgid "chars"
+msgstr "文字数"
+
+msgid "chat..."
+msgstr "chat..."
+
 msgid "chat:"
 msgstr "chat:"
+
+msgid "civilian"
+msgstr "市民"
+
+msgid "claimed"
+msgstr "宣言済み"
+
+msgid "clash(es)"
+msgstr "衝突回数"
+
+msgid "clash(es) detected, but your team survived with lives remaining!"
+msgstr "衝突が発生しましたが、チームは残りのライフで生き延びました！"
+
+msgid "clash(es)!"
+msgstr "衝突！"
 
 msgid "clear"
 msgstr "クリア"
@@ -1331,11 +7130,17 @@ msgstr "切り抜き焦点 X (%)"
 msgid "crop focus Y (%)"
 msgstr "切り抜き焦点 Y (%)"
 
+msgid "current speaker"
+msgstr "現在の話し手"
+
 msgid "cv"
 msgstr "cv"
 
 msgid "date"
 msgstr "日付"
+
+msgid "delayed vote"
+msgstr "遅延投票"
 
 msgid "description"
 msgstr "説明"
@@ -1346,14 +7151,89 @@ msgstr "難易度"
 msgid "difficulty:"
 msgstr "難易度:"
 
+msgid "docs"
+msgstr "ドキュメント"
+
 msgid "download .ics"
 msgstr ".ics をダウンロード"
+
+msgid "e.g. 'I do not trust Player #3, watch them carefully tonight!'"
+msgstr "例：「3番のプレイヤーは信用できません。今夜は注意して観察してください！」"
+
+msgid "e.g. 20€ / $20"
+msgstr "例：20€ / $20"
+
+msgid "e.g. 90s video games, Portuguese cities..."
+msgstr "例：90年代のビデオゲーム、ポルトガルの都市..."
 
 msgid "e.g. 9B3A1C2D"
 msgstr "例: 9B3A1C2D"
 
+msgid "e.g. A sleepy baby hamster"
+msgstr "例：眠たいうさぎの赤ちゃんハムスター"
+
+msgid "e.g. A towering shadow demon with red eyes"
+msgstr "例：赤い目をした巨大な影の悪魔"
+
+msgid "e.g. Caffeine"
+msgstr "例：カフェイン"
+
+msgid "e.g. Coffee beans, warm socks, sci-fi books, gluten-free snacks..."
+msgstr "例：コーヒー豆、暖かい靴下、SF小説、グルテンフリーのお菓子..."
+
+msgid "e.g. Dec 24, 2026"
+msgstr "例：2026年12月24日"
+
+msgid "e.g. Espresso"
+msgstr "例：エスプレッソ"
+
+msgid "e.g. Excuses for not replying to texts"
+msgstr "例：メッセージに返信しないための言い訳"
+
+msgid "e.g. Grandma, Lucas, Dad..."
+msgstr "例：おばあちゃん、ルーカス、お父さん..."
+
 msgid "e.g. Marco"
 msgstr "例: Marco"
+
+msgid "e.g. Matcha"
+msgstr "例：抹茶"
+
+msgid "e.g. Scariest things to find in the dark"
+msgstr "例：暗闇で見つけたら一番怖いもの"
+
+msgid "e.g. Which of these animals are marsupials?"
+msgstr "例：この動物のうち、どれが有袋類ですか？"
+
+msgid "e.g., 90s Movies, Portuguese Food, Video Games..."
+msgstr "例：90年代の映画、ポルトガル料理、ビデオゲーム..."
+
+msgid "e.g., 90s Music, Portuguese Culture, Anime..."
+msgstr "例：90年代の音楽、ポルトガル文化、アニメ..."
+
+msgid "e.g., Does Avocado count here, or is it the same idea as another player?"
+msgstr "例：アボカドはここに含まれますか、それとも他のプレイヤーと同じアイデアですか？"
+
+msgid "e.g., Does a verbal answer count or why is this ranked here?"
+msgstr "例：口頭での回答は有効か、またはなぜこれがここにランク付けされているのか？"
+
+msgid "e.g., Does this count in Portuguese, or is it the same idea as another player?"
+msgstr "例：これはポルトガル語でも通用するか、それとも他のプレイヤーと同じアイデアか？"
+
+msgid "e.g., European capital city that does not border the sea"
+msgstr "例：海に接していないヨーロッパの首都"
+
+msgid "e.g., European country that borders at least 3 other countries"
+msgstr "例：少なくとも3つの他の国と国境を接しているヨーロッパの国"
+
+msgid "e.g., France, Germany, Spain"
+msgstr "例：フランス、ドイツ、スペイン"
+
+msgid "e.g., Star Wars, Portuguese Food, 90s Tech..."
+msgstr "例：スター・ウォーズ、ポルトガル料理、90年代のテクノロジー..."
+
+msgid "e.g., Video Games, Travel Disasters, Italian Food..."
+msgstr "例：ビデオゲーム、旅行の災難、イタリア料理..."
 
 msgid "easy"
 msgstr "かんたん"
@@ -1366,6 +7246,9 @@ msgstr "終了"
 
 msgid "enter password to view the calendar."
 msgstr "カレンダーを表示するにはパスワードを入力してください。"
+
+msgid "evil"
+msgstr "悪役"
 
 msgid "extract event"
 msgstr "予定を抽出"
@@ -1397,20 +7280,35 @@ msgstr "ゲーム"
 msgid "go"
 msgstr "go"
 
+msgid "good"
+msgstr "善人"
+
 msgid "guess"
 msgstr "推理"
 
 msgid "guess time:"
 msgstr "推理時間:"
 
+msgid "guessed"
+msgstr "当てた"
+
+msgid "guesses"
+msgstr "当てている"
+
 msgid "hard"
 msgstr "むずかしい"
+
+msgid "holds executive immunity and cannot be voted out"
+msgstr "行政上の免責権があり、投票で追放することはできない"
 
 msgid "home"
 msgstr "ホーム"
 
 msgid "ics maker"
 msgstr "ics メーカー"
+
+msgid "innocent"
+msgstr "無実"
 
 msgid "is Guessing"
 msgstr "が推理中"
@@ -1421,8 +7319,14 @@ msgstr "がチームのためにヒントを考えています。"
 msgid "is formulating a clue. Stand by!"
 msgstr "がヒントを考えています。お待ちください！"
 
+msgid "ito"
+msgstr "ito"
+
 msgid "join"
 msgstr "参加"
+
+msgid "joined the room!"
+msgstr "ルームに参加しました！"
 
 msgid "latest posts"
 msgstr "最新の投稿"
@@ -1433,11 +7337,26 @@ msgstr "緯度"
 msgid "lens"
 msgstr "レンズ"
 
+msgid "lied"
+msgstr "嘘をついた"
+
+msgid "lives"
+msgstr "生存"
+
+msgid "living players"
+msgstr "生存中のプレイヤー"
+
+msgid "local"
+msgstr "ローカル"
+
 msgid "location"
 msgstr "位置"
 
 msgid "location name"
 msgstr "場所名"
+
+msgid "logged by Mod"
+msgstr "Modによって記録された"
 
 msgid "longitude"
 msgstr "経度"
@@ -1460,6 +7379,12 @@ msgstr "モード:"
 msgid "movies"
 msgstr "映画"
 
+msgid "nervous"
+msgstr "不安"
+
+msgid "neutral"
+msgstr "中立"
+
 msgid "new word"
 msgstr "新しい単語"
 
@@ -1481,8 +7406,26 @@ msgstr "名詞"
 msgid "older →"
 msgstr "前へ →"
 
+msgid "on the agreed suspect."
+msgstr "合意された容疑者について。"
+
+msgid "online"
+msgstr "オンライン"
+
+msgid "or tap to toggle"
+msgstr "またはタップして切り替え"
+
 msgid "original"
 msgstr "オリジナル"
+
+msgid "override"
+msgstr "オーバーライド"
+
+msgid "participant"
+msgstr "参加者"
+
+msgid "participants"
+msgstr "参加者たち"
 
 msgid "password"
 msgstr "パスワード"
@@ -1520,6 +7463,9 @@ msgstr "写真"
 msgid "photos (select multiple)"
 msgstr "写真（複数選択）"
 
+msgid "phrase"
+msgstr "句"
+
 msgid "phrases"
 msgstr "フレーズ"
 
@@ -1541,6 +7487,15 @@ msgstr "もう一度プレイ"
 msgid "players"
 msgstr "プレイヤー"
 
+msgid "please enter your email"
+msgstr "メールアドレスを入力してください"
+
+msgid "pointing"
+msgstr "指している"
+
+msgid "posts tagged #%(tag_name)s"
+msgstr "#%(tag_name)s タグ付きの投稿"
+
 msgid "press the button to get a word"
 msgstr "ボタンを押して単語を取得"
 
@@ -1550,8 +7505,20 @@ msgstr "非公開（予想を隠す）"
 msgid "processing status"
 msgstr "処理ステータス"
 
+msgid "pts"
+msgstr "ポイント"
+
+msgid "pts at risk"
+msgstr "リスクのあるポイント"
+
 msgid "public (show guesses)"
 msgstr "公開（予想を表示）"
+
+msgid "quiet"
+msgstr "静か"
+
+msgid "remaining in hands"
+msgstr "手元に残り"
 
 msgid "request"
 msgstr "リクエスト"
@@ -1561,6 +7528,9 @@ msgstr "リロール:"
 
 msgid "reveal"
 msgstr "公開"
+
+msgid "roles"
+msgstr "役職"
 
 msgid "room language"
 msgstr "ルームの言語"
@@ -1574,17 +7544,32 @@ msgstr "総当たり（ラウンドロビン）"
 msgid "rounds:"
 msgstr "ラウンド数:"
 
+msgid "said the same thing!"
+msgstr "同じことを言った！"
+
+msgid "say their name out loud!)."
+msgstr "名前を声を出して言う！）。"
+
+msgid "seconds"
+msgstr "秒"
+
 msgid "send"
 msgstr "送信"
 
 msgid "sentence"
 msgstr "文章"
 
+msgid "set a secret trap word. Avoid matching it!"
+msgstr "秘密の罠ワードを設定。一致しないようにしてね！"
+
 msgid "shutter speed"
 msgstr "シャッタースピード"
 
 msgid "skip"
 msgstr "スキップ"
+
+msgid "so Watson knows who to protect (do"
+msgstr "ウォットソンが誰を守るべきか分かるように（し"
 
 msgid "songs"
 msgstr "曲"
@@ -1595,11 +7580,17 @@ msgstr "開始"
 msgid "start game"
 msgstr "ゲーム開始"
 
+msgid "sus"
+msgstr "容疑者"
+
 msgid "text"
 msgstr "本文"
 
 msgid "things"
 msgstr "物"
+
+msgid "this player"
+msgstr "このプレイヤー"
 
 msgid "title"
 msgstr "タイトル"
@@ -1609,6 +7600,12 @@ msgstr "タイトルは必須です"
 
 msgid "today"
 msgstr "今日"
+
+msgid "too many attempts — please wait a minute"
+msgstr "試行回数が多すぎます — 1分お待ちください"
+
+msgid "too many requests — please wait a moment"
+msgstr "リクエストが多すぎます — 少々お待ちください"
 
 msgid "tv shows"
 msgstr "テレビ番組"
@@ -1628,11 +7625,26 @@ msgstr "url"
 msgid "verb"
 msgstr "動詞"
 
+msgid "victim"
+msgstr "被害者"
+
 msgid "view full resolution ↗"
 msgstr "オリジナル解像度で表示 ↗"
 
 msgid "view on map"
 msgstr "マップで見る"
+
+msgid "virtual"
+msgstr "バーチャル"
+
+msgid "visuals"
+msgstr "ビジュアル"
+
+msgid "voted"
+msgstr "投票した"
+
+msgid "votes needed"
+msgstr "必要な票数"
 
 msgid "waiting for clue..."
 msgstr "手がかりを待っています..."
@@ -1658,6 +7670,9 @@ msgstr "週"
 msgid "what is %(a)s + %(b)s?"
 msgstr "%(a)s + %(b)s は何ですか？"
 
+msgid "with:"
+msgstr "次で："
+
 msgid "word"
 msgstr "単語"
 
@@ -1670,14 +7685,128 @@ msgstr "キャプチャが正しくありません"
 msgid "wrong password"
 msgstr "パスワードが違います"
 
+msgid "yesterday's execution"
+msgstr "昨日の処刑"
+
 msgid "your email"
 msgstr "メールアドレス"
 
 msgid "your name"
 msgstr "お名前"
 
+msgid "{count} / {threshold} Needed"
+msgstr "{count} / {threshold} 必要"
+
+msgid "{count} Nominated"
+msgstr "{count} 指名済み"
+
+msgid "{count} cards"
+msgstr "{count}枚のカード"
+
+msgid "{count} characters"
+msgstr "{count}文字"
+
+msgid "{count} hands"
+msgstr "{count}手"
+
+msgid "{count} players"
+msgstr "{count}人プレイヤー"
+
+msgid "{danger} Danger Bullet(s), {silver} Silver Bullet(s)"
+msgstr "{danger}個の危険な弾、{silver}個の銀の弾"
+
+msgid "{done}/{total} locked in"
+msgstr "{done}/{total} ロック済み"
+
+msgid "{done}/{total} submitted"
+msgstr "{done}/{total} 提出済み"
+
+msgid "{evil} of {total} evil"
+msgstr "全{total}人中{evil}人が悪人"
+
+msgid "{name} (Seat #{seat})"
+msgstr "{name}（席番号#{seat}）"
+
+msgid "{name} - Reconnect QR"
+msgstr "{name} - 再接続QR"
+
+msgid "{name} had:"
+msgstr "{name}の持ち物："
+
+msgid "{name} is 'The ME'"
+msgstr "{name}は「その人」です"
+
+msgid "{name} is speaking in their defense. Listen carefully!"
+msgstr "{name}が自分の弁護をしています。よく聞いてください！"
+
+msgid "{name} was banished to Limbo!"
+msgstr "{name}は林へ追放された！"
+
+msgid "{name} was executed by town decree."
+msgstr "{name}は村の決定により処刑された。"
+
+msgid "{name} was executed by town vote and won the game solo!"
+msgstr "{name}は村の投票で処刑され、単独で勝利した！"
+
+msgid "{name} wins with {score} points!"
+msgstr "{name}が{score}ポイントで勝利！"
+
+msgid "{n} Nominated"
+msgstr "{n} nominated"
+
+msgid "{n} Pending"
+msgstr "{n} 保留中"
+
+msgid "{n} evil"
+msgstr "悪人{n}人"
+
+msgid "{n} good"
+msgstr "善人{n}人"
+
+msgid "{n} hands"
+msgstr "{n}手"
+
+msgid "{n} neutral"
+msgstr "中立{n}人"
+
+msgid "{n} selected (need 2–3)"
+msgstr "{n}選択中（2〜3必要）"
+
+msgid "{player} is picking emojis..."
+msgstr "{player}が絵文字を選んでいます..."
+
+msgid "{p} guesses {t}"
+msgstr "{p}が{t}を当てようとしています"
+
+msgid "{role} Guide"
+msgstr "{role}ガイド"
+
+msgid "{soul} guessed {target}"
+msgstr "{soul}が{target}を当てた"
+
+msgid "{voted} / {total} pointing · {timer}"
+msgstr "{voted} / {total} 投票中 · {timer}"
+
+msgid "{winner} Victory"
+msgstr "{winner}の勝利"
+
+msgid "× Kick"
+msgstr "× キック"
+
+msgid "— needs a role assigned!"
+msgstr "—ロールが割り当てられる必要があります！"
+
 msgid "— none —"
 msgstr "— なし —"
+
+msgid "“{answer}” does not start with {letter}! Type a word starting with {letter}."
+msgstr "「{answer}」は{letter}で始まりません！{letter}で始まる単語を入力してください。"
+
+msgid "ℹ️ No players currently in Limbo"
+msgstr "ℹ️ 現在、Limboにプレイヤーはいません"
+
+msgid "ℹ️ Nobody was executed yesterday. No victim available to pardon."
+msgstr "ℹ️ 昨日は誰も処刑されませんでした。赦免できる犠牲者がいません。"
 
 msgid "← all galleries"
 msgstr "← すべてのギャラリー"
@@ -1700,20 +7829,248 @@ msgstr "← 前へ"
 msgid "↓ Download PDF"
 msgstr "↓ PDFをダウンロード"
 
+msgid "↺ Counter-Clockwise (Left) ➔ Flip ↻"
+msgstr "↺ 反時計回り（左）➔ 反転 ↻"
+
+msgid "↻ Clockwise (Right) ➔ Flip ↺"
+msgstr "↻ 時計回り（右）➔ 反転 ↺"
+
+msgid "⏱️ 30s"
+msgstr "⏱️ 30秒"
+
+msgid "⏱️ Start 30s Speech"
+msgstr "⏱️ 30秒のスピーチを開始"
+
+msgid "⏳ Wait for dawn to resolve."
+msgstr "⏳夜の結果を確定するには夜明けを待ってください。"
+
+msgid "⏳ Waiting for Players to Vote ({cast} / {total} Cast)"
+msgstr "⏳ プレイヤーの投票を待っています（{cast} / {total} 票）"
+
+msgid "⏹ Stop"
+msgstr "⏹ 停止"
+
+msgid "☀️ Wake Town (Resolve Night)"
+msgstr "☀️ 村を起こす（夜を解決）"
+
+msgid "☠️ Casualties:"
+msgstr "☠️ 犠牲者："
+
+msgid "☠️ Kill"
+msgstr "☠️ キル"
+
+msgid "⚖️ Balanced (~25–33% Evil)"
+msgstr "⚖️ バランス型（悪役 ~25〜33%）"
+
+msgid "⚖️ True / False Only"
+msgstr "⚖️ 真偽のみ"
+
+msgid "⚖️ Veto Execution & Pardon Mayor (Self-Pardon)"
+msgstr "⚖️ 処刑拒否権と村長の恩赦（自己恩赦）"
+
+msgid "⚠️ Mayor has already vetoed this person (limit: 1 veto per person)."
+msgstr "⚠️ 村長はこの人をすでに拒否済みです（制限：1人につき1回）。"
+
+msgid "⚠️ Need {diff} more role ({total} roles / {players} players)"
+msgstr "⚠️ あと{diff}役必要です（{total}役 / {players}プレイヤー）"
+
+msgid "⚠️ Need {diff} more roles ({total} roles / {players} players)"
+msgstr "⚠️ あと{diff}役必要です（{total}役 / {players}プレイヤー）"
+
+msgid "⚠️ Wolves may be too strong"
+msgstr "⚠️ 狼が強すぎる可能性があります"
+
+msgid "⚠️ Wolves may be too weak"
+msgstr "⚠️ 狼が弱すぎる可能性があります"
+
 msgid "⚡ Chaos & Specials (Alpha Wolf, Silencer, Detective, Doctor, Sniper, Mayor, Witch...)"
 msgstr "⚡ カオス＆特別役職（アルファウルフ、サイレンサー、探偵、医師、スナイパー、市長、魔女...）"
+
+msgid "⚡ Chaos 15 (Alpha Wolf, Silencer, Serial Killer, Cupid, Jester, Detective, Watson, Doctor, Bodyguard, Angel, Sniper, Witch, Mayor)"
+msgstr "⚡ カオス15（アルファウルフ、サイレンサー、シリアルキラー、キューピッド、ジェスター、探偵、ワトソン、医者、ボディガード、エンジェル、スナイパー、魔女、村長）"
+
+msgid "⚡ Notable Events:"
+msgstr "⚡ 注目のイベント："
+
+msgid "✅ All Living Players Have Cast Their Ballot!"
+msgstr "✅ 生存している全プレイヤーが投票しました！"
+
+msgid "✅ Approve"
+msgstr "✅ 承認"
+
+msgid "✅ Copied!"
+msgstr "✅ コピーしました！"
 
 msgid "✅ Full Content + UI"
 msgstr "✅ フルコンテンツ + UI"
 
+msgid "✅ Perfect Match ({total} roles / {players} players)"
+msgstr "✅ 完璧なマッチ（{total}役 / {players}プレイヤー）"
+
+msgid "✅ VETO ACTIVE (Pardoning {target})"
+msgstr "✅ 拒否権発動中（{target} を恩赦）"
+
+msgid "✅ Yes."
+msgstr "✅ はい。"
+
+msgid "✋ Raised Hands Nominations:"
+msgstr "✋ 挙手による指名："
+
+msgid "✏️ Rename"
+msgstr "✏️ 名前を変更"
+
 msgid "✏️ pictionary"
 msgstr "✏️ pictionary"
+
+msgid "✓ 2 ON"
+msgstr "✓ 2 ON"
+
+msgid "✓ ON"
+msgstr "✓ ON"
+
+msgid "✓ request sent — i'll get back to you!"
+msgstr "✓ リクエストを送信しました — 折り返しご連絡します！"
+
+msgid "✕ Cancel"
+msgstr "✕ キャンセル"
+
+msgid "✕ OFF"
+msgstr "✕ OFF"
+
+msgid "✨ Auto-Fit Deck to {players} Players & Start"
+msgstr "✨ デッキを{players}プレイヤーに自動調整して開始"
+
+msgid "✨ Custom & User Submitted"
+msgstr "✨ カスタム＆ユーザー投稿"
+
+msgid "✨ Revived"
+msgstr "✨ 復活済み"
+
+msgid "❌ No."
+msgstr "❌ いいえ。"
+
+msgid "❌ Poison Potion already expended"
+msgstr "❌ 毒ポーションは既に使用済みです"
+
+msgid "❌ Reject"
+msgstr "❌ 拒否"
+
+msgid "❌ Revival Potion already expended"
+msgstr "❌ 부활 포션이 이미 사용되었습니다"
+
+msgid "❌ {excess} extra role ({total} roles / {players} players)"
+msgstr "❌ 余剰ロール{excess}個（合計{total}ロール／{players}プレイヤー）"
+
+msgid "❌ {excess} extra roles ({total} roles / {players} players)"
+msgstr "❌ 余剰ロール{excess}個（合計{total}ロール／{players}プレイヤー）"
+
+msgid "❓ Can I use my ability tonight?"
+msgstr "❓ 今夜自分の能力を使えますか？"
+
+msgid "❓ Could you clarify your question?"
+msgstr "❓ ご質問を明確にしていただけますか？"
+
+msgid "➡️ Next Round"
+msgstr "➡️ 次のラウンド"
+
+msgid "⬅ Prev Player"
+msgstr "⬅ 前のプレイヤー"
+
+msgid "⭐ All ({n})"
+msgstr "⭐ すべて（{n}）"
+
+msgid "🌅 Dawn Report:"
+msgstr "🌅 새벽 보고:"
+
+msgid "🌍 Geography & Places"
+msgstr "🌍地理と場所"
 
 msgid "🌐 UI Only (English Words)"
 msgstr "🌐 UIのみ（英単語）"
 
+msgid "🌫️ Limbo"
+msgstr "🌫️ Limbo"
+
+msgid "🌫️ Who is currently in Limbo?"
+msgstr "🌫️ 現在リンボにいるのは誰ですか？"
+
+msgid "🌱 Revive"
+msgstr "🌱 부활"
+
+msgid "🍕 Culinary & Food"
+msgstr "🍕 요리와 음식"
+
+msgid "🎁 Secret Santa"
+msgstr "🎁 시크릿 산타"
+
+msgid "🎁 Secret Santa & Target Matcher"
+msgstr "🎁 시크릿 산타 & 타겟 매칭"
+
+msgid "🎤 SPEAKING NOW"
+msgstr "🎤 지금 발언 중"
+
 msgid "🎨 Emojinary"
 msgstr "🎨 Emojinary"
+
+msgid "🎬 Pop Culture & Cinema"
+msgstr "🎬 팝 컬처와 영화"
+
+msgid "🎭 Assign Role Manually"
+msgstr "🎬 수동으로 역할 배정"
+
+msgid "🎯 ASKING"
+msgstr "🎯 질문 중"
+
+msgid "🎯 Ask Room"
+msgstr "🎯 방에 질문"
+
+msgid "🎯 Asking Room"
+msgstr "🎯 방에 질문 중"
+
+msgid "🎯 Change Pre-assigned Role ({role})"
+msgstr "🎯 사전 배정 역할 변경 ({role})"
+
+msgid "🎯 Pre-assign"
+msgstr "🎯 사전 배정"
+
+msgid "🎯 Pre-assign Role"
+msgstr "🎯 ロール事前割り当て"
+
+msgid "🎯 Pre-assigned: {role}"
+msgstr "🎯 事前割り当て済み: {role}"
+
+msgid "🎯 Sniper ({d}D, {s}S)"
+msgstr "🎯 スナイパー（{d}D、{s}S）"
+
+msgid "🎯 TARGET"
+msgstr "🎯 ターゲット"
+
+msgid "🎯 {n} Pre-assigned"
+msgstr "🎯 {n}名を事前割り当て"
+
+msgid "🎲 All Question Types (Mixed)"
+msgstr "🎲 全質問タイプ（ミックス）"
+
+msgid "🎲 Mixed Variety"
+msgstr "🎲 ミックスバリエーション"
+
+msgid "🎲 Random"
+msgstr "🎲 ランダム"
+
+msgid "🎲 Random / Unassigned"
+msgstr "🎲 ランダム／未割当"
+
+msgid "🎲 Re-roll"
+msgstr "🎲 再ロール"
+
+msgid "🎴 Role"
+msgstr "🎴 ロール"
+
+msgid "🏆 View Final Results"
+msgstr "🏆 最終結果を見る"
+
+msgid "🏹 Hunter (Wolves Only) ⇄"
+msgstr "🏹 ハンター（狼のみ）⇄"
 
 msgid "🐺 Lupus"
 msgstr "🐺 Lupus"
@@ -1724,23 +8081,260 @@ msgstr "🐺 Lupus ハブ＆ルーム"
 msgid "🐺 create lupus"
 msgstr "🐺 lupus を作成"
 
+msgid "🐾 Nature & Wildlife"
+msgstr "🐾 自然と野生動物"
+
+msgid "🐾 Rampage: Victim 1: {n1} | Victim 2: {n2}"
+msgstr "🐾 난동: 피해자1: {n1} | 피해자2: {n2}"
+
+msgid "👀 Quick rule question."
+msgstr "👀 ルールのクイック質問。"
+
+msgid "👀 Visual / Eye-Contact Only (No target action required)"
+msgstr "👀 視覚／アイコンタクトのみ（ターゲットのアクション不要）"
+
+msgid "👁️ Peek"
+msgstr "👁️ ひそみ確認"
+
+msgid "👁️ Roles: Visible"
+msgstr "👁️ ロール：公開中"
+
+msgid "👈 Select a player above or from the list to start whispering."
+msgstr "👈 ささやりを始めるには、上部またはリストからプレイヤーを選択してください。"
+
+msgid "👉 Ask the Mayor silently if they wish to pardon <strong>{name}</strong> (1 veto per person). Nod = Veto, Shake = Pass."
+msgstr "👉 村長に<strong>{name}</strong>を許すかどうか静かに尋ねてください（各人1回の拒否権）。うなずき＝拒否、首を振る＝パス。"
+
+msgid "👉 Point silently at Detective: #{seat} {name}"
+msgstr "👉 探偵を静かに指差す：#{seat} {name}"
+
+msgid "👉 Voted by ({n}):"
+msgstr "👉 ({n})が投票："
+
+msgid "👉 When your role is called, wake up silently and <strong>point your finger</strong> at your target. Do NOT touch or look at your phone."
+msgstr "👉 ロールを呼ばれたら静かに起き上がり、<strong>指で</strong>ターゲットを指してください。電話に触れたり見たりしないでください。"
+
+msgid "👍 EVIL / BAD"
+msgstr "👍 悪／ビジュアル"
+
+msgid "👍 Understood / Confirmed."
+msgstr "👍 理解／確認。"
+
+msgid "👎 GOOD / INNOCENT"
+msgstr "👍 良い／無実"
+
+msgid "👑 Make GM"
+msgstr "👑 GMにする"
+
+msgid "👑 Mythic 20 (5 Wolves, Serial Killer, Cupid, Jester, Wolf Hunter, Detective, Watson, Doctor, Bodyguard, Angel, Witch, Sniper, Mayor, Martyrdom, Gull)"
+msgstr "👑 ミシック20（狼5、シリアルキラー、キューピッド、道化師、ウルフハンター、探偵、ワトソン、医者、ボディガード、天使、魔女、スナイパー、村長、殉教、欺瞞者）"
+
+msgid "👑 Promote {name} to be the Game Master / Narrator?\\n\\nThey will gain GM controls and an alert to open the GM cockpit on their screen."
+msgstr "👑 {name}をゲームマスター／ナレーターに昇格させますか？\\n\\nGMコントロールと、画面でGMコックピットを開くためのアラートが届きます。"
+
+msgid "👑 You (Game Master)"
+msgstr "👑 あなた（ゲームマスター）"
+
+msgid "👨‍⚖️ <strong>Mayor was executed yesterday!</strong> The Mayor has executive power to cancel the vote, pardon themselves, and return alive! Ask silently if they wish to exercise self-pardon."
+msgstr "👨‍⚖️ <strong>村長は昨日処刑されました！</strong> 村長には投票の取り消し、自身への赦免、生存して戻ることのできる執行権があります。自身を赦免する意思があるか、静かに尋ねてください。"
+
+msgid "👨‍⚖️ Hidden Mayor"
+msgstr "👨‍⚖️ 隠された村長"
+
+msgid "👨‍⚖️ Public Mayor"
+msgstr "👨‍⚖️ 公開村長"
+
 msgid "👼 Limbo & Angel (Wolves + Detective + Doctor + Angel + Sniper + Villagers)"
 msgstr "👼 リンボ＆天使（人狼 + 探偵 + 医師 + 天使 + スナイパー + 村人）"
+
+msgid "💀 <strong>Mayor is dead:</strong> Call voice prompt aloud, pause 5–10s to keep dead roles secret, then click Next Stage."
+msgstr "💀 <strong>村長が死亡：</strong>音声プロンプトを声に出して読み上げ、死亡ロールを秘密にするため5〜10秒待ち、次に進むをクリックしてください。"
+
+msgid "💀 Died"
+msgstr "💀 死亡"
+
+msgid "💔 Heartbreak: Public"
+msgstr "💔 失恋：公開"
+
+msgid "💔 Heartbreak: Secret"
+msgstr "💔 失恋：秘密"
 
 msgid "💡 In Limbo games, role revelation strictly occurs on permanent death (\"death death\"), never while hovering in Limbo."
 msgstr "💡 リンボゲームでは、役職の開示は完全な死亡（\"完全死亡\"）時のみ厳格に行われ、リンボ状態を浮遊している間は開示されません。"
 
+msgid "💡 SmartN"
+msgstr "💡 SmartN"
+
 msgid "💡 The deck adapts automatically to the number of players who join. You can fine-tune every role and good vs. bad balance live in the Pre-Game Lobby before starting."
 msgstr "💡 デッキは参加人数に応じて自動的に調整されます。ゲーム開始前に事前ロビーで各役職や善悪バランスをリアルタイムで微調整できます。"
+
+msgid "💣 {name} fell and dropped a live grenade! Choose who blows up with them:"
+msgstr "💣 {name} が転んで手榴弾を落としました！一緒に爆発する相手を選んでください："
+
+msgid "📊 Numbers & Metrics Only"
+msgstr "📊 数値と指標のみ"
+
+msgid "📜 Exercise Official Veto (Pardon)"
+msgstr "📜 公式拒否権を行使（赦免）"
+
+msgid "📜 History & Inventions"
+msgstr "📜 歴史と発明"
+
+msgid "📢 Public Byline"
+msgstr "📢 公開署名"
+
+msgid "📱 QR"
+msgstr "📱 QR"
+
+msgid "🔇 Gazette Muted"
+msgstr "🔇 Gazetteミュート中"
+
+msgid "🔇 Gazette Muted this round:"
+msgstr "🔇 このラウンドでGazetteがミュートされています："
+
+msgid "🔇 Mute (Round)"
+msgstr "🔇 ミュート（ラウンド）"
+
+msgid "🔇 Mute Gazette"
+msgstr "🔇 Gazetteをミュート"
+
+msgid "🔇 Muted"
+msgstr "🔇 ミュート済み"
+
+msgid "🔊 Unmute"
+msgstr "🔊 ミュート解除"
+
+msgid "🔊 Unmute Gazette"
+msgstr "🔇 Gazetteミュート解除"
+
+msgid "🔊 Unsilence"
+msgstr "🔊 沈黙を解除"
+
+msgid "🔊 Unsilence Player (Restore Voice)"
+msgstr "🔊 プレイヤーの沈黙を解除（音声を復元）"
+
+msgid "🔍 Detective:"
+msgstr "🔍 탐정:"
+
+msgid "🔍 No settings matched your search query. Try clearing the filter."
+msgstr "🔗 検索クエリに一致する設定はありません。フィルターをクリアしてみてください。"
+
+msgid "🔍 Search players..."
+msgstr "🔗 プレイヤーを検索..."
+
+msgid "🔍 Search settings (e.g. potion, bullet, timer, mayor, gazette)..."
+msgstr "🔗 設定を検索（例：potion、bullet、timer、mayor、gazette）..."
 
 msgid "🔍 Standard (Wolves + Detective/Seer + Doctor/Guard + Villagers)"
 msgstr "🔍 スタンダード（人狼 + 探偵/予言者 + 医師/警備員 + 村人）"
 
+msgid "🔒 <strong>Keep this screen open.</strong> As soon as the host starts the game, your secret role card will be dealt automatically!"
+msgstr "🔒 <strong>この画面を開いたままにしてください。</strong> ホストがゲームを開始すると、秘密のロールカードが自動的に配られます！"
+
+msgid "🔒 Hidden"
+msgstr "🔒 隠し"
+
+msgid "🔒 Hide Votes Again"
+msgstr "🔗 投票を再び非表示にする"
+
+msgid "🔒 Role Hidden"
+msgstr "🔒 役職非公開"
+
+msgid "🔒 Voter names hidden until locked &amp; revealed"
+msgstr "🔒 投票者名はロックして公開するまで非表示"
+
+msgid "🔒 Votes Hidden (Secret Ballot)"
+msgstr "🔒 投票は非表示（秘密投票）"
+
+msgid "🔓 Lock &amp; Reveal Who Voted for Who"
+msgstr "🔓 ロックして誰が誰に投票したか公開"
+
+msgid "🔓 Votes Revealed to Room"
+msgstr "🔓 投票がルームに公開されました"
+
+msgid "🔢 1 to 10 Sequence / Order Only"
+msgstr "🔢 1〜10の並び順のみ"
+
+msgid "🔢 Rank It!"
+msgstr "🔢 Rank It!"
+
+msgid "🔢 Rank It! (ito)"
+msgstr "🔢 Rank It! (ito)"
+
+msgid "🔪 Solo Win ⇄"
+msgstr "🔪 ソロ勝利 ⇄"
+
 msgid "🕵️ Word Impostor"
 msgstr "🕵️ Word Impostor"
+
+msgid "🕵️ Word Impostor (Poison Word)"
+msgstr "🕵️ Word Impostor（毒ワード）"
+
+msgid "🕶️ Anonymous"
+msgstr "🕶️ 匿名"
+
+msgid "🗞️ Town Gazette Published:"
+msgstr "🗞️ 타운 가제트 발행:"
+
+msgid "🗳️ Trial & Voting:"
+msgstr "🗳️ 재판 및 투표:"
+
+msgid "🙈 Roles: Hidden"
+msgstr "🙈 역할: 비공개"
+
+msgid "🚀 Auto-Fill {diff} Villager & Start"
+msgstr "🚀 {diff}人の村人を自動入力して開始"
+
+msgid "🚀 Auto-Fill {diff} Villagers & Start"
+msgstr "🚀 {diff}人の村人を自動入力して開始"
+
+msgid "🚀 Start Game (Needs Players in Room)"
+msgstr "🚀 ゲーム開始（ルームにプレイヤーが必要）"
+
+msgid "🚀 Start Game ({players} Players & Night 1)"
+msgstr "🚀 ゲーム開始（{players}人プレイヤー＆夜1）"
+
+msgid "🛑 Stop!"
+msgstr "🛑 Stop!"
+
+msgid "🛑 Stop! (Categories & Letter)"
+msgstr "🛑 Stop!（カテゴリと文字）"
+
+msgid "🟢 Good: {g} ({gp}%) · 🔴 Evil: {e} ({ep}%) · 🟣 Neutral: {n}"
+msgstr "🟢善良:{g}({gp}%)・🔴悪意:{e}({ep}%)・🟣中立:{n}"
+
+msgid "🤐 Am I silenced or suppressed?"
+msgstr "🤐私は黙らされている？抑圧されている？"
+
+msgid "🤐 Don't Say"
+msgstr "🤐 Don't Say"
+
+msgid "🤐 Don't Say the Same Thing as Me"
+msgstr "🤐私と同じことは言わないで"
+
+msgid "🤐 Silence"
+msgstr "🤐沈黙"
+
+msgid "🤐 Silence Player (Mute for Day)"
+msgstr "🤐プレイヤーを沈黙させる（昼間ミュート）"
+
+msgid "🤐 Silenced"
+msgstr "🤐沈黙中"
+
+msgid "🤪 Quirky & Everyday"
+msgstr "🤪個性的＆日常"
+
+msgid "🤫 Please stay silent for now."
+msgstr "🤫今は静かにしてください。"
 
 msgid "🧑 Simple / Classic (No special powers — pure Wolves vs Villagers)"
 msgstr "🧑 シンプル / クラシック（特殊能力なし — 純粋な人狼 vs 村人）"
 
 msgid "🧩 Codenames"
 msgstr "🧩 Codenames"
+
+msgid "🧩 Group Matching Only"
+msgstr "🧩グループマッチングのみ"
+
+msgid "🩺 Watson:"
+msgstr "🩺ウェットソン："

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n static %}
 
-{% block title %}{{ room.title }} — {{ room.code }} — Secret Santa{% endblock %}
+{% block title %}{{ room.title }} — {{ room.code }} — {% trans "Secret Santa" %}{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'gamerooms/player_badges.css' %}?v={{ version_counter }}">
@@ -388,14 +388,14 @@
         <div style="font-size: 0.78rem; color: var(--ss-muted); display: flex; align-items: center; gap: 0.4rem; margin-top: 0.15rem;">
           <span id="theme-badge-label">{% trans "Secret Santa" %}</span>
           <span>·</span>
-          <span id="participant-count-badge">👥 1 participant</span>
+          <span id="participant-count-badge">👥 1 {% trans "participant" %}</span>
         </div>
       </div>
     </div>
 
     <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-      <span class="ss-badge ss-badge-code" title="Room Code">{{ room.code }}</span>
-      <span class="ss-badge ss-badge-conn" id="conn-badge">🟢 Connected</span>
+      <span class="ss-badge ss-badge-code" title="{% trans 'Room Code' %}">{{ room.code }}</span>
+      <span class="ss-badge ss-badge-conn" id="conn-badge">🟢 {% trans "Connected" %}</span>
       <button class="ss-btn ss-btn-secondary" id="btn-share-modal" style="padding: 0.35rem 0.7rem; min-height: 32px; font-size: 0.8rem;">
         🔗 {% trans "Share" %}
       </button>
@@ -427,19 +427,19 @@
       <div class="ss-theme-grid">
         <div class="ss-theme-option active" data-theme-key="secretsanta">
           <span style="font-size: 1.4rem;">🎁</span>
-          <span style="font-size: 0.8rem; font-weight: 700;">Secret Santa</span>
+          <span style="font-size: 0.8rem; font-weight: 700;">{% trans "Secret Santa" %}</span>
         </div>
         <div class="ss-theme-option" data-theme-key="assassin">
           <span style="font-size: 1.4rem;">🎯</span>
-          <span style="font-size: 0.8rem; font-weight: 700;">Secret Assassin</span>
+          <span style="font-size: 0.8rem; font-weight: 700;">{% trans "Secret Assassin" %}</span>
         </div>
         <div class="ss-theme-option" data-theme-key="buddy">
           <span style="font-size: 1.4rem;">🤝</span>
-          <span style="font-size: 0.8rem; font-weight: 700;">Secret Buddy</span>
+          <span style="font-size: 0.8rem; font-weight: 700;">{% trans "Secret Buddy" %}</span>
         </div>
         <div class="ss-theme-option" data-theme-key="custom">
           <span style="font-size: 1.4rem;">🎲</span>
-          <span style="font-size: 0.8rem; font-weight: 700;">Custom Match</span>
+          <span style="font-size: 0.8rem; font-weight: 700;">{% trans "Custom Match" %}</span>
         </div>
       </div>
 
@@ -448,13 +448,13 @@
           <label style="font-size: 0.78rem; color: var(--ss-muted); display: block; margin-bottom: 0.2rem;">
             💰 {% trans "Spending Budget / Limit" %}
           </label>
-          <input type="text" id="setting-budget" class="ss-textarea" style="min-height: 38px; padding: 0.4rem 0.6rem;" placeholder="e.g. 20€ / $20">
+          <input type="text" id="setting-budget" class="ss-textarea" style="min-height: 38px; padding: 0.4rem 0.6rem;" placeholder="{% trans 'e.g. 20€ / $20' %}">
         </div>
         <div>
           <label style="font-size: 0.78rem; color: var(--ss-muted); display: block; margin-bottom: 0.2rem;">
             📅 {% trans "Exchange Date / Deadline" %}
           </label>
-          <input type="text" id="setting-date" class="ss-textarea" style="min-height: 38px; padding: 0.4rem 0.6rem;" placeholder="e.g. Dec 24, 2026">
+          <input type="text" id="setting-date" class="ss-textarea" style="min-height: 38px; padding: 0.4rem 0.6rem;" placeholder="{% trans 'e.g. Dec 24, 2026' %}">
         </div>
       </div>
       <div style="margin-top: 0.5rem; text-align: right;">
@@ -477,7 +477,7 @@
       <p style="font-size: 0.78rem; color: var(--ss-muted); margin: 0 0 0.5rem 0;">
         {% trans "Give hints to whoever draws you! Favorite snacks, book genres, sizes, hobbies, allergies, or gift ideas." %}
       </p>
-      <textarea id="my-wishlist-input" class="ss-textarea" placeholder="e.g. Coffee beans, warm socks, sci-fi books, gluten-free snacks..."></textarea>
+      <textarea id="my-wishlist-input" class="ss-textarea" placeholder="{% trans 'e.g. Coffee beans, warm socks, sci-fi books, gluten-free snacks...' %}"></textarea>
       <div style="margin-top: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
         <span style="font-size: 0.74rem; color: var(--ss-muted);">{% trans "Updates live for your Secret Santa." %}</span>
         <button class="ss-btn ss-btn-primary" id="btn-save-wishlist" style="min-height: 34px; padding: 0.4rem 0.9rem; font-size: 0.82rem;">
@@ -510,9 +510,9 @@
         <div style="display: flex; align-items: center; gap: 0.5rem;">
           <span style="font-size: 1.5rem;" id="matched-event-icon">🎁</span>
           <div>
-            <span style="font-weight: 700; font-size: 1.05rem;" id="matched-event-title">Secret Santa Draw</span>
+            <span style="font-weight: 700; font-size: 1.05rem;" id="matched-event-title">{% trans "Secret Santa Draw" %}</span>
             <div style="font-size: 0.78rem; color: #93c5fd; margin-top: 0.1rem;" id="matched-event-subtitle">
-              Targets have been assigned! Check your envelope below.
+              {% trans "Targets have been assigned! Check your envelope below." %}
             </div>
           </div>
         </div>
@@ -597,7 +597,7 @@
       <p style="font-size: 0.78rem; color: var(--ss-muted); margin: 0 0 0.5rem 0;">
         {% trans "Want to add more ideas? Updating your wishlist syncs immediately with your Secret Santa!" %}
       </p>
-      <textarea id="my-wishlist-input-matched" class="ss-textarea" placeholder="Update your wishlist items..."></textarea>
+      <textarea id="my-wishlist-input-matched" class="ss-textarea" placeholder="{% trans 'Update your wishlist items...' %}"></textarea>
       <div style="margin-top: 0.5rem; text-align: right;">
         <button class="ss-btn ss-btn-primary" id="btn-save-wishlist-matched" style="min-height: 34px; padding: 0.4rem 0.9rem; font-size: 0.82rem;">
           💾 {% trans "Update Wishlist" %}
@@ -675,7 +675,7 @@
         <label style="font-size: 0.8rem; color: var(--ss-muted); display: block; margin-bottom: 0.3rem;">
           {% trans "Participant Name" %}
         </label>
-        <input type="text" id="input-offline-name" class="ss-textarea" style="min-height: 40px; padding: 0.4rem 0.6rem;" placeholder="e.g. Grandma, Lucas, Dad...">
+        <input type="text" id="input-offline-name" class="ss-textarea" style="min-height: 40px; padding: 0.4rem 0.6rem;" placeholder="{% trans 'e.g. Grandma, Lucas, Dad...' %}">
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem;">
@@ -701,7 +701,7 @@
       </p>
 
       <div style="margin: 0.5rem auto 1rem auto; padding: 0.75rem; background: #ffffff; border-radius: 12px; display: inline-block;">
-        <img id="share-qr-img" src="{{ join_qr }}" alt="Room Join QR Code" style="width: 190px; height: 190px; display: block;">
+        <img id="share-qr-img" src="{{ join_qr }}" alt="{% trans 'Room Join QR Code' %}" style="width: 190px; height: 190px; display: block;">
       </div>
 
       <div style="font-size: 0.85rem; color: var(--ss-muted); margin-bottom: 0.5rem;">
@@ -801,8 +801,66 @@
 {{ initial_state_json|safe }}
 </script>
 
+{% trans "Connected" as ss_t_connected %}
+{% trans "An error occurred." as ss_t_error_occurred %}
+{% trans "Disconnected" as ss_t_disconnected %}
+{% trans "Secret Santa" as ss_t_secret_santa %}
+{% trans "participant" as ss_t_participant %}
+{% trans "participants" as ss_t_participants %}
+{% trans "Host" as ss_t_host %}
+{% trans "Offline" as ss_t_offline %}
+{% trans "Wishlist" as ss_t_wishlist %}
+{% trans "Excl" as ss_t_excl %}
+{% trans "You" as ss_t_you %}
+{% trans "Me" as ss_t_me %}
+{% trans "My Card" as ss_t_my_card %}
+{% trans "Couch" as ss_t_couch %}
+{% trans "assignment:" as ss_t_assignment %}
+{% trans "You are giving a gift to:" as ss_t_giving_gift_to %}
+{% trans "No wishlist notes entered yet. Tell them to add hints!" as ss_t_no_wishlist_hints %}
+{% trans "No target assigned" as ss_t_no_target_assigned %}
+{% trans "Matching did not produce a target." as ss_t_no_target_produced %}
+{% trans "Wishlist ready" as ss_t_wishlist_ready %}
+{% trans "No wishlist yet" as ss_t_no_wishlist_yet %}
+{% trans "Draw secret assignments for all participants now?" as ss_t_confirm_draw %}
+{% trans "Discard current assignments and secretly re-draw new matches for everyone?" as ss_t_confirm_redraw %}
+{% trans "Return this room back to the lobby? Assignments will be cleared." as ss_t_confirm_reset_lobby %}
+{% trans "Remove this participant from the room?" as ss_t_confirm_remove_player %}
+{% trans "Exclusions for" as ss_t_exclusions_for %}
+{% trans "Copied!" as ss_t_copied %}
+{% trans "Copy" as ss_t_copy %}
 <script>
 (function() {
+  const I18N = {
+    connected: "{{ ss_t_connected|escapejs }}",
+    errorOccurred: "{{ ss_t_error_occurred|escapejs }}",
+    disconnected: "{{ ss_t_disconnected|escapejs }}",
+    secretSanta: "{{ ss_t_secret_santa|escapejs }}",
+    participant: "{{ ss_t_participant|escapejs }}",
+    participants: "{{ ss_t_participants|escapejs }}",
+    host: "{{ ss_t_host|escapejs }}",
+    offline: "{{ ss_t_offline|escapejs }}",
+    wishlist: "{{ ss_t_wishlist|escapejs }}",
+    excl: "{{ ss_t_excl|escapejs }}",
+    you: "{{ ss_t_you|escapejs }}",
+    me: "{{ ss_t_me|escapejs }}",
+    myCard: "{{ ss_t_my_card|escapejs }}",
+    couch: "{{ ss_t_couch|escapejs }}",
+    assignment: "{{ ss_t_assignment|escapejs }}",
+    givingGiftTo: "{{ ss_t_giving_gift_to|escapejs }}",
+    noWishlistHints: "{{ ss_t_no_wishlist_hints|escapejs }}",
+    noTargetAssigned: "{{ ss_t_no_target_assigned|escapejs }}",
+    noTargetProduced: "{{ ss_t_no_target_produced|escapejs }}",
+    wishlistReady: "{{ ss_t_wishlist_ready|escapejs }}",
+    noWishlistYet: "{{ ss_t_no_wishlist_yet|escapejs }}",
+    confirmDraw: "{{ ss_t_confirm_draw|escapejs }}",
+    confirmRedraw: "{{ ss_t_confirm_redraw|escapejs }}",
+    confirmResetLobby: "{{ ss_t_confirm_reset_lobby|escapejs }}",
+    confirmRemovePlayer: "{{ ss_t_confirm_remove_player|escapejs }}",
+    exclusionsFor: "{{ ss_t_exclusions_for|escapejs }}",
+    copied: "{{ ss_t_copied|escapejs }}",
+    copy: "{{ ss_t_copy|escapejs }}"
+  };
   const roomCode = "{{ room.code }}";
   const myPlayerId = "{{ player.id }}";
   const myPlayerToken = "{{ player.token }}";
@@ -910,7 +968,7 @@
     socket = new WebSocket(wsUrl);
 
     socket.onopen = function() {
-      connBadge.textContent = '🟢 Connected';
+      connBadge.textContent = `🟢 ${I18N.connected}`;
       connBadge.style.background = '#064e3b';
       connBadge.style.color = '#6ee7b7';
       socket.send(JSON.stringify({
@@ -929,12 +987,12 @@
       } else if (data.type === 'master_reveal') {
         renderMasterRevealTable(data.matches);
       } else if (data.type === 'error') {
-        alert(data.message || 'An error occurred.');
+        alert(data.message || I18N.errorOccurred);
       }
     };
 
     socket.onclose = function() {
-      connBadge.textContent = '🔴 Disconnected';
+      connBadge.textContent = `🔴 ${I18N.disconnected}`;
       connBadge.style.background = '#7f1d1d';
       connBadge.style.color = '#fecaca';
       setTimeout(initWebSocket, 2500);
@@ -952,9 +1010,10 @@
     appContainer.setAttribute('data-theme', themeInfo.id || 'secretsanta');
     headerThemeIcon.textContent = themeInfo.icon || '🎁';
     sealIcon.textContent = themeInfo.icon || '🎁';
-    headerTitle.textContent = gameState.settings.custom_title || gameState.title || 'Secret Santa';
-    themeBadgeLabel.textContent = themeInfo.name || 'Secret Santa';
-    participantCountBadge.textContent = `👥 ${gameState.player_count || gameState.players.length} participants`;
+    headerTitle.textContent = gameState.settings.custom_title || gameState.title || I18N.secretSanta;
+    themeBadgeLabel.textContent = themeInfo.name || I18N.secretSanta;
+    const pCount = gameState.player_count || gameState.players.length;
+    participantCountBadge.textContent = `👥 ${pCount} ${pCount === 1 ? I18N.participant : I18N.participants}`;
 
     if (isMatched) {
       phaseLobby.style.display = 'none';
@@ -1013,13 +1072,13 @@
       card.className = 'ss-player-card';
 
       let badgesHtml = '';
-      if (p.is_admin) badgesHtml += '<span style="font-size: 0.68rem; font-weight: 700; background: #854d0e; color: #fef08a; padding: 0.1rem 0.35rem; border-radius: 4px;">Host</span> ';
-      if (p.is_offline) badgesHtml += '<span style="font-size: 0.68rem; font-weight: 700; background: #334155; color: #cbd5e1; padding: 0.1rem 0.35rem; border-radius: 4px;">Offline</span> ';
-      if (p.has_wishlist) badgesHtml += '<span style="font-size: 0.68rem; font-weight: 700; background: #064e3b; color: #6ee7b7; padding: 0.1rem 0.35rem; border-radius: 4px;">✓ Wishlist</span> ';
+      if (p.is_admin) badgesHtml += `<span style="font-size: 0.68rem; font-weight: 700; background: #854d0e; color: #fef08a; padding: 0.1rem 0.35rem; border-radius: 4px;">${escapeHtml(I18N.host)}</span> `;
+      if (p.is_offline) badgesHtml += `<span style="font-size: 0.68rem; font-weight: 700; background: #334155; color: #cbd5e1; padding: 0.1rem 0.35rem; border-radius: 4px;">${escapeHtml(I18N.offline)}</span> `;
+      if (p.has_wishlist) badgesHtml += `<span style="font-size: 0.68rem; font-weight: 700; background: #064e3b; color: #6ee7b7; padding: 0.1rem 0.35rem; border-radius: 4px;">✓ ${escapeHtml(I18N.wishlist)}</span> `;
 
       let actionsHtml = '';
       if (isMe || isAdmin) {
-        actionsHtml += `<button class="ss-btn ss-btn-secondary btn-excl" data-pid="${p.id}" style="min-height: 28px; padding: 0.15rem 0.5rem; font-size: 0.72rem;">🚫 Excl</button> `;
+        actionsHtml += `<button class="ss-btn ss-btn-secondary btn-excl" data-pid="${p.id}" style="min-height: 28px; padding: 0.15rem 0.5rem; font-size: 0.72rem;">🚫 ${escapeHtml(I18N.excl)}</button> `;
       }
       if (isAdmin && !isMe) {
         actionsHtml += `<button class="ss-btn ss-btn-danger btn-remove" data-pid="${p.id}" style="min-height: 28px; padding: 0.15rem 0.45rem; font-size: 0.72rem;">✕</button>`;
@@ -1031,7 +1090,7 @@
           <div>
             <div style="font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; gap: 0.35rem;">
               <span>${escapeHtml(p.name)}</span>
-              ${isMe ? '<span style="font-size: 0.7rem; color: #38bdf8;">(You)</span>' : ''}
+              ${isMe ? `<span style="font-size: 0.7rem; color: #38bdf8;">(${escapeHtml(I18N.you)})</span>` : ''}
             </div>
             <div style="margin-top: 0.15rem;">${badgesHtml}</div>
           </div>
@@ -1077,10 +1136,10 @@
     const offlinePids = Object.keys(offlineTargets);
     if (isAdmin && offlinePids.length > 0) {
       couchSelectorCard.style.display = 'block';
-      let optionsHtml = `<option value="me">${escapeHtml(me.name || 'Me')} (My Card)</option>`;
+      let optionsHtml = `<option value="me">${escapeHtml(me.name || I18N.me)} (${escapeHtml(I18N.myCard)})</option>`;
       offlinePids.forEach(opid => {
         const item = offlineTargets[opid];
-        optionsHtml += `<option value="${opid}">${escapeHtml(item.player_name)} (Couch)</option>`;
+        optionsHtml += `<option value="${opid}">${escapeHtml(item.player_name)} (${escapeHtml(I18N.couch)})</option>`;
       });
       selectViewingPlayer.innerHTML = optionsHtml;
       if (viewingCouchPlayerId && offlineTargets[viewingCouchPlayerId]) {
@@ -1107,18 +1166,18 @@
     }
 
     revealActionLabel.textContent = currentTarget && currentTarget.viewer_name
-      ? `${escapeHtml(currentTarget.viewer_name)}'s ${themeInfo.role_name || 'Secret Santa'} assignment:`
-      : (themeInfo.action_prompt || 'You are giving a gift to:');
+      ? `${currentTarget.viewer_name} — ${themeInfo.role_name || I18N.secretSanta} ${I18N.assignment}`
+      : (themeInfo.action_prompt || I18N.givingGiftTo);
 
     if (currentTarget) {
       revealTargetName.textContent = currentTarget.name;
       revealTargetAvatar.textContent = currentTarget.initials || '?';
       revealTargetAvatar.style.background = currentTarget.color || '#3b82f6';
-      revealTargetWishlist.textContent = currentTarget.wishlist ? currentTarget.wishlist : 'No wishlist notes entered yet. Tell them to add hints!';
+      revealTargetWishlist.textContent = currentTarget.wishlist ? currentTarget.wishlist : I18N.noWishlistHints;
     } else {
-      revealTargetName.textContent = 'No target assigned';
+      revealTargetName.textContent = I18N.noTargetAssigned;
       revealTargetAvatar.textContent = '?';
-      revealTargetWishlist.textContent = 'Matching did not produce a target.';
+      revealTargetWishlist.textContent = I18N.noTargetProduced;
     }
 
     // Personal Wishlist textarea in Matched view
@@ -1134,15 +1193,15 @@
       card.className = 'ss-player-card';
 
       let statusBadge = p.has_wishlist
-        ? '<span style="font-size: 0.72rem; font-weight: 700; color: #6ee7b7;">✓ Wishlist ready</span>'
-        : '<span style="font-size: 0.72rem; color: #94a3b8;">No wishlist yet</span>';
+        ? `<span style="font-size: 0.72rem; font-weight: 700; color: #6ee7b7;">✓ ${escapeHtml(I18N.wishlistReady)}</span>`
+        : `<span style="font-size: 0.72rem; color: #94a3b8;">${escapeHtml(I18N.noWishlistYet)}</span>`;
 
       card.innerHTML = `
         <div style="display: flex; align-items: center; gap: 0.6rem;">
           <div class="ss-avatar" style="background: ${p.color || '#3b82f6'};">${p.initials || '?'}</div>
           <div>
             <div style="font-weight: 700; font-size: 0.88rem;">
-              ${escapeHtml(p.name)} ${isMe ? '<span style="font-size: 0.7rem; color: #38bdf8;">(You)</span>' : ''}
+              ${escapeHtml(p.name)} ${isMe ? `<span style="font-size: 0.7rem; color: #38bdf8;">(${escapeHtml(I18N.you)})</span>` : ''}
             </div>
             <div style="margin-top: 0.15rem;">${statusBadge}</div>
           </div>
@@ -1245,7 +1304,7 @@
   // Host Action: Generate Matches
   btnGenerateMatches.addEventListener('click', () => {
     if (!socket || socket.readyState !== WebSocket.OPEN) return;
-    if (confirm('Draw secret assignments for all participants now?')) {
+    if (confirm(I18N.confirmDraw)) {
       socket.send(JSON.stringify({ action: 'generate_matches' }));
     }
   });
@@ -1253,7 +1312,7 @@
   // Host Action: Re-Draw Matches
   btnRedrawMatches.addEventListener('click', () => {
     if (!socket || socket.readyState !== WebSocket.OPEN) return;
-    if (confirm('Discard current assignments and secretly re-draw new matches for everyone?')) {
+    if (confirm(I18N.confirmRedraw)) {
       socket.send(JSON.stringify({ action: 'generate_matches' }));
     }
   });
@@ -1261,7 +1320,7 @@
   // Host Action: Reset to Lobby
   btnResetLobby.addEventListener('click', () => {
     if (!socket || socket.readyState !== WebSocket.OPEN) return;
-    if (confirm('Return this room back to the lobby? Assignments will be cleared.')) {
+    if (confirm(I18N.confirmResetLobby)) {
       socket.send(JSON.stringify({ action: 'reset_to_lobby' }));
     }
   });
@@ -1278,7 +1337,7 @@
     document.querySelectorAll('.btn-remove').forEach(btn => {
       btn.addEventListener('click', function() {
         const pid = this.dataset.pid;
-        if (confirm('Remove this participant from the room?')) {
+        if (confirm(I18N.confirmRemovePlayer)) {
           socket.send(JSON.stringify({ action: 'remove_player', player_id: pid }));
         }
       });
@@ -1290,7 +1349,7 @@
     const player = gameState.players.find(p => p.id === pid);
     if (!player) return;
 
-    document.getElementById('exclusions-modal-title').textContent = `🚫 Exclusions for ${player.name}`;
+    document.getElementById('exclusions-modal-title').textContent = `🚫 ${I18N.exclusionsFor} ${player.name}`;
     exclusionsList.innerHTML = '';
 
     const currentExclusions = (gameState.exclusions && gameState.exclusions[pid]) || [];
@@ -1356,8 +1415,8 @@
   btnCloseShare.addEventListener('click', () => { modalShare.style.display = 'none'; });
   btnCopyShareLink.addEventListener('click', () => {
     navigator.clipboard.writeText(shareLinkInput.value);
-    btnCopyShareLink.textContent = '✓ Copied!';
-    setTimeout(() => { btnCopyShareLink.textContent = '📋 Copy'; }, 2000);
+    btnCopyShareLink.textContent = `✓ ${I18N.copied}`;
+    setTimeout(() => { btnCopyShareLink.textContent = `📋 ${I18N.copy}`; }, 2000);
   });
   const btnCopyReconnectLink = document.getElementById('btn-copy-reconnect-link');
   if (btnCopyReconnectLink) {
@@ -1365,8 +1424,8 @@
       const reconnectInput = document.getElementById('reconnect-link-input');
       if (reconnectInput) {
         navigator.clipboard.writeText(reconnectInput.value);
-        btnCopyReconnectLink.textContent = '✓ Copied!';
-        setTimeout(() => { btnCopyReconnectLink.textContent = '📋 Copy'; }, 2000);
+        btnCopyReconnectLink.textContent = `✓ ${I18N.copied}`;
+        setTimeout(() => { btnCopyReconnectLink.textContent = `📋 ${I18N.copy}`; }, 2000);
       }
     });
   }

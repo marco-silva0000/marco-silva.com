@@ -3,6 +3,7 @@
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
 from gamerooms.language_support import get_game_language_support
@@ -112,7 +113,7 @@ def player_reconnect(request, code, token):
     state = get_game(code)
     matched = find_player_by_token(state, token)
     if not matched:
-        raise Http404("Invalid player reconnect token.")
+        raise Http404(_("Invalid player reconnect token."))
 
     request.session[f"room_{code}"] = True
     request.session[f"emojinary_player_{code}"] = token
@@ -131,7 +132,7 @@ def player_qr(request, code, token):
     state = get_game(code)
     matched = state.get("players", {}).get(token) or find_player_by_token(state, token)
     if not matched:
-        raise Http404("Player not found in this room.")
+        raise Http404(_("Player not found in this room."))
     reconnect_path = reverse(
         "gamerooms:emojinary:reconnect",
         kwargs={"code": code, "token": matched["token"]},
@@ -154,7 +155,7 @@ def export_replay(request, code):
     code = code.upper()
     state = get_game(code)
     if not state:
-        raise Http404("Game not found.")
+        raise Http404(_("Game not found."))
     replay_data = export_game_replay(state)
     response = JsonResponse(replay_data, json_dumps_params={"indent": 2})
     response["Content-Disposition"] = f'attachment; filename="emojinary_replay_{code.lower()}.json"'

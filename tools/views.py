@@ -8,6 +8,8 @@ import requests
 from django.core.cache import cache
 from django.http import HttpResponse
 from django.shortcuts import render
+from django.utils.html import escape
+from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 from icalendar import Calendar
 
@@ -39,8 +41,9 @@ def planz(request):
 @csrf_exempt
 def planz_auth(request):
     if is_rate_limited(request, scope="planz_auth", limit=20, window_seconds=60):
+        msg = escape(_("too many attempts — please wait a minute"))
         return HttpResponse(
-            '<p style="color: red; font-size: 0.85rem;">too many attempts — please wait a minute</p>',
+            f'<p style="color: red; font-size: 0.85rem;">{msg}</p>',
             status=429,
         )
     passwd = request.POST.get("passwd", "")
@@ -48,7 +51,8 @@ def planz_auth(request):
         ctx = _calendar_context(request)
         ctx["passwd"] = passwd
         return render(request, "tools/partials/calendar_wrapper.html", ctx)
-    return HttpResponse('<p style="color: red; font-size: 0.85rem;">wrong password</p>', status=200)
+    msg = escape(_("wrong password"))
+    return HttpResponse(f'<p style="color: red; font-size: 0.85rem;">{msg}</p>', status=200)
 
 
 def planz_navigate(request):
@@ -203,7 +207,7 @@ def _fetch_events():
 
         events.append(
             {
-                "title": str(component.get("summary", "Untitled")),
+                "title": str(component.get("summary") or _("Untitled")),
                 "start": dt,
                 "end": end,
                 "location": str(component.get("location", "")),

@@ -1,12 +1,13 @@
 from django.contrib.syndication.views import Feed
+from django.utils.translation import gettext_lazy as _
 
 from blog.models import BlogPostPage
 
 
 class BlogFeed(Feed):
-    title = "Marco Silva's Blog"
+    title = _("Marco Silva's Blog")
     link = "/blog/"
-    description = "Latest blog posts from marco-silva.com"
+    description = _("Latest blog posts from marco-silva.com")
 
     def items(self):
         return BlogPostPage.objects.live().public().order_by("-first_published_at")[:20]

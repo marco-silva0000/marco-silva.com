@@ -5,8 +5,44 @@ msgstr ""
 "Language: ko\n"
 "MIME-Version: 1.0\n"
 
+msgid "%(doc_title)s - Marco Silva Docs"
+msgstr "%(doc_title)s - Marco Silva 문서"
+
+msgid "%(quadrant)s Overview"
+msgstr "%(quadrant)s 개요"
+
+msgid "(Current)"
+msgstr "(현재)"
+
+msgid "(No Veto)"
+msgstr "(거부 없음)"
+
+msgid "(Offline)"
+msgstr "(오프라인)"
+
+msgid "(Pre-assigned)"
+msgstr "(사전 지정됨)"
+
+msgid "(Veto)"
+msgstr "(거부)"
+
+msgid "(Will be dealt randomly)"
+msgstr "(무작위로 배분됩니다)"
+
+msgid "(offline)"
+msgstr "(오프라인)"
+
+msgid "({n} new)"
+msgstr "({n}개 새 항목)"
+
+msgid "(🕊️ Abstained)"
+msgstr "(🕊️ 기권함)"
+
 msgid "+ Create Room"
 msgstr "+ 방 만들기"
+
+msgid "+ Force Nominate"
+msgstr "+ 강제 지명"
 
 msgid "+ Host New Room"
 msgstr "+ 새 방 호스트"
@@ -17,11 +53,98 @@ msgstr "+ 새 게임"
 msgid "+ create room"
 msgstr "+ 방 만들기"
 
+msgid "+1m"
+msgstr "+1m"
+
+msgid "-- Choose Victim 1 --"
+msgstr "-- 피해자 1 선택 --"
+
+msgid "-- Choose Victim 2 --"
+msgstr "-- 피해자 2 선택 --"
+
+msgid "-- Choose player --"
+msgstr "-- 플레이어 선택 --"
+
+msgid "-- Choose player or tap seat on table --"
+msgstr "-- 플레이어를 선택하거나 테이블 좌석을 탭하세요 --"
+
+msgid "-- Choose player to whisper --"
+msgstr "-- 속삭일 플레이어 선택 --"
+
+msgid "-- Choose revenge victim --"
+msgstr "-- 복수 대상 선택 --"
+
+msgid "-- Choose soul in Limbo to strike --"
+msgstr "-- 연무의 영혼을 타격할 대상 선택 --"
+
+msgid "-- Choose victim to blow up --"
+msgstr "-- 폭발시킬 피해자 선택 --"
+
+msgid "-- Guess Angel --"
+msgstr "-- 천상을 맞히세요 --"
+
+msgid "-- No Poison / Pass --"
+msgstr "-- 독 없음 / 패스 --"
+
+msgid "-- No Revive / Pass --"
+msgstr "-- 부활 안 함 / 패스 --"
+
+msgid "-- Player X --"
+msgstr "-- 플레이어 X --"
+
+msgid "-- Select a living player --"
+msgstr "-- 살아있는 플레이어 선택 --"
+
+msgid "-- Target / Angel Y --"
+msgstr "-- 대상 / 천사 Y --"
+
+msgid "-1m"
+msgstr "-1m"
+
+msgid "0 Pre-assigned"
+msgstr "0 사전 지정됨"
+
+msgid "0 characters"
+msgstr "0자"
+
+msgid "0 selected (need 2–3)"
+msgstr "0개 선택됨(2~3개 필요)"
+
 msgid "0 — Secret (Closed graveyard, roles concealed until game over)"
 msgstr "0 — 시크릿 (비공개 묘지, 게임 종료 시까지 직업 비공개)"
 
+msgid "07/2019 – 08/2025 · Belfast, Northern Ireland, UK"
+msgstr "2019년 7월 ~ 2025년 8월 · 벨파스트, 북아일랜드, 영국"
+
+msgid "08/2025 – Present · Remote · Helsinki, Finland"
+msgstr "2025년 8월 ~ 현재 · 원격 · 헬싱키, 핀란드"
+
+msgid "09/2009 – 09/2015 · Faro, Portugal"
+msgstr "2009년 9월 ~ 2015년 9월 · 파루, 포르투갈"
+
+msgid "09/2024 – 06/2025 · Faro, Portugal · EQF Level 7"
+msgstr "2024년 9월 ~ 2025년 6월 · 파루, 포르투갈 · EQF 레벨 7"
+
+msgid "1 (Lowest / Weakest anchor example):"
+msgstr "1(최저/가장 약한 기준 예시):"
+
+msgid "1 Card Each"
+msgstr "한 명당 카드 1장"
+
+msgid "1 at a time (unlimited)"
+msgstr "한 번에 1개(무제한)"
+
+msgid "1 character"
+msgstr "1글자"
+
 msgid "1 day"
 msgstr "1일"
+
+msgid "1 max"
+msgstr "최대 1개"
+
+msgid "1 post per day"
+msgstr "하루 1개 게시물"
 
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — 성향만 (공지: \"GOOD\" vs \"EVIL\")"
@@ -29,8 +152,14 @@ msgstr "1 — 성향만 (공지: \"GOOD\" vs \"EVIL\")"
 msgid "1. Acceptance of Terms"
 msgstr "1. 이용약관 동의"
 
+msgid "1. Nominations"
+msgstr "1. 지명"
+
 msgid "1. Overview"
 msgstr "1. 개요"
+
+msgid "1. Secret Numbers:"
+msgstr "1. 시크릿 넘버:"
 
 msgid "1. Teams & Roles Setup"
 msgstr "1. 팀 및 역할 설정"
@@ -38,11 +167,38 @@ msgstr "1. 팀 및 역할 설정"
 msgid "10 Minutes"
 msgstr "10분"
 
+msgid "10/2015 – 07/2019 · Faro, Algarve, Portugal"
+msgstr "2015년 10월 ~ 2019년 7월 · 파루, 알가르브, 포르투갈"
+
+msgid "100 (Highest / Strongest anchor example):"
+msgstr "100(최고/가장 강한 기준 예시):"
+
+msgid "15 Players: 3 Wolves, SK, Cupid, Jester, Detective, Watson, Doctor, Bodyguard, Angel, Sniper, Witch, Mayor, Villager"
+msgstr "15명 플레이: 늑대 3, SK, 큐피드, 광대, 탐정, 와트슨, 의사, 바디가드, 천사, 스나이퍼, 마녀, 시장,村民"
+
+msgid "18+ NSFW"
+msgstr "19세 이상(NSFW)"
+
+msgid "1=easy, 2=medium, 3=hard"
+msgstr "1=쉬움, 2=보통, 3=어려움"
+
+msgid "1st Unique Answer"
+msgstr "첫 번째 고유 답변"
+
 msgid "1st guess ends round"
 msgstr "첫 번째 추측 시 라운드 종료"
 
+msgid "2 Cards Each"
+msgstr "한 명당 카드 2장"
+
+msgid "2 columns"
+msgstr "2열"
+
 msgid "2 — Faction / Team (Announces \"Town\", \"Werewolves\", \"Neutral\")"
 msgstr "2 — 진영 / 팀 (공지: \"Town\", \"Werewolves\", \"Neutral\")"
+
+msgid "2. Defense Speech"
+msgstr "2. 방어 연설"
 
 msgid "2. Information We Access"
 msgstr "2. 접근하는 정보"
@@ -53,8 +209,23 @@ msgstr "2. 허용된 이용"
 msgid "2. Room & Table Settings (Host)"
 msgstr "2. 방 및 테이블 설정 (호스트)"
 
+msgid "2. Subjective Spectrum:"
+msgstr "2. 주관적 스펙트럼:"
+
+msgid "20 Players: 5 Wolves, SK, Cupid, Jester, Wolf Hunter, Detective, Watson, Doctor, Bodyguard, Angel, Witch, Sniper, Mayor, Martyrdom, Gull, Villagers"
+msgstr "20명 플레이: 늑대 5, SK, 큐피드, 광대, 늑대 사냥꾼, 탐정, 와트슨, 의사, 바디가드, 천사, 마녀, 스나이퍼, 시장, 순교자, 굴,村民"
+
+msgid "2nd / 3rd Unique"
+msgstr "2번째/3번째 고유"
+
+msgid "3 Cards Each"
+msgstr "한 명당 카드 3장"
+
 msgid "3 Minutes (Fast)"
 msgstr "3분 (빠름)"
+
+msgid "3 columns"
+msgstr "3열"
 
 msgid "3 day"
 msgstr "3일"
@@ -68,11 +239,41 @@ msgstr "3. 데이터 보관 및 보안"
 msgid "3. Disclaimer of Warranties"
 msgstr "3. 보증의 부인"
 
+msgid "3. Final Ballot"
+msgstr "3. 최종 투표"
+
+msgid "3. Final Ballot / Revote"
+msgstr "3. 최종 투표 / 재투표"
+
+msgid "3. NO Numbers Allowed:"
+msgstr "3. 숫자 사용 금지:"
+
+msgid "3. RUNOFF REVOTE (1st Tie)"
+msgstr "3. 결선투표 (1차 동점)"
+
+msgid "3... 2... 1... SHOUT!"
+msgstr "3... 2... 1... 외치세요!"
+
 msgid "30 Seconds (Standard)"
 msgstr "30초 (표준)"
 
+msgid "30s Def"
+msgstr "30초 방어"
+
+msgid "30s Defense"
+msgstr "30초 방어"
+
+msgid "4 columns"
+msgstr "4열"
+
+msgid "4. Execution Outcome"
+msgstr "4. 처형 결과"
+
 msgid "4. Limitation of Liability"
 msgstr "4. 책임의 한계"
+
+msgid "4. Play in Order:"
+msgstr "4. 순서대로 플레이:"
 
 msgid "4. Third-Party Sharing"
 msgstr "4. 제3자 제공"
@@ -89,11 +290,23 @@ msgstr "Instagram 캐러셀용 4:5 세로 크롭 (1080x1350)."
 msgid "5 Minutes (Standard)"
 msgstr "5분 (표준)"
 
+msgid "5 pts shared, First Steals, or 0 pts"
+msgstr "5점 공유, 선점 또는 0점"
+
 msgid "5. Changes & Termination"
 msgstr "5. 변경 및 해지"
 
+msgid "5. Clashes:"
+msgstr "5. 충돌:"
+
 msgid "5. Revoking Access & Data Deletion"
 msgstr "5. 접근 권한 철회 및 데이터 삭제"
+
+msgid "50% Living Threshold"
+msgstr "생존 임계값 50%"
+
+msgid "50% Threshold"
+msgstr "50% 임계값"
 
 msgid "500 — something went wrong"
 msgstr "500 — 문제가 발생했습니다"
@@ -101,11 +314,272 @@ msgstr "500 — 문제가 발생했습니다"
 msgid "6. Contact"
 msgstr "6. 문의처"
 
+msgid "6. Victory:"
+msgstr "6. 승리:"
+
 msgid "60 Seconds"
 msgstr "60초"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7분 (여유롭게)"
+
+msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
+msgstr "<strong>13점</strong> / <strong>11점</strong> (4위 이상은 10점)"
+
+msgid "<strong>15 pts</strong> (10 + 5 speed bonus)"
+msgstr "<strong>15점</strong> (10 + 5 스피드 보너스)"
+
+msgid "<strong>AI Integration</strong>: Architectural planning and feature prototyping for AI-assisted capabilities within the platform."
+msgstr "<strong>AI 통합</strong>: 플랫폼 내 AI 지원 기능을 위한 아키텍처 설계 및 기능 프로토타이핑."
+
+msgid "<strong>Automated Testing</strong>: Designing end-to-end integration and system test suites using <strong>Robot Framework</strong>."
+msgstr "<strong>자동화된 테스트</strong>: <strong>Robot Framework</strong>를 사용한 엔드투엔드 통합 및 시스템 테스트 스위트 설계."
+
+msgid "<strong>Computer Science & Software</strong>: Algorithms, data structures, object-oriented programming, operating systems, embedded systems C/C++."
+msgstr "<strong>컴퓨터 과학 및 소프트웨어</strong>: 알고리즘, 자료 구조, 객체 지향 프로그래밍, 운영 체제, 임베디드 시스템 C/C++."
+
+msgid "<strong>Dynamic Configuration</strong>: Implementing and managing Kubernetes <code>ConfigMaps</code> and secret injection patterns for runtime service configuration."
+msgstr "<strong>동적 구성</strong>: 런타임 서비스 구성을 위한 Kubernetes <code>ConfigMaps</code> 및 시크릿 주입 패턴 구현 및 관리."
+
+msgid "<strong>Framework Uplifts & Modernization</strong>: Leading major framework uplifts, dependency modernization, and structural refactoring across platform services."
+msgstr "<strong>프레임워크 업그레이드 및 현대화</strong>: 플랫폼 서비스 전반의 주요 프레임워크 업그레이드, 의존성 현대화 및 구조적 리팩터링 주도."
+
+msgid "<strong>Fullstack Web Apps</strong>: Built interactive frontends in <strong>Angular</strong> and <strong>React</strong>, backed by structured REST APIs using <strong>Django REST Framework (DRF)</strong>."
+msgstr "<strong>풀스택 웹 앱</strong>: <strong>Django REST Framework(DRF)</strong> 기반의 구조화된 REST API로 뒷받침되는 <strong>Angular</strong> 및 <strong>React</strong> 인터랙티브 프론트엔드 구축."
+
+msgid "<strong>High-Performance Reporting</strong>: Integrated automated reporting pipeline with <strong>Typst</strong> for high-quality, high-throughput PDF backend document generation."
+msgstr "<strong>고성능 보고</strong>: 고품질·고처리량 PDF 백엔드 문서 생성을 위한 <strong>Typst</strong> 자동 보고 파이프라인 통합."
+
+msgid "<strong>Industrial Systems</strong>: Deployed mission-critical monitoring and control platforms for industrial factories, commercial automated farms, and municipal water treatment facilities."
+msgstr "<strong>산업 시스템</strong>: 산업 공장, 상업 자동화 농장,市政 수처리 시설을 위한 미션 크리티컬 모니터링 및 제어 플랫폼 배포."
+
+msgid "<strong>Infrastructure & DevOps</strong>: Managed on-premise and cloud Linux server deployments, introducing containerization with <strong>Docker</strong> and <strong>Docker Compose</strong>."
+msgstr "<strong>인프라 및 DevOps</strong>: 온프레미스 및 클라우드 Linux 서버 배포 관리, <strong>Docker</strong> 및 <strong>Docker Compose</strong>를 통한 컨테이너화 도입."
+
+msgid "<strong>Internal Vulnerability Platform</strong>: Fullstack engineering of high-throughput internal platform used by security researchers and analysts to discover, triage, and score open-source software vulnerabilities."
+msgstr "<strong>내부 취약점 플랫폼</strong>: 보안 연구원과 분석가가 오픈소스 소프트웨어 취약점을 발견, 분류, 평가하는 데 사용하는 고처리량 내부 플랫폼의 풀스택 엔지니어링."
+
+msgid "<strong>Leadership & Agile</strong>: Served as technical project lead and certified/practicing Agile SCRUM Master across cross-functional engineering teams."
+msgstr "<strong>리더십 및 애자일</strong>: 크로스 기능적 엔지니어링 팀에서 기술 프로젝트 리더 및 인증/실무 애자일 스크럼 마스터로 활동."
+
+msgid "<strong>LoRa & Hardware Integration</strong>: Managed long-range, low-power <strong>LoRa</strong> wireless networks and integrated remote telemetry sensors and PLCs."
+msgstr "<strong>LoRa 및 하드웨어 통합</strong>: 장거리·저전력 <strong>LoRa</strong> 무선 네트워크 관리 및 원격 텔레메트리 센서와 PLC 통합."
+
+msgid "<strong>Machine Learning & AI</strong>: Neural networks, pattern recognition, regression models, supervised/unsupervised learning."
+msgstr "<strong>머신러닝 및 AI</strong>: 뉴럴 네트워크, 패턴 인식, 회귀 모델, 지도/비지도 학습."
+
+msgid "<strong>Mentorship</strong>: Guided university interns and junior engineers through practical software engineering, code reviews, and Git collaboration."
+msgstr "<strong>멘토링</strong>: 대학 인턴과 주니어 엔지니어에게 실무 소프트웨어 엔지니어링, 코드 리뷰, Git 협업을 지도."
+
+msgid "<strong>Microservices on Kubernetes</strong>: Architecting and maintaining Django microservices containerized and orchestrated on Kubernetes (<code>k8s</code> / <code>k3s</code>)."
+msgstr "<strong>Kubernetes 위의 마이크로서비스</strong>: Kubernetes(<code>k8s</code> / <code>k3s</code>) 위에서 컨테이너화되고 오케스트레이션된 Django 마이크로서비스의 아키텍처 설계 및 유지보수."
+
+msgid "<strong>Platform Architecture</strong>: Development on ESM (Ericsson Security Manager), managing complex security posture, compliance, and telemetry for large-scale telecommunications networks."
+msgstr "<strong>플랫폼 아키텍처</strong>: ESM(Ericsson Security Manager) 개발, 대규모 통신 네트워크의 복잡한 보안 태세, 규정 준수 및 텔레메트리 관리."
+
+msgid "<strong>Real-Time IoT Backend</strong>: Engineered robust Python/Django backends utilizing <strong>Celery</strong> for distributed asynchronous workloads and <strong>Django Channels</strong> (WebSockets) for real-time telemetry streaming from industrial machinery."
+msgstr "<strong>실시간 IoT 백엔드</strong>: <strong>Celery</strong>를 활용한 분산 비동기 작업 처리 및 <strong>Django Channels</strong>(WebSocket)를 통한 산업 장비 실시간 텔레메트리 스트리밍을 구현한 견고한 Python/Django 백엔드."
+
+msgid "<strong>SCA Analysis in Rust</strong>: Developed a dedicated Software Composition Analysis (SCA) checker tool written in <strong>Rust</strong> for performance-critical manifest and binary parsing."
+msgstr "<strong>Rust 기반 SCA 분석</strong>: 성능이 중요한 매니페스트 및 바이너리 파싱을 위해 <strong>Rust</strong>로 작성된 전용 소프트웨어 구성 분석(SCA) 체커 도구를 개발했습니다."
+
+msgid "<strong>Signals & Control Systems</strong>: Discrete-time signal processing (DSP), linear dynamical systems, digital filtering, control theory."
+msgstr "<strong>신호 및 제어 시스템</strong>: 이산 시간 신호 처리(DSP), 선형 동역학 시스템, 디지털 필터링, 제어 이론."
+
+msgid "<strong>Standards Integration</strong>: Embedded industry cybersecurity standards (<strong>OWASP</strong>, <strong>CWE</strong>, <strong>CAPEC</strong>, <strong>CVSS</strong>) into daily tooling and automated workflows."
+msgstr "<strong>표준 통합</strong>: 산업 사이버 보안 표준(<strong>OWASP</strong>, <strong>CWE</strong>, <strong>CAPEC</strong>, <strong>CVSS</strong>)을 일상 도구 및 자동화된 워크플로우에 통합했습니다."
+
+msgid "<strong>Team Mentoring</strong>: Mentored team members on Python architecture, clean code practices, asynchronous programming, and REST API design."
+msgstr "<strong>팀 멘토링</strong>: 팀원들에게 Python 아키텍처, 클린 코드 관행, 비동기 프로그래밍, REST API 설계에 대한 지도를 제공했습니다."
+
+msgid "<strong>Telecommunications & Networks</strong>: RF and antenna design, modulation schemes, TCP/IP networking, wireless transmission systems, cellular network architectures."
+msgstr "<strong>통신 및 네트워크</strong>: RF 및 안테나 설계, 변조 방식, TCP/IP 네트워킹, 무선 전송 시스템, 셀룰러 네트워크 아키텍처."
+
+msgid "<strong>Testing Leadership</strong>: Introduced and built an extensive automated test suite from scratch using <strong>pytest</strong> and factory patterns, elevating code quality and reliability."
+msgstr "<strong>테스트 리더십</strong>: <strong>pytest</strong>와 팩토리 패턴을 사용하여 처음부터 포괄적인 자동 테스트 스위트를 도입하고 구축하여 코드 품질과 신뢰성을 향상시켰습니다."
+
+msgid "<strong>Unified Taxonomy System</strong>: Designed and implemented a unified taxonomy system categorizing security vulnerabilities, CWE/CAPEC patterns, and exploit vectors across diverse ecosystems."
+msgstr "<strong>통합 분류 체계 시스템</strong>: 다양한 생태계 전반에 걸쳐 보안 취약점, CWE/CAPEC 패턴, 익스플로잇 벡터를 분류하는 통합 분류 체계 시스템을 설계하고 구현했습니다."
+
+msgid "<strong>{name}</strong> received the majority vote and was cast into Limbo! They hover between life and death and have one chance to guess the Angel to return to the living."
+msgstr "<strong>{name}</strong>이(가) 과반수 표를 받아 연무지로 보내졌습니다! 생사와 죽음 사이에서 떠돌고 있으며, 다시 살아나기 위해 천사를 맞힐 단 한 번의 기회가 있습니다."
+
+msgid "<strong>{name}</strong> tricked the entire town into voting them out! The Jester achieves absolute solo triumph!"
+msgstr "<strong>{name}</strong>이(가) 마을 전체를 속여 추방당하게 만들었습니다! 광대가 완벽한 솔로 승리를 달성했습니다!"
+
+msgid "<strong>{name}</strong> was convicted and condemned by the town assembly!"
+msgstr "<strong>{name}</strong>이(가) 마을 회의에 의해 유죄 판결을 받고 처형되었습니다!"
+
+msgid "A Martyr has fallen! Choose a victim to eliminate with the live grenade:"
+msgstr "순교자가 쓰러졌습니다! 수류탄으로 제거할 피해자를 선택하세요:"
+
+msgid "A new version of the website is ready. Synchronizing..."
+msgstr "웹사이트의 새로운 버전이 준비되었습니다. 동기화 중..."
+
+msgid "A random theme defines a scale from 1 (the lowest/weakest) to 100 (the highest/strongest)."
+msgstr "무작위 테마가 1(최저/최약)에서 100(최고/최강)까지의 스케일을 정의합니다."
+
+msgid "A spell binds your lips. You cannot speak, whisper, or signal until nightfall."
+msgstr "마법이 입술을 봉인했습니다. 해질 때까지 말하거나, 속삭이거나, 신호를 보낼 수 없습니다."
+
+msgid "ACTIVE"
+msgstr "진행 중"
+
+msgid "AI"
+msgstr "AI"
+
+msgid "AI Answer Judge & Commentary"
+msgstr "AI 답변 심판 & 해설"
+
+msgid "AI Category"
+msgstr "AI 카테고리"
+
+msgid "AI Chat Answer Matching"
+msgstr "AI 채팅 답변 일치 확인"
+
+msgid "AI Check Duplicates"
+msgstr "AI 중복 확인"
+
+msgid "AI Check Spoken Words"
+msgstr "AI 발화 단어 확인"
+
+msgid "AI Clarification"
+msgstr "AI 명확화"
+
+msgid "AI Custom Theme (Optional)"
+msgstr "AI 사용자 지정 테마 (선택 사항)"
+
+msgid "AI Detective Round Recap"
+msgstr "AI 탐정 라운드 요약"
+
+msgid "AI Fact-Check"
+msgstr "AI 사실 확인"
+
+msgid "AI Fact-Check / Explain"
+msgstr "AI 사실 확인 / 설명"
+
+msgid "AI Generated"
+msgstr "AI 생성"
+
+msgid "AI Host is thinking..."
+msgstr "AI 진행자가 생각 중..."
+
+msgid "AI Host:"
+msgstr "AI 진행자:"
+
+msgid "AI Judge is thinking..."
+msgstr "AI 심판이 생각 중..."
+
+msgid "AI Judge:"
+msgstr "AI 심판:"
+
+msgid "AI Narrator:"
+msgstr "AI 내레이터:"
+
+msgid "AI New Card (Reroll)"
+msgstr "AI 새 카드 (재추첨)"
+
+msgid "AI Offline (Curated Deck)"
+msgstr "AI 오프라인 (큐레이션 덱)"
+
+msgid "AI Offline (Fallback)"
+msgstr "AI 오프라인 (대체)"
+
+msgid "AI Online"
+msgstr "AI 온라인"
+
+msgid "AI Online ({model})"
+msgstr "AI 온라인 ({model})"
+
+msgid "AI Re-Judge Round"
+msgstr "AI 재심판 라운드"
+
+msgid "AI Reveal Commentary"
+msgstr "AI 공개 코멘터리"
+
+msgid "AI Round Commentary"
+msgstr "AI 라운드 코멘터리"
+
+msgid "AI Same-Idea / Multilingual Check:"
+msgstr "AI 동일 아이디어/다국어 확인:"
+
+msgid "AI Semantic Clash Detection"
+msgstr "AI 의미 충돌 감지"
+
+msgid "AI Semantic Clash Detection (Synonyms & Translations)"
+msgstr "AI 의미 충돌 감지 (동의어 및 번역)"
+
+msgid "AI Semantic Clash:"
+msgstr "AI 의미 충돌:"
+
+msgid "AI Semantic Last-Chance Steal Verification"
+msgstr "AI 마지막 기회 훔치기 검증"
+
+msgid "AI Verified"
+msgstr "AI 확인됨"
+
+msgid "AI Verified Steal"
+msgstr "AI 확인된 훔치기"
+
+msgid "AI is thinking..."
+msgstr "AI가 생각 중..."
+
+msgid "AI suggests +50 Bonus"
+msgstr "AI가 +50 보너스 제안"
+
+msgid "AI suggests Invalid"
+msgstr "AI가 무효 제안"
+
+msgid "AI suggests Valid"
+msgstr "AI가 유효 제안"
+
+msgid "AI-Generated Fresh Categories"
+msgstr "AI 생성 새 카테고리"
+
+msgid "AI-Generated Fresh Prompts"
+msgstr "AI 생성 새 프롬프트"
+
+msgid "AI-Generated Secret Word Pairs"
+msgstr "AI 생성 비밀 단어 쌍"
+
+msgid "AI-Generated Spectrum Prompts"
+msgstr "AI 생성 스펙트럼 프롬프트"
+
+msgid "AI-Generated Trivia Cards"
+msgstr "AI 생성 트리비아 카드"
+
+msgid "AI: checking..."
+msgstr "AI: 확인 중..."
+
+msgid "ALIVE"
+msgstr "생존"
+
+msgid "ALL REVEALED ANSWERS"
+msgstr "모든 공개된 답변"
+
+msgid "ARM RAISED! (Tap to Lower)"
+msgstr "팔을 들었습니다! (탭하여 내리기)"
+
+msgid "ASKING"
+msgstr "질문 중"
+
+msgid "ASSASSIN"
+msgstr "암살자"
+
+msgid "Abstain (No Execution)"
+msgstr "기권 (처형 없음)"
+
+msgid "Abstained (Ballot Cast)"
+msgstr "기권함 (투표 완료)"
+
+msgid "Abstained:"
+msgstr "기권:"
+
+msgid "Accept"
+msgstr "수락"
+
+msgid "Accepted English synonyms/variants"
+msgstr "영어 동의어/변형 허용"
 
 msgid "Access Denied"
 msgstr "접근이 거부되었습니다"
@@ -113,20 +587,68 @@ msgstr "접근이 거부되었습니다"
 msgid "Accuse:"
 msgstr "지목:"
 
+msgid "Accused"
+msgstr "고발됨"
+
+msgid "Accused Defense Speech"
+msgstr "피고인 변론"
+
+msgid "Action & Charade"
+msgstr "액션 & 챠라드"
+
+msgid "Action failed"
+msgstr "행동 실패"
+
 msgid "Active"
 msgstr "진행 중"
+
+msgid "Active Cards in Play"
+msgstr "게임 중 활성 카드"
 
 msgid "Active Clue"
 msgstr "현재 단서"
 
+msgid "Active Deck:"
+msgstr "사용 중인 덱:"
+
 msgid "Active Lupus Rooms"
 msgstr "활성 Lupus 방"
+
+msgid "Active Turn"
+msgstr "현재 턴"
 
 msgid "Add"
 msgstr "추가"
 
+msgid "Add +15s"
+msgstr "+15초 추가"
+
+msgid "Add 1 hand"
+msgstr "손패 1장 추가"
+
+msgid "Add 1 minute"
+msgstr "1분 추가"
+
+msgid "Add 1 vote"
+msgstr "투표 1개 추가"
+
+msgid "Add Couch Player"
+msgstr "소파 플레이어 추가"
+
+msgid "Add Couch Player Mid-Match"
+msgstr "경기 중 소파 플레이어 추가"
+
 msgid "Add Hint"
 msgstr "힌트 추가"
+
+msgid "Add Offline / Couch Participant"
+msgstr "오프라인 / 소파 참가자 추가"
+
+msgid "Add Offline Couch Player"
+msgstr "오프라인 소파 플레이어 추가"
+
+msgid "Add Offline Player"
+msgstr "오프라인 플레이어 추가"
 
 msgid "Add Oral / Table Player"
 msgstr "구두 / 테이블 플레이어 추가"
@@ -134,11 +656,20 @@ msgstr "구두 / 테이블 플레이어 추가"
 msgid "Add Oral / Table Player (directly to a team)"
 msgstr "구두 / 테이블 플레이어 추가 (팀으로 직접 지정)"
 
+msgid "Add Participant"
+msgstr "참가자 추가"
+
 msgid "Add Player"
 msgstr "플레이어 추가"
 
 msgid "Add Secret Custom Pair"
 msgstr "비밀 커스텀 페어 추가"
+
+msgid "Add Status Change / Night Override:"
+msgstr "상태 변경 / 나이트 오버라이드 추가:"
+
+msgid "Add a custom Citizens vs Poison Word card to the deck. When your card is drawn, you become the immune Round Director for that single round so you don't spoil it!"
+msgstr "덱에 맞춤 시민 vs 독 단어 카드를 추가하세요. 해당 카드가 뽑지면 그 한 라운드 동안 면역된 라운드 감독이 되어 게임을 망치지 않을 수 있습니다!"
 
 msgid "Add custom inside-joke words to be mixed into future boards dealt in this room."
 msgstr "이 방에서 진행될 향후 게임판에 포함될 커스텀 인사이더 단어를 추가합니다."
@@ -146,20 +677,89 @@ msgstr "이 방에서 진행될 향후 게임판에 포함될 커스텀 인사�
 msgid "Add oral / table player name..."
 msgstr "구두 / 테이블 플레이어 이름 입력..."
 
+msgid "Add someone who doesn't have a phone (kids, grandparents, or family members sharing this device)."
+msgstr "휴대폰이 없는 사람(아이들, 조부모님, 이 기기를 공유하는 가족)을 추가하세요."
+
 msgid "Add to Deck"
 msgstr "덱에 추가"
+
+msgid "Add your own inside jokes, local topics, or creative prompts to mix into the room's category pool!"
+msgstr "방의 카테고리 풀에 섞을 나만의 내부 농담, 지역 주제, 창의적인 프롬프트를 추가하세요!"
+
+msgid "Add-on & Mid-Game Roles"
+msgstr "확장 및 게임 중 역할"
+
+msgid "Add-on &amp; Mid-Game Roles"
+msgstr "확장 및 게임 중 역할"
+
+msgid "Added {count} player to roster!"
+msgstr "플레이어 {count}명을 명단에 추가했습니다!"
+
+msgid "Added {count} players to roster!"
+msgstr "플레이어 {count}명을 명단에 추가했습니다!"
+
+msgid "Adjective"
+msgstr "형용사"
+
+msgid "Adjust focal point for 4:5 vertical Instagram crops. 0=top/left, 50=center, 100=bottom/right. Saving regenerates the crop automatically."
+msgstr "4:5 세로형 Instagram 크롭에 초점 위치를 조정합니다. 0=위/왼쪽, 50=중앙, 100=아래/오른쪽. 저장하면 크롭이 자동으로 재생성됩니다."
+
+msgid "Advance to Next Level"
+msgstr "다음 레벨로 이동"
 
 msgid "Agents & Spymasters"
 msgstr "요원 및 스파이마스터"
 
+msgid "Alive"
+msgstr "생존"
+
 msgid "All Active Rooms"
 msgstr "모든 활성 방"
+
+msgid "All Cards (Standard N Answers)"
+msgstr "모든 카드 (표준 N개 답변)"
+
+msgid "All Evil"
+msgstr "모든 악역"
 
 msgid "All Games"
 msgstr "모든 게임"
 
+msgid "All Players' Revealed Roles"
+msgstr "모든 플레이어의 공개된 역할"
+
+msgid "All Roles Catalogue & Strategy"
+msgstr "모든 역할 카탈로그와 전략"
+
+msgid "All Roles Guide & Cheat Sheet"
+msgstr "모든 역할 가이드 및 치트 시트"
+
+msgid "All Themes (Show Category Hint)"
+msgstr "모든 테마 (카테고리 힌트 표시)"
+
+msgid "All answers have been revealed. Check the facts above!"
+msgstr "모든 답변이 공개되었습니다. 위의 사실을 확인하세요!"
+
+msgid "All cards placed!"
+msgstr "모든 카드가 배치되었습니다!"
+
+msgid "All cards were placed in perfect ascending order!"
+msgstr "모든 카드가 완벽한 오름차순으로 배치되었습니다!"
+
+msgid "All evil roles have been eliminated."
+msgstr "모든 악역이 제거되었습니다."
+
 msgid "All guesses & hints appear here"
 msgstr "모든 추측과 힌트가 여기에 표시됩니다"
+
+msgid "All player roles have been revealed to all participants on their screens."
+msgstr "모든 플레이어의 역할이 모든 참가자의 화면에 공개되었습니다."
+
+msgid "All players already in notes!"
+msgstr "모든 플레이어가 이미 메모에 있습니다!"
+
+msgid "All players have fallen. There are no survivors."
+msgstr "모든 플레이어가 탈락했습니다. 생존자가 없습니다."
 
 msgid "Allow Host to log oral clues and tap cards for players at the table"
 msgstr "호스트가 테이블 플레이어를 위해 구두 단서를 기록하고 카드를 대신 탭할 수 있도록 허용"
@@ -167,14 +767,164 @@ msgstr "호스트가 테이블 플레이어를 위해 구두 단서를 기록하
 msgid "Allow Player Custom Pair Deck"
 msgstr "플레이어 커스텀 페어 덱 허용"
 
+msgid "Allow Players to Add Custom Categories"
+msgstr "플레이어가 사용자 정의 카테고리를 추가할 수 있도록 허용"
+
 msgid "Allow custom words"
 msgstr "커스텀 단어 허용"
 
 msgid "Allow players to add custom words"
 msgstr "플레이어의 커스텀 단어 추가 허용"
 
+msgid "Alpha Wolf"
+msgstr "알파 울프"
+
+msgid "Alpha Wolf (Appears Good)"
+msgstr "알파 울프 (착해 보임)"
+
+msgid "Already assigned to {names}"
+msgstr "이미 {names}에게 할당됨"
+
+msgid "Always callable (noop if Witch is dead, in Limbo, or suppressed)"
+msgstr "항상 호출 가능 (마녀가 사망, 림보에 있거나 봉인된 경우 아무 동작 안 함)"
+
+msgid "Am I silenced?"
+msgstr "제가 침묵당했나요?"
+
+msgid "Ammunition:"
+msgstr "탄약:"
+
+msgid "An error occurred."
+msgstr "오류가 발생했습니다."
+
+msgid "Angel"
+msgstr "엔젤"
+
+msgid "Angel (Limbo Revival)"
+msgstr "엔젤 (림보 부활)"
+
+msgid "Angel Guess (GM):"
+msgstr "엔젤 게스(GM):"
+
+msgid "Animal"
+msgstr "동물"
+
+msgid "Anonymous Informant"
+msgstr "익명 밀고자"
+
+msgid "Answer Count Filter"
+msgstr "답변 수 필터"
+
+msgid "Answer via Chat"
+msgstr "채팅으로 답변"
+
+msgid "Answering"
+msgstr "답변 중"
+
+msgid "Anti-hivemind collision game powered by combinatorial linguistic prompts: answer secretly, avoid crashing with others, and score rarity bonuses!"
+msgstr "조합 언어 프롬프트 기반 안티 하이브마이드 충돌 게임: 비밀리에 답하고, 다른 사람과 충돌을 피하며, 희소성 보너스를 획득하세요!"
+
+msgid "Anyone can play their card onto the central timeline when they feel their card is the next lowest remaining."
+msgstr "자신의 카드가 남은 카드 중 다음으로 가장 낮다고 생각할 때, 누구나 중앙 타임라인에 카드를 낼 수 있습니다."
+
 msgid "Apply Creative Commons Attribution-NonCommercial-ShareAlike license and watermark."
 msgstr "크리에이티브 커먼즈 저작자표시-비영리-동일조건변경허락 라이선스 및 워터마크를 적용합니다."
+
+msgid "Apply Preset"
+msgstr "프리셋 적용"
+
+msgid "Apply settings preset '{preset}'? This will override rule variables with preset defaults."
+msgstr ""
+
+msgid "Approve Swap"
+msgstr "스왑 승인"
+
+msgid "Approved (Active Deck)"
+msgstr "승인됨 (활성 덱)"
+
+msgid "Archived"
+msgstr "보관됨"
+
+msgid "Are you sure you want to clear your notepad?"
+msgstr "메모패드를 지우시겠습니까?"
+
+msgid "Arm"
+msgstr "무기"
+
+msgid "Arm Raised"
+msgstr "무기를 든 상태"
+
+msgid "Armed:"
+msgstr "무장 상태:"
+
+msgid "Arms raised around table:"
+msgstr "테이블 주변에 무기를 든 사람들:"
+
+msgid "Artist"
+msgstr "아티스트"
+
+msgid "As a Ghost, you cannot vote or die, but you can transmit a secret spectral clue. The Game Master will review and announce it at dawn!"
+msgstr "유령으로서 투표하거나 사망할 수 없지만, 비밀 스펙트럴 단서를 전달할 수 있습니다. 게임 마스터가 검토한 후 새벽에 발표합니다!"
+
+msgid "Ascending"
+msgstr "오르는 중"
+
+msgid "Ascending Timeline"
+msgstr "오름차순 타임라인"
+
+msgid "Ask AI Judge"
+msgstr "AI 판사에게 질문"
+
+msgid "Ask AI Judge for Clarification"
+msgstr "AI 판사에게 명확화 요청"
+
+msgid "Ask AI Judge to re-verify this answer"
+msgstr "AI 판사에게 이 답변의 재검증을 요청하세요"
+
+msgid "Ask AI for detailed clarification"
+msgstr "AI에게 상세한 명확화를 요청하세요"
+
+msgid "Ask AI for detailed clarification & edge-case reasoning"
+msgstr "AI에게 상세한 명확화 및 엣지 케이스 추론을 요청하세요"
+
+msgid "Ask AI to Clarify"
+msgstr "AI에게 명확화 요청"
+
+msgid "Ask AI to Fact-Check / Explain This Capsule (Optional Note):"
+msgstr "AI에게 팩트체크/이 캡슐 설명 요청 (선택 메모):"
+
+msgid "Ask Nominees One-by-One (Table Inquiry)"
+msgstr "지명자를 한 명씩 질문하기 (테이블 문의)"
+
+msgid "Ask the Hacker to silently point at a group of 2–3 players. Tap the player buttons below or click their seats on the table:"
+msgstr "해커에게 2~3명의 플레이어 그룹을 조용히 가리키도록 요청하세요. 아래 플레이어 버튼을 누르거나 테이블에서 좌석을 클릭하세요:"
+
+msgid "Asking AI..."
+msgstr "AI에게 질문 중..."
+
+msgid "Assign Role Manually"
+msgstr "역할을 수동으로 배정"
+
+msgid "Assign Role Now"
+msgstr "지금 역할 배정"
+
+msgid "Assign Role to Player"
+msgstr "플레이어에게 역할 배정"
+
+msgid "Assign Role: {name}"
+msgstr "역할 배정: {name}"
+
+msgid "Assigned"
+msgstr "배정됨"
+
+msgid "Assigned Recipient"
+msgstr "배정된 받는 사람"
+
+msgid "Attribute to Player"
+msgstr "플레이어에게 귀속"
+
+msgid "Auto-Assign"
+msgstr "자동 배정"
 
 msgid "Auto-Balance"
 msgstr "자동 밸런스"
@@ -182,8 +932,35 @@ msgstr "자동 밸런스"
 msgid "Auto-Balance Teams"
 msgstr "팀 자동 밸런스"
 
+msgid "Auto-Fill Villagers"
+msgstr "마을사람 자동 채우기"
+
+msgid "Auto-saved"
+msgstr "자동 저장됨"
+
 msgid "Auto-tally once all players have voted"
 msgstr "모든 플레이어가 투표하면 자동 집계"
+
+msgid "Autofill lobby with 10 demo test players named after their roles"
+msgstr "역할 이름으로 명명된 10명의 데모 테스트 플레이어로 로비 채우기"
+
+msgid "Autofill lobby with 10 demo test players named after their roles (Werewolf, Detective, Doctor...)?"
+msgstr "역할 이름으로 명명된 10명의 데모 테스트 플레이어(울프우尔夫, 탐정, 의사...)로 로비를 채울까요?"
+
+msgid "Avoid the Mind Clash!"
+msgstr "마인드 클래시를 피하세요!"
+
+msgid "Awaiting Review"
+msgstr "검토 대기 중"
+
+msgid "Award or cancel +50 uniqueness bonus points"
+msgstr "+50 유니크 보너스 포인트 부여 또는 취소"
+
+msgid "BANISHED TO LIMBO"
+msgstr "림보로 추방됨"
+
+msgid "BUST"
+msgstr "버스트"
 
 msgid "Back to Active Lupus Rooms"
 msgstr "활성 Lupus 방 목록으로 돌아가기"
@@ -194,8 +971,23 @@ msgstr "로비로 돌아가기"
 msgid "Back to Lobby / Play Again"
 msgstr "로비로 돌아가기 / 다시 플레이"
 
+msgid "Back to Nominations"
+msgstr "지명으로 돌아가기"
+
 msgid "Backspace"
 msgstr "Backspace"
+
+msgid "Bad / Werewolf Alignment"
+msgstr "악역 / 울프우ulf 진영"
+
+msgid "Bank current unbanked basket points and bow out safely for this card"
+msgstr "현재의 미입금 바스켓 포인트를 입금하고 이번 카드에서는 안전하게 탈출"
+
+msgid "Between"
+msgstr "사이"
+
+msgid "Blitz / Speed Game (Fast Timers &amp; Extra Ammo)"
+msgstr "블리츠/스피드 게임 (빠른 타이머 &amp; 추가 탄약)"
 
 msgid "Blue"
 msgstr "푸르다"
@@ -218,6 +1010,36 @@ msgstr "보드 완료"
 msgid "Board Ended"
 msgstr "보드 종료"
 
+msgid "Bodyguard"
+msgstr "바디가드"
+
+msgid "Bodyguard (Sacrifice Save)"
+msgstr "바디가드 (희생 구출)"
+
+msgid "Bodyguard Shield"
+msgstr "바디가드 실드"
+
+msgid "Bodyguard Shields:"
+msgstr "바디가드 실드:"
+
+msgid "Bookmark this private link if you want to resume your seat later without re-entering your name. DO NOT send this link to friends!"
+msgstr "이 비공개 링크를 북마크해 두면 이름을 다시 입력하지 않고 나중에 자리를 이어갈 수 있습니다. 이 링크를 친구들에게 보내지 마세요!"
+
+msgid "Bound Lover:"
+msgstr "결박된 연인들:"
+
+msgid "Bound to {name}"
+msgstr "{name}에게 결박됨"
+
+msgid "Broad (N >= 18)"
+msgstr "브로드 (N >= 18)"
+
+msgid "Broadcast"
+msgstr "방송"
+
+msgid "Broadcast announcement to all player screens..."
+msgstr "모든 플레이어 화면에 공지 방송 중..."
+
 msgid "Browse Active Lupus Rooms"
 msgstr "활성 Lupus 방 둘러보기"
 
@@ -227,11 +1049,41 @@ msgstr "Hub 둘러보기"
 msgid "Build Your Emoji Clue:"
 msgstr "이모지 단서 만들기:"
 
+msgid "Build Your Initial Emoji Clue:"
+msgstr "첫 번째 이모지 단서를 만드세요:"
+
+msgid "Bullet"
+msgstr "불릿"
+
+msgid "Bullet Type:"
+msgstr "불릿 유형:"
+
+msgid "Bust"
+msgstr "버스트"
+
+msgid "By connecting to and using the <strong>Homelab Telegram Bot</strong>, you agree to these Terms of Service. This bot is a private personal productivity tool intended solely for Marco Silva and authorized household users."
+msgstr "<strong>Homelab Telegram Bot</strong>에 연결하고 사용함으로써, 귀하는 본 서비스 약관에 동의하는 것입니다. 이 봇은 Marco Silva 및 승인된 가구 사용자만을 위한 개인 생산성 도구입니다."
+
+msgid "CARD"
+msgstr "카드"
+
 msgid "CC BY-NC-SA license"
 msgstr "CC BY-NC-SA 라이선스"
 
+msgid "CIRCULAR TURN ORDER"
+msgstr "순환 턴 순서"
+
+msgid "CITIZEN WORD"
+msgstr "시티즌 워드"
+
+msgid "CLASH! Lower than previous"
+msgstr "CLASH! 이전보다 낮게"
+
 msgid "CODE"
 msgstr "CODE"
+
+msgid "COLLISION DETECTED!"
+msgstr "충돌 감지!"
 
 msgid "CTFs"
 msgstr "CTFs"
@@ -239,8 +1091,146 @@ msgstr "CTFs"
 msgid "Calendar navigation"
 msgstr "달력 탐색"
 
+msgid "Call the voice prompt aloud, pause for 5–10s to keep dead roles secret, then click Next Stage."
+msgstr "음성 프롬프트를 소리 내어 읽고, 죽은 역할을 비밀로 유지하기 위해 5~10초 기다린 다음 다음 단계 را 클릭하세요."
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Cancel / Close"
+msgstr "취소 / 닫기"
+
+msgid "Cancel this recorded night action?"
+msgstr "이 기록된 밤 행동을 취소하시겠습니까?"
+
+msgid "Cancel: OFF"
+msgstr "취소: OFF"
+
+msgid "Cancel: ON"
+msgstr "취소: ON"
+
+msgid "Capsule"
+msgstr "캡슐"
+
+msgid "Card"
+msgstr "카드"
+
+msgid "Card Completed!"
+msgstr "카드 완료!"
+
+msgid "Card List"
+msgstr "카드 목록"
+
+msgid "Card Review"
+msgstr "카드 리뷰"
+
+msgid "Cards Per Player:"
+msgstr "플레이어당 카드 수:"
+
+msgid "Casualties:"
+msgstr "희생자:"
+
 msgid "Category"
 msgstr "카테고리"
+
+msgid "Category & Letter Speed Race!"
+msgstr "카테고리 & 글자 스피드 레이싱!"
+
+msgid "Category / Pack:"
+msgstr "카테고리 / 팩:"
+
+msgid "Category Source Pack"
+msgstr "카테고리 소스 팩"
+
+msgid "Category or Prompt:"
+msgstr "카테고리 또는 프롬프트:"
+
+msgid "Category submitted for review!"
+msgstr "카테고리가 검토용으로 제출되었습니다!"
+
+msgid "Category submitted! It has been queued in the deck curation dashboard."
+msgstr "카테고리가 제출되었습니다! 덱 큐레이션 대시보드에 대기열에 추가되었습니다."
+
+msgid "Category:"
+msgstr "카테고리:"
+
+msgid "Caught Impostor attempting Last-Chance Steal!"
+msgstr "임포스터가 라스트 찬스 스틸을 시도하다 적발되었습니다!"
+
+msgid "Caution"
+msgstr "주의"
+
+msgid "Change Language / Idioma"
+msgstr "언어 변경 / Idioma"
+
+msgid "Change My Player Name"
+msgstr "플레이어 이름 변경"
+
+msgid "Change color"
+msgstr "색상 변경"
+
+msgid "Change player name"
+msgstr "플레이어 이름 변경"
+
+msgid "Change player status from {cur} to {next}?"
+msgstr "플레이어 상태를 {cur}에서 {next}(으)로 변경할까요?"
+
+msgid "Change your name"
+msgstr "이름을 변경하세요"
+
+msgid "Changes update in real-time across all connected devices."
+msgstr "변경 사항이 연결된 모든 기기에서 실시간으로 업데이트됩니다."
+
+msgid "Chaos / High Power (2x Potions &amp; Double Hits)"
+msgstr "카오스 / 높은 파워 (포션 2배 &amp; 더블 히트)"
+
+msgid "Chaos / Specials"
+msgstr "카오스 / 스페셜"
+
+msgid "Chaos 15"
+msgstr "카오스 15"
+
+msgid "Chat"
+msgstr "채팅"
+
+msgid "Chat & Guess Room"
+msgstr "채팅 및 맞히기 방"
+
+msgid "Chat (Spoiler Guard Active)"
+msgstr "채팅 (스포일러 보호 활성화됨)"
+
+msgid "Chat with the room (secret phrase auto-protected)..."
+msgstr "방과 채팅하기 (비밀 문구는 자동 보호됨)..."
+
+msgid "Chat with:"
+msgstr "대화 상대:"
+
+msgid "Check with each soul in Limbo one-by-one. If they wish to guess the Angel tonight, pick their guess below. If correct and the Angel lives, they return to life! If wrong, they pass away permanently."
+msgstr "림보의 각 영혼을 한 명씩 확인합니다. 오늘 밤 천사를 맞히기를 원하면 아래에서 추측을 선택하세요. 정답이고 천사가 살아있다면 다시 살아납니다! 틀리면 영원히 떠납니다."
+
+msgid "Checking Duplicates..."
+msgstr "중복 확인 중..."
+
+msgid "Checking..."
+msgstr "확인 중..."
+
+msgid "Choose Play Mode"
+msgstr "플레이 모드 선택"
+
+msgid "Choose Timeline Position"
+msgstr "타임라인 위치 선택"
+
+msgid "Choose a color for your player badge and chat messages:"
+msgstr "플레이어 배지와 채팅 메시지의 색상을 선택하세요:"
+
+msgid "Circular Inquiry In Progress"
+msgstr "순환 심문 진행 중"
+
+msgid "Circular Table Turn Order"
+msgstr "원탁 차례 순서"
+
+msgid "Citizen Partner"
+msgstr "시민 파트너"
 
 msgid "Citizen Word (Majority)"
 msgstr "시민 단어 (다수)"
@@ -248,8 +1238,110 @@ msgstr "시민 단어 (다수)"
 msgid "Civilians, Mobsters, Cop"
 msgstr "시민, 마피아, 경찰"
 
+msgid "Claimed"
+msgstr "획득함"
+
+msgid "Clarify"
+msgstr "명확히 하기"
+
+msgid "Clash"
+msgstr "클래시"
+
+msgid "Clash w/ {names}"
+msgstr "{names}와(과) 클래시"
+
+msgid "Classic"
+msgstr "클래식"
+
+msgid "Classic (0 pts on clash)"
+msgstr "클래식 (클래시 시 0점)"
+
 msgid "Classic + Extended Party Pack"
 msgstr "클래식 + 확장 파티 팩"
+
+msgid "Classic Blank (Impostor has no word)"
+msgstr "클래식 빈칸 (스머저는 단어가 없음)"
+
+msgid "Classic Party"
+msgstr "클래식 파티"
+
+msgid "Clean (All Good)"
+msgstr "클린 (모두 좋음)"
+
+msgid "Clear"
+msgstr "지우기"
+
+msgid "Clear Ballot"
+msgstr "투표용 지우기"
+
+msgid "Clear Roles"
+msgstr "역할 지우기"
+
+msgid "Clear all pre-assigned roles and set every player to Random?"
+msgstr "미리 할당된 역할을 모두 지우고 모든 플레이어를 무작위로 설정할까요?"
+
+msgid "Clear all pre-assigned roles so everyone is dealt a random role"
+msgstr "미리 할당된 역할을 모두 지워 모든 사람에게 무작위 역할을 배분합니다"
+
+msgid "Clear announcement"
+msgstr "발표 지우기"
+
+msgid "Clear notepad"
+msgstr "메모장 지우기"
+
+msgid "Clear pre-assigned roles so the new lobby autogenerates random roles?\\n\\n(Click OK to clear roles for a fresh random deal, or Cancel to keep pre-assigned roles)"
+msgstr "미리 할당된 역할을 지워서 새 로비에서 무작위 역할을 자동 생성할까요?\\n\\n(확인: 역할 삭제 후 무작위 재배분 / 취소: 현재 역할 유지)"
+
+msgid "Cleared"
+msgstr "삭제됨"
+
+msgid "Cleared!"
+msgstr "삭제 완료!"
+
+msgid "Click avatar to customize color"
+msgstr "아바타를 클릭하여 색상 변경"
+
+msgid "Click swatch to change color"
+msgstr "색상 샘플을 클릭하여 색상 변경"
+
+msgid "Click to Open"
+msgstr "클릭하여 열기"
+
+msgid "Click to change color"
+msgstr "클릭하여 색상 변경"
+
+msgid "Click to copy room code"
+msgstr "클릭하여 방 코드 복사"
+
+msgid "Click to switch between Public (Instant Grenade) and Hidden (Stealth Night Trap)"
+msgstr "클릭하여 공개(즉시 수류탄)와 숨김(은밀 함정) 전환"
+
+msgid "Click to switch between Public Mayor (immune to lynch, 2x vote) and Hidden Mayor (secret, 1x vote)"
+msgstr "클릭하여 공개 시장(lynch 면역, 투표 2배)과 숨겨진 시장(비밀, 투표 1배) 전환"
+
+msgid "Click to switch between Serial Killer (Solo Win) and Wolf Hunter"
+msgstr "클릭하여 연쇄살인마(솔로 승리)와 우프 헌터 전환"
+
+msgid "Click to toggle power to cancel vote / pardon veto"
+msgstr "클릭하여 투표 취소/사면 거부 권한 토글"
+
+msgid "Clockwise"
+msgstr "시계 방향"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Close ({matches})"
+msgstr "닫기 ({matches})"
+
+msgid "Close Chat"
+msgstr "채팅 닫기"
+
+msgid "Close GM Menu"
+msgstr "GM 메뉴 닫기"
+
+msgid "Close! Matched: {matches}"
+msgstr "닫기! 일치: {matches}"
 
 msgid "Clue Phase"
 msgstr "단서 단계"
@@ -260,29 +1352,242 @@ msgstr "단서"
 msgid "Clues & Taps Log"
 msgstr "단서 및 탭 기록"
 
+msgid "Clues (Pass {cur}/{total})"
+msgstr "힌트 (패스 {cur}/{total})"
+
+msgid "Co-op"
+msgstr "협동"
+
 msgid "Cockpit"
 msgstr "조종석"
 
 msgid "Codenames"
 msgstr "Codenames"
 
+msgid "Collapse notepad"
+msgstr "메모장 접기"
+
+msgid "Collapse/Expand"
+msgstr "접기/펼치기"
+
+msgid "Collective Prep"
+msgstr "팀 공동 준비"
+
+msgid "Collective Prep — Craft your initial emoji clue!"
+msgstr "팀 공동 준비 — 첫 이모지 단서를 만들어 보세요!"
+
+msgid "Collision Mode"
+msgstr "충돌 모드"
+
+msgid "Competitive / Mystery (Closed Graveyard &amp; Strict)"
+msgstr "경쟁형 / 미스터리 (클로즈드 그레이브야드 & 엄격)"
+
+msgid "Complete guide for Game Masters and players. Includes win conditions, night actions, and gameplay tactics."
+msgstr "게임 마스터와 플레이어를 위한 완전한 가이드. 승리 조건, 밤 행동, 게임 전술이 포함되어 있습니다."
+
+msgid "Conceal role"
+msgstr "역할 숨기기"
+
+msgid "Concise 1-line English gloss from Wiktionary"
+msgstr "위키셔너리의 간결한 한 줄 영어 뜻풀이"
+
 msgid "Conferences"
 msgstr "컨퍼런스"
+
+msgid "Confetti"
+msgstr "색종이"
+
+msgid "Confirm Master Reveal"
+msgstr "마스터 공개 확인"
+
+msgid "Confirm that the caught Impostor figured out the Common Word (Impostor steals the win)?"
+msgstr "잡힌 스폴러가 공통 단어를 맞혔는지 확인하시겠습니까? (스폴러가 승리를 가져갑니다)"
+
+msgid "Confirm that the caught Impostor guessed wrong or passed (Citizens win)?"
+msgstr "잡힌 스폴러가 틀렸거나 패스했는지 확인하시겠습니까? (시민 승리)"
+
+msgid "Confirmed"
+msgstr "확인됨"
+
+msgid "Confirmed Good"
+msgstr "확인된 선민"
+
+msgid "Congratulations! Your faction successfully claimed victory!"
+msgstr "축하합니다! 당신의 진영이 승리했습니다!"
+
+msgid "Connected"
+msgstr "연결됨"
+
+msgid "Connected Participants"
+msgstr "연결된 참가자"
+
+msgid "Connecting to game room..."
+msgstr "게임 룸에 연결 중..."
+
+msgid "Connection lost — retrying when reconnected..."
+msgstr "연결이 끊어졌습니다 — 다시 연결을 시도합니다..."
+
+msgid "Connection status"
+msgstr "연결 상태"
+
+msgid "Consensus Mode"
+msgstr "합의 모드"
+
+msgid "Consensus Pick: Accuse {name} and reveal their secret word?"
+msgstr "합의 선택: {name}을(를) 지목하고 비밀 단어를 공개하시겠습니까?"
 
 msgid "Content + UI"
 msgstr "콘텐츠 + UI"
 
+msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
+msgstr "협업 타임라인 파티 게임: 비밀 숫자 1~100을 쓰고, 주제별 스펙트럼 단서를 주고받고, 카드 교환을 협상하여, 충돌 없이 타임라인을 오름차순으로 공개하세요!"
+
+msgid "Copied notes!"
+msgstr "메모가 복사되었습니다!"
+
+msgid "Copied!"
+msgstr "복사되었습니다!"
+
 msgid "Copy"
 msgstr "복사"
+
+msgid "Copy Join Link"
+msgstr "참가 링크 복사"
+
+msgid "Copy Link"
+msgstr "링크 복사"
+
+msgid "Copy My Reconnect Link"
+msgstr "내 재연결 링크 복사"
+
+msgid "Copy Reconnect Link"
+msgstr "재연결 링크 복사"
+
+msgid "Copy Room Link"
+msgstr "룸 링크 복사"
+
+msgid "Copy Secret Reconnect Link"
+msgstr "비밀 재연결 링크 복사"
+
+msgid "Copy Tape"
+msgstr "테이프 복사"
+
+msgid "Copy game tape JSON to clipboard for bug reports / test conversion"
+msgstr "버그 보고/테스트 변환을 위해 게임 테이프 JSON을 클립보드에 복사"
+
+msgid "Copy notes to clipboard"
+msgstr "메모를 클립보드에 복사"
+
+msgid "Copy this link to reconnect anytime:"
+msgstr "언제든지 재연결할 수 있는 링크를 복사하세요:"
+
+msgid "Core night killers"
+msgstr "핵심 밤 살인자"
+
+msgid "Coroner's Leak (Town Gazette):"
+msgstr "의사의 유출 (타운 가제트):"
+
+msgid "Correct"
+msgstr "정답"
+
+msgid "Couch"
+msgstr "소파"
+
+msgid "Couch & Online"
+msgstr "소파 및 온라인"
+
+msgid "Couch / Shared Device Envelope Selector:"
+msgstr "소파/공유 장치 봉투 선택기:"
+
+msgid "Couch Pass & Play"
+msgstr "소파 패스 앤 플레이"
+
+msgid "Couch Pass & Play is ON. Click to switch to Multi-Device."
+msgstr "소파 패스 앤 플레이가 켜져 있습니다. 클릭하여 멀티 디바이스로 전환하세요."
+
+msgid "Couch: OFF"
+msgstr "소파: 꺼짐"
+
+msgid "Couch: ON"
+msgstr "소파: 켜짐"
+
+msgid "Could not load seat QR."
+msgstr "좌석 QR 코드를 불러올 수 없습니다."
+
+msgid "Could not save answer."
+msgstr "답변을 저장할 수 없습니다."
+
+msgid "Count players at table and balance roles before starting"
+msgstr "시작하기 전에 테이블의 플레이어 수를 확인하고 역할을 균형 있게 조정하세요"
+
+msgid "Counter-Clockwise"
+msgstr "반시계 방향"
+
+msgid "Covered"
+msgstr "덮임"
 
 msgid "Create Lupus / Werewolf Room"
 msgstr "늑대인간(Lupus) 방 만들기"
 
+msgid "Create a new lobby room and move all connected players to it"
+msgstr "새 로비 방을 만들고 연결된 모든 플레이어를 그곳으로 이동합니다"
+
+msgid "Create or update calendar events upon your explicit command in Telegram."
+msgstr "텔레그램에서 명시적 명령에 따라 캘린더 이벤트를 생성하거나 업데이트합니다."
+
 msgid "Create the First Lupus Room"
 msgstr "첫 번째 늑대인간 방 만들기"
 
+msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
+msgstr "암호화 알고리즘, 공개 키 인프라(PKI), TLS/SSL 프로토콜."
+
+msgid "Culinary & Food"
+msgstr "요리 및 음식"
+
+msgid "Cupid"
+msgstr "큐피드"
+
+msgid "Cupid (Links Lovers)"
+msgstr "큐피드 (연인 연결)"
+
+msgid "Cupid (Matchmaker)"
+msgstr "큐피드 (중매인)"
+
+msgid "Cupid Lovers:"
+msgstr "큐피드 연인들:"
+
 msgid "Curated"
 msgstr "큐레이션됨"
+
+msgid "Curated Deck"
+msgstr "큐레이션된 덱"
+
+msgid "Current Deck Roster"
+msgstr "현재 덱 목록"
+
+msgid "Current Turn"
+msgstr "현재 차례"
+
+msgid "Current:"
+msgstr "현재:"
+
+msgid "Currently Asking The Room"
+msgstr "방에 질문 중"
+
+msgid "Custom ({author})"
+msgstr "사용자 정의 ({author})"
+
+msgid "Custom AI Theme (Optional)"
+msgstr "사용자 정의 AI 테마 (선택 사항)"
+
+msgid "Custom Categories"
+msgstr "사용자 정의 카테고리"
+
+msgid "Custom Categories Deck"
+msgstr "사용자 정의 카테고리 덱"
+
+msgid "Custom Category"
+msgstr "사용자 정의 카테고리"
 
 msgid "Custom Codenames Word"
 msgstr "사용자 지정 코드네임 단어"
@@ -290,8 +1595,14 @@ msgstr "사용자 지정 코드네임 단어"
 msgid "Custom Deck"
 msgstr "커스텀 덱"
 
+msgid "Custom Match"
+msgstr "사용자 정의 매치"
+
 msgid "Custom Seconds"
 msgstr "사용자 지정 초"
+
+msgid "Custom Timers"
+msgstr "사용자 정의 타이머"
 
 msgid "Custom split keyboards (colemak + nvim)"
 msgstr "커스텀 분할 키보드 (colemak + nvim)"
@@ -299,17 +1610,83 @@ msgstr "커스텀 분할 키보드 (colemak + nvim)"
 msgid "Custom word..."
 msgstr "사용자 지정 단어..."
 
+msgid "Cycle Status (Alive &rarr; Limbo &rarr; Dead)"
+msgstr "사이클 상태 (생존 &rarr; 림보 &rarr; 사망)"
+
+msgid "DEAD"
+msgstr "사망"
+
+msgid "DEFEAT"
+msgstr "패배"
+
+msgid "DMs"
+msgstr "DM"
+
+msgid "DRAW / NO SURVIVORS"
+msgstr "무승부 / 생존자 없음"
+
+msgid "Danger & Spooky"
+msgstr "위험하고 무서운"
+
+msgid "Danger Bullet (Sniper dies if target is town)"
+msgstr "위험한 총알 (표적이 마을 주민이면 저격수 사망)"
+
+msgid "Danger Bullets (Misses backfire on shooter)"
+msgstr "위험한 총알 (실패 시 발사자에게 역효과)"
+
 msgid "Date of the trip/shoot."
 msgstr "여행/촬영 날짜."
+
+msgid "Dawn Readiness"
+msgstr "새벽 준비"
+
+msgid "Dawn Report"
+msgstr "새벽 보고"
+
+msgid "Dawn Report:"
+msgstr "새벽 보고:"
 
 msgid "Day"
 msgstr "낮"
 
+msgid "Day Conversation & Bluffing:"
+msgstr "낮 대화 및 블러핑:"
+
+msgid "Day Tactics:"
+msgstr "낮 전술:"
+
+msgid "Day Trial &amp; Voting Director"
+msgstr "낮 재판 &amp; 투표 디렉터"
+
 msgid "Day Trip"
 msgstr "당일치기 여행"
 
+msgid "Dead"
+msgstr "사망"
+
+msgid "Deal Cards & Start Match"
+msgstr "카드 배분 및 매치 시작"
+
 msgid "Deal Next Board"
 msgstr "다음 보드 배분"
+
+msgid "Death Angel"
+msgstr "죽음의 천사"
+
+msgid "Death Angel Strike:"
+msgstr "죽음의 천사 공격:"
+
+msgid "Deck Match"
+msgstr "덱 매치"
+
+msgid "Deck Size (Roles):"
+msgstr "덱 크기 (역할):"
+
+msgid "Deep & Philosophical"
+msgstr "깊고 철학적인"
+
+msgid "Defense"
+msgstr "방어役"
 
 msgid "Defense Timer"
 msgstr "변론 타이머"
@@ -317,23 +1694,209 @@ msgstr "변론 타이머"
 msgid "Definition"
 msgstr "정의"
 
+msgid "Deflect suspicion & protect them from execution!"
+msgstr "의심을 돌리고 처형으로부터 보호하세요!"
+
+msgid "Delayed Vote"
+msgstr "지연 투표"
+
+msgid "Demo 10"
+msgstr "데모 10"
+
+msgid "Demo 22 (Todos os Papéis)"
+msgstr "데모 22 (Todos os Papéis)"
+
+msgid "Deployment Version"
+msgstr "배포 버전"
+
+msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
+msgstr "영화, 노래, 문구를 이모지로 Round Robin, Collective Prep 또는 Judge's Pick 모드로 설명하세요."
+
+msgid "Detective"
+msgstr "탐정"
+
+msgid "Detective / Seer"
+msgstr "탐정 / 점술가"
+
+msgid "Detective checked:"
+msgstr "탐정 확인 결과:"
+
+msgid "Detective's identity pushed to Watson's device!"
+msgstr "탐정의 신원이 Watson의 기기로 전송되었습니다!"
+
+msgid "Detonate Grenade"
+msgstr "수류탄 폭발"
+
+msgid "Dictionary examples in our Word Database for this Category & Letter:"
+msgstr "이 카테고리 및 글자에 대한 단어 데이터베이스의 사전 예시:"
+
+msgid "Direct Message Player"
+msgstr "플레이어에게 직접 메시지 보내기"
+
+msgid "Direct Messages with Players"
+msgstr "플레이어와의 직접 메시지"
+
+msgid "Disagree with an answer? Toggle Valid/Veto to recalculate points live!"
+msgstr "답변에 동의하지 않나요? Valid/Veto를 토글하여 실시간으로 점수를 재계산하세요!"
+
+msgid "Discard current assignments and secretly re-draw new matches for everyone?"
+msgstr "현재 배정을 취소하고 모든 사람의 새 매칭을 몰래 다시 뽑으시겠습니까?"
+
+msgid "Disconnected"
+msgstr "연결됨"
+
 msgid "Discuss clues or accuse suspects..."
 msgstr "단서를 논의하거나 용의자를 지목하세요..."
+
+msgid "Discuss clues! Moderator will reveal when room agrees."
+msgstr "힌트를 논의하세요! 방에서 동의하면 진행자가 공개합니다."
+
+msgid "Discuss in Host Chat"
+msgstr "호스트 채팅에서 논의하기"
 
 msgid "Discussion"
 msgstr "토론"
 
+msgid "Discussion & Consensus — Who is the Impostor?"
+msgstr "토론 및 합의 —谁是冒名顶替者？"
+
+msgid "Discussion & Suspicion Vote ({count} voted)"
+msgstr "토론 및 의심 투표 ({count}명 투표함)"
+
 msgid "Discussion Round Timer"
 msgstr "토론 라운드 타이머"
+
+msgid "Disgruntled Ghost"
+msgstr "분노한 유령"
+
+msgid "Disgruntled Ghost:"
+msgstr "분노한 유령:"
+
+msgid "Dismiss"
+msgstr "무시"
+
+msgid "Dismiss alert and keep playing"
+msgstr "알림을 닫고 계속 플레이하기"
 
 msgid "Display Name"
 msgstr "표시 이름"
 
+msgid "Do NOT say your numbers out loud! Give hints based on the scale."
+msgstr "숫자를 소리내어 말하지 마세요! 스케일에 기반하여 힌트를 주세요."
+
+msgid "Do you think this statement / item is True or False for the prompt?"
+msgstr "이 진술/항목이 프롬프트에 대해 참인가요, 거짓인가요?"
+
+msgid "Docs"
+msgstr "문서"
+
+msgid "Doctor"
+msgstr "의사"
+
+msgid "Doctor / Guard"
+msgstr "의사 / 경호원"
+
+msgid "Doctor Protect"
+msgstr "의사가 보호"
+
+msgid "Doctor Protects:"
+msgstr "의사가 보호 중:"
+
 msgid "Doctor Shields From Sniper:"
 msgstr "의사가 저격수 공격 방어:"
 
+msgid "Document pagination"
+msgstr "문서 페이지네이션"
+
+msgid "Documentation Hub"
+msgstr "문서 허브"
+
+msgid "Documentation Navigation (Diátaxis)"
+msgstr "문서 탐색 (Diátaxis)"
+
+msgid "Documentation navigation"
+msgstr "문서 탐색"
+
+msgid "Documentation page not found."
+msgstr "문서 페이지를 찾을 수 없습니다."
+
+msgid "Don't Say the Same Thing as Me"
+msgstr "저랑 같은 말 하지 마세요"
+
+msgid "Don't say what The ME says!"
+msgstr "ME가 한 말 하지 마!"
+
 msgid "Done"
 msgstr "완료"
+
+msgid "Download Replay JSON"
+msgstr "리플레이 JSON 다운로드"
+
+msgid "Download complete replay JSON for simulation testing or bug reporting"
+msgstr "시뮬레이션 테스트 또는 버그 보고용 전체 리플레이 JSON 다운로드"
+
+msgid "Download complete reproducible game replay JSON"
+msgstr "완전히 재현 가능한 게임 리플레이 JSON 다운로드"
+
+msgid "Draft Preview"
+msgstr "초안 미리보기"
+
+msgid "Draw / All Perished"
+msgstr "무승부 / 전원 사망"
+
+msgid "Draw Secret Matches"
+msgstr "비밀 매칭 추첨"
+
+msgid "Draw secret assignments for all participants now?"
+msgstr "지금 모든 참가자의 비밀 배정을 진행할까요?"
+
+msgid "Drawing..."
+msgstr "추첨 중..."
+
+msgid "Drop Here"
+msgstr "여기에 놓기"
+
+msgid "Drop an Additional Emoji Hint for Guessers:"
+msgstr "추측자를 위한 추가 이모지 힌트를 넣으세요:"
+
+msgid "Duplicate Answer Rule"
+msgstr "중복 답변 규칙"
+
+msgid "Duplicate Clash"
+msgstr "중복 충돌"
+
+msgid "ELIMINATED"
+msgstr "제거됨"
+
+msgid "ELIMINATED!"
+msgstr "제거되었습니다!"
+
+msgid "EVIL"
+msgstr "악역"
+
+msgid "EVIL (BAD)"
+msgstr "악역 (나쁜 쪽)"
+
+msgid "EXECUTED"
+msgstr "처형됨"
+
+msgid "EXECUTED BY TOWN VOTE"
+msgstr "마을 투표로 처형됨"
+
+msgid "Each nominated player has a timed opportunity to plead their innocence to the town."
+msgstr "지명된 각 플레이어는 마을 앞에서 자신의 무죄를 변호할 시간 제한 기회가 주어집니다."
+
+msgid "Each player secretly receives numbered cards from 1 to 100. Work together to play them into the central timeline in ascending order without ever revealing your exact number! Discuss and share clues based on the round's spectrum."
+msgstr "각 플레이어는 1부터 100까지의 번호 카드를 몰래 받습니다. 자신의 정확한 번호를 절대 밝히지 않고, 협력하여 중앙 타임라인에 오름차순으로 카드를 놓으세요! 라운드 주제를 바탕으로 논의하고 힌트를 공유하세요."
+
+msgid "Easy Letters Only (Skip Q, X, Z)"
+msgstr "쉬운 글자만 사용 (Q, X, Z 제외)"
+
+msgid "Edit"
+msgstr "편집"
+
+msgid "Edit My Own Wishlist"
+msgstr "내 위시리스트 편집"
 
 msgid "Education"
 msgstr "학력"
@@ -341,14 +1904,44 @@ msgstr "학력"
 msgid "Electronics/embedded (some rust embedded)"
 msgstr "전자/임베디드 (일부 rust 임베디드)"
 
+msgid "Eliminated"
+msgstr "탈락함"
+
+msgid "Eliminated (Spectating)"
+msgstr "탈락함 (관전 중)"
+
+msgid "Eliminated / Out"
+msgstr "탈락 / 아웃"
+
+msgid "Emojinary"
+msgstr "Emojinary"
+
+msgid "Enable 18+ Spicy / NSFW Prompts (Adults Only)"
+msgstr "19+ 자극적/NSFW 프롬프트 활성화 (성인 전용)"
+
 msgid "Enable Last-Chance Impostor Steal"
 msgstr "임포스터의 마지막 역전 찬스 활성화"
 
 msgid "Enable Lethal Taboo Poison Word"
 msgstr "치명적인 금기어(독 단어) 활성화"
 
+msgid "End"
+msgstr "끝"
+
 msgid "End Board"
 msgstr "보드 종료"
+
+msgid "End Game"
+msgstr "게임 종료"
+
+msgid "End Game &amp; Announce Winners"
+msgstr "게임 종료 및 승자 발표"
+
+msgid "End Game / Declare Winner"
+msgstr "게임 종료 / 승자 선언"
+
+msgid "End Game Now"
+msgstr "지금 게임 종료"
 
 msgid "End Guessing Turn"
 msgstr "추측 턴 종료"
@@ -356,8 +1949,35 @@ msgstr "추측 턴 종료"
 msgid "End Match"
 msgstr "매치 종료"
 
+msgid "End active game and create a new lobby (moves connected players)"
+msgstr "진행 중인 게임을 종료하고 새 로비를 만듭니다(연결된 플레이어 이동)"
+
+msgid "End condition has been reached."
+msgstr "종료 조건에 도달했습니다."
+
+msgid "End current game and create a new lobby? All connected players will automatically move to the new room."
+msgstr "현재 게임을 종료하고 새 로비를 만들까요? 연결된 모든 플레이어가 자동으로 새 방으로 이동합니다."
+
+msgid "End the current Stop! match and show final standings?"
+msgstr "현재 Stop! 경기를 종료하고 최종 순위를 표시할까요?"
+
+msgid "End the game now and announce the final winners ({winner})?"
+msgstr "게임을 지금 종료하고 최종 승자({winner})를 발표할까요?"
+
+msgid "End the game now and show final scores?"
+msgstr "게임을 지금 종료하고 최종 점수를 표시할까요?"
+
+msgid "End the match and show final standings?"
+msgstr "경기를 종료하고 최종 순위를 표시할까요?"
+
+msgid "Endless / Until Defeat"
+msgstr "무한 / 패배까지"
+
 msgid "English"
 msgstr "영어"
+
+msgid "Enlarge QR"
+msgstr "QR 코드 확대"
 
 msgid "Enter Game"
 msgstr "게임 입장"
@@ -368,20 +1988,293 @@ msgstr "방 입장"
 msgid "Enter Room Code (e.g. 9B3A1C2D)"
 msgstr "방 코드 입력 (예: 9B3A1C2D)"
 
+msgid "Enter both Citizen Word and Poison Word."
+msgstr "시민 단어와 독 단어를 모두 입력하세요."
+
+msgid "Enter new player name for \"{name}\":"
+msgstr "\"{name}\"의 새 플레이어 이름을 입력하세요:"
+
+msgid "Enter offline player name:"
+msgstr "오프라인 플레이어 이름 입력:"
+
+msgid "Enter player name (e.g. Alice, Bob, Dad)"
+msgstr "플레이어 이름 입력(예: Alice, Bob, 아빠)"
+
+msgid "Enter winning faction or result (town, wolves, lovers, jester, serial_killer, tie):"
+msgstr "승진 진영 또는 결과 입력(town, wolves, lovers, jester, serial_killer, tie):"
+
+msgid "Enter your new player name:"
+msgstr "새 플레이어 이름을 입력하세요:"
+
+msgid "Error"
+msgstr "오류"
+
+msgid "Estimated count of valid answers"
+msgstr "유효한 답변 예상 수"
+
+msgid "Evaluated scan:"
+msgstr "평가된 스캔:"
+
+msgid "Even Split"
+msgstr "동점"
+
+msgid "Event Theme & Settings (Organizer Controls)"
+msgstr "이벤트 테마 및 설정 (진행자 컨트롤)"
+
+msgid "Every player gets the same Category and Starting Letter. Be the fastest to lock in a UNIQUE answer!"
+msgstr "모든 플레이어에게 동일한 카테고리와 시작 글자가 주어집니다. UNIQUE한 답을 가장 먼저 확정하세요!"
+
+msgid "Every player receives numbered cards from 1 to 100 without duplicates."
+msgstr "각 플레이어는 1부터 100까지 번호가 매겨진 중복 없는 카드를 받습니다."
+
+msgid "Everyday Life"
+msgstr "일상생활"
+
+msgid "Everyone joins on their own phone or laptop via room code / QR. Each player acts on their own screen."
+msgstr "모든 사람이 룸 코드/QR로 자신의 휴대폰이나 노트북으로 참여합니다. 각 플레이어는 자기 화면에서 플레이합니다."
+
+msgid "Everyone points & discusses to reach a consensus on who the Impostor is."
+msgstr "모두가 가리키며 논의하여谁是 impostor인지 합의합니다."
+
+msgid "Evil"
+msgstr "악당"
+
+msgid "Evil Team"
+msgstr "악당 팀"
+
+msgid "Evil Team (Werewolves / Mafia)"
+msgstr "악당 팀 (울프/마피아)"
+
+msgid "Evil:"
+msgstr "악당:"
+
+msgid "Exactly 10 Answers Only"
+msgstr "정확히 10개의 답만"
+
+msgid "Exchange Date / Deadline"
+msgstr "교환 날짜 / 마감일"
+
+msgid "Excl"
+msgstr "제외"
+
+msgid "Exclusions for"
+msgstr "대상 제외 사항"
+
+msgid "Exercise Mayor Executive Veto to cancel the day vote and pardon the eliminated player"
+msgstr "시장의 행정 거부권을 행사하여 낮 투표취소와 추방된 플레이어를 사면합니다"
+
+msgid "Exercise Mayor Executive Veto to cancel the day vote and pardon the eliminated player?"
+msgstr "시장의 행정 거부권을 행사하여 낮 투표를 취소하고 추방된 플레이어를 사면하시겠습니까?"
+
+msgid "Exercise Official Veto (Pardon)"
+msgstr "공식 거부권 행사 (사면)"
+
+msgid "Exit Room"
+msgstr "룸 나가기"
+
+msgid "Exit to Games"
+msgstr "게임으로 돌아가기"
+
+msgid "Exit to Room List"
+msgstr "룸 목록으로 돌아가기"
+
+msgid "Expand notepad"
+msgstr "메모장 확장"
+
+msgid "Explanation"
+msgstr "설명"
+
 msgid "Export JSON"
 msgstr "JSON 내보내기"
+
+msgid "Export Replay"
+msgstr "리플레이 내보내기"
+
+msgid "Extension: %(title)s"
+msgstr "확장: %(title)s"
+
+msgid "FAILED"
+msgstr "실패"
+
+msgid "FALSE / NO"
+msgstr "거짓 / 아니오"
+
+msgid "Faction"
+msgstr "팩션"
 
 msgid "Failed"
 msgstr "실패"
 
+msgid "Failed to load QR code."
+msgstr "QR 코드를 불러오지 못했습니다."
+
+msgid "Failed to load player QR code."
+msgstr "플레이어 QR 코드를 불러오지 못했습니다."
+
+msgid "Failed to save suggestion: %(error)s"
+msgstr "제안 저장 실패: %(error)s"
+
+msgid "Fast Countdown on 1st Answer"
+msgstr "첫 번째 답변 시 빠른 카운트다운"
+
+msgid "Fast-paced Category & Letter race powered by our Word Database, chaotic party prompts, custom topics, and 1st-Unique speed bonuses."
+msgstr "단어 데이터베이스, 혼돈의 파티 프롬프트, 커스텀 주제, 첫 번째 고유 답안에 대한 스피드 보너스로 작동하는 빠른 카테고리 및 글자 경쟁."
+
+msgid "Fastest Guess:"
+msgstr "가장 빠른 추측:"
+
+msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
+msgstr "이 글자로 시작하는 가장 빠른 고유한 답안은 최대 15점을 얻습니다!"
+
+msgid "Fill"
+msgstr "채우기"
+
+msgid "Fill remaining slots to match player count"
+msgstr "플레이어 수에 맞춰 남은 슬롯을 채웁니다"
+
+msgid "Fill remaining slots with Plain Villagers"
+msgstr "남은 슬롯을 일반 마을사람으로 채웁니다"
+
+msgid "Fill room with all 22 test players named in Portuguese after their roles"
+msgstr "역할 뒤에 포르투갈어로 이름이 지정된 모든 22명의 테스트 플레이어로 방을 채웁니다"
+
+msgid "Final Ballot Inquiry"
+msgstr "최종 투표 문의"
+
+msgid "Final Execution Ballot"
+msgstr "최종 처형 투표용지"
+
+msgid "Final Match Standings"
+msgstr "최종 경기 순위"
+
+msgid "Final Standings"
+msgstr "최종 순위"
+
+msgid "Final Status"
+msgstr "최종 상태"
+
+msgid "Final Stop! Standings"
+msgstr "최종 Stop! 순위"
+
+msgid "Finalize Scores & Reveal"
+msgstr "점수 확정 및 공개"
+
+msgid "Fine-tune all capacities, timers, voting thresholds, and mechanics"
+msgstr "모든 용량, 타이머, 투표 임계값 및 메커니즘을 미세 조정합니다"
+
+msgid "Finish Match & Standings"
+msgstr "경기 종료 및 순위"
+
 msgid "Finished"
 msgstr "종료됨"
+
+msgid "First Submitter Steals (10 vs 0 pts)"
+msgstr "첫 제출자가 훔치기 (10 대 0 점)"
+
+msgid "Fit deck to exact number of players in lobby"
+msgstr "로비의 정확한 플레이어 수에 맞춰 덱 맞추기"
+
+msgid "Fit to Players"
+msgstr "플레이어 수에 맞춤"
+
+msgid "Flawless Ascending Order!"
+msgstr "완벽한 오름차순!"
+
+msgid "Flawless Ascending!"
+msgstr "완벽한 오름차순!"
+
+msgid "Flip"
+msgstr "뒤집기"
+
+msgid "Flip seating order (clockwise <-> counter-clockwise)"
+msgstr "좌석 순서 반전 (시계 방향 <-> 반시계 방향)"
+
+msgid "Focusing on {name}: \"{answer}\""
+msgstr "{name} 집중 중: \"{answer}\""
+
+msgid "Food & Culinary"
+msgstr "음식 & 요리"
+
+msgid "Food & Drink"
+msgstr "음식 및 음료"
+
+msgid "For questions regarding these Terms, contact <a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>."
+msgstr "본 약관에 대한 문의는 <a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>으로 연락해 주세요."
+
+msgid "Forbidden word chosen by {name}"
+msgstr "{name}이(가) 선택한 금지 단어"
+
+msgid "Force Clash"
+msgstr "강제 충돌"
+
+msgid "Force Next Card / Skip"
+msgstr "다음 카드 강제 / 건너뛰기"
+
+msgid "Force STOP & Reveal"
+msgstr "강제 정지 및 공개"
+
+msgid "Force Unique"
+msgstr "강제 고유"
+
+msgid "Force all connected devices (players and GM) to reload and fetch the latest website version"
+msgstr "모든 연결된 기기(플레이어와 GM)를 새로고침하여 최신 웹사이트 버전을 가져오도록 강제합니다"
+
+msgid "Force all connected devices and players to reload and fetch the latest website version?"
+msgstr "모든 연결된 기기와 플레이어를 새로고침하여 최신 웹사이트 버전을 가져오도록 강제할까요?"
+
+msgid "Forced Silence Active!"
+msgstr "강제 침묵 활성화!"
+
+msgid "Form a 2-vote block!"
+msgstr "2표 블록을 만들자!"
+
+msgid "Framed as Evil:"
+msgstr "악인으로 몰림:"
+
+msgid "Framer"
+msgstr "프레이머"
+
+msgid "Framer (Frames innocent)"
+msgstr "프레이머 (무고한 사람을 함정에 빠뜨림)"
+
+msgid "Framer Frame Evil"
+msgstr "프레이머 악인 함정"
+
+msgid "Full interface and target draw are available in %(lang)s."
+msgstr "전체 인터페이스 및 타겟 표는 %(lang)s에서 사용할 수 있습니다."
+
+msgid "Full special role blend"
+msgstr "완전 특수 역할 조합"
+
+msgid "Fullstack Developer"
+msgstr "풀스택 개발자"
+
+msgid "Fullstack Developer & SCRUM Master"
+msgstr "풀스택 개발자 & 스크럼 마스터"
+
+msgid "Fun & Chaotic Web Prompts"
+msgstr "재미있고 혼란스러운 웹 프롬프트"
+
+msgid "Funnel (Broad -> Tight -> Narrow)"
+msgstr "퍼널 (넓음 → 좁음 → 극도로 좁음)"
+
+msgid "GAME OVER"
+msgstr "게임 오버"
+
+msgid "GAME OVER: Winner is"
+msgstr "게임 종료: 승자는"
+
+msgid "GEOGRAPHY"
+msgstr "지리"
 
 msgid "GM"
 msgstr "GM"
 
 msgid "GM Cockpit"
 msgstr "GM 조종석"
+
+msgid "GM Controls"
+msgstr "GM 컨트롤"
 
 msgid "GM Director Cockpit:"
 msgstr "GM 디렉터 조종석:"
@@ -398,11 +2291,65 @@ msgstr "GM 구두 모드: 켜짐"
 msgid "GM Oral Spymaster Mode"
 msgstr "GM 구두 스파이마스터 모드"
 
+msgid "GO!"
+msgstr "출발!"
+
+msgid "GOOD (INNOCENT)"
+msgstr "좋음 (무고)"
+
+msgid "GUESS MODE — Type your guess here!"
+msgstr "추측 모드 — 여기에 추측을 입력하세요!"
+
+msgid "Game"
+msgstr "놀이"
+
+msgid "Game App Tabs"
+msgstr "게임 앱 탭"
+
+msgid "Game Chat"
+msgstr "게임 채팅"
+
+msgid "Game Lobby & Rules"
+msgstr "게임 로비 및 규칙"
+
+msgid "Game Master"
+msgstr "게임 마스터"
+
+msgid "Game Master Cockpit"
+msgstr "게임 마스터 콕핏"
+
 msgid "Game Master Display Name"
 msgstr "게임 마스터 표시 이름"
 
+msgid "Game Master Podium"
+msgstr "게임 마스터 연단"
+
+msgid "Game Master Secret Revelation:"
+msgstr "게임 마스터의 비밀 공개:"
+
+msgid "Game Master Voice Prompt (Read aloud to table):"
+msgstr "게임 마스터 음성 프롬프트 (테이블에 소리 내어 읽기):"
+
+msgid "Game Mode"
+msgstr "게임 모드"
+
 msgid "Game Over"
 msgstr "게임 오버"
+
+msgid "Game Over (Out of Lives)"
+msgstr "게임 오버 (목숨 소진)"
+
+msgid "Game Over!"
+msgstr "게임 오버!"
+
+msgid "Game Prompt"
+msgstr "게임 프롬프트"
+
+msgid "Game Prompts"
+msgstr "게임 프롬프트 모음"
+
+msgid "Game Replay Timeline"
+msgstr "게임 리플레이 타임라인"
 
 msgid "Game Rooms"
 msgstr "게임 룸"
@@ -410,23 +2357,140 @@ msgstr "게임 룸"
 msgid "Game Rules & Timers"
 msgstr "게임 규칙 및 타이머"
 
+msgid "Game Rules & Tunable Settings"
+msgstr "게임 규칙 및 조정 가능한 설정"
+
+msgid "Game Rules &amp; Tunable Settings"
+msgstr "게임 규칙 및 조정 가능한 설정"
+
+msgid "Game Settings & Preparation"
+msgstr "게임 설정 및 준비"
+
+msgid "Game Spirit:"
+msgstr "게임 정신:"
+
+msgid "Game concluded."
+msgstr "게임이 종료되었습니다."
+
 msgid "Game not found."
 msgstr "게임을 찾을 수 없습니다."
 
 msgid "Game room does not exist."
 msgstr "게임 룸이 존재하지 않습니다."
 
+msgid "Game room not found."
+msgstr "게임_ROOM을(를) 찾을 수 없습니다."
+
 msgid "Game words, clues, and interface are supported in %(lang)s."
 msgstr "게임 단어, 단서 및 인터페이스가 %(lang)s 언어로 지원됩니다."
+
+msgid "Games"
+msgstr "게임"
+
+msgid "Gather participants, write wishlist hints, configure exclusions, then draw secret targets!"
+msgstr "참가자를 모으고, 위시리스트 힌트를 쓰고, 제외 사항을 설정한 다음, 비밀 타깃을 뽑으세요!"
+
+msgid "Gazette Mute (GM):"
+msgstr "Gazette 음소거 (GM):"
+
+msgid "Gazette Unmute (GM):"
+msgstr "Gazette 음소거 해제 (GM):"
+
+msgid "General Mix"
+msgstr "일반 믹스"
+
+msgid "Geography"
+msgstr "지리"
+
+msgid "Geography & Places"
+msgstr "지리 및 장소"
+
+msgid "Get Ready to Speak!"
+msgstr "말할 준비를 하세요!"
+
+msgid "Get Ready — Level Starting!"
+msgstr "준비하세요 — 레벨 시작!"
+
+msgid "Get Ready! Avoid the Mind Clash!"
+msgstr "준비하세요! 마인드 클래시를 피하세요!"
+
+msgid "Get Ready..."
+msgstr "준비 중..."
+
+msgid "Ghost/Limbo Post"
+msgstr "고스트/림보 포스트"
+
+msgid "Gift & Party"
+msgstr "선물 및 파티"
+
+msgid "Give 30s defense"
+msgstr "30초 방어 주기"
 
 msgid "Give a One-Word Clue"
 msgstr "한 단어 단서 제공"
 
+msgid "Give a silent thumbs-up 👍 (Evil / Bad) or thumbs-down 👎 (Good / Innocent)."
+msgstr "조용히 엄지 위로 👍 (악/나쁨) 또는 엄지 아래로 👎 (착/무고)를 제시하세요."
+
+msgid "Give hints to whoever draws you! Favorite snacks, book genres, sizes, hobbies, allergies, or gift ideas."
+msgstr "당신을 뽑은 사람에게 힌트를 주세요! 좋아하는 간식, 책 장르, 사이즈, 취미, 알레르기 또는 선물 아이디어."
+
 msgid "Give indirect one-word clues without exposing the word or stepping on the hidden Lethal Taboo Poison Word. Even the Host plays blind without spoilers!"
 msgstr "단어를 직접 노출하거나 숨겨진 치명적인 금기어를 밟지 않고 간접적인 한 단어 단서를 제시하세요. 방장도 스포일러 없이 플레이합니다!"
 
+msgid "Giver"
+msgstr "기여자"
+
+msgid "Go Directly to Ballot"
+msgstr "바로 투표로 이동"
+
+msgid "Good"
+msgstr "착"
+
+msgid "Good / Civilians Alignment"
+msgstr "선한 편/시민 진영"
+
+msgid "Good Team"
+msgstr "선한 팀"
+
+msgid "Good Team (Town / Villagers)"
+msgstr "선한 팀 (마을/村民们)"
+
+msgid "Good:"
+msgstr "선함:"
+
+msgid "Got It"
+msgstr "이해했어요"
+
+msgid "Got it!"
+msgstr "이해했어요!"
+
+msgid "Grand Victory!"
+msgstr "대승리!"
+
+msgid "Great match! Check out who conquered the hivemind!"
+msgstr "멋진 경기! 누가 집단 사고를 정복했는지 확인하세요!"
+
+msgid "Grief-Stricken Lover"
+msgstr "슬픈 연인"
+
+msgid "Group [{names}]"
+msgstr "그룹 [{names}]"
+
+msgid "Guess"
+msgstr "추측"
+
+msgid "Guess Angel"
+msgstr "추측 천사"
+
+msgid "Guess Angel (Player X → Player Y)"
+msgstr "추측 천사 (플레이어 X → 플레이어 Y)"
+
 msgid "Guess the Citizen Word to steal the win..."
 msgstr "시민 단어를 맞혀 승리를 가로채기..."
+
+msgid "Guess the numeric value, year, or metric for each item!"
+msgstr "각 항목의 숫자 값, 연도 또는 지표를 맞춰보세요!"
 
 msgid "Guesses left"
 msgstr "남은 추측 횟수"
@@ -434,20 +2498,125 @@ msgstr "남은 추측 횟수"
 msgid "Guessing Phase"
 msgstr "추측 단계"
 
+msgid "Guide"
+msgstr "가이드"
+
+msgid "Hacker"
+msgstr "해커"
+
+msgid "Hacker (Analyst)"
+msgstr "해커 (분석가)"
+
+msgid "Hacker Intel:"
+msgstr "해커 정보:"
+
+msgid "Hacker Mission:"
+msgstr "해커 임무:"
+
+msgid "Hacker Scan (Night Intelligence)"
+msgstr "해커 스캔 (야간 정보 수집)"
+
+msgid "Hacker Scan:"
+msgstr "해커 스캔:"
+
 msgid "Ham radio, UK foundation license"
 msgstr "아마추어 무선 (영국 Foundation 라이선스)"
+
+msgid "Hand Raised"
+msgstr "손을 들었음"
+
+msgid "Hands Raised"
+msgstr "손든 사람들"
+
+msgid "Hands raised:"
+msgstr "든 손:"
+
+msgid "Harsh (-50 pts penalty)"
+msgstr "가혹함 (-50점 페널티)"
+
+msgid "Haunting {name}"
+msgstr "{name}를 haunt하다"
 
 msgid "Have an 8-character code from your Game Master? Enter it here to jump straight in:"
 msgstr "게임 마스터에게 받은 8자리 코드가 있으신가요? 바로 참여하려면 여기에 입력하세요:"
 
+msgid "Have an awesome category or challenge? Submit it to the deck curation dashboard. Once approved by the Game Master, it joins the active rotation!"
+msgstr "멋진 카테고리나 도전 과제가 있나요? 덱 큐레이션 대시보드에 제출하세요. 게임 마스터가 승인하면 활성 로테이션에 추가됩니다!"
+
+msgid "Have an awesome question, category, or challenge? Submit it to the deck curation dashboard. Once approved by the Game Master, it joins the active rotation!"
+msgstr "멋진 질문, 카테고리, 또는 도전 과제가 있나요? 덱 큐레이션 대시보드에 제출하세요. 게임 마스터가 승인하면 활성 로테이션에 추가됩니다!"
+
+msgid "Have friends scan this QR code or send them the link to join the room on their phones."
+msgstr "친구들이 이 QR 코드를 스캔하거나 링크를 받아 휴대폰으로 방에 참가하도록 하세요."
+
+msgid "Have the caught Impostor guess the Common Word out loud (use the buttons below) or type their guess:"
+msgstr "붙잡힌 스피어러가 공통 단어를 소리내어 맞히도록 하거나 (아래 버튼 사용) 입력하게 하세요:"
+
+msgid "Heartbreak: Secret"
+msgstr "Heartbreak: Secret"
+
+msgid "Heartbroken"
+msgstr "상처받은 마음"
+
+msgid "Here is how the roles work in this game. Browse while waiting for the host to deal cards."
+msgstr "이 게임에서 역할이 작동하는 방식입니다. 호스트가 카드를 배분할 때까지 기다리는 동안 둘러보세요."
+
+msgid "Hidden (Night Trap)"
+msgstr "숨겨짐 (밤 함정)"
+
+msgid "Hidden (Secret)"
+msgstr "숨겨짐 (비밀)"
+
+msgid "Hidden (your card)"
+msgstr "숨겨짐 (당신의 카드)"
+
+msgid "Hidden Martyrdom (Stealth Trap):"
+msgstr "숨겨진 순교 (은신 함정):"
+
+msgid "Hidden Mayor:"
+msgstr "숨겨진 시장:"
+
+msgid "Hidden until reveal"
+msgstr "공개될 때까지 숨김"
+
+msgid "Hide"
+msgstr "숨기기"
+
 msgid "Hide Keycard Overlay"
 msgstr "키카드 오버레이 숨기기"
+
+msgid "Hide Numbers"
+msgstr "숫자 숨기기"
+
+msgid "Hide Role & Word"
+msgstr "역할과 단어 숨기기"
+
+msgid "Hide this number"
+msgstr "이 숫자 숨기기"
+
+msgid "Highest"
+msgstr "최고"
 
 msgid "Hiking and climbing"
 msgstr "하이킹 및 등산"
 
+msgid "Hint"
+msgstr "힌트"
+
+msgid "History & Inventions"
+msgstr "역사와 발명"
+
+msgid "History & Science"
+msgstr "역사와 과학"
+
 msgid "Hobbies"
 msgstr "취미"
+
+msgid "Hold Another Vote Session"
+msgstr "다른 투표 세션 진행"
+
+msgid "Hold finger down · Releases to hide"
+msgstr "손가락을 길게 누르기 · 놓으면 숨겨집니다"
 
 msgid "Hold-to-Peek Secret Roles:"
 msgstr "길게 눌러 비밀 역할 엿보기:"
@@ -458,20 +2627,83 @@ msgstr "홈 오토메이션 및 홈랩"
 msgid "Horizontal focal point: 0=left, 50=center, 100=right."
 msgstr "가로 초점: 0=왼쪽, 50=가운데, 100=오른쪽."
 
+msgid "Host"
+msgstr "호스트"
+
+msgid "Host Capsule Arbitration"
+msgstr "호스트 캡슐 중재"
+
+msgid "Host Chat"
+msgstr "호스트 채팅"
+
 msgid "Host Controls"
 msgstr "호스트 컨트롤"
+
+msgid "Host Decision"
+msgstr "호스트 결정"
+
+msgid "Host Direct Messages"
+msgstr "호스트 직접 메시지"
 
 msgid "Host Game Settings"
 msgstr "호스트 게임 설정"
 
+msgid "Host Live Living-Room Adjudication"
+msgstr "호스트 라이브 거실 심판"
+
+msgid "Host Match Settings"
+msgstr "호스트 경기 설정"
+
 msgid "Host Room"
 msgstr "호스트 룸"
+
+msgid "Host is Always 'The ME'"
+msgstr "호스트는 항상 'THE ME'이다"
+
+msgid "Host revealed answers"
+msgstr "호스트가 답변을 공개했습니다"
+
+msgid "Host tools for couch pass & play mode. Couch players will not see these controls unless opened."
+msgstr "소파 패스 앤 플레이 모드를 위한 호스트 도구입니다. 소파 플레이어는 열지 않으면 이 컨트롤을 볼 수 없습니다."
+
+msgid "Host-controlled conclusion: Reveal all roles to players"
+msgstr "호스트 제어 결론: 모든 역할을 플레이어에게 공개"
+
+msgid "Host:"
+msgstr "호스트:"
+
+msgid "How it works:"
+msgstr "작동 방식:"
+
+msgid "How to Play Rank It! (ito)"
+msgstr "Rank It! 플레이 방법 (ito)"
+
+msgid "How to Play ito:"
+msgstr "ito 플레이 방법:"
+
+msgid "How to Play this Role"
+msgstr "이 역할 플레이 방법"
+
+msgid "How-To Guides"
+msgstr "사용 가이드"
 
 msgid "I code, take pics and many other things"
 msgstr "코딩하고 사진을 찍으며 다양한 일을 합니다"
 
+msgid "IMPOSTOR"
+msgstr "임포스터"
+
+msgid "IN LOBBY"
+msgstr "로비에서"
+
 msgid "ISO"
 msgstr "ISO"
+
+msgid "If a played card is smaller than a previously played card, the group loses 1 Life (💔)!"
+msgstr "이미 플레이된 카드보다 작은 카드를 플레이하면 팀이 생명 1을 잃습니다(💔)!"
+
+msgid "If eliminated, you will NOT detonate immediately. Instead, on the night immediately following your death, you will awaken in secret to trigger an explosive booby trap on your victim!"
+msgstr "제거되면 즉시 폭발하지 않습니다. 대신, 사망 직후의 밤에 비밀리에 깨어 피해자에게 폭발 함정을 설치합니다!"
 
 msgid "If enabled, the Doctor's guard can save a wolf from being shot by the Sniper. (Disabled = sniper penetrates doctor guard)."
 msgstr "활성화하면 의사의 보호가 저격수로부터 늑대인간을 살릴 수 있습니다. (비활성화 = 저격수가 의사의 보호를 관통함)."
@@ -479,11 +2711,77 @@ msgstr "활성화하면 의사의 보호가 저격수로부터 늑대인간을 �
 msgid "If set, joining via QR code will auto-authenticate players automatically. (💡 Demo trick: GM name containing Marco and password test autofills 10 test players for live demo)."
 msgstr "설정된 경우 QR 코드를 통해 입장하면 플레이어가 자동으로 인증됩니다. (💡 데모 팁: GM 이름에 'Marco'를 포함하고 비밀번호를 'test'로 설정하면 실시간 시연용 테스트 플레이어 10명이 자동 입력됩니다)."
 
+msgid "If their word is the Common Word, the Impostor wins! If it's the Wrong Word, they still get one chance to figure out the Common Word!"
+msgstr "상대의 단어가 공통 단어이면 임포스터가 승리합니다! 잘못된 단어여도 공통 단어를 맞힐 기회가 한 번 더 있습니다!"
+
+msgid "If you are eliminated, your grenade immediately blows them up with you in public!"
+msgstr "제거되면 수류탄이 즉시 폭발하여 당신과 함께 모두를 날려버립니다!"
+
+msgid "If you have questions about this privacy policy, please contact Marco Silva at <a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>."
+msgstr "이 개인정보 보호 정책에 대한 질문이 있으시면 Marco Silva에게 <a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>으로 연락해 주세요."
+
+msgid "Important"
+msgstr "중요"
+
+msgid "In Lobby"
+msgstr "로비에서"
+
 msgid "In Progress"
 msgstr "진행 중"
 
+msgid "In Word DB"
+msgstr "단어 DB에"
+
+msgid "In every round, players receive a specific prompt. Submit your answer secretly. If anyone else says the same thing as you, you both crash with 0 points! Only unique, valid answers score points."
+msgstr "각 라운드마다 플레이어에게 특정 프롬프트가 제공됩니다. 답변을 비공개로 제출하세요. 다른 사람과 같은 답변을 하면 둘 다 0점으로 충돌합니다! 고유하고 유효한 답변만 점수를 얻습니다."
+
+msgid "In this standalone Django instance, no local bundle is currently attached."
+msgstr "이 독립형 Django 인스턴스에는 현재 로컬 번들이 연결되어 있지 않습니다."
+
+msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
+msgstr "인시던트 탐지, SIEM 로그 분석, 격리, 악성코드 분류 및 디지털 포렌식."
+
+msgid "Included in official 400-word Codenames deck"
+msgstr "공식 400단어 Codenames 덱에 포함"
+
 msgid "Incorrect room password."
 msgstr "방 비밀번호가 올바르지 않습니다."
+
+msgid "Incredible coordination! Your team cleared all target levels!"
+msgstr "놀라운 협조입니다! 팀이 모든 목표 레벨을 클리어했습니다!"
+
+msgid "Individual Ballot (Everyone Votes & Tally)"
+msgstr "개인 투표용지 (모두 투표 및 집계)"
+
+msgid "Individual Player QR"
+msgstr "개인 플레이어 QR"
+
+msgid "Individual Votes"
+msgstr "개인 투표"
+
+msgid "Infinite (Elimination / Host Ends)"
+msgstr "무한 (탈락 / 호스트 종료)"
+
+msgid "Information-oriented specifications"
+msgstr "정보 지향 사양"
+
+msgid "Innocent"
+msgstr "무고"
+
+msgid "Innocent Lover"
+msgstr "무고한 연인"
+
+msgid "Insert {name} ({faction})"
+msgstr "{name}({faction}) 삽입"
+
+msgid "Inspect Table & Seating"
+msgstr "테이블 및 좌석 확인"
+
+msgid "Inspect Timeline"
+msgstr "타임라인 검사"
+
+msgid "Inspection Secret Result:"
+msgstr "조사 비밀 결과:"
 
 msgid "Instagram 4:5 Preview"
 msgstr "Instagram 4:5 미리보기"
@@ -491,8 +2789,35 @@ msgstr "Instagram 4:5 미리보기"
 msgid "Instagram 4:5 image"
 msgstr "Instagram 4:5 이미지"
 
+msgid "Instant Cutthroat STOP! Button"
+msgstr "즉시 무자비한 STOP! 버튼"
+
+msgid "Instantly draw secret gift targets, party assassin marks, or buddies! Zero-spoiler assignments, tap-and-hold privacy envelope for shared screens, wishlists, budget notes, and custom exclusions."
+msgstr "비밀 선물 대상, 파티 암살자 표시, 버디를 즉시 추첨! 스포일러 없는 배정, 공용 화면용 탭 앤 홀드 프라이버시 봉투, 위시리스트, 예산 메모, 사용자 지정 제외 항목."
+
+msgid "Invalid"
+msgstr "유효하지 않음"
+
 msgid "Invalid Game Master secret key."
 msgstr "잘못된 게임 마스터 시크릿 키입니다."
+
+msgid "Invalid JSON object."
+msgstr "유효하지 않은 JSON 개체입니다."
+
+msgid "Invalid JSON payload."
+msgstr "유효하지 않은 JSON 페이로드입니다."
+
+msgid "Invalid player reconnect token."
+msgstr "유효하지 않은 플레이어 재접속 토큰입니다."
+
+msgid "Investigation Notepad"
+msgstr "수사 메모장"
+
+msgid "Invite"
+msgstr "초대"
+
+msgid "Invite Friends to Room"
+msgstr "룸에 친구 초대"
 
 msgid "Invite Players"
 msgstr "플레이어 초대"
@@ -506,6 +2831,24 @@ msgstr "초대 QR"
 msgid "It is not your turn to submit a clue."
 msgstr "단서를 제출할 차례가 아닙니다."
 
+msgid "It is not your turn!"
+msgstr "당신의 차례가 아닙니다!"
+
+msgid "It's your turn! Type your clue:"
+msgstr "당신의 차례입니다! 힌트를 입력하세요:"
+
+msgid "Item Label"
+msgstr "아이템 라벨"
+
+msgid "Jester"
+msgstr "광대"
+
+msgid "Jester (Wins if Lynched)"
+msgstr "광대 (처형되면 승리)"
+
+msgid "Jester Solo Victory"
+msgstr "광대 솔로 승리"
+
 msgid "Join"
 msgstr "참여"
 
@@ -515,8 +2858,14 @@ msgstr "게임 참가"
 msgid "Join Lupus Game"
 msgstr "루푸스 게임 참가"
 
+msgid "Join QR"
+msgstr "QR 참여"
+
 msgid "Join Red or Blue Team to begin"
 msgstr "시작하려면 레드 또는 블루 팀에 참가하세요"
+
+msgid "Join SmartN"
+msgstr "SmartN 참여"
 
 msgid "Join as Operative"
 msgstr "작전요원으로 참가"
@@ -530,23 +2879,107 @@ msgstr "스파이마스터로 참가"
 msgid "Join with Room Code"
 msgstr "방 코드로 참가"
 
+msgid "Jot down suspicions, tells, vote patterns, or defense contradictions..."
+msgstr "의심, 표정 단서, 투표 패턴, 방어 모순을 기록하세요..."
+
+msgid "Judge's Pick"
+msgstr "심판의 선택"
+
+msgid "Judging"
+msgstr "심판 중"
+
 msgid "Kayak, surf, SUP, windsurf"
 msgstr "Kayak, surf, SUP, windsurf"
+
+msgid "Keep Playing"
+msgstr "계속 플레이"
+
+msgid "Keep target revealed (for solitary viewing on personal phone)"
+msgstr "대상을 공개 상태로 유지 (개인 휴대폰에서 혼자 볼 때)"
+
+msgid "Keep this private! Only for this player to switch devices or restore their secret role. Do NOT share this to invite other players."
+msgstr "비공개로 보관하세요! 이 플레이어만 기기를 전환하거나 비밀 역할을 복원할 수 있습니다. 다른 플레이어를 초대하기 위해 이를 공유하지 마세요."
+
+msgid "Keep this private! Only for you to switch devices or restore your personal Spymaster/Operative seat and cards. Do NOT share this to invite other players."
+msgstr "비공개로 보관하세요! 본인만 기기를 전환하거나 개인 스파이마스터/요원 자리와 카드를 복원할 수 있습니다. 다른 플레이어를 초대하기 위해 이를 공유하지 마세요."
+
+msgid "Keep this private! Only for you to switch devices or restore your personal seat and scores. Do NOT share this to invite other players."
+msgstr "비공개로 보관하세요! 본인만 기기를 전환하거나 자신의 자리와 점수를 복원할 수 있습니다. 다른 플레이어를 초대하기 위해 이를 공유하지 마세요."
+
+msgid "Keep this private! Only for you to switch devices or restore your personal seat and secret cards. Do NOT share this to invite other players."
+msgstr "비공개로 보관하세요! 본인만 기기를 전환하거나 자신의 자리와 비밀 카드를 복원할 수 있습니다. 다른 플레이어를 초대하기 위해 이를 공유하지 마세요."
+
+msgid "Keep this private! Only for you to switch devices without losing your cards."
+msgstr "비공개로 보관하세요! 카드를 잃지 않고 기기를 전환할 때만 사용하세요."
+
+msgid "Kick"
+msgstr "추방"
+
+msgid "Kick Player"
+msgstr "플레이어 추방"
+
+msgid "Kick this player?"
+msgstr "이 플레이어를 추방하시겠습니까?"
+
+msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
+msgstr "공통 단어를 맞힐 마지막 기회!"
 
 msgid "LAST-CHANCE IMPOSTOR STEAL!"
 msgstr "임포스터의 마지막 역전 찬스!"
 
+msgid "LETHAL TABOO"
+msgstr "치명적 타부"
+
+msgid "LIMBO"
+msgstr "림보"
+
+msgid "LUPUS ROOM"
+msgstr "루푸스 방"
+
+msgid "LUPUS TABLE"
+msgstr "루푸스 테이블"
+
+msgid "Label"
+msgstr "라벨"
+
+msgid "Language"
+msgstr "언어"
+
 msgid "Languages"
 msgstr "언어"
+
+msgid "Last guarded: {name}"
+msgstr "마지막 보호자: {name}"
 
 msgid "Last updated: October 27, 2026"
 msgstr "마지막 업데이트: 2026년 10월 27일"
 
+msgid "Last-Chance Steal"
+msgstr "라스트 찬스 스틸"
+
 msgid "Latecomers join as Confirmed Travelers, Town Ghosts, or Successors."
 msgstr "늦게 참여한 플레이어는 공인 여행자, 마을 유령 또는 후계자로 합류합니다."
 
+msgid "Latest blog posts from marco-silva.com"
+msgstr "marco-silva.com의 최신 블로그 게시물"
+
+msgid "Latest photo galleries from Marco Silva"
+msgstr "Marco Silva의 최신 사진 갤러리"
+
 msgid "Launch Lupus Room"
 msgstr "루푸스 방 개설"
+
+msgid "Leak Alignment"
+msgstr "진영 유출"
+
+msgid "Leak Full Role"
+msgstr "직업을 전체 유출"
+
+msgid "Learning-oriented lessons"
+msgstr "학습 중심 수업"
+
+msgid "Leave Game Room"
+msgstr "게임 방 나가기"
 
 msgid "Leave empty for public join"
 msgstr "공개 참가로 두려면 비워두세요"
@@ -554,17 +2987,74 @@ msgstr "공개 참가로 두려면 비워두세요"
 msgid "Let this player scan on their phone to take over their personal Spymaster/Operative view."
 msgstr "이 플레이어가 스마트폰으로 스캔하여 개인 스파이마스터/작전요원 화면을 넘겨받도록 하세요."
 
+msgid "Lethal Taboo Poison Word is active — avoid obvious giveaways!"
+msgstr "치명적 타부 독단어가 활성화되었습니다 — 명확한 힌트는 피하세요!"
+
 msgid "Lethal Taboo Word (Optional instant elimination trap)"
 msgstr "즉사 금지 단어 (선택적 즉시 탈락 트랩)"
+
+msgid "Lethal Word"
+msgstr "치명적 단어"
+
+msgid "Letter"
+msgstr "글자"
+
+msgid "Level"
+msgstr "레벨"
+
+msgid "Level Cleared!"
+msgstr "레벨 클리어!"
+
+msgid "Level Completed with"
+msgstr "완료된 레벨:"
+
+msgid "Level Survived!"
+msgstr "레벨 생존!"
+
+msgid "Levels"
+msgstr "레벨들"
+
+msgid "Lie"
+msgstr "거짓말쟁이"
 
 msgid "Limbo"
 msgstr "Limbo"
 
+msgid "Limbo & Angel"
+msgstr "림보 & 엔젤"
+
 msgid "Limbo & Angel Mechanic:"
 msgstr "림보 및 엔젤 메커니즘:"
 
+msgid "Limbo &amp; Angel"
+msgstr "림보 &amp; 엔젤"
+
+msgid "Limbo Angel Guess:"
+msgstr "림보 엔젤 추측:"
+
 msgid "Limbo Resolution"
 msgstr "림보 판정"
+
+msgid "Limbo Souls Guessing"
+msgstr "림보 영혼들이 추측 중"
+
+msgid "Limbo Souls: Angel Guess"
+msgstr "림보 영혼: 엔젤 추측"
+
+msgid "Linguistic Synthesizer"
+msgstr "언어 신세사이저"
+
+msgid "Link Copied to Clipboard!"
+msgstr "링크가 클립보드에 복사되었습니다!"
+
+msgid "Link to this section"
+msgstr "이 섹션으로의 링크"
+
+msgid "List"
+msgstr "목록"
+
+msgid "List of canonical answers for validation"
+msgstr "검증을 위한 정답 목록"
 
 msgid "Listen to"
 msgstr "듣기:"
@@ -572,11 +3062,41 @@ msgstr "듣기:"
 msgid "Listening"
 msgstr "청취 중"
 
+msgid "Live"
+msgstr "라이브"
+
+msgid "Live Activity Log"
+msgstr "실시간 활동 로그"
+
 msgid "Live Chat & Guess Stream"
 msgstr "라이브 채팅 및 추리 스트림"
 
+msgid "Live Events"
+msgstr "라이브 이벤트"
+
+msgid "Live Lock-In Order"
+msgstr "라이브 투표 순서"
+
+msgid "Live Room Chat"
+msgstr "라이브 룸 채팅"
+
+msgid "Live grenade is primed on:"
+msgstr "라이브 그레네이드 준비 완료:"
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "생존자와 탈락한 플레이어가 아침 소문을 제출하면 새벽에 낭독됩니다."
+
+msgid "Loading QR code..."
+msgstr "QR 코드 로딩 중..."
+
+msgid "Loading Question..."
+msgstr "질문 로딩 중..."
+
+msgid "Loading prompt..."
+msgstr "프롬프트 로딩 중..."
+
+msgid "Loading..."
+msgstr "로딩 중..."
 
 msgid "Lobby"
 msgstr "로비"
@@ -584,8 +3104,59 @@ msgstr "로비"
 msgid "Lobby (Waiting for Players)"
 msgstr "로비 (플레이어 대기 중)"
 
+msgid "Lobby Hub"
+msgstr "로비 허브"
+
+msgid "Lobby — Waiting to start..."
+msgstr "로비 — 시작 대기 중..."
+
+msgid "Lobby — {count} players ready (need 2+ to start, 3+ recommended)"
+msgstr "로비 — {count}명 준비 완료 (시작하려면 최소 2명, 3명 이상 권장)"
+
+msgid "Localized translations {lang: text}"
+msgstr "지역화된 번역 {lang: 텍스트}"
+
+msgid "Lock &amp; Reveal Who Voted for Who"
+msgstr "누가 누구에게 투표했는지 잠그고 공개"
+
+msgid "Lock Forbidden Word & Start Round"
+msgstr "금지 단어를 잠그고 라운드 시작"
+
+msgid "Lock In"
+msgstr "확정"
+
+msgid "Lock In Answer"
+msgstr "답변 확정"
+
+msgid "Lock In Clue"
+msgstr "힌트 확정"
+
+msgid "Lock nominations and proceed to the Final Execution Vote?"
+msgstr "지명을 확정하고 최종 처형 투표로 진행하시겠습니까?"
+
+msgid "Locked In"
+msgstr "확정됨"
+
+msgid "Locked in:"
+msgstr "확정됨:"
+
 msgid "Log Clue for Table Spymaster"
 msgstr "테이블 스파이마스터를 위한 힌트 기록"
+
+msgid "Love conquered all! You and your lover survived together!"
+msgstr "사랑이 모든 것을 이겼다! 당신과 연인이 함께 살아남았다!"
+
+msgid "Lover: {name}"
+msgstr "연인: {name}"
+
+msgid "Lovers (2 Citizens)"
+msgstr "연인들 (시민 2명)"
+
+msgid "Lovers (2)"
+msgstr "연인 (2)"
+
+msgid "Lovers Victory"
+msgstr "연인 승리"
 
 msgid "Lupus / Werewolf"
 msgstr "루푸스 / 웨어울프"
@@ -596,6 +3167,12 @@ msgstr "루푸스 활성 방 및 허브"
 msgid "Lupus Game"
 msgstr "루푸스 게임"
 
+msgid "Lupus Game Night"
+msgstr "Lupus 게임 나이트"
+
+msgid "Lupus Night"
+msgstr "루퍼스 나이트"
+
 msgid "Lupus Party Game"
 msgstr "루푸스 파티 게임"
 
@@ -605,11 +3182,110 @@ msgstr "루푸스 인 타불라 - 활성 방 및 게임 허브"
 msgid "Lupus in Tabula / Werewolf"
 msgstr "루푸스 인 타불라 / 웨어울프"
 
+msgid "MARTYRDOM: LIVE GRENADE ACTIVATED!"
+msgstr "순교: 라이브 수류탄 활성화!"
+
+msgid "MAX"
+msgstr "최대"
+
+msgid "MAYOR HOLDS IMMUNITY!"
+msgstr "시장님이 면역 유지!"
+
+msgid "MIN"
+msgstr "최소"
+
 msgid "Mafia"
 msgstr "Mafia"
 
+msgid "Majority Evil"
+msgstr "과반 악당"
+
+msgid "Make Host"
+msgstr "호스트로 지정"
+
+msgid "Make Your Prediction"
+msgstr "예측하기"
+
+msgid "Manual Capsule Override"
+msgstr "수동 캡슐 재정의"
+
+msgid "Map of lang_code -> list of translated terms"
+msgstr "lang_code → 번역 용어 목록 매핑"
+
+msgid "Marco Silva - software engineer and photographer"
+msgstr "마르코 실바 — 소프트웨어 엔지니어 겸 사진작가"
+
+msgid "Marco Silva — Photo Galleries"
+msgstr "마르코 실바 — 포토 갤러리"
+
+msgid "Marco Silva's Blog"
+msgstr "마르코 실바의 블로그"
+
+msgid "Marco Silva's CV"
+msgstr "마르코 실바의 이력서"
+
+msgid "Mark CORRECT (+1 pt)"
+msgstr "정답 표시 (+1점)"
+
+msgid "Mark Invalid"
+msgstr "무효 표시"
+
+msgid "Mark Read"
+msgstr "읽음 표시"
+
+msgid "Mark Valid"
+msgstr "유효 표시"
+
+msgid "Mark WRONG (Bust)"
+msgstr "오답 표시 (버스트)"
+
+msgid "Mark Wrong (Bust)"
+msgstr "오답 표시 (버스트)"
+
+msgid "Mark dead"
+msgstr "사망 표시"
+
+msgid "Mark dead immediately"
+msgstr "즉시 사망 처리"
+
+msgid "Martyr"
+msgstr "순교자"
+
+msgid "Martyrdom"
+msgstr "순교"
+
+msgid "Martyrdom Booby Trap:"
+msgstr "순교 함정:"
+
+msgid "Martyrdom Detonate (Martyr X → Victim Y)"
+msgstr "순교 폭발 (순교자 X → 피해자 Y)"
+
+msgid "Martyrdom Detonation (GM):"
+msgstr "순교 폭발 (GM):"
+
+msgid "Martyrdom Live Grenade Detonation!"
+msgstr "순교자 수류탄 실전 폭발!"
+
+msgid "Master Reveal (Emergency)"
+msgstr "마스터 공개 (긴급)"
+
+msgid "Master Reveal (Organizer Emergency)"
+msgstr "마스터 공개 (주최자 긴급)"
+
+msgid "Master in Electronics and Telecommunications Engineering (Coursework completed) — University of the Algarve (Universidade do Algarve)"
+msgstr "전자통신공학 석사 (강의 이수 완료) — 알가르브 대학 (Universidade do Algarve)"
+
+msgid "Mastermind"
+msgstr "마인드마스터"
+
 msgid "Match Complete"
 msgstr "매치 완료"
+
+msgid "Match Complete!"
+msgstr "매치 완료!"
+
+msgid "Match Configuration"
+msgstr "경기 설정"
 
 msgid "Match Podium & Highlights"
 msgstr "매치 시상대 및 하이라이트"
@@ -623,23 +3299,230 @@ msgstr "매치 리플레이 및 보드 아카이브"
 msgid "Match Rules"
 msgstr "매치 규칙"
 
+msgid "Match each item to its respective category or count!"
+msgstr "각 항목을 해당 카테고리에 맞추거나 세어 보세요!"
+
+msgid "Match ended with 0 points scored!"
+msgstr "경기가 0점으로 종료되었습니다!"
+
+msgid "Match finished!"
+msgstr "경기 종료!"
+
+msgid "Matched"
+msgstr "일치함"
+
+msgid "Matching did not produce a target."
+msgstr "매칭에서 대상을 찾지 못했습니다."
+
+msgid "Mayor"
+msgstr "메이저"
+
+msgid "Mayor (Self-Pardon)"
+msgstr "메이저 (자기 사면)"
+
+msgid "Mayor Veto (Pardon Executed)"
+msgstr "메이저 거부권 (사면 실행됨)"
+
+msgid "Mayor Veto / Cancel Vote"
+msgstr "메이저 거부권 / 투표 취소"
+
+msgid "Mayor Veto:"
+msgstr "메이저 거부권:"
+
+msgid "Me"
+msgstr "Me"
+
+msgid "Medium (10 <= N <= 22)"
+msgstr "중간 (10 <= N <= 22)"
+
+msgid "Mention Player"
+msgstr "플레이어 언급"
+
+msgid "Mention {name} ({status})"
+msgstr "{name}({status}) 언급"
+
+msgid "Message room..."
+msgstr "메시지 방..."
+
 msgid "Message..."
 msgstr "메시지..."
+
+msgid "Mid-Game Only"
+msgstr "게임 중에만"
+
+msgid "Mid-Game Roles &amp; Spirits"
+msgstr "게임 중 역할 &amp; 영혼"
 
 msgid "Midgame Arrivals:"
 msgstr "중도 참여자:"
 
+msgid "Minority Evil"
+msgstr "소수 악당"
+
+msgid "Mix (Word DB + Fun Web Prompts)"
+msgstr "믹스 (단어 DB + 재미있는 웹 프롬프트)"
+
+msgid "Mixed Variety"
+msgstr "다양한 혼합"
+
 msgid "Moderator Vote Controls — Pick a player and suspect below, or tap a pill & seat on the table:"
 msgstr "진행자 투표 제어 — 아래에서 플레이어와 용의자를 선택하거나 테이블의 알약 및 좌석을 탭하세요:"
+
+msgid "Moderator — Type oral clue spoken by {player} (or pick speaker):"
+msgstr "진행자 — {player}가 말한 구두 힌트를 입력(또는 발언자 선택):"
+
+msgid "Morning Dawn Report"
+msgstr "새벽 동틀녘 보고"
+
+msgid "Most Attempts:"
+msgstr "최대 시도 횟수:"
+
+msgid "Move Clockwise (Seat +1)"
+msgstr "시계 방향으로 이동 (좌석 +1)"
+
+msgid "Move Counter-Clockwise (Seat &minus;1)"
+msgstr "반시계 방향으로 이동 (좌석 &minus;1)"
+
+msgid "Move earlier in circle"
+msgstr "원 안에서 앞으로 이동"
+
+msgid "Move later in circle"
+msgstr "원 안에서 뒤로 이동"
 
 msgid "Move..."
 msgstr "이동..."
 
+msgid "Movie"
+msgstr "영화"
+
+msgid "Multi-Device"
+msgstr "멀티 디바이스"
+
+msgid "Multi-Device is ON. Click to switch to Single Device Couch Mode."
+msgstr "멀티 디바이스가 켜져 있습니다. 클릭하여 싱글 디바이스 카우치 모드로 전환하세요."
+
+msgid "Multi-vote allowed (players can raise hands for multiple candidates)."
+msgstr "다중 투표 허용 (플레이어가 여러 후보에게 손을 들 수 있음)."
+
+msgid "Must play in strictly ascending order (1 ➔ 100)"
+msgstr "반드시 오름차순으로 플레이해야 합니다 (1 ➔ 100)"
+
+msgid "Mute Gazette Submissions"
+msgstr "Gazette 제출물 음소거"
+
+msgid "Mute player from posting in Gazette for the rest of this round"
+msgstr "이번 라운드 남은 시간 동안 플레이어를 Gazette 게시에서 음소거합니다"
+
+msgid "Mute player from posting in Gazette for this round"
+msgstr "이번 라운드 동안 플레이어를 Gazette 게시에서 음소거합니다"
+
+msgid "Muted for this round"
+msgstr "이번 라운드 동안 음소거됨"
+
+msgid "My Card"
+msgstr "내 카드"
+
+msgid "My Personal Reconnect Secret Link (Private to You)"
+msgstr "나만의 재연결 시크릿 링크 (비공개)"
+
+msgid "My Role"
+msgstr "내 역할"
+
+msgid "My Seat QR"
+msgstr "내 좌석 QR"
+
+msgid "My Seat Reconnect QR"
+msgstr "내 좌석 재연결 QR"
+
+msgid "My Wishlist & Preferences"
+msgstr "내 위시리스트 및 설정"
+
+msgid "Mythic 20"
+msgstr "미식 20"
+
+msgid "NO ONE is eliminated"
+msgstr "아무도 탈락하지 않습니다"
+
+msgid "NO WORD (Blank Card)"
+msgstr "단어 없음 (빈 카드)"
+
+msgid "NO WORD — BLUFF!"
+msgstr "단어 없음 — 블러프!"
+
+msgid "NOMINATED"
+msgstr "지명됨"
+
+msgid "NOT"
+msgstr "아님"
+
+msgid "Narrow / Sudden Death (N <= 8)"
+msgstr "좁음 / 서든 데스 (N <= 8)"
+
+msgid "Nature & Wildlife"
+msgstr "자연과 야생 동물"
+
+msgid "Needs vote"
+msgstr "투표 필요"
+
+msgid "Nervous"
+msgstr "긴장한"
+
+msgid "Neutral"
+msgstr "중립"
+
+msgid "Neutral & Solo Alignments"
+msgstr "중립 및 솔로 진영"
+
+msgid "Neutral &amp; Solo Alignments"
+msgstr "중립 및 솔로 진영"
+
+msgid "Neutral Team"
+msgstr "중립 팀"
+
+msgid "New AI Theme"
+msgstr "새 AI 테마"
+
+msgid "New Game (Deal Word & Redraw Impostor)"
+msgstr "새 게임 (단어 배분 & 스포일러 다시 뽑기)"
+
 msgid "New Game / Redraw"
 msgstr "새 게임 / 다시 뽑기"
 
+msgid "New Game Lobby"
+msgstr "새 게임 로비"
+
+msgid "New Lobby"
+msgstr "새 로비"
+
+msgid "New Player Joined Mid-Game!"
+msgstr "게임 중 새 플레이어 참가!"
+
+msgid "New Prompt"
+msgstr "새 프롬프트"
+
+msgid "New version detected on server: {version}"
+msgstr "서버에서 새 버전이 감지되었습니다: {version}"
+
+msgid "New version detected on server: {ver}"
+msgstr "서버에서 새 버전이 감지되었습니다: {ver}"
+
+msgid "Next"
+msgstr "다음"
+
+msgid "Next Player ➔"
+msgstr "다음 플레이어 ➔"
+
+msgid "Next Question Card"
+msgstr "다음 질문 카드"
+
 msgid "Next Round"
 msgstr "다음 라운드"
+
+msgid "Next Stage"
+msgstr "다음 단계"
+
+msgid "Next Stage →"
+msgstr "다음 단계 →"
 
 msgid "Next day"
 msgstr "다음 날"
@@ -647,11 +3530,71 @@ msgstr "다음 날"
 msgid "Night"
 msgstr "밤"
 
+msgid "Night Action:"
+msgstr "밤 행동:"
+
+msgid "Night Casualties &amp; Status Changes (Click ✕ to Cancel):"
+msgstr "밤 피해 & 상태 변경 (취소하려면 ✕ 클릭):"
+
+msgid "Night Phase — Eyes Closed"
+msgstr "밤 단계 — 눈 감아주세요"
+
+msgid "Night Stage Director"
+msgstr "밤 단계 디렉터"
+
+msgid "Night falls. Everyone close your eyes."
+msgstr "밤이 찾아왔습니다. 모두 눈을 감아주세요."
+
+msgid "No"
+msgstr "No"
+
 msgid "No Active Lupus Games Right Now"
 msgstr "현재 진행 중인 루푸스 게임이 없습니다"
 
+msgid "No Collisions (10 pts each)"
+msgstr "충돌 없음 (각 10점)"
+
 msgid "No Instagram crop generated yet."
 msgstr "인스타그램용 크롭이 아직 생성되지 않았습니다."
+
+msgid "No Theme (Hide Category Hint)"
+msgstr "테마 없음 (카테고리 힌트 숨기기)"
+
+msgid "No Time Limit"
+msgstr "시간 제한 없음"
+
+msgid "No Time Limits (Casual)"
+msgstr "시간 제한 없음 (캐주얼)"
+
+msgid "No active game state to copy."
+msgstr "복사할 활성 게임 상태가 없습니다."
+
+msgid "No active game state to export."
+msgstr "내보낼 활성 게임 상태가 없습니다."
+
+msgid "No answer"
+msgstr "답변 없음"
+
+msgid "No answers locked in yet — be #1!"
+msgstr "아직 확정된 답변이 없습니다 — 1위가 되어보세요!"
+
+msgid "No answers were submitted this round."
+msgstr "이번 라운드에 제출된 답변이 없습니다."
+
+msgid "No candidates on the ballot."
+msgstr "투표용지에 후보자가 없습니다."
+
+msgid "No cards played yet. When you feel your number is the lowest remaining, click 'Place on Timeline'!"
+msgstr "아직 플레이된 카드가 없습니다. 자신의 숫자가 남은 것 중 가장 낮다고 느껴지면 '타임라인에 배치'를 클릭하세요!"
+
+msgid "No clue"
+msgstr "힌트 없음"
+
+msgid "No clue given"
+msgstr "힌트가 제공되지 않았습니다"
+
+msgid "No clue logged"
+msgstr "힌트가 기록되지 않았습니다"
 
 msgid "No clues published yet."
 msgstr "아직 공개된 힌트가 없습니다."
@@ -659,11 +3602,164 @@ msgstr "아직 공개된 힌트가 없습니다."
 msgid "No completed Codenames boards yet. Finish a board or end it early to see the full keycard replay here."
 msgstr "아직 완료된 코드네임 보드가 없습니다. 보드를 완료하거나 조기 종료하여 전체 키카드 리플레이를 확인하세요."
 
+msgid "No custom categories added yet."
+msgstr "아직 사용자 정의 카테고리가 추가되지 않았습니다."
+
 msgid "No dictionary definition available."
 msgstr "사전 정의를 사용할 수 없습니다."
 
+msgid "No execution took place today."
+msgstr "오늘 처형이 진행되지 않았습니다."
+
+msgid "No guess attempts recorded in this round."
+msgstr "이번 라운드에서 추측 시도가 기록되지 않았습니다."
+
+msgid "No living candidates available."
+msgstr "생존한 후보가 없습니다."
+
+msgid "No matching players"
+msgstr "일치하는 플레이어가 없습니다"
+
+msgid "No messages yet. Send a message to chat silently with the Game Master."
+msgstr "아직 메시지가 없습니다. 게임 마스터와 조용히 대화하려면 메시지를 보내세요."
+
+msgid "No one"
+msgstr "아무도"
+
+msgid "No one was eliminated today."
+msgstr "오늘 아무도 추방되지 않았습니다."
+
+msgid "No pending bulletin submissions from players."
+msgstr "플레이어로부터 대기 중인 속보 제출이 없습니다."
+
+msgid "No phone or extra account needed — plays on this device!"
+msgstr "전화나 추가 계정이 필요 없습니다 — 이 기기에서 플레이하세요!"
+
+msgid "No players currently hovering in Limbo."
+msgstr "현재 림보에 대기 중인 플레이어가 없습니다."
+
+msgid "No players have joined the lobby yet. Have players join or click '⚡ Demo 10' first!"
+msgstr "아직 로비에 참가한 플레이어가 없습니다. 플레이어를 참가시키거나 먼저 '⚡ 데모 10'을 클릭하세요!"
+
+msgid "No players have joined yet. Share the QR code above!"
+msgstr "아직 플레이어가 참가하지 않았습니다. 위의 QR 코드를 공유하세요!"
+
+msgid "No players in room yet!"
+msgstr "아직 방에 플레이어가 없습니다!"
+
+msgid "No players seated yet."
+msgstr "아직 착석한 플레이어가 없습니다."
+
+msgid "No players seated."
+msgstr "착석한 플레이어가 없습니다."
+
+msgid "No players were nominated. Return to Nominations to nominate candidates."
+msgstr "지명된 플레이어가 없습니다. 후보를 지명하기 위해 지명으로 돌아가세요."
+
+msgid "No powers · Vote during day"
+msgstr "능력 없음 · 낮에 투표"
+
+msgid "No private messages with {name} yet."
+msgstr "{name}와의 개인 메시지가 아직 없습니다."
+
+msgid "No roles available"
+msgstr "사용 가능한 역할이 없습니다"
+
+msgid "No roles selected yet. Pick a preset above or tap roles to add!"
+msgstr "아직 역할이 선택되지 않았습니다. 위에서 프리셋을 선택하거나 역할을 탭하여 추가하세요!"
+
+msgid "No round history recorded yet."
+msgstr "아직 라운드 기록이 기록되지 않았습니다."
+
+msgid "No taps"
+msgstr "탭 없음"
+
+msgid "No target assigned"
+msgstr "대상 할당되지 않음"
+
 msgid "No turns logged."
 msgstr "기록된 턴이 없습니다."
+
+msgid "No typing! Say your answers out loud in order, or count down and shout together!"
+msgstr "타핑 금지! 답변을 순서대로 소리내어 말하거나, 카운트다운 후 함께 외치세요!"
+
+msgid "No wishlist notes entered yet."
+msgstr "아직 위시리스트 메모가 입력되지 않았습니다."
+
+msgid "No wishlist notes entered yet. Tell them to add hints!"
+msgstr "아직 위시리스트 메모가 입력되지 않았습니다. 힌트를 추가하라고 알려주세요!"
+
+msgid "No wishlist yet"
+msgstr "위시리스트가 아직 없습니다"
+
+msgid "Nobody"
+msgstr "아무도 없음"
+
+msgid "Nominated"
+msgstr "지명됨"
+
+msgid "Nominations"
+msgstr "지명"
+
+msgid "Nominee"
+msgstr "지명자"
+
+msgid "None"
+msgstr "없음"
+
+msgid "None (No execution yesterday)"
+msgstr "없음（어제 처형 없음）"
+
+msgid "None (Unarmed)"
+msgstr "없음（무장 없음）"
+
+msgid "None selected"
+msgstr "선택되지 않음"
+
+msgid "None selected (1-time power)"
+msgstr "선택되지 않음（1회용 능력）"
+
+msgid "Not locked in yet — type fast for the 1st Unique speed bonus!"
+msgstr "아직 확정되지 않았습니다 — 첫 번째 유니크 속도 보너스를 위해 빠르게 입력하세요!"
+
+msgid "Not pointing"
+msgstr "가리키지 않음"
+
+msgid "Notable Events:"
+msgstr "주요 이벤트:"
+
+msgid "Note"
+msgstr "메모"
+
+msgid "Notes"
+msgstr "메모"
+
+msgid "Notes cleared"
+msgstr "메모가 삭제되었습니다"
+
+msgid "Noun"
+msgstr "명사"
+
+msgid "Number of times dealt in games"
+msgstr "게임에서 배분된 횟수"
+
+msgid "OFF"
+msgstr "꺼짐"
+
+msgid "Objective:"
+msgstr "목표:"
+
+msgid "Obscure"
+msgstr "잘 알려지지 않은"
+
+msgid "Obscurity / Rarity Bonus (+50 pts)"
+msgstr "희소성/난이도 보너스 (+50점)"
+
+msgid "Obsessive Partner"
+msgstr "집착하는 파트너"
+
+msgid "Off"
+msgstr "꺼짐"
 
 msgid "Official 400-word 5×5 team deduction board with Wikisaurus Spymaster AI clues, private Keycard toggle, and oral/table play."
 msgstr "Wikisaurus 스파이마스터 AI 힌트, 비공개 키카드 토글, 구두/테이블 대면 플레이를 지원하는 공식 400단어 5×5 팀 추리 보드."
@@ -671,11 +3767,35 @@ msgstr "Wikisaurus 스파이마스터 AI 힌트, 비공개 키카드 토글, 구
 msgid "Official Classic 400 Words"
 msgstr "공식 클래식 400단어"
 
+msgid "Official Nominee on trial"
+msgstr "심사 중인 공식 지명자"
+
+msgid "Offline"
+msgstr "오프라인"
+
+msgid "On Night 1, the GM will wake you to silently point at a group of 2–3 players to scan for evil presence!"
+msgstr "밤 1에 GM이 당신을 깨워 악의 기미를 스캔하기 위해 2~3명의 플레이어 그룹을 조용히 가리킵니다!"
+
+msgid "On Timeline"
+msgstr "타임라인상"
+
+msgid "On this page"
+msgstr "이 페이지에서"
+
 msgid "One-word clue..."
 msgstr "한 단어 힌트..."
 
+msgid "Online"
+msgstr "온라인"
+
 msgid "Only emojis allowed — text characters were ignored."
 msgstr "이모지만 허용됩니다 — 텍스트 문자는 무시되었습니다."
+
+msgid "Only living players may vote to execute."
+msgstr "살아있는 플레이어만 처형에 투표할 수 있습니다."
+
+msgid "Only you can see this"
+msgstr "나만 이 내용을 볼 수 있습니다"
 
 msgid "Open"
 msgstr "열기"
@@ -686,14 +3806,32 @@ msgstr "대기 중 (로비)"
 msgid "Open GM Cockpit"
 msgstr "GM 조종석 열기"
 
+msgid "Open GM Controls & Settings"
+msgstr "GM 컨트롤 및 설정 열기"
+
 msgid "Open Generator"
 msgstr "생성기 열기"
+
+msgid "Open In-game Chat & Answers"
+msgstr "게임 내 채팅 및 답변 열기"
 
 msgid "Open Player Link"
 msgstr "플레이어 링크 열기"
 
+msgid "Open Player Tab"
+msgstr "플레이어 탭 열기"
+
+msgid "Open Tab"
+msgstr "탭 열기"
+
 msgid "Open slot"
 msgstr "빈 슬롯"
+
+msgid "Open the Discussion & Voting phase early?"
+msgstr "토론 및 투표 단계를 빨리 시작할까요?"
+
+msgid "Opening..."
+msgstr "여는 중..."
 
 msgid "Operative"
 msgstr "작전요원"
@@ -716,11 +3854,44 @@ msgstr "작전요원들이 추리 중입니다!"
 msgid "Opponent team is guessing. Wait for them to pass or make an incorrect tap."
 msgstr "상대 팀이 추리 중입니다. 패스하거나 잘못 탭할 때까지 기다리세요."
 
+msgid "Optional clue / hint..."
+msgstr "선택 단서 / 힌트..."
+
+msgid "Optional clue for card"
+msgstr "카드의 선택 단서"
+
+msgid "Optional next category..."
+msgstr "선택 다음 카테고리..."
+
+msgid "Optional: Log Individual Player Votes (Ballot Helper)"
+msgstr "선택: 개별 플레이어 투표 기록 (투표 도우미)"
+
+msgid "Optional: type custom 1st category..."
+msgstr "선택: 사용자 정의 첫 번째 카테고리 입력..."
+
+msgid "Or pick from list:"
+msgstr "또는 목록에서 선택:"
+
 msgid "Or type your own custom prompt/phrase..."
 msgstr "또는 직접 프롬프트/문구를 입력하세요..."
 
 msgid "Oral Spymaster Mode (Mod Logging)"
 msgstr "구두 스파이마스터 모드 (진행자 기록)"
+
+msgid "Oral Table"
+msgstr "구두 테이블"
+
+msgid "Oral Table (Living Room Adjudication)"
+msgstr "구두 테이블 (거실 심판)"
+
+msgid "Oral Table — Say Out Loud"
+msgstr "구두 테이블 — 소리로 말하기"
+
+msgid "Order sequence 1 to 10: Pick ANY capsule and select its predicted rank position!"
+msgstr "순서 1부터 10까지: 아무 캡슐이나 선택하고 예상 순위 위치를 고르세요!"
+
+msgid "Organizer Controls"
+msgstr "진행자 컨트롤"
 
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "원본 카메라 RAW 파일 (CR3, ARW, NEF 등)"
@@ -731,11 +3902,59 @@ msgstr "기타"
 msgid "Outdoors"
 msgstr "야외"
 
+msgid "Override Capsule Outcome"
+msgstr "캡슐 결과 재정의"
+
+msgid "PASS"
+msgstr "통과"
+
+msgid "PHASE:"
+msgstr "단계:"
+
+msgid "PICK"
+msgstr "픽"
+
+msgid "POISON WORD"
+msgstr "독단어"
+
+msgid "PRESS & HOLD TO PEEK"
+msgstr "길게 눌러 몰래 보기"
+
+msgid "PUBLIC MAYOR HOLDS IMMUNITY!"
+msgstr "시민 시장은 무결성 보유!"
+
+msgid "Pack uncovered citizen role:"
+msgstr "미공개 시민 역할 배정:"
+
+msgid "Packmates:"
+msgstr "패키 동료들:"
+
 msgid "Page Not Found — Marco Silva"
 msgstr "페이지를 찾을 수 없습니다 — Marco Silva"
 
+msgid "Pairing Exclusions"
+msgstr "페어링 제외"
+
+msgid "Pardoning {name}"
+msgstr "{name} 사면"
+
+msgid "Participant Name"
+msgstr "참가자 이름"
+
+msgid "Participant Wishlist Status"
+msgstr "참가자 위시리스트 상태"
+
 msgid "Participating Host Controls (Zero-Spoiler)"
 msgstr "참여 호스트 제어판 (스포일러 방지)"
+
+msgid "Pass"
+msgstr "패스"
+
+msgid "Pass & Bank"
+msgstr "패스하고 뱅크하기"
+
+msgid "Pass & Bank Points"
+msgstr "패스하고 포인트 뱅크하기"
 
 msgid "Pass / Wrong"
 msgstr "패스 / 오답"
@@ -743,11 +3962,17 @@ msgstr "패스 / 오답"
 msgid "Pass Turn (Mod)"
 msgstr "턴 넘기기 (진행자)"
 
+msgid "Pass the Smartbox to"
+msgstr "Smartbox를 넘길 사람:"
+
 msgid "Password"
 msgstr "패스워드"
 
 msgid "Password Protected"
 msgstr "비밀번호 보호됨"
+
+msgid "Password included"
+msgstr "비밀번호 포함"
 
 msgid "Past & Finished Games"
 msgstr "이전 및 완료된 게임"
@@ -758,8 +3983,26 @@ msgstr "일시 중지"
 msgid "Pause Timer"
 msgstr "타이머 일시 중지"
 
+msgid "Pause/Resume Timer"
+msgstr "타이머 일시정지/재개"
+
+msgid "Peek secret role"
+msgstr "비밀 역할 보기"
+
+msgid "Peeking"
+msgstr "확인 중"
+
 msgid "Pending"
 msgstr "대기 중"
+
+msgid "Pending Review"
+msgstr "검토 대기 중"
+
+msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
+msgstr "침투 테스트 방법론, 네트워크 보안 평가, 취약점 스캐닝."
+
+msgid "Person & Character"
+msgstr "인물 & 캐릭터"
 
 msgid "Personal Player QR"
 msgstr "개인 플레이어 QR"
@@ -767,17 +4010,122 @@ msgstr "개인 플레이어 QR"
 msgid "Personal QR"
 msgstr "개인 QR"
 
+msgid "Personal Reconnect QR"
+msgstr "개인 재연결 QR"
+
+msgid "Personal Seat Reconnect"
+msgstr "개인 좌석 재연결"
+
+msgid "Personal Secret Seat:"
+msgstr "개인 비공개 좌석:"
+
+msgid "Phase Actions:"
+msgstr "단계별 액션:"
+
+msgid "Phase:"
+msgstr "단계:"
+
+msgid "Photo"
+msgstr "사진"
+
+msgid "Photo Gallery"
+msgstr "포토 갤러리"
+
 msgid "Photography"
 msgstr "사진"
+
+msgid "Phrase"
+msgstr "표현"
+
+msgid "Phrase / Idiom"
+msgstr "문구 / 관용구"
+
+msgid "Physical Table Seating"
+msgstr "실제 테이블 착석"
 
 msgid "Pick 1 word and a number of cards. Your Operatives must guess based on your clue."
 msgstr "단어 1개와 카드 수를 선택하세요. 요원들은 힌트를 바탕으로 추측해야 합니다."
 
+msgid "Pick Player Color"
+msgstr "플레이어 색상 선택"
+
+msgid "Pick Winner"
+msgstr "승자 선택"
+
+msgid "Pick a covered capsule to test your answer!"
+msgstr "답을 확인하려면 덮여 있는 캡슐을 선택하세요!"
+
+msgid "Pick a random player to ask first and go clockwise or counter-clockwise around the physical table."
+msgstr "먼저 질문할 무작위 플레이어를 선택한 후 실제 테이블을 따라 시계 방향 또는 반시계 방향으로 진행하세요."
+
 msgid "Pick the name others at the table know you by."
 msgstr "테이블의 다른 사람들이 부르는 이름을 선택하세요."
 
+msgid "Pick where you think this item ranks in sequence (1 to N)."
+msgstr "이 항목이 순서에서 몇 번째일 것이라고 생각하시는지 선택하세요 (1부터 N까지)."
+
 msgid "Pick your game, language, and room settings — share the link or QR code when ready."
 msgstr "게임, 언어, 방 설정을 선택하세요 — 준비되면 링크나 QR 코드를 공유하세요."
+
+msgid "Pictionary"
+msgstr "피션너리"
+
+msgid "Place & Landmark"
+msgstr "장소 & 랜드마크"
+
+msgid "Place at"
+msgstr "여기에 놓기"
+
+msgid "Place at #1"
+msgstr "1위에 놓기"
+
+msgid "Place at #1 (Lowest)"
+msgstr "1위에 배치 (가장 낮음)"
+
+msgid "Place on Timeline"
+msgstr "타임라인에 배치"
+
+msgid "Plain Villager"
+msgstr "평범한 마을 사람"
+
+msgid "Plain Villager / Civilian"
+msgstr "평범한 마을 사람 / 시민"
+
+msgid "Play Again"
+msgstr "다시 플레이"
+
+msgid "Play Again (Back to Lobby)"
+msgstr "다시 플레이 (로비로 돌아가기)"
+
+msgid "Play Again (Return to Lobby)"
+msgstr "다시 플레이 (로비로 복귀)"
+
+msgid "Play all cards without running out of lives to clear the levels!"
+msgstr "목숨이 떨어지지 않도록 모든 카드를 플레이하여 레벨을 클리어하세요!"
+
+msgid "Play together on this single device! Pass it around like the physical Smartbox wheel. Add couch players below."
+msgstr "이 단일 기기에서 함께 플레이하세요! 실제 Smartbox 휠처럼 돌려가며 사용하세요. 아래에서 소파 플레이어를 추가하세요."
+
+msgid "Player"
+msgstr "플레이어"
+
+msgid "Player 2"
+msgstr "플레이어 2"
+
+msgid "Player 3"
+msgstr "플레이어 3"
+
+msgid "Player 4"
+msgstr "플레이어 4"
+
+msgid "Player Actions"
+msgstr "플레이어 액션"
+
+msgid "Player Attempts ({count}):"
+msgstr "플레이어 시도 횟수 ({count}):"
+
+msgid "Player Pointers (Live)"
+msgstr "플레이어 포인터 (라이브)"
 
 msgid "Player Profile & Personal QR"
 msgstr "플레이어 프로필 및 개인 QR"
@@ -785,14 +4133,68 @@ msgstr "플레이어 프로필 및 개인 QR"
 msgid "Player QR"
 msgstr "플레이어 QR"
 
+msgid "Player Reconnect"
+msgstr "플레이어 재접속"
+
 msgid "Player Reconnect QR"
 msgstr "플레이어 재접속 QR"
+
+msgid "Player is currently muted for this round"
+msgstr "이번 라운드에서 플레이어가 음소거되었습니다"
+
+msgid "Player is muted from Gazette for this round"
+msgstr "이번 라운드에서 플레이어가 Gazette를 통해 음소거되었습니다"
+
+msgid "Player name"
+msgstr "플레이어 이름"
 
 msgid "Player name..."
 msgstr "플레이어 이름..."
 
+msgid "Player not found in this room."
+msgstr "이 방에서 플레이어를 찾을 수 없습니다."
+
+msgid "Player seat not found."
+msgstr "플레이어 좌석을 찾을 수 없습니다."
+
+msgid "Player token not found for this room"
+msgstr "이 방의 플레이어 토큰을 찾을 수 없습니다"
+
+msgid "Player's Turn"
+msgstr "플레이어의 차례"
+
+msgid "Players"
+msgstr "플레이어"
+
+msgid "Players & Scoreboard"
+msgstr "플레이어 & 스코어보드"
+
 msgid "Players & Scores"
 msgstr "플레이어 및 점수"
+
+msgid "Players are crafting their emoji submissions..."
+msgstr "플레이어들이 이모지 제출물을 작성하고 있습니다..."
+
+msgid "Players at Table:"
+msgstr "테이블의 플레이어:"
+
+msgid "Players in Room"
+msgstr "방의 플레이어"
+
+msgid "Players in Room:"
+msgstr "방의 플레이어:"
+
+msgid "Players point fingers · GM registers action"
+msgstr "플레이어들이 지목 · GM이 액션을 기록"
+
+msgid "Players tap their choice secretly on their phones (or you can ask nominee-by-nominee above). Once everyone has voted, click"
+msgstr "플레이어들이 휴대폰으로 몰래 선택합니다(또는 위에서 한 명씩 물어볼 수도 있습니다). 모두 투표하면 클릭하세요"
+
+msgid "Playing out loud at the table?"
+msgstr "테이블에서 소리를 내며 플레이하나요?"
+
+msgid "Please choose who they guess is the Angel."
+msgstr "천사라고 생각하는 상대를 선택하세요."
 
 msgid "Please enter a player name."
 msgstr "플레이어 이름을 입력해 주세요."
@@ -800,20 +4202,152 @@ msgstr "플레이어 이름을 입력해 주세요."
 msgid "Please enter a valid room code."
 msgstr "유효한 방 코드를 입력해 주세요."
 
+msgid "Please enter at least 5 characters for your category."
+msgstr "카테고리를 최소 5자 이상 입력하세요."
+
+msgid "Please enter at least 5 characters for your question or category."
+msgstr "질문 또는 카테고리를 최소 5자 이상 입력하세요."
+
+msgid "Please fill out the scale theme and both 1 & 100 anchors."
+msgstr "척도 테마와 1 및 100 앵커를 모두 입력하세요."
+
+msgid "Please select a living player for the Martyrdom live grenade."
+msgstr "순교 라이브 수류탄을 위해 살아있는 플레이어를 선택하세요."
+
+msgid "Please select a living player for your live grenade."
+msgstr "라이브 수류탄을 위해 살아있는 플레이어를 선택하세요."
+
+msgid "Please select a player to message."
+msgstr "메시지를 보낼 플레이어를 선택하세요."
+
+msgid "Please select a player to poison."
+msgstr "독을 사용할 플레이어를 선택하세요."
+
+msgid "Please select a player to revive."
+msgstr "부활시킬 플레이어를 선택하세요."
+
+msgid "Please select a player."
+msgstr "플레이어를 선택하세요."
+
+msgid "Please select a target."
+msgstr "대상을 선택하세요."
+
+msgid "Please select both Player X and Target Y."
+msgstr "플레이어 X와 대상 Y를 모두 선택하세요."
+
+msgid "Please wait for the game master to deal roles."
+msgstr "게임 마스터가 역할을 배분할 때까지 기다리세요."
+
+msgid "Please write a message before submitting."
+msgstr "전송하기 전에 메시지를 입력하세요."
+
+msgid "Point"
+msgstr "포인트"
+
+msgid "Point & discuss, then click \"🔍 Reveal Word (Consensus)\" on the agreed suspect!"
+msgstr "가리키고 논의한 후 합의된 용의자에게 \"🔍 단어 공개(합의)\"를 클릭하세요!"
+
+msgid "Point Finger at Player"
+msgstr "플레이어를 가리키기"
+
+msgid "Point silently at the Detective"
+msgstr "조용히 탐정에게 손가락으로 가리킨다"
+
+msgid "Point your phone camera here to join immediately, or open:"
+msgstr "지금 바로 참가하려면 여기에 스마트폰 카메라를 향하거나 다음을 여세요:"
+
+msgid "Pointed by: {voters}"
+msgstr "지목한 사람: {voters}"
+
+msgid "Pointing at"
+msgstr "가리키는 중"
+
+msgid "Pointing → {target}"
+msgstr "가리키는 중 → {target}"
+
+msgid "Points to Win Match"
+msgstr "승리를 위한 포인트 획득"
+
+msgid "Poison Potion (Living Players only)"
+msgstr "독약 (살아있는 플레이어만)"
+
 msgid "Poison Word (Impostor / Drunk)"
 msgstr "독 단어 (임포스터 / 취객)"
 
 msgid "Poison Word Mode"
 msgstr "독 단어 모드"
 
+msgid "Poisoned Citizen (\"The Drunk\" + Blank Impostor)"
+msgstr "중독된 시민 (\"술 취한 자\" + 빈 스타임포스터)"
+
+msgid "Poisoned Citizen (\"The Drunk\"):"
+msgstr "중독된 시민 (\"술 취한 자\"):"
+
+msgid "Pop Culture & Movies"
+msgstr "팝 컬처 & 영화"
+
+msgid "Populate or append player roster"
+msgstr "플레이어 목록을 채우거나 추가"
+
 msgid "Portuguese · Helsinki, Finland"
 msgstr "포르투갈어 · 핀란드 헬싱키"
+
+msgid "Position already revealed"
+msgstr "포지션이 이미 공개되었습니다"
+
+msgid "Post Anonymously"
+msgstr "익명으로 게시하기"
+
+msgid "Postgraduate Diploma in Cybersecurity — University of the Algarve (Universidade do Algarve)"
+msgstr "사이버보안 석사 학위 과정 — University of the Algarve (Universidade do Algarve)"
+
+msgid "Pre-Game Setup &amp; Role Deck"
+msgstr "게임 전 설정 &amp; 역할 카드"
+
+msgid "Pre-assign Role: {name}"
+msgstr "역할 사전 배정: {name}"
+
+msgid "Pre-assign role for this player"
+msgstr "이 플레이어의 역할을 사전 배정합니다"
+
+msgid "Pre-assigned: {names}"
+msgstr "사전 배정됨: {names}"
+
+msgid "Prediction (Guessing 'No' also scores points)"
+msgstr "예측 ('아니오'를 추측해도 점수를 얻습니다)"
+
+msgid "Prediction scoring active: guess whether each item is True or False!"
+msgstr "예측 점수 활성화: 각 항목이 참인지 거짓인지 맞춰보세요!"
+
+msgid "Preset:"
+msgstr "프리셋:"
+
+msgid "Preset: Standard"
+msgstr "프리셋: 표준"
+
+msgid "Preset: {label}"
+msgstr "프리셋: {label}"
+
+msgid "Prev Stage"
+msgstr "이전 단계"
+
+msgid "Previous"
+msgstr "이전"
 
 msgid "Previous day"
 msgstr "이전 날"
 
 msgid "Price for the RAW file download."
 msgstr "RAW 파일 다운로드 가격."
+
+msgid "Primary English prompt text"
+msgstr "주요 영어 프롬프트 텍스트"
+
+msgid "Prime Live Grenade Revenge"
+msgstr "Prime Live Grenade Revenge"
+
+msgid "Prioritize Custom Room Categories"
+msgstr "사용자 지정 방 카테고리 우선 적용"
 
 msgid "Privacy Policy"
 msgstr "개인정보 처리방침"
@@ -827,17 +4361,155 @@ msgstr "개인정보 처리방침 - Homelab Telegram Bot - Marco Silva"
 msgid "Privacy shield keeps cards concealed from prying eyes at the table."
 msgstr "프라이버시 쉴드로 테이블 위의 엿보는 시선으로부터 카드를 숨깁니다."
 
+msgid "Private"
+msgstr "비공개"
+
+msgid "Private 1-on-1 whispers between Host and players"
+msgstr "호스트와 플레이어 간 비공개 1:1 속삭이기"
+
+msgid "Private guesses"
+msgstr "비공개 추측"
+
+msgid "Private to you"
+msgstr "나에게만 공개"
+
+msgid "Pro Tip:"
+msgstr "꿀팁:"
+
+msgid "Problem-oriented recipes"
+msgstr "문제 해결 중심 레시피"
+
+msgid "Proceed to Defense"
+msgstr "방어 단계로 진행"
+
+msgid "Proceed to Final Ballot"
+msgstr "최종 투표로 진행"
+
+msgid "Proceed to Next Level"
+msgstr "다음 레벨로 진행"
+
+msgid "Proceed to Night Phase"
+msgstr "밤 단계로 진행"
+
 msgid "Processing"
 msgstr "처리 중"
+
+msgid "Progressive (Lvl 1=1, Lvl 2=2...)"
+msgstr "점증형 (레벨 1=1, 레벨 2=2...)"
+
+msgid "Promote to Game Master / Narrator"
+msgstr "게임 마스터/내레이터로 승격"
+
+msgid "Prompt"
+msgstr "프롬프트"
+
+msgid "Prompt Pacing"
+msgstr "프롬프트 속도"
+
+msgid "Prompt Pack"
+msgstr "프롬프트 팩"
 
 msgid "Prompt Tool"
 msgstr "Prompt Tool"
 
+msgid "Prompt or category must be at least 5 characters."
+msgstr "프롬프트 또는 카테고리는 최소 5자 이상이어야 합니다."
+
+msgid "Proper Noun"
+msgstr "고유명사"
+
+msgid "Propose Card Swap"
+msgstr "카드 교체 제안"
+
+msgid "Propose a question prompt or 10 trivia items to be added to the deck!"
+msgstr "덱에 추가할 질문 프롬프트나 트리비아 항목 10개를 제안하세요!"
+
+msgid "Propose swap with another card"
+msgstr "다른 카드와 교체를 제안합니다"
+
+msgid "Proposed Swap:"
+msgstr "제안된 교체:"
+
+msgid "Proposed by"
+msgstr "제안자"
+
+msgid "Provide text or a URL."
+msgstr "텍스트 또는 URL을 입력하세요."
+
 msgid "Public"
 msgstr "공개"
 
+msgid "Public (Immune)"
+msgstr "공개 (면역)"
+
+msgid "Public (Instant)"
+msgstr "공개 (즉시)"
+
+msgid "Public Martyrdom:"
+msgstr "공개 순교:"
+
+msgid "Public Mayor"
+msgstr "공개 시장"
+
+msgid "Public Mayor:"
+msgstr "공개 시장:"
+
+msgid "Public guesses"
+msgstr "공개 추측"
+
 msgid "Publish Clue"
 msgstr "힌트 공개"
+
+msgid "Published Gazette"
+msgstr "발행된 gazette"
+
+msgid "Pure Werewolves vs Plain Villagers (No powers)"
+msgstr "순수 늑대인간 vs 일반村民 (능력 없음)"
+
+msgid "Push Detective Identity to Watson's Screen"
+msgstr "탐정 신원을 와트슨 화면으로 전송"
+
+msgid "Push Secret Result to Detective's Screen"
+msgstr "비밀 결과를 탐정 화면으로 전송"
+
+msgid "Put your head down and close your eyes. Listen to the Game Master's voice."
+msgstr "고개를 숙이고 눈을 감으세요. 게임 마스터의 목소리에 귀를 기울이세요."
+
+msgid "Q:"
+msgstr "Q:"
+
+msgid "Question / Table Context (Optional):"
+msgstr "질문/테이블 맥락 (선택사항):"
+
+msgid "Question Prompt"
+msgstr "질문 프롬프트"
+
+msgid "Question Type Filter"
+msgstr "질문 유형 필터"
+
+msgid "Question submitted for review!"
+msgstr "검토를 위해 질문이 제출되었습니다!"
+
+msgid "Question submitted successfully! Queued for review."
+msgstr "질문이 성공적으로 제출되었습니다! 검토 대기열에 추가되었습니다."
+
+msgid "Question submitted! It has been queued in the deck curation dashboard."
+msgstr "질문이 제출되었습니다! 덱 큐레이션 대시보드에서 대기열에 추가되었습니다."
+
+msgid "Quick Action Tells"
+msgstr "빠른 동작 시그널"
+
+msgid "Quick Add:"
+msgstr "빠른 추가:"
+
+msgid "Quick Role Presets:"
+msgstr "빠른 역할 프리셋:"
+
+msgid "Quiet"
+msgstr "조용한"
+
+msgid "Quirky & Everyday"
+msgstr "독특한 & 일상"
 
 msgid "RAW available for purchase"
 msgstr "RAW 구매 가능"
@@ -848,11 +4520,68 @@ msgstr "RAW 파일"
 msgid "RAW price"
 msgstr "RAW 가격"
 
+msgid "RUNOFF REVOTE"
+msgstr "결선투표 재투표"
+
+msgid "RUNOFF REVOTE (1st Tie Resolution)"
+msgstr "결선투표 재투표 (1차 동점 해결)"
+
+msgid "Raise Arm to Nominate {name}"
+msgstr "{name}을(를) 지명하려면 손을 들어주세요"
+
+msgid "Raise Hand"
+msgstr "손 들기"
+
+msgid "Raised Hands Nominations:"
+msgstr "든 손 지명:"
+
+msgid "Random / Clear Pre-assignment"
+msgstr "무작위 / 사전 배정 초기화"
+
+msgid "Random / Unassigned"
+msgstr "무작위 / 미배정"
+
+msgid "Random Cardinality"
+msgstr "무작위 카디널리티"
+
+msgid "Rank It!"
+msgstr "Rank It!"
+
+msgid "Rank It! (ito)"
+msgstr "Rank It! (ito)"
+
+msgid "Re-Draw Matches"
+msgstr "경기 다시 뽑기"
+
+msgid "Re-Judging..."
+msgstr "재심판 중..."
+
+msgid "Re-roll starter and direction"
+msgstr "시작자와 방향 다시 정하기"
+
+msgid "Read upcoming calendar events to present daily briefings and schedule summaries."
+msgstr "다가오는 캘린더 이벤트를 읽어 일일 브리핑 및 일정 요약을 표시합니다."
+
 msgid "Reading"
 msgstr "독서"
 
+msgid "Ready for Level"
+msgstr "레벨 준비 완료"
+
 msgid "Real-time multiplayer browser party games. No accounts required — just jump in and play with friends."
 msgstr "실시간 멀티플레이어 브라우저 파티 게임. 계정 필요 없음 — 바로 참여하여 친구들과 플레이하세요."
+
+msgid "Recipient"
+msgstr "받는 사람"
+
+msgid "Reconnect QR"
+msgstr "재연결 QR"
+
+msgid "Reconnecting..."
+msgstr "재연결 중..."
+
+msgid "Reconnection & Room Tools"
+msgstr "재연결 & 방 도구"
 
 msgid "Red"
 msgstr "빨강"
@@ -869,8 +4598,89 @@ msgstr "레드 팀 승리!"
 msgid "Redraw Board"
 msgstr "보드 다시 뽑기"
 
+msgid "Redraw Category & Letter"
+msgstr "카테고리와 글자 다시 뽑기"
+
+msgid "Redraw new secret words and pick a new Impostor for this round?"
+msgstr "이번 라운드를 위해 새로운 비밀 단어를 다시 뽑고 새로운 Impostor를 선택할까요?"
+
+msgid "Reference"
+msgstr "참조"
+
+msgid "Refreshing game to latest version..."
+msgstr "게임을 최신 버전으로 새로 고치는 중..."
+
 msgid "Regenerate 4:5 Instagram crops for selected photos"
 msgstr "선택한 사진의 4:5 Instagram 크롭 재생성"
+
+msgid "Reject"
+msgstr "거부"
+
+msgid "Rejected"
+msgstr "거부됨"
+
+msgid "Release to hide"
+msgstr "놓아서 숨기기"
+
+msgid "Reload & Sync Latest Version"
+msgstr "새로 고침 & 최신 버전 동기화"
+
+msgid "Reloading fresh assets in 1 second..."
+msgstr "1초 후 새 에셋을 다시 불러옵니다..."
+
+msgid "Remaining Lives:"
+msgstr "남은 목숨:"
+
+msgid "Remaining Phase Time"
+msgstr "남은 단계 시간"
+
+msgid "Remove"
+msgstr "제거"
+
+msgid "Remove 1 hand"
+msgstr "손패 1장 버리기"
+
+msgid "Remove 1 role"
+msgstr "역할 1개 제거"
+
+msgid "Remove 1 vote"
+msgstr "투표 1개 제거"
+
+msgid "Remove Player"
+msgstr "플레이어 제거"
+
+msgid "Remove player"
+msgstr "플레이어 제거"
+
+msgid "Remove silence spell"
+msgstr "침묵 마법 제거"
+
+msgid "Remove this Dawn Override?"
+msgstr "이 새벽 무력화를 삭제하시겠습니까?"
+
+msgid "Remove this participant from the room?"
+msgstr "이 참가자를 방에서 제거하시겠습니까?"
+
+msgid "Remove {name} from the room?"
+msgstr "{name}을(를) 방에서 제거하시겠습니까?"
+
+msgid "Remove {name} from the table?"
+msgstr "{name}을(를) 테이블에서 제거하시겠습니까?"
+
+msgid "Removed from Table"
+msgstr "테이블에서 제거됨"
+
+msgid "Removed player"
+msgstr "플레이어가 제거되었습니다"
+
+msgid "Rename Player"
+msgstr "플레이어 이름 변경"
+
+msgid "Rename player"
+msgstr "플레이어 이름 변경"
+
+msgid "Rename yourself"
+msgstr "자기 이름 변경"
 
 msgid "Replay"
 msgstr "다시보기"
@@ -878,29 +4688,176 @@ msgstr "다시보기"
 msgid "Reroll"
 msgstr "다시 굴리기"
 
+msgid "Reset"
+msgstr "초기화"
+
+msgid "Reset all game rules and settings back to standard schema defaults?"
+msgstr "모든 게임 규칙과 설정을 표준 스키마 기본값으로 초기화하시겠습니까?"
+
+msgid "Reset all variables back to standard schema defaults"
+msgstr "모든 변수를 표준 스키마 기본값으로 초기화"
+
+msgid "Reset current voting session back to fresh state?"
+msgstr "현재 투표 세션을 새로운 상태로 초기화하시겠습니까?"
+
+msgid "Reset to Defaults"
+msgstr "기본값으로 복원"
+
+msgid "Resolve night actions and wake the town?"
+msgstr "밤 행동을 해결하고 마을을 깨우시겠습니까?"
+
+msgid "Results"
+msgstr "결과"
+
 msgid "Resume"
 msgstr "다시 시작"
+
+msgid "Retract"
+msgstr "철회"
 
 msgid "Return as %(name)s"
 msgstr "%(name)s(으)로 복귀"
 
+msgid "Return from current voting stage back to Nominations?"
+msgstr "현재 투표 단계를 후보 지명 단계로 되돌리시겠습니까?"
+
+msgid "Return this room back to the lobby? Assignments will be cleared."
+msgstr "이 방을 로비로 돌아가시겠습니까? 배정은 모두 초기화됩니다."
+
+msgid "Return to Games"
+msgstr "게임으로 돌아가기"
+
+msgid "Return to Lobby"
+msgstr "로비로 돌아가기"
+
 msgid "Reveal"
 msgstr "공개"
+
+msgid "Reveal & Verify Timeline"
+msgstr "타임라인 공개 및 검증"
+
+msgid "Reveal (Word #{num})"
+msgstr "공개 (단어 #{num})"
+
+msgid "Reveal Answers Now"
+msgstr "지금 정답 공개"
 
 msgid "Reveal Roles on Death:"
 msgstr "사망 시 역할 공개:"
 
+msgid "Reveal Word (Consensus)"
+msgstr "단어 공개 (합의)"
+
+msgid "Reveal all cards and verify the ascending order now?"
+msgstr "모든 카드를 공개하고 오름차순을 확인하시겠습니까?"
+
+msgid "Reveal {name}'s Word"
+msgstr "{name}의 단어 공개"
+
+msgid "Revealed Value:"
+msgstr "공개된 값:"
+
+msgid "Revealed by:"
+msgstr "공개자:"
+
+msgid "Reverse the table seating order (Clockwise <-> Counter-Clockwise)?"
+msgstr "테이블 착석 순서를 반전하시겠습니까 (시계 방향 ↔ 반시계 방향)?"
+
+msgid "Review player headlines &amp; read approved scoops at dawn"
+msgstr "플레이어 헤드라인 검토 & 새벽에 승인된 스쿱 읽기"
+
+msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
+msgstr "Stop! 전체 라운드, 카테고리 적합 엣지 케이스 및 동일 아이디어 중복 검토 중"
+
+msgid "Reviewing the full round, subtle edge cases, and same-idea collisions"
+msgstr "전체 라운드, 미묘한 엣지 케이스 및 동일 아이디어 충돌 검토 중"
+
+msgid "Revive Potion (Souls in Limbo only)"
+msgstr "부활 물약 (Limbo에 있는 영혼만 해당)"
+
+msgid "Revive player back to alive"
+msgstr "플레이어를 생존 상태로 부활"
+
+msgid "Revive: {r} | Poison: {k}"
+msgstr "부활: {r} | 중독: {k}"
+
+msgid "Ring"
+msgstr "링"
+
+msgid "Ring Table"
+msgstr "링 테이블"
+
+msgid "Ring Table with GM Podium"
+msgstr "GM 단상이 있는 링 테이블"
+
+msgid "Risk management matrices, compliance auditing, business continuity planning."
+msgstr "리스크 관리 매트릭스, 컴플라이언스 감사, 사업 연속성 계획."
+
+msgid "Role"
+msgstr "역할"
+
+msgid "Role Dead (Bluff Pause)"
+msgstr "사망 역할 (블러프 일시정지)"
+
+msgid "Role Encyclopedia &amp; Guide"
+msgstr "역할 백과사전 &amp; 가이드"
+
+msgid "Role Guide"
+msgstr "역할 가이드"
+
 msgid "Role Hidden"
 msgstr "역할 숨김"
+
+msgid "Role Unassigned"
+msgstr "역할 미배정"
+
+msgid "Role is dead:"
+msgstr "역할이 사망했습니다:"
+
+msgid "Role:"
+msgstr "역할:"
+
+msgid "Roles"
+msgstr "역할"
+
+msgid "Roles Cheat Sheet"
+msgstr "역할 치트 시트"
+
+msgid "Roles Configured: {total}"
+msgstr "설정된 역할: {total}"
+
+msgid "Roles Guide"
+msgstr "역할 가이드"
+
+msgid "Roles are hidden (names & status only). Tap to reveal roles."
+msgstr "역할이 숨겨져 있습니다 (이름과 상태만 표시). 탭하여 역할을 공개하세요."
+
+msgid "Roles are visible. Tap to hide roles (names & status only)."
+msgstr "역할이 표시되어 있습니다. 탭하여 역할을 숨기세요(이름과 상태만)."
+
+msgid "Roles in Play"
+msgstr "게임 중인 역할"
 
 msgid "Roles, phases, and interface are localized in %(lang)s."
 msgstr "역할, 페이즈 및 인터페이스는 %(lang)s(으)로 현지화되어 있습니다."
 
+msgid "Roles: Visible"
+msgstr "역할: 표시됨"
+
+msgid "Room"
+msgstr "룸"
+
 msgid "Room Chat"
 msgstr "방 채팅"
 
+msgid "Room Chat & Activity Feed"
+msgstr "룸 채팅 및 활동 피드"
+
 msgid "Room Chat & Events"
 msgstr "방 채팅 및 이벤트"
+
+msgid "Room Chat & Log"
+msgstr "룸 채팅 및 로그"
 
 msgid "Room Code"
 msgstr "방 코드"
@@ -908,11 +4865,32 @@ msgstr "방 코드"
 msgid "Room Code:"
 msgstr "방 코드:"
 
+msgid "Room Feed & Chat"
+msgstr "룸 피드 및 채팅"
+
+msgid "Room Invite QR"
+msgstr "룸 초대 QR"
+
+msgid "Room Join QR"
+msgstr "룸 참가 QR"
+
+msgid "Room Join QR Code"
+msgstr "룸 참가 QR 코드"
+
+msgid "Room Lobby"
+msgstr "룸 로비"
+
 msgid "Room Password"
 msgstr "방 비밀번호"
 
 msgid "Room Password (optional)"
 msgstr "방 비밀번호 (선택 사항)"
+
+msgid "Room QR"
+msgstr "룸 QR"
+
+msgid "Room QR Code"
+msgstr "룸 QR 코드"
 
 msgid "Room Setup"
 msgstr "방 설정"
@@ -920,8 +4898,17 @@ msgstr "방 설정"
 msgid "Room Title"
 msgstr "방 제목"
 
+msgid "Room chat message"
+msgstr "룸 채팅 메시지"
+
 msgid "Room code '%(code)s' was not found or is no longer active."
 msgstr "방 코드 '%(code)s'을(를) 찾을 수 없거나 더 이상 유효하지 않습니다."
+
+msgid "Room code copied to clipboard!"
+msgstr "룸 코드가 클립보드에 복사되었습니다!"
+
+msgid "Room not found."
+msgstr "룸을 찾을 수 없습니다."
 
 msgid "Rooms"
 msgstr "방 목록"
@@ -929,29 +4916,212 @@ msgstr "방 목록"
 msgid "Rooms are created on demand and stay active for 24 hours. Start a new game session and invite your group!"
 msgstr "방은 요청 시 생성되며 24시간 동안 유지됩니다. 새 게임 세션을 시작하고 그룹을 초대하세요!"
 
+msgid "Roster"
+msgstr "명단"
+
+msgid "Roster filled!"
+msgstr "명단이 가득 찼습니다!"
+
+msgid "Rotate Player Each Round"
+msgstr "매 라운드마다 플레이어 회전"
+
 msgid "Rotate Spymasters each new board"
 msgstr "새 보드마다 스파이마스터 교체"
 
 msgid "Round"
 msgstr "라운드"
 
+msgid "Round Answers (Sorted by Speed)"
+msgstr "라운드 답변(속도순 정렬)"
+
 msgid "Round Clues"
 msgstr "라운드 힌트"
+
+msgid "Round Complete"
+msgstr "라운드 완료"
+
+msgid "Round Prompt"
+msgstr "라운드 프롬프트"
+
+msgid "Round Results & Clashes"
+msgstr "라운드 결과 및 충돌"
+
+msgid "Round Robin"
+msgstr "라운드 로빈"
+
+msgid "Round Starting"
+msgstr "라운드 시작 중"
+
+msgid "Round Timeline"
+msgstr "라운드 타임라인"
+
+msgid "Round complete — review all answers and scores below."
+msgstr "라운드가 완료되었습니다 — 아래에서 모든 답변과 점수를 확인하세요."
+
+msgid "Round complete!"
+msgstr "라운드 완료!"
+
+msgid "Round {cur}/{total}"
+msgstr "라운드 {cur}/{total}"
+
+msgid "Round {loop}"
+msgstr "라운드 {loop}"
+
+msgid "Round {num} of {max}"
+msgstr "라운드 {num}/{max}"
+
+msgid "Round {n}"
+msgstr "{n}라운드"
+
+msgid "Round {round}"
+msgstr "{round}라운드"
+
+msgid "Round {round}/{max} — Describe: \"{prompt}\" with emojis!"
+msgstr "{round}/{max}라운드 — \"{prompt}\"을(를) 이모지로 표현하세요!"
+
+msgid "Round {round}/{max} — Guess now!"
+msgstr "{round}/{max}라운드 — 지금 맞혀보세요!"
+
+msgid "Round {round}/{max} — Guess {player}'s {category}!"
+msgstr "{round}/{max}라운드 — {player}의 {category}을(를) 맞혀보세요!"
+
+msgid "Round {round}/{max} — Judge {player} is choosing a prompt"
+msgstr "{round}/{max}라운드 — {player}이(가) 프롬프트를 고르는 중"
+
+msgid "Round {round}/{max} — {player}'s turn ({category})"
+msgstr "{round}/{max}라운드 — {player}의 차례입니다 ({category})"
+
+msgid "Round-by-Round Breakdown"
+msgstr "라운드별 상세 분석"
+
+msgid "Round-by-Round Game Replay"
+msgstr "라운드별 게임 리플레이"
 
 msgid "Round-by-Round Replay & Attempt Log"
 msgstr "라운드별 다시보기 및 시도 기록"
 
+msgid "Round:"
+msgstr "라운드:"
+
+msgid "Rounds"
+msgstr "라운드 수"
+
+msgid "Rounds (0=∞)"
+msgstr "라운드 수 (0=∞)"
+
 msgid "Rounds (Clue Cycles)"
 msgstr "라운드 (힌트 주기)"
+
+msgid "Rule question"
+msgstr "규칙 질문"
+
+msgid "Rule: If a second tie occurs, NO ONE gets eliminated today!"
+msgstr "규칙: 두 번째 동점이 발생하면 오늘은 아무도 추방되지 않습니다!"
+
+msgid "Rules"
+msgstr "규칙"
 
 msgid "Running"
 msgstr "진행 중"
 
+msgid "Rush (s)"
+msgstr "스프린트(초)"
+
+msgid "SAY IT OUT LOUD!"
+msgstr "큰 소리로 말하세요!"
+
+msgid "SECOND TIE — TOWN SPARED!"
+msgstr "두 번째 동점 — 마을이 구출되었습니다!"
+
+msgid "SENT TO LIMBO"
+msgstr "림보로 보내졌습니다"
+
+msgid "SILENCED TODAY!"
+msgstr "오늘 침묵!"
+
+msgid "SOLO JESTER VICTORY!"
+msgstr "솔로 광대의 승리!"
+
+msgid "STOP!"
+msgstr "스톱!"
+
+msgid "STOP! Trigger Rule"
+msgstr "STOP! 트리거 규칙"
+
+msgid "SUCCESS!"
+msgstr "성공!"
+
+msgid "SUSPECT CARD REVEALED — WRONG WORD!"
+msgstr "의심 카드 공개 — 잘못된 단어!"
+
+msgid "Saboteur Intel:"
+msgstr "사보타주 정보:"
+
+msgid "Saboteur Wolf"
+msgstr "사보타주 우울프"
+
+msgid "Saboteur Wolf (Mutes &amp; Steals)"
+msgstr "사보타주 우울프 (침묵 & 훔치기)"
+
+msgid "Safe"
+msgstr "안전"
+
+msgid "Sample Valid Answers:"
+msgstr "유효한 답 예시:"
+
+msgid "Save Exclusions"
+msgstr "제외 설정 저장"
+
+msgid "Save My Wishlist"
+msgstr "위시리스트 저장"
+
 msgid "Save Name"
 msgstr "이름 저장"
 
+msgid "Save Settings"
+msgstr "설정 저장"
+
+msgid "Save your secret link so you can return or switch devices without losing your seat."
+msgstr "자리를 잃지 않고 다시访问하거나 기기를 변경할 수 있도록 시크릿 링크를 저장하세요."
+
+msgid "Saved (Edit to Update)"
+msgstr "저장됨 (수정하여 업데이트)"
+
+msgid "Saved on server: \"{answer}\". Edit anytime before time runs out."
+msgstr "서버에 저장됨: \"{answer}\". 시간 내에 언제든지 수정할 수 있습니다."
+
+msgid "Saved!"
+msgstr "저장되었습니다!"
+
+msgid "Saving \"{answer}\"..."
+msgstr "\"{answer}\" 저장 중..."
+
+msgid "Saving..."
+msgstr "저장 중..."
+
+msgid "Say something to group..."
+msgstr "그룹에게 무언가 말해보세요..."
+
+msgid "Say something..."
+msgstr "무언가 말해보세요..."
+
+msgid "Scan Evaluation:"
+msgstr "스캔 평가:"
+
+msgid "Scan all joined player names and automatically pre-assign roles that match their names (e.g. Doctor, Werewolf, Detective)?"
+msgstr "참여한 모든 플레이어의 이름을 스캔하여 이름과 일치하는 역할(예: 의사, 늑대인간, 탐정)을 자동으로 배정할까요?"
+
 msgid "Scan on another device to reclaim your Spymaster/Operative seat cleanly."
 msgstr "다른 기기에서 스캔하여 스파이마스터/요원 자리를 깔끔하게 다시 찾으세요."
+
+msgid "Scan on this player's phone to restore their seat or switch devices:"
+msgstr "이 플레이어의 자리를 복원하거나 기기를 변경하려면 이 플레이어의 휴대폰으로 스캔하세요:"
+
+msgid "Scan player names and pre-assign matching roles (e.g. Doctor, Werewolf)"
+msgstr "플레이어 이름을 스캔하여 일치하는 역할을 사전 배정 (예: 의사, 늑대인간)"
+
+msgid "Scan this QR code on the player's phone to join as this player:"
+msgstr "이 QR 코드를 플레이어의 휴대폰으로 스캔하여 이 플레이어로 참여하세요:"
 
 msgid "Scan this QR code with any phone camera to join immediately:"
 msgstr "스마트폰 카메라로 이 QR 코드를 스캔하여 즉시 참여하세요:"
@@ -962,17 +5132,164 @@ msgstr "비밀 카드를 잃지 않고 기기를 변경하려면 이 개인 QR �
 msgid "Scan this to move your session and score to another phone or browser:"
 msgstr "세션과 점수를 다른 휴대폰이나 브라우저로 이동하려면 이것을 스캔하세요:"
 
+msgid "Scan to Join"
+msgstr "스캔하여 참여"
+
+msgid "Scan to Join Room"
+msgstr "스캔하여 방에 참여"
+
+msgid "Scan with any phone camera or share the link to join this room:"
+msgstr "휴대폰 카메라로 스캔하거나 링크를 공유하여 이 방에 참여하세요:"
+
+msgid "Scan with any phone camera or share the link to join:"
+msgstr "휴대폰 카메라로 스캔하거나 링크를 공유하여 참여하세요:"
+
+msgid "Scan with camera or share the code:"
+msgstr "카메라로 스캔하거나 코드를 공유하세요:"
+
+msgid "Scan with phone camera or share room code"
+msgstr "휴대폰 카메라로 스캔하거나 방 코드를 공유하세요"
+
+msgid "Scan with phone camera to join this room:"
+msgstr "이 방에 참여하려면 휴대폰 카메라로 스캔하세요:"
+
+msgid "Scattergories Cancel Out (0 pts)"
+msgstr "Scattergories 컷아웃 (0점)"
+
+msgid "Scoreboard"
+msgstr "스코어보드"
+
 msgid "Search emoji by name (e.g. fire, crown, heart)..."
 msgstr ""
 
 msgid "Search emoji by name, synonym, typo, or language (e.g. fire, crown, fogo, φωτιά)..."
 msgstr "이모지를 이름, 동의어, 오타 또는 언어로 검색 (예: fire, crown, fogo, φω티아)..."
 
+msgid "Seat"
+msgstr "자리"
+
+msgid "Seat #{num}: {name}"
+msgstr "{num}번 자리: {name}"
+
+msgid "Seat QR"
+msgstr "자리 QR"
+
+msgid "Seated clockwise / left-to-right around your table"
+msgstr "테두리를 시계 방향/왼쪽에서 오른쪽으로 앉았습니다"
+
+msgid "Seating Stage"
+msgstr "착석 단계"
+
+msgid "Secret Assassin"
+msgstr "시크릿 어assin"
+
+msgid "Secret Ballot (votes hidden until GM reveals)"
+msgstr "비밀 투표 (GM이 공개할 때까지 투표 수 숨김)"
+
+msgid "Secret Ballot ({cast}/{living} Cast)"
+msgstr "비밀 투표 ({cast}/{living} 배우)"
+
+msgid "Secret Buddy"
+msgstr "비밀 메이트"
+
+msgid "Secret Card"
+msgstr "비밀 카드"
+
+msgid "Secret Link:"
+msgstr "비밀 링크:"
+
+msgid "Secret Santa"
+msgstr "시크릿 산타"
+
+msgid "Secret Santa & Target Matcher"
+msgstr "시크릿 산타 & 대상 매칭기"
+
+msgid "Secret Santa Draw"
+msgstr "시크릿 산타 뽑기"
+
+msgid "Secret Word"
+msgstr "비밀 단어"
+
+msgid "Secret cards will reveal simultaneously for everyone."
+msgstr "비밀 카드가 모두에게 동시에 공개됩니다."
+
+msgid "Secret inspection result pushed to Detective's device!"
+msgstr "비밀 조사 결과가 탐정의 기기로 전송되었습니다!"
+
+msgid "Secure software development lifecycle (SSDLC), threat modeling, and defense-in-depth principles."
+msgstr "안전한 소프트웨어 개발 수명주기(SSDLC), 위협 모델링 및 심층 방어 원칙."
+
+msgid "Security standards and frameworks (ISO 27001, NIST CSF, NIS2, GDPR)."
+msgstr "보안 표준 및 프레임워크(ISO 27001, NIST CSF, NIS2, GDPR)."
+
+msgid "Select"
+msgstr "선택"
+
+msgid "Select 2 Lovers"
+msgstr "연인 2명 선택"
+
+msgid "Select 2-3 Players to Scan"
+msgstr "스캔할 플레이어 2~3명 선택"
+
+msgid "Select Rank / Position"
+msgstr "등급 / 직위 선택"
+
+msgid "Select a player to chat"
+msgstr "채팅할 플레이어를 선택하세요"
+
+msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
+msgstr "이 참가자가 선물을 주면 안 되는 사람을 선택하세요 (예: 배우자, 룸메이트, 형제자매)."
+
+msgid "Select living player to poison"
+msgstr "중독시킬 살아있는 플레이어 선택"
+
+msgid "Select soul in Limbo to restore to life"
+msgstr "림보의 영혼을 살려놓기 위해 선택"
+
+msgid "Select which timeline card you would like to swap with:"
+msgstr "교환하고 싶은 타임라인 카드를 선택하세요:"
+
+msgid "Selected"
+msgstr "선택됨"
+
+msgid "Semantic topic hints"
+msgstr "의미론적 주제 힌트"
+
 msgid "Send"
 msgstr "전송"
 
+msgid "Send Clue"
+msgstr "힌단 보내기"
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Instagram 캐러셀 팩을 Telegram으로 전송"
+
+msgid "Send a discreet private question or note to the Game Master without alerting other players."
+msgstr "다른 플레이어에게 알리지 않고 게임 마스터에게 몰래 개인 질문이나 메모를 보냅니다."
+
+msgid "Send chat message"
+msgstr "채팅 메시지 보내기"
+
+msgid "Send to Gazette"
+msgstr "Gazette로 보내기"
+
+msgid "Send to Limbo"
+msgstr "림보로 보내기"
+
+msgid "Senior Cybersecurity Software Developer"
+msgstr "시니어 사이버 보안 소프트웨어 개발자"
+
+msgid "Serial Killer"
+msgstr "시리얼 킬러"
+
+msgid "Serial Killer Kill"
+msgstr "시리얼 킬러 킬"
+
+msgid "Serial Killer Solo Victory"
+msgstr "시리얼 킬러 단독 승리"
+
+msgid "Serial Killer Solo:"
+msgstr "시리얼 킬러 단독:"
 
 msgid "Server Error — Marco Silva"
 msgstr "서버 오류 — Marco Silva"
@@ -980,29 +5297,179 @@ msgstr "서버 오류 — Marco Silva"
 msgid "Set"
 msgstr "세트"
 
+msgid "Set Status (GM):"
+msgstr "상태 설정(GM):"
+
+msgid "Set Status: Alive / Revive"
+msgstr "상태 설정: 생존 / 부활"
+
+msgid "Set Status: Dead"
+msgstr "상태 설정: 사망"
+
+msgid "Set Status: Limbo"
+msgstr "상태 설정: 림보"
+
 msgid "Setting up teams..."
 msgstr "팀 구성 중..."
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Share"
+msgstr "공유"
+
+msgid "Share Room QR Code"
+msgstr "방 QR 코드 공유"
+
+msgid "Shared Clash (5 pts each)"
+msgstr "공유 클래시(각 5점)"
+
+msgid "Shift Left"
+msgstr "왼쪽으로 이동"
+
+msgid "Shift Right"
+msgstr "오른쪽으로 이동"
+
+msgid "Short origin note for idioms/phrases"
+msgstr "관용구/표현에 대한 간단한 어원 메모"
+
+msgid "Show Numbers"
+msgstr "숫자 표시"
+
+msgid "Show Private Reconnect QR"
+msgstr "비공개 재접속 QR 표시"
+
+msgid "Show Reconnect QR"
+msgstr "재접속 QR 표시"
 
 msgid "Show Role & Word"
 msgstr "역할 및 단어 표시"
 
+msgid "Show Room QR Code for Joining"
+msgstr "참가용 방 QR 코드 표시"
+
 msgid "Show Spymaster Keycard"
 msgstr "스파이마스터 키카드 표시"
+
+msgid "Show Summary"
+msgstr "요약 보기"
+
+msgid "Show Theme / Category Hint on Cards"
+msgstr "카드에 테마/카테고리 힌트 표시"
+
+msgid "Show this number"
+msgstr "이 숫자 표시"
+
+msgid "Signal the Detective silently:"
+msgstr "탐정에게 조용히 신호하기:"
+
+msgid "Silence / Unsilence Player"
+msgstr "플레이어 음소거/음소거 해제"
+
+msgid "Silence Player (GM):"
+msgstr "플레이어 음소거(GM):"
+
+msgid "Silence Player for Day"
+msgstr "플레이어를 오늘 하루 음소거"
+
+msgid "Silence player for the day"
+msgstr "오늘 하루 동안 플레이어 음소거"
+
+msgid "Silenced"
+msgstr "음소거됨"
+
+msgid "Silenced tomorrow:"
+msgstr "내일 음소거 예정:"
+
+msgid "Silencer"
+msgstr "음소거 장치"
+
+msgid "Silencer (Mutes 1/day)"
+msgstr "사이렌서 (하루 1회 뮤트)"
+
+msgid "Silencer Mute"
+msgstr "사이렌서 뮤트"
 
 msgid "Silent Phase"
 msgstr "침묵 페이즈"
 
+msgid "Silver Bullet (Safe shot)"
+msgstr "은탄환 (안전한 발사)"
+
+msgid "Silver Bullets (Safe shot)"
+msgstr "은탄환 (안전한 발사)"
+
+msgid "Silver bullets safe; hold fire 2 rounds to earn silver!"
+msgstr "은탄환은 안전합니다. 2라운드를 버티면 은을 획득할 수 있습니다!"
+
+msgid "Simple"
+msgstr "심플"
+
+msgid "Simple (No Powers)"
+msgstr "심플 (능력 없음)"
+
+msgid "Simple Plurality"
+msgstr "단순 다수결"
+
+msgid "Simple Plurality (Single Stage)"
+msgstr "단순 다수결 (단일 단계)"
+
+msgid "Single Device (Couch)"
+msgstr "단일 기기 (카우치)"
+
 msgid "Skills"
 msgstr "기술"
+
+msgid "Skip / Next Phase"
+msgstr "건너뛰기 / 다음 단계"
 
 msgid "Skip Turn"
 msgstr "턴 넘기기"
 
+msgid "Skipped / Timeout"
+msgstr "건너뜀 / 시간 초과"
+
 msgid "Slain players enter Limbo once instead of dying directly. If they guess who the Angel is, they are resurrected!"
 msgstr "처치된 플레이어는 바로 사망하는 대신 림보에 한 번 입장합니다. 천사가 누구인지 맞히면 부활합니다!"
 
+msgid "Slow connection — confirmation delayed. You can tap Update again."
+msgstr "느린 연결 — 확인이 지연되고 있습니다. 업데이트를 다시 탭할 수 있습니다."
+
+msgid "Slug of the photologue gallery to embed."
+msgstr "임베드할 포토로그 갤러리의 슬러그."
+
+msgid "Slug of the photologue photo to embed."
+msgstr "임베드할 포토로그 사진의 슬러그."
+
+msgid "SmartN"
+msgstr "SmartN"
+
+msgid "SmartN Game Lobby"
+msgstr "SmartN 게임 로비"
+
+msgid "Smartbox Capsules"
+msgstr "Smartbox 캡슐"
+
+msgid "Sniper"
+msgstr "스나이퍼"
+
+msgid "Sniper Danger Shot"
+msgstr "스나이퍼 위험 발사"
+
+msgid "Sniper Shot:"
+msgstr "스나이퍼 사격:"
+
 msgid "Social deduction with Poison Words, Lethal Taboo traps, Last-Chance Steal, and Participating Game Master."
 msgstr "독 단어, 치명적인 금기 함정, 마지막 기회 스틸, 플레이어로 참여하는 게임 마스터가 함께하는 소셜 디덕션 게임."
+
+msgid "Solo Win"
+msgstr "솔로 승리"
+
+msgid "Song"
+msgstr "노래"
+
+msgid "Sort all players alphabetically around the table?"
+msgstr "모든 플레이어를 테이블에서 알파벳 순으로 정렬할까요?"
 
 msgid "Spanish"
 msgstr "스페인어"
@@ -1013,6 +5480,18 @@ msgstr "스피커 (구두 힌트):"
 msgid "Speaking"
 msgstr "말하는 중"
 
+msgid "Special Evil Roles:"
+msgstr "특수 악역 역할:"
+
+msgid "Special Town Roles:"
+msgstr "특수 마을 역할:"
+
+msgid "Spectating / poisoned out — watching the table vote"
+msgstr "관전 중 / 독으로 제외됨 — 테이블 투표를 지켜보는 중"
+
+msgid "Spectating or waiting for cards..."
+msgstr "관전 중이거나 카드를 기다리는 중..."
+
 msgid "Spectator"
 msgstr "관전자"
 
@@ -1021,6 +5500,27 @@ msgstr "관전자 / 비참가자"
 
 msgid "Spectator Mode (Skip my turns)"
 msgstr "관전 모드 (내 턴 건너뛰기)"
+
+msgid "Spectral Message to the Town"
+msgstr "마을에 유령 메시지"
+
+msgid "Spectral clue sent to Game Master for review!"
+msgstr "게임 마스터에게 검토를 위해 스펙트럴 단서가 전송되었습니다!"
+
+msgid "Speed Blitz"
+msgstr "스피드 블리츠"
+
+msgid "Spending Budget / Limit"
+msgstr "지출 예산 / 한도"
+
+msgid "Spicy / Adult Party Prompts (18+)"
+msgstr "매운 / 성인용 파티 프롬프트 (18+)"
+
+msgid "Spoke"
+msgstr "연설했음"
+
+msgid "Spoken word (optional)..."
+msgstr "연설어 (선택사항)..."
 
 msgid "Spymaster"
 msgstr "스파이마스터"
@@ -1031,26 +5531,122 @@ msgstr "스파이마스터 시간(초) (0=∞)"
 msgid "Spymaster is thinking of a clue..."
 msgstr "스파이마스터가 힌트를 생각하고 있습니다..."
 
+msgid "Stage 1: Town Nominations"
+msgstr "단계 1: 마을 지명"
+
+msgid "Stage 2: Accused Defense Speeches"
+msgstr "단계 2: 피의자 방어 연설"
+
+msgid "Stage 3: Final Execution Ballot (Simultaneous Hidden Vote or Table Inquiry)"
+msgstr "단계 3: 최종 처형 투표 (동시 비밀 투표 또는 테이블 문의)"
+
 msgid "Staggering Doctor:"
 msgstr "비틀거리는 의사:"
+
+msgid "Standard"
+msgstr "표준"
+
+msgid "Standard (25–33% Evil)"
+msgstr "표준 (이블 25~33%)"
+
+msgid "Standard (Classic)"
+msgstr "표준 (클래식)"
+
+msgid "Standard (Only 'Yes' scores points)"
+msgstr "표준 ('예'만 점수 획득)"
+
+msgid "Standard (Secret Anti-Clash)"
+msgstr "표준 (비밀 안티 클래시)"
+
+msgid "Standard Lupus (Balanced Defaults)"
+msgstr "표준 루퍼스 (균형 잡힌 기본값)"
 
 msgid "Standard Timed (90s / 90s)"
 msgstr "표준 시간 제한 (90초 / 90초)"
 
+msgid "Start"
+msgstr "처음"
+
 msgid "Start Codenames"
 msgstr "코드네임 시작"
+
+msgid "Start Game"
+msgstr "게임 시작"
+
+msgid "Start Game (Deal Roles &amp; Night 1)"
+msgstr "게임 시작 (역할 배분 & 밤 1)"
+
+msgid "Start Level 1"
+msgstr "레벨 1 시작"
 
 msgid "Start Match"
 msgstr "매치 시작"
 
+msgid "Start New Game (Move Players to New Lobby)"
+msgstr "새 게임 시작 (플레이어를 새 로비로 이동)"
+
+msgid "Start Random Order"
+msgstr "무작위 순서 시작"
+
+msgid "Start SmartN Match"
+msgstr "SmartN 매치 시작"
+
+msgid "Start Stop! Match"
+msgstr "Stop! 매치 시작"
+
 msgid "Start Voting Early"
 msgstr "조기 투표 시작"
+
+msgid "Start a new game lobby? Current players and seating order will be transferred to a new room."
+msgstr "새 게임 로비를 시작하시겠습니까? 현재 플레이어와 착석 순서가 새 룸으로 이동됩니다."
+
+msgid "Start the game to record round events."
+msgstr "라운드 이벤트를 기록하려면 게임을 시작하세요."
+
+msgid "Starting"
+msgstr "시작 중"
+
+msgid "Starting Game..."
+msgstr "게임을 시작하는 중..."
+
+msgid "Starting Letter"
+msgstr "시작 글자"
+
+msgid "Starting Letter:"
+msgstr "시작 글자:"
+
+msgid "Starting Lives (Hearts):"
+msgstr "시작 생명(하트):"
+
+msgid "Starting Next Round..."
+msgstr "다음 라운드 시작 중..."
 
 msgid "Starting Role Deck Preset"
 msgstr "기본 역할 덱 프리셋"
 
+msgid "Starting Round..."
+msgstr "라운드 시작 중..."
+
+msgid "Starting..."
+msgstr "시작 중..."
+
+msgid "Starts with \"{letter}\"..."
+msgstr "\"{letter}\"(으)로 시작하는 단어는?"
+
+msgid "Status"
+msgstr "상태"
+
+msgid "Status:"
+msgstr "상태:"
+
+msgid "Stay Silent"
+msgstr "침묵 유지"
+
 msgid "Steal Guess"
 msgstr "가로채기 추측"
+
+msgid "Steal Guess:"
+msgstr "가로채기 추측:"
 
 msgid "Steal Timer (s, 0 = ∞)"
 msgstr "가로채기 타이머 (초, 0 = ∞)"
@@ -1058,20 +5654,197 @@ msgstr "가로채기 타이머 (초, 0 = ∞)"
 msgid "Steal Win!"
 msgstr "가로채기 승리!"
 
+msgid "Step 1 of 1"
+msgstr "1단계 중 1단계"
+
+msgid "Step through the nominees on the ballot and toggle who is voting to eliminate each one."
+msgstr "투표용지의 후보를 한 명씩 확인하며 각 후보를 탈락시킬 투표자를 선택하세요."
+
+msgid "Step {cur} of {total}"
+msgstr "{total}단계 중 {cur}단계"
+
 msgid "Step-by-step night stages, bluffing calls, and voting manager."
 msgstr "단계별 밤 단계, 블러핑 콜 및 투표 관리자."
+
+msgid "Stop!"
+msgstr "스톱!"
+
+msgid "Stop! — Category & Letter Speed Race"
+msgstr "스톱! — 카테고리 및 글자 스피드 레이싱"
+
+msgid "Strike: {name}"
+msgstr "스트라이크: {name}"
 
 msgid "Submit"
 msgstr "제출"
 
+msgid "Submit Category"
+msgstr "카테고리 제출"
+
 msgid "Submit Clue"
 msgstr "힌트 제출"
+
+msgid "Submit Guess"
+msgstr "추측 제출"
 
 msgid "Submit Player Vote"
 msgstr "플레이어 투표 제출"
 
+msgid "Submit Question"
+msgstr "질문 제출"
+
+msgid "Submit Suggestion"
+msgstr "제안 제출"
+
+msgid "Submit Your Best Emojis for \"{prompt}\":"
+msgstr "\"{prompt}\"에 대한 최고의 이모지를 제출하세요:"
+
+msgid "Submit a headline, tip, or suspicion. The Game Master will review and publish it at the start of the day:"
+msgstr "제목, 팁 또는 의심을 제출하세요. 게임 마스터가 검토한 후 하루 시작 시 공개합니다:"
+
+msgid "Submit for Review"
+msgstr "검토를 위해 제출"
+
+msgid "Submitted"
+msgstr "제출됨"
+
+msgid "Submitting to Game Master..."
+msgstr "게임 마스터에게 제출 중..."
+
+msgid "Subtract 1 minute"
+msgstr "1분 차감"
+
+msgid "Successor (Inheritor) — Waiting in the Wings"
+msgstr "후계자(상속인) — 대기 중"
+
+msgid "Successor (Inherits on Death)"
+msgstr "후계자(사망 시 상속)"
+
+msgid "Sudden Death (Strict Narrow)"
+msgstr "서든 데스 (엄격·협소)"
+
+msgid "Suggest Prompt"
+msgstr "프롬프트 제안"
+
+msgid "Suggest Question"
+msgstr "질문 제안"
+
+msgid "Suggest a Category or Question"
+msgstr "카테고리 또는 질문 제안"
+
+msgid "Suggest a Question"
+msgstr "질문 제안하기"
+
+msgid "Suggest a Question for the Deck"
+msgstr "덱용 질문 제안하기"
+
+msgid "Suggest a Ranking Scale"
+msgstr "순위 척도 제안하기"
+
+msgid "Suggest a SmartN Question"
+msgstr "SmartN 질문 제안하기"
+
+msgid "Suggestion received! Thank you!"
+msgstr "제안이 접수되었습니다! 감사합니다!"
+
+msgid "Summary"
+msgstr "요약"
+
+msgid "Superpowers"
+msgstr "초능력"
+
+msgid "Suppressing &amp; stealing role of {name}"
+msgstr "{name}의 역할을 봉인하고 훔치기"
+
+msgid "Suppressing {name}"
+msgstr "{name} 봉인 중"
+
+msgid "Survived"
+msgstr "생존"
+
+msgid "Survived + Bonus"
+msgstr "생존 + 보너스"
+
+msgid "Sus"
+msgstr "의심스러움"
+
+msgid "Swap"
+msgstr "교환"
+
+msgid "Swap card"
+msgstr "카드 교환"
+
+msgid "Switch between Couch Pass & Play and Multi-Device"
+msgstr "Couch Pass & Play와 Multi-Device 간 전환"
+
+msgid "Switch game phase to {phase}?"
+msgstr "게임 단계를 {phase}(으)로 변경할까요?"
+
+msgid "Switched to Couch Pass & Play Mode"
+msgstr "Couch Pass & Play 모드로 전환됨"
+
+msgid "Switched to Multi-Device Mode"
+msgstr "Multi-Device 모드로 전환됨"
+
+msgid "Sync All Screens"
+msgstr "모든 화면 동기화"
+
+msgid "Synchronized across all player screens"
+msgstr "모든 플레이어 화면에서 동기화되었습니다"
+
+msgid "Synchronized start across all phones"
+msgstr "모든 기기에서 동기화된 시작"
+
+msgid "Synonyms accepted"
+msgstr "동의어가 승인되었습니다"
+
+msgid "System Version"
+msgstr "시스템 버전"
+
+msgid "TABLE CENTER"
+msgstr "테이블 센터"
+
+msgid "THRESHOLD MET!"
+msgstr "임계값 도달!"
+
+msgid "TIME REMAINING"
+msgstr "남은 시간"
+
+msgid "TOP SECRET TARGET"
+msgstr "극비 목표"
+
+msgid "TOPIC"
+msgstr "주제"
+
+msgid "TOWN AT PEACE"
+msgstr "마을은 평화롭습니다"
+
+msgid "TOWN REACHED PEACE"
+msgstr "마을이 평화에 도달했습니다"
+
+msgid "TRUE / YES"
+msgstr "TRUE / YES"
+
+msgid "TV Show"
+msgstr "TV 쇼"
+
+msgid "Table"
+msgstr "테이블"
+
+msgid "Table Consensus (Point, Discuss & Reveal 1 Suspect)"
+msgstr "테이블 합의 (포인트, 논의 및 용의자 1명 공개)"
+
 msgid "Table Discussion & Event Log"
 msgstr "테이블 토론 및 이벤트 로그"
+
+msgid "Table Gathering"
+msgstr "테이블 모으기"
+
+msgid "Table Vote (Word #{num})"
+msgstr "테이블 투표 (단어 #{num})"
+
+msgid "Table of contents"
+msgstr "목차"
 
 msgid "Table-First Lupus Highlights"
 msgstr "테이블 중심 Lupus 주요 특징"
@@ -1085,8 +5858,47 @@ msgstr "테이블 중심의 하이브리드 파티 게임. 계정이나 로그�
 msgid "Table-first party game with secret roles, live voting, Town Gazette, and GM director cockpit."
 msgstr "비밀 역할, 실시간 투표, 마을 공보, GM 디렉터 조종석이 포함된 테이블 중심 파티 게임."
 
+msgid "Tactile push-your-luck trivia wheel with 10 hidden answers per card. Open correct capsules to fill your basket, pass & bank your points, or risk busting! Play online or couch pass-and-play."
+msgstr "카드당 숨겨진 답이 10개 있는 터치식 운명 테스트 퀴즈 휠. 올바른 캡슐을 열어 바구니를 채우고, 점수를 넘기거나 저장하거나, 파산 위험을 감수하세요! 온라인 또는 소파 패스 앤 플레이로 즐기세요."
+
+msgid "Take Back to Hand"
+msgstr "손으로 가져오기"
+
+msgid "Take back into hand"
+msgstr "손으로 다시 가져오기"
+
+msgid "Tally Votes &amp; Resolve Execution"
+msgstr "투표 집계 및 처형 처리"
+
 msgid "Tally Votes Now"
 msgstr "지금 개표"
+
+msgid "Tally the final votes and resolve the execution outcome now?"
+msgstr "마지막 투표를 집계하고 지금 처형 결과를 확정할까요?"
+
+msgid "Tally votes and reveal the accused player's word now?"
+msgstr "투표를 집계하고 피의자의 단어를 지금 공개할까요?"
+
+msgid "Tap a nominee on your screen to cast your secret execution vote (or abstain). Votes stay hidden until the GM locks & reveals!"
+msgstr "화면에서 지명자를 탭하여 비밀 처형 투표를 하세요 (또는 기권). GM이 잠그고 공개할 때까지 투표는 숨겨집니다!"
+
+msgid "Tap a seat to point at who you suspect while discussing!"
+msgstr "논의 중 의심되는 사람을 가리키려면 좌석을 탭하세요!"
+
+msgid "Tap a seat to point at who you suspect!"
+msgstr "의심되는 사람을 가리키려면 좌석을 탭하세요!"
+
+msgid "Tap a suspect's seat to log vote for {name}"
+msgstr "{name}에 대한 투표를 기록하려면 용의자의 좌석을 탭하세요"
+
+msgid "Tap any other seat on the table to vote!"
+msgstr "테이블의 다른 좌석을 탭하여 투표하세요!"
+
+msgid "Tap any role below to pre-assign it immediately (deal respects pre-assignments):"
+msgstr "아래 역할 중 하나를 탭하여 즉시 사전 할당하세요 (배포는 사전 할당을 존중합니다):"
+
+msgid "Tap anywhere to hide"
+msgstr "탭하여 숨기기"
 
 msgid "Tap cards on the board as players make their guesses out loud."
 msgstr "플레이어들이 말로 추측할 때 보드의 카드를 탭하세요."
@@ -1097,8 +5909,44 @@ msgstr "힌트와 일치하는 보드의 카드를 탭하세요. 완료되었거
 msgid "Tap emojis below..."
 msgstr ""
 
+msgid "Tap table seats or buttons below to toggle raised arm for {name}:"
+msgstr "{name}의 손을 들기 상태를 전환하려면 테이블 좌석이나 아래 버튼을 탭하세요:"
+
+msgid "Tap to hide"
+msgstr "탭하여 숨기기"
+
+msgid "Tap to insert"
+msgstr "탭하여 삽입"
+
+msgid "Tap to override answer outcome"
+msgstr "답변 결과를 덮어쓰려면 탭하세요"
+
+msgid "Tap to override outcome"
+msgstr "결과를 덮어쓰려면 탭하세요"
+
+msgid "Tap to peek"
+msgstr "탭하여 몰래 보기"
+
+msgid "Tap to point 👉"
+msgstr "탭하여 가리키기 👉"
+
+msgid "Tap to tag suspected role"
+msgstr "의심되는 역할을 태그하려면 탭하세요"
+
+msgid "Target Action:"
+msgstr "대상 액션:"
+
+msgid "Target Capsule"
+msgstr "대상 캡슐"
+
+msgid "Target Levels:"
+msgstr "대상 레벨:"
+
 msgid "Targets"
 msgstr "타겟"
+
+msgid "Targets have been assigned! Check your envelope below."
+msgstr "대상이 할당되었습니다! 아래 봉투를 확인하세요."
 
 msgid "Techy"
 msgstr "테크"
@@ -1112,29 +5960,269 @@ msgstr "서비스 이용약관 - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "서비스 이용약관 - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
+msgstr "감사합니다! 질문이 제출되어 검토 대기열에 추가되었습니다. 게임 마스터가 승인하면 활성 게임 로테이션에 표시됩니다!"
+
+msgid "That is NOT the Common Word — {name} is the Impostor! However, they still have one chance to figure out the Common Word below:"
+msgstr "이것은 공통 단어가 아닙니다 — {name}가 스탯입니다! 하지만 여전히 아래 공통 단어를 맞출 마지막 기회가 있습니다:"
+
+msgid "The <strong>Homelab Telegram Bot</strong> is a private personal productivity assistant developed by Marco Silva. It integrates with Google Calendar to help authorized users view their personal schedule and add calendar entries directly via Telegram."
+msgstr "<strong>Homelab Telegram Bot</strong>은 Marco Silva가 개발한 개인용 생산성 어시스턴트입니다. Google Calendar와 연동하여 승인된 사용자가 개인 일정을 확인하고 Telegram을 통해 직접 캘린더 항목을 추가할 수 있습니다."
+
 msgid "The Doctor / Guard cannot protect the same person two consecutive nights."
 msgstr "의사 / 경비원은 같은 사람을 2밤 연속으로 보호할 수 없습니다."
+
+msgid "The Game Master has locked and revealed everyone's vote!"
+msgstr "게임 마스터가 모든 사람의 투표를 잠그고 공개했습니다!"
+
+msgid "The Gull"
+msgstr "갈매기"
+
+msgid "The Gull (Infection Bite)"
+msgstr "갈매기 (감염 물림)"
+
+msgid "The Homelab Telegram Bot and its integrations (including Google Calendar sync) are provided on an \"as is\" and \"as available\" basis without warranties of any kind, either express or implied, including fitness for a particular purpose or continuous uptime."
+msgstr "Homelab Telegram Bot과 그 통합 기능(Google Calendar 동기화 포함)은 명시적이든 묵시적이든 특정 목적에 대한 적합性或び 지속적인 가동성을 포함한 어떠한 보증 없이 있는 그대로(\"as is\") 사용 가능한 상태로(\"as available\") 제공됩니다."
+
+msgid "The Host taps"
+msgstr "호스트가 탭합니다"
+
+msgid "The Jester"
+msgstr "광대"
+
+msgid "The ME"
+msgstr "나"
+
+msgid "The ME (Elimination Match)"
+msgstr "나 (제거전)"
+
+msgid "The ME Rotation"
+msgstr "나 로테이션"
+
+msgid "The ME — Secret Selection"
+msgstr "나 — 비밀 선택"
+
+msgid "The ME's Forbidden Word"
+msgstr "나의 금지된 단어"
+
+msgid "The Public Mayor received the most votes, but <strong>holds executive immunity and cannot be voted out</strong> by the town! The execution fails and town gathers peacefully for nightfall."
+msgstr "시민 시장은 표를 가장 많이 받았지만, <strong>집행 유예권이 있어 마을의 투표로 추방될 수 없습니다!</strong> 처형이 실패했고, 마을은 평온하게 밤을 맞이하러 모입니다."
+
+msgid "The Public Mayor received the most votes, but {immune} by the town!"
+msgstr "시민 시장이 최다 득표를 받았지만, 마을에 의해 {immune}되었습니다!"
+
+msgid "The Wolf Cub was killed! Your pack strikes with TWO KILLS tonight!"
+msgstr "울프 캐브가 죽었습니다! 당신의 무리는 오늘 밤 두 번의 킬로 공격합니다!"
+
+msgid "The developer reserves the right to modify or discontinue this personal bot service at any time without notice."
+msgstr "개발자는 이 개인 봇 서비스를 사전 공지 없이 언제든지 수정하거나 중단할 권리를 보유합니다."
+
+msgid "The group ran out of lives. Better luck next time!"
+msgstr "팀의 라이프가 떨어졌습니다. 다음에는 더 좋은 결과가 있기를!"
 
 msgid "The interface uses %(lang)s, while game content falls back to English because full vocabulary data is unavailable."
 msgstr "전체 어휘 데이터를 사용할 수 없으므로 인터페이스는 %(lang)s을(를) 사용하고 게임 콘텐츠는 영어를 대체 언어로 사용합니다."
 
+msgid "The page you're looking for doesn't exist."
+msgstr "찾으시는 페이지가 존재하지 않습니다."
+
+msgid "The runoff vote resulted in a second tie. By town law, {none} today!"
+msgstr "결선투표에서 다시 동점이 되었습니다. 마을 법에 따라 오늘은 {none}입니다!"
+
+msgid "The runoff vote resulted in a second tie. Per town rule, <strong>NO ONE gets eliminated today!</strong> The town gathers in peace and prepares for nightfall."
+msgstr "결선투표에서 다시 동점이 되었습니다. 마을 규칙에 따라 <strong>오늘은 아무도 추방되지 않습니다!</strong> 마을은 평온하게 모여 밤을 준비합니다."
+
+msgid "The team ran out of lives."
+msgstr "팀의 라이프가 떨어졌습니다."
+
+msgid "The town was deadlocked! Ballot is restricted to tied candidates."
+msgstr "마을이 교착 상태에 빠졌습니다! 투표는 동점 후보자로 제한됩니다."
+
+msgid "Their Turn"
+msgstr "상대의 차례"
+
+msgid "Their Wishlist & Preferences:"
+msgstr "그들의 위시리스트 및 선호 사항:"
+
+msgid "Theme"
+msgstr "테마"
+
 msgid "Theme & Terms"
 msgstr "테마 및 용어"
+
+msgid "Theme / Category"
+msgstr "테마 / 카테고리"
+
+msgid "Theme / Scale Question:"
+msgstr "테마 / 척도 질문:"
+
+msgid "Theme Pack:"
+msgstr "테마 팩:"
+
+msgid "They Figured Out the Common Word (Impostor Wins)"
+msgstr "공통 단어를 알아냈습니다 (스머저 승리)"
+
+msgid "Thing"
+msgstr "물건"
+
+msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
+msgstr "빠르게 생각하세요: 유효하지만 방의 다른 아무도 생각하지 못할 답을 고르세요!"
+
+msgid "This route serves a separate WebGPU + WebAssembly audio-reactive visuals application\n  deployed externally at the Ingress layer (or locally by setting <code>VISUALS_WEB_DIR</code>)."
+msgstr "이 경로는 Ingress 레이어에 외부 배포된(또는 <code>VISUALS_WEB_DIR</code>을 설정하여 로컬에서 실행되는) 별도의 WebGPU + WebAssembly 오디오 반응형 시각 앱提供服务합니다."
+
+msgid "Threshold:"
+msgstr "기준값:"
+
+msgid "Threshold: {count} votes needed (50%). You can raise your hand for multiple candidates!"
+msgstr "기준값: {count}표 필요 (50%). 여러 후보자에게 손을 들 수 있습니다!"
+
+msgid "Throw Confetti"
+msgstr "색종이 던지기"
+
+msgid "Throw victory confetti"
+msgstr "승리 색종이 던지기"
+
+msgid "Tie! {names} win with {score} points!"
+msgstr "동점! {names}이(가) {score}점으로 승리!"
+
+msgid "Tied vote runoff! If another tie occurs, {none} today."
+msgstr "동점 결선투표! 다시 동점이 발생하면 오늘은 {none}."
+
+msgid "Tight (4 <= N <= 12)"
+msgstr "좁음 (4 <= N <= 12)"
 
 msgid "Time Limit Preset"
 msgstr "시간 제한 프리셋"
 
+msgid "Time Up"
+msgstr "시간 초과"
+
+msgid "Time is up! Answers are locked. Revealing round..."
+msgstr "시간 초과! 답변이 확정되었습니다. 라운드 공개 중..."
+
+msgid "Time is up! Locked answer: \"{answer}\". Revealing round..."
+msgstr "시간 초과! 확정된 답변: \"{answer}\". 라운드 공개 중..."
+
+msgid "Timed (45s / 30s / 15s)"
+msgstr "타이머 있음 (45초 / 30초 / 15초)"
+
+msgid "Timer"
+msgstr "타이머"
+
+msgid "Timer (0=off)"
+msgstr "타이머 (0=끄기)"
+
+msgid "Timer per Round"
+msgstr "라운드별 타이머"
+
+msgid "Tip"
+msgstr "팁"
+
+msgid "Tip:"
+msgstr "팁:"
+
+msgid "Tip: Tap any player in the U-table / Ring below to pick them!"
+msgstr "팁: 아래 U-테이블/링에서 플레이어를 탭하여 선택하세요!"
+
+msgid "Tip: Type @ to mention a player, or tap the quick emoji buttons above."
+msgstr "팁: @를 입력하여 플레이어를 언급하거나 위의 빠른 이모지 버튼을 누르세요."
+
+msgid "Tip: Use [+] / [-] for physical hand raises, or tap table seats directly."
+msgstr "팁: 실제 손들기는 [+] / [-]를 사용하거나 테이블 좌석을 직접 탭하세요."
+
+msgid "Today's Published Gazette (Read Aloud to Village):"
+msgstr "오늘 발행된 공보 (마을에 소리 내어 읽기):"
+
+msgid "Today's Published Gazette:"
+msgstr "오늘 발행된 공보:"
+
 msgid "Toggle"
 msgstr "토글"
+
+msgid "Toggle Collision / Unique"
+msgstr "충돌 / 고유 전환"
+
+msgid "Toggle Single Device Mode"
+msgstr "단일 기기 모드 전환"
 
 msgid "Toggle Spectator Mode"
 msgstr "관전 모드 전환"
 
+msgid "Toggle collision vs unique status"
+msgstr "충돌 vs 고유 상태 전환"
+
+msgid "Too many requests. Please slow down."
+msgstr "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
+
+msgid "Top 2 Nominees"
+msgstr "상위 2명 후보"
+
+msgid "Topic"
+msgstr "주제"
+
+msgid "Topic Deck Filter"
+msgstr "주제 카드 필터"
+
+msgid "Topic Pack"
+msgstr "주제 팩"
+
+msgid "Touch & Hold to Peek Role"
+msgstr "터치하고 길게 눌러 역할 보기"
+
+msgid "Touch or click and hold. Release to hide instantly!"
+msgstr "터치하거나 클릭하고 길게 누르세요. 놓으면 즉시 숨겨집니다!"
+
+msgid "Town"
+msgstr "마을"
+
+msgid "Town / Villagers Victory"
+msgstr "마을/주민 승리"
+
+msgid "Town Gazette"
+msgstr "마을 뉴스지"
+
+msgid "Town Gazette Desk"
+msgstr "마을 뉴스 데스크"
+
+msgid "Town Gazette Published:"
+msgstr "마을 뉴스 발행일:"
+
 msgid "Town Gazette:"
 msgstr "마을 공보:"
 
+msgid "Town Ghost (Town Spirit)"
+msgstr "마을 유령 (마을 정령)"
+
+msgid "Town Ghost:"
+msgstr "마을 유령:"
+
+msgid "Town Nominations"
+msgstr "마을 지명"
+
+msgid "Town Victory"
+msgstr "마을 승리"
+
 msgid "Town Voting"
 msgstr "마을 투표"
+
+msgid "Transfer Host"
+msgstr "호스트 넘기기"
+
+msgid "Transfer Room Host"
+msgstr "룸 호스트 넘기기"
+
+msgid "Transfer Room Host privileges to {name}?"
+msgstr "룸 호스트 권한을 {name}에게 넘기겠습니까?"
+
+msgid "Transfer host role to this player?"
+msgstr "이 플레이어에게 호스트 역할을 넘기겠습니까?"
+
+msgid "Traveler (Confirmed Good)"
+msgstr "여행자 (선한 인물 확인됨)"
+
+msgid "Trial & Voting:"
+msgstr "심판 및 투표:"
 
 msgid "Turn Sequence"
 msgstr "턴 순서"
@@ -1145,23 +6233,119 @@ msgstr "턴 타이머 (초, 0 = ∞)"
 msgid "Turn Timers"
 msgstr "턴 타이머"
 
+msgid "Tutorials"
+msgstr "튜토리얼"
+
+msgid "Two-Stage (50% Threshold)"
+msgstr "2단계 (50% 기준)"
+
+msgid "Two-Stage (Top 2 Nominees)"
+msgstr "2단계 (상위 2명 지명)"
+
+msgid "Type @ or tap below"
+msgstr "@를 입력하거나 아래에서 탭하세요"
+
+msgid "Type REVEAL to confirm:"
+msgstr "확인을 위해 REVEAL을 입력하세요:"
+
+msgid "Type a guess (e.g. France) or chat..."
+msgstr "추측을 입력하세요 (예: 프랑스) 또는 채팅..."
+
 msgid "Type a message or guess..."
 msgstr "메시지 또는 추측 입력..."
+
+msgid "Type a message..."
+msgstr "메시지를 입력하세요..."
+
+msgid "Type a private reply to this player... (Press Enter)"
+msgstr "이 플레이어에게 비공개 답장을 입력하세요... (Enter 키를 누르세요)"
+
+msgid "Type a whisper below or pick a quick response."
+msgstr "아래에 속삭임을 입력하거나 빠른 응답을 선택하세요."
+
+msgid "Type an answer starting with the letter..."
+msgstr "주어진 글자로 시작하는 답을 입력하세요..."
+
+msgid "Type an answer starting with {letter} and press Lock In!"
+msgstr "{letter}(으)로 시작하는 답을 입력하고 Lock In!을 누르세요!"
+
+msgid "Type at least one spoken answer first for the AI Judge to check."
+msgstr "AI 판정이 확인할 수 있도록 먼저 최소 하나의 음성 답변을 입력하세요."
 
 msgid "Type clue or what was said orally..."
 msgstr "힌트 또는 구두로 말한 내용 입력..."
 
+msgid "Type forbidden secret word..."
+msgstr "금지된 비밀 단어를 입력하세요..."
+
+msgid "Type private message to Host... (Press Enter)"
+msgstr "호스트에게 개인 메시지를 입력하세요... (Enter 키를 누르세요)"
+
+msgid "Type the Common Word to steal the win..."
+msgstr "승리를 빼앗을 공통 단어를 입력하세요..."
+
+msgid "Type your answer here..."
+msgstr "여기에 답변을 입력하세요..."
+
 msgid "Type your guess (or use the chat box)..."
 msgstr "추측 입력 (또는 채팅창 사용)..."
+
+msgid "Type your guess and press Enter..."
+msgstr "추측을 입력하고 Enter를 누르세요..."
+
+msgid "Type your spectral clue here..."
+msgstr "유령 힌트를 여기에 입력하세요..."
+
+msgid "Typo & Fuzzy Clash Protection"
+msgstr "오타 및 모호한 충돌 보호"
+
+msgid "U-Table"
+msgstr "U-테이블"
 
 msgid "UI Only"
 msgstr "UI 전용"
 
+msgid "UNTIMED"
+msgstr "시간 제한 없음"
+
+msgid "Un-nominate"
+msgstr "지명 취소"
+
 msgid "Unable to load player QR code."
 msgstr "플레이어 QR 코드를 불러올 수 없습니다."
 
+msgid "Unarmed"
+msgstr "무장하지 않음"
+
 msgid "Unassigned"
 msgstr "미할당"
+
+msgid "Unassigned (Lobby)"
+msgstr "할당되지 않음 (로비)"
+
+msgid "Under no circumstances shall the developer be liable for any indirect, incidental, or consequential damages resulting from the use or inability to use this personal service."
+msgstr "어떤 경우에도 개발자는 본 개인 서비스의 사용 또는 사용 불가로 인해 발생하는 간접적, 우발적, 또는 결과적 손해에 대해 책임을 지지 않습니다."
+
+msgid "Undercover Blind (Impostor thinks they are Citizen)"
+msgstr "언더커버 블라인드 (임포스터가 시민이라고 생각함)"
+
+msgid "Undercover Informed (Impostor knows Poison Word)"
+msgstr "언더커버 인포먼트 (임포스터가 독단어를 알고 있음)"
+
+msgid "Understanding-oriented architecture"
+msgstr "개념 지향 아키텍처"
+
+msgid "Understood"
+msgstr "이해했습니다"
+
+msgid "Unique"
+msgstr "유니크"
+
+msgid "Unique + Obscure"
+msgstr "유니크 + 난해한"
+
+msgid "Unknown"
+msgstr "미지정"
 
 msgid "Unlimited"
 msgstr "무제한"
@@ -1169,23 +6353,152 @@ msgstr "무제한"
 msgid "Unlock Room"
 msgstr "방 잠금 해제"
 
+msgid "Unmute"
+msgstr "음소거 해제"
+
+msgid "Unmute Gazette Submissions"
+msgstr "신문 투고 음소거 해제"
+
+msgid "Unrevealed"
+msgstr "공개되지 않음"
+
+msgid "Unsaved changes — saved on server: \"{answer}\". Click Update Answer to save."
+msgstr "저장되지 않은 변경 사항 — 서버에 저장됨: \"{answer}\". '답변 업데이트'를 클릭하여 저장하세요."
+
+msgid "Unset Target"
+msgstr "대상 설정 해제"
+
+msgid "Unsilence Player (GM):"
+msgstr "플레이어 음소거 해제 (GM):"
+
+msgid "Unsilence Player for Day"
+msgstr "플레이어를 낮 시간 동안 음소거 해제"
+
 msgid "Untimed"
 msgstr "시간 제한 없음"
+
+msgid "Untimed (Host controls)"
+msgstr "시간 제한 없음 (호스트가 제어)"
 
 msgid "Untimed (Relaxed Couch Mode)"
 msgstr "시간 제한 없음 (편안한 소파 모드)"
 
+msgid "Untitled"
+msgstr "제목 없음"
+
+msgid "Unverified"
+msgstr "검증되지 않음"
+
+msgid "Update Answer"
+msgstr "답변 업데이트"
+
+msgid "Update Settings"
+msgstr "설정 업데이트"
+
+msgid "Update Wishlist"
+msgstr "위시리스트 업데이트"
+
+msgid "Update your wishlist items..."
+msgstr "위시리스트 항목을 업데이트하세요..."
+
+msgid "Updated %(updated)s"
+msgstr "%(updated)s 업데이트됨"
+
+msgid "Updates live for your Secret Santa."
+msgstr "Secret Santa를 위한 업데이트가 활성화되었습니다."
+
+msgid "Updating Game Version"
+msgstr "게임 버전 업데이트 중"
+
 msgid "Use Prompt"
 msgstr "프롬프트 사용"
+
+msgid "Use power tonight?"
+msgstr "오늘 밤에 능력을 사용하시겠습니까?"
+
+msgid "Use this insight to lead daytime deduction."
+msgstr "이 정보를 활용해 낮 시간의 추리를 주도하세요."
 
 msgid "Use your emoji keyboard or tap emojis below..."
 msgstr "이모지 키보드를 사용하거나 아래의 이모지를 탭하세요..."
 
+msgid "Used Limbo"
+msgstr "림보 사용됨"
+
+msgid "User Submission"
+msgstr "사용자 제출"
+
+msgid "VICTORY"
+msgstr "승리"
+
+msgid "VICTORY!"
+msgstr "승리!"
+
+msgid "VOTING TO ELIMINATE (Tap to Remove)"
+msgstr "추방 투표 (탭하여 삭제)"
+
+msgid "Valid"
+msgstr "유효함"
+
+msgid "Validate (Correct +1 pt)"
+msgstr "검증 (정답 +1점)"
+
+msgid "Validate Answer"
+msgstr "답변 검증"
+
+msgid "Validate a player's typo, foreign word, or verbal answer directly onto a covered capsule."
+msgstr "플레이어의 오타, 외래어나 구두 답변을 덮개 캡슐에 직접 검증하세요."
+
+msgid "Verb"
+msgstr "동사"
+
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "수직 초점: 0=상단, 50=중앙, 100=하단."
 
+msgid "Veto"
+msgstr "거부권"
+
+msgid "Victim 1:"
+msgstr "희생자 1:"
+
+msgid "Victim 2:"
+msgstr "희생자 2:"
+
+msgid "Victory"
+msgstr "승리"
+
+msgid "Victory Condition Met:"
+msgstr "승리 조건 달성:"
+
+msgid "View Cockpit"
+msgstr "콕핏 보기"
+
+msgid "View all roles reference & rules"
+msgstr "모든 역할 참고 자료 및 규칙 보기"
+
+msgid "View interactive round-by-round replay breakdown"
+msgstr "인터랙티브 라운드별 리플레이 분석 보기"
+
+msgid "Viewing this will reveal EVERYONE's secret assignments. This completely spoils the surprise for you!"
+msgstr "이를 보면 모든 사람의 비밀 임무가 드러납니다. 당신에게 서프라이즈가 완전히 깨집니다!"
+
+msgid "Vigilante / Sniper"
+msgstr "의용대원 / 저격수"
+
+msgid "Villager"
+msgstr "마을사람"
+
 msgid "Villagers, Wolves, Seer"
 msgstr "마을 주민, 늑대, 예언자"
+
+msgid "Visuals asset not found"
+msgstr "비주얼 에셋을 찾을 수 없습니다"
+
+msgid "Visuals bundle not configured"
+msgstr "비주얼 번들이 구성되지 않았습니다"
+
+msgid "Visuals — Marco Silva"
+msgstr "비주얼 — Marco Silva"
 
 msgid "Vote Timer (s, 0 = ∞)"
 msgstr "투표 타이머 (초, 0 = ∞)"
@@ -1193,32 +6506,281 @@ msgstr "투표 타이머 (초, 0 = ∞)"
 msgid "Vote for player:"
 msgstr "플레이어에게 투표:"
 
+msgid "Vote to Eliminate {name}"
+msgstr "{name}을(를) 제거하기 위한 투표"
+
+msgid "Vote to Execute"
+msgstr "처형하기 위한 투표"
+
+msgid "Voted"
+msgstr "투표함"
+
+msgid "Voted (Change)"
+msgstr "투표함 (변경)"
+
+msgid "Voted by:"
+msgstr "투표한 사람:"
+
+msgid "Votes Revealed!"
+msgstr "투표 공개!"
+
+msgid "Votes on {name}:"
+msgstr "{name}에 대한 투표:"
+
+msgid "Votes to Eliminate"
+msgstr "제거하기 위한 투표"
+
+msgid "Votes:"
+msgstr "투표:"
+
 msgid "Voting"
 msgstr "투표 중"
+
+msgid "Voting Style"
+msgstr "투표 방식"
+
+msgid "WOLF RAMPAGE ACTIVE!"
+msgstr "울프 램페이지 발동!"
+
+msgid "Wait for All Players / Timer"
+msgstr "모든 플레이어 / 타이머 대기"
+
+msgid "Wait for Dawn"
+msgstr "새벽을 기다림"
+
+msgid "Wait for the Game Master to call your Limbo guessing stage during the night."
+msgstr "밤에 게임 마스터가 림보 추측 단계를 시작할 때까지 기다리세요."
+
+msgid "Waiting Successor"
+msgstr "후임자 대기 중"
+
+msgid "Waiting for 'The ME' to secretly lock in the forbidden word... Get ready to NOT say it!"
+msgstr "'THE ME'이 금지된 단어를 몰래 선택하는 것을 기다리는 중... 말하지 않도록 준비하세요!"
 
 msgid "Waiting for Clue..."
 msgstr "힌트를 기다리는 중..."
 
+msgid "Waiting for GM"
+msgstr "GM 대기 중"
+
 msgid "Waiting for Host to configure teams and start the board..."
 msgstr "호스트가 팀을 구성하고 보드를 시작하기를 기다리는 중..."
+
+msgid "Waiting for Host to start the match..."
+msgstr "호스트가 경기를 시작할 때까지 기다리는 중..."
+
+msgid "Waiting for Judge {player} to set the prompt..."
+msgstr "심판 {player}이(가) 프롬프트를 설정할 때까지 기다리는 중..."
+
+msgid "Waiting for host to start next level..."
+msgstr "호스트가 다음 레벨을 시작할 때까지 기다리는 중..."
+
+msgid "Waiting for moderator consensus..."
+msgstr "중재자의 합의를 기다리는 중..."
+
+msgid "Waiting for other players to submit their guesses without saying your word..."
+msgstr "다른 플레이어들이 당신의 단어를 말하지 않고 추측을 제출할 때까지 기다리는 중..."
+
+msgid "Waiting for players to join..."
+msgstr "플레이어들의 참여를 기다리는 중..."
+
+msgid "Waiting for role assignment from the Game Master before you can submit to the Gazette."
+msgstr "Gazette에 제출하기 전에 게임 마스터의 역할 배정을 기다리고 있습니다."
+
+msgid "Waiting for role assignment."
+msgstr "역할 배정을 기다리는 중입니다."
+
+msgid "Waiting for the Game Master to set roles and start the game..."
+msgstr "게임 마스터가 역할을 설정하고 게임을 시작할 때까지 기다리는 중..."
+
+msgid "Waiting for the Host to start the match... You can add custom categories in the meantime!"
+msgstr "호스트가 경기를 시작할 때까지 기다리는 중... 그동안 커스텀 카테고리를 추가할 수 있습니다!"
+
+msgid "Waiting for the host to start the game..."
+msgstr "호스트가 게임을 시작할 때까지 기다리는 중..."
+
+msgid "Waiting for {player} — or type your oral clue below:"
+msgstr "{player}을(를) 기다리는 중 — 또는 아래에 구두 힌트를 입력하세요:"
+
+msgid "Waiting for {player}'s clue... ({cyc})"
+msgstr "{player}의 힌트를 기다리는 중... ({cyc})"
 
 msgid "Waiting in Lobby..."
 msgstr "로비에서 대기 중..."
 
+msgid "Waiting to see if the caught Impostor can figure out the Common Word..."
+msgstr "잡힌 스파이가 공통 단어를 맞출 수 있는지 확인하는 중..."
+
+msgid "Wake Town"
+msgstr "마을을 깨우세요"
+
+msgid "Wake Up Town &amp; Announce Dawn!"
+msgstr "마을을 깨우고&amp;새벽을 선언하세요!"
+
+msgid "Want to add more ideas? Updating your wishlist syncs immediately with your Secret Santa!"
+msgstr "더 많은 아이디어를 추가하고 싶으신가요? 위시리스트를 업데이트하면 시크릿 산타와 즉시 동기화됩니다!"
+
+msgid "Warning"
+msgstr "경고"
+
+msgid "Watson"
+msgstr "왓슨"
+
+msgid "Watson (Detective Helper)"
+msgstr "왓슨 (탐정 도우미)"
+
+msgid "Watson Identification Guide:"
+msgstr "왓슨 식별 가이드:"
+
+msgid "We do not store your calendar contents on external servers. OAuth access and refresh tokens are stored securely and encrypted in a private, self-hosted homelab environment with strict firewall isolation and access controls. No calendar data is retained beyond immediate display."
+msgstr "당사의 캘린더 콘텐츠를 외부 서버에 저장하지 않습니다. OAuth 접근 및 갱신 토큰은 엄격한 방화벽 격리와 접근 제어가 있는 개인 셀프 호스팅 홈랩 환경에서 안전하게 암호화되어 저장됩니다. 즉시 표시 외의 캘린더 데이터는 보존되지 않습니다."
+
+msgid "We're working on it. Please try again later."
+msgstr "작업 중입니다. 잠시 후 다시 시도해 주세요."
+
+msgid "Web Party Prompt"
+msgstr "웹 파티 프롬프트"
+
+msgid "Werewolf"
+msgstr "웨어울프"
+
 msgid "Werewolf / Lupus"
 msgstr "Werewolf / Lupus"
+
+msgid "Werewolf / Mafioso"
+msgstr "웨어울프 / 마피오소"
+
+msgid "Werewolves Victory"
+msgstr "웨어울프 승리"
+
+msgid "When you connect your Google Account, the bot requests access to the <code>https://www.googleapis.com/auth/calendar</code> scope. This access is used strictly to:"
+msgstr "Google 계정을 연결하면 봇이 <code>https://www.googleapis.com/auth/calendar</code> 범위에 대한 접근을 요청합니다. 이 접근은 오직 다음 용도로만 사용됩니다:"
 
 msgid "Whether focus coordinates were automatically calculated via edge saliency."
 msgstr "가장자리 현저성을 통해 초점 좌표가 자동으로 계산되었는지 여부."
 
+msgid "Whispering with"
+msgstr "와(과) 속삭이는 중"
+
+msgid "Who in Limbo?"
+msgstr "림보에 누가 있나요?"
+
+msgid "Who nominates"
+msgstr "누가 지명하나요"
+
+msgid "Who votes to ELIMINATE"
+msgstr "누가 제거(ELIMINATE)에 투표하나요"
+
+msgid "Who votes to ELIMINATE {target}?"
+msgstr "누가 {target}을(를) 제거(ELIMINATE)하는 데 투표하나요?"
+
+msgid "Who wants to nominate {target}?"
+msgstr "누가 {target}을(를) 지명하고 싶으신가요?"
+
+msgid "Wikisaurus / Wiktionary semantic neighbors"
+msgstr "위키사우루스 / 위키셔너리 의미 인접어"
+
 msgid "Wikisaurus AI Clue Suggestions (tap to pre-fill)"
 msgstr "Wikisaurus AI 힌트 추천 (탭하여 미리 채우기)"
+
+msgid "Win only if everyone else dies!"
+msgstr "다른 모두가 죽었을 때만 승리!"
+
+msgid "Winner"
+msgstr "승자"
+
+msgid "Winner reached target points!"
+msgstr "승자가 목표 점수에 도달했습니다!"
+
+msgid "Winner:"
+msgstr "승자:"
 
 msgid "Wins"
 msgstr "승리"
 
+msgid "Wins the SmartN Match!"
+msgstr "SmartN 매치 승리!"
+
+msgid "Wishlist"
+msgstr "위시리스트"
+
+msgid "Wishlist ready"
+msgstr "위시리스트 준비 완료"
+
+msgid "Witch"
+msgstr "마녀"
+
+msgid "Witch (Revive/Poison)"
+msgstr "마녀 (부활/독)"
+
+msgid "Witch Poison"
+msgstr "마녀의 독"
+
+msgid "Witch Poison:"
+msgstr "마녀의 독:"
+
+msgid "Witch Potions (2 Separate Powers)"
+msgstr "마녀 물약 (2개의 별도 능력)"
+
+msgid "Witch Revive"
+msgstr "마녀 부활"
+
+msgid "Witch Revive:"
+msgstr "마녀 부활:"
+
+msgid "Wolf Cub"
+msgstr "울프 큐브"
+
+msgid "Wolf Cub (Double Kill)"
+msgstr "울프 큐브 (이중 처치)"
+
+msgid "Wolf Cub Slain! Double Kill Rampage Active:"
+msgstr "울프 큐브 격파! 이중 학살 발동 중:"
+
+msgid "Wolf Hunter"
+msgstr "울프 헌터"
+
+msgid "Wolf Hunter Strike:"
+msgstr "울프 헌터의 일격:"
+
+msgid "Wolf Victim"
+msgstr "울프 희생자"
+
+msgid "Wolves + Detective + Doctor + Angel + Sniper + Villagers"
+msgstr "울프 + 탐정 + 의사 + 천사 + 저격수 +村民"
+
+msgid "Wolves + Detective + Doctor + Villagers"
+msgstr "울프 + 탐정 + 의사 +村民"
+
+msgid "Wolves Kill"
+msgstr "울프의 습격"
+
+msgid "Wolves Victim 1:"
+msgstr "울프 희생자 1:"
+
+msgid "Wolves Victim 2:"
+msgstr "울프 희생자 2:"
+
+msgid "Wolves Victim:"
+msgstr "울프 희생자:"
+
+msgid "Word"
+msgstr "단어"
+
+msgid "Word #{num} Reveal"
+msgstr "단어 #{num} 공개"
+
 msgid "Word & sentence prompt generator for classic pen-and-paper drawing rounds with friends."
 msgstr "친구들과 함께하는 클래식 펜과 종이 그림 라운드를 위한 단어 및 문장 제시어 생성기."
+
+msgid "Word DB"
+msgstr "단어 데이터베이스"
+
+msgid "Word DB Category"
+msgstr "단어 데이터베이스 카테고리"
+
+msgid "Word Database Categories"
+msgstr "단어 데이터베이스 카테고리들"
 
 msgid "Word Impostor"
 msgstr "Word Impostor"
@@ -1232,17 +6794,164 @@ msgstr "경력 사항"
 msgid "Writing"
 msgstr "작성 중"
 
+msgid "Wrong"
+msgstr "틀림"
+
+msgid "Wrong Guess / Pass (Citizens Win)"
+msgstr "틀린 추측 / 패스 (시민 승리)"
+
+msgid "YOU ARE ON TRIAL!"
+msgstr "당신은 심판 대상입니다!"
+
+msgid "YOU WERE BITTEN!"
+msgstr "물렸습니다!"
+
+msgid "Yes"
+msgstr "예"
+
+msgid "Yes/No Scoring Mode"
+msgstr "예/아니오 점수 모드"
+
+msgid "Yesterday's executed player:"
+msgstr "어제 처형된 플레이어:"
+
+msgid "You"
+msgstr "당신"
+
+msgid "You Pointed Here ✓"
+msgstr "당신이 여기를 가리켰습니다 ✓"
+
+msgid "You agree to use this service exclusively for lawful personal scheduling and homelab management. Abuse, automated denial of service, or unauthorized attempts to access internal infrastructure are strictly prohibited."
+msgstr "당신은 이 서비스를 합법적인 개인 일정 관리 및 홈랩 관리 목적으로만 사용하는데 동의합니다. 남용, 자동화된 서비스 거부 또는 내부 인프라에 대한 무단 접근 시도는 엄격히 금지됩니다."
+
+msgid "You are 'The ME' for this round! Pick a forbidden word that others will try to guess or think of. If anyone matches your word, you trap them and earn +100 bonus points each!"
+msgstr "이번 라운드에서 당신은 바로 '그 사람(ME)'입니다! 다른 사람들이 맞히려고 하거나 생각할 금지 단어를 선택하세요. 누군가 당신의 단어와 일치하면 그 사람을 함정에 빠뜨리고 한 명당 +100 보너스 포인트를 얻습니다!"
+
+msgid "You are Secret Santa for:"
+msgstr "당신이 비밀 산타인 대상자:"
+
+msgid "You are dead and cannot participate in town nominations."
+msgstr "당신은 사망했으며 마을 지명에 참여할 수 없습니다."
+
+msgid "You are dead and cannot raise your arm."
+msgstr "당신은 사망했으며 손을 들 수 없습니다."
+
+msgid "You are giving a gift to:"
+msgstr "당신이 선물을 주는 대상:"
+
+msgid "You are in Limbo!"
+msgstr "당신은 림보에 있습니다!"
+
+msgid "You are observing the battle. The moment any player permanently falls, you will immediately inherit their role, faction, and abilities! If a lover dies, you will step in as the new partner and avert heartbreak!"
+msgstr "당신은 전투를 관전하고 있습니다. 플레이어가 영구적으로 쓰러지는 즉시 해당 역할, 진영 및 능력을 물려받습니다! 연인이 죽으면 새로운 파트너로서 대체하여 슬픔을 막아줍니다!"
+
+msgid "You are pointing at {target} — discuss & reach table consensus!"
+msgstr "당신이 {target}을(를) 가리키고 있습니다 — 논의하고 테이블의 합의에 도달하세요!"
+
+msgid "You are the Game Master / Narrator!"
+msgstr "당신은 게임 마스터 / 내레이터입니다!"
+
+msgid "You are the clue-giver"
+msgstr "당신은 힌트를 주는 사람입니다"
+
+msgid "You can still update it before STOP!"
+msgstr "STOP!이라고 외치기 전에 아직 업데이트할 수 있습니다."
+
+msgid "You can submit another once this one is approved or rejected."
+msgstr "이것이 승인되거나 거절되면 다른 것을 제출할 수 있습니다."
+
+msgid "You cannot say your numbers or do math hints! You express your number through hints matching the theme (e.g. for dangerous animals: 12 is 'a grumpy badger', 95 is 'a Godzilla with armor')."
+msgstr "숫자를 말하거나 수학 힌트를 줄 수 없습니다! 테마에 맞는 힌트로 숫자를 표현하세요 (예: 위험한 동물의 경우: 12는 '성질 급한 오소리', 95는 '갑옷 입은 고질라')."
+
+msgid "You cannot speak, whisper, or gesture during daytime discussion! (You are still permitted to cast votes)."
+msgstr "낮 시간 토론 중에는 말하거나, 속삭이거나, 손짓할 수 없습니다! (투표는 계속 할 수 있습니다)."
+
+msgid "You do not have vote-canceling powers in this game."
+msgstr "이 게임에서는 투표 취소 권한이 없습니다."
+
+msgid "You guessed it!"
+msgstr "맞췄습니다!"
+
+msgid "You have 30 seconds to address the town and defend your innocence. Speak clearly to the room!"
+msgstr "마을을 향하여 자신의 무죄를 변호할 시간이 30초입니다. 또렷하게 말하세요!"
+
+msgid "You have been given full control to lead and narrate this game."
+msgstr "이 게임을 진행하며 내레이션하기 위한 완전한 통제권이 부여되었습니다."
+
+msgid "You have been muted by the Game Master for the rest of this round."
+msgstr "이번 라운드의 나머지 시간 동안 게임 마스터에 의해 음소거되었습니다."
+
+msgid "You have been removed from this table by the Game Master."
+msgstr "게임 마스터에 의해 이 테이블에서 제거되었습니다."
+
+msgid "You have fewer than 3 players at the table. Start anyway for testing?"
+msgstr "테이블에 플레이어가 3명 미만입니다. 테스트를 위해 시작하시겠습니까?"
+
+msgid "You have one chance to return to the living. Can you guess who the <strong>Angel</strong> is?"
+msgstr "살아 돌아갈 기회가 한 번 있습니다. <strong>천사</strong>가 누구인지 맞출 수 있나요?"
+
+msgid "You have {total} roles configured for {players} players.\\n\\nAuto-fit the deck to {players} players now?"
+msgstr "{players}명의 플레이어를 위해 {total}개의 역할이 설정되어 있습니다.\\n\\n지금 덱을 {players}명에 맞게 자동으로 조정하시겠습니까?"
+
+msgid "You hold official executive immunity! You cannot be voted out by town execution, and your daytime vote counts double (2x)."
+msgstr "당신은 공식 행정 면제를 보유하고 있습니다! 마을 집행 투표로 추방될 수 없으며 낮 시간 투표가 두 배로 계산됩니다 (2x)."
+
+msgid "You may revoke the bot's access to your Google Account at any time by visiting <a href=\"https://myaccount.google.com/permissions\" target=\"_blank\" rel=\"noopener\">Google Account Permissions</a>. Upon revocation, the bot will immediately lose all ability to access your Google Calendar."
+msgstr "<a href=\"https://myaccount.google.com/permissions\" target=\"_blank\" rel=\"noopener\">Google 계정 권한</a>을 방문하여 봇의 Google 계정에 대한 액세스를 언제든지 취소할 수 있습니다. 취소하면 봇은 Google 캘린더에 대한 모든 액세스를 즉시 잃게 됩니다."
+
 msgid "You need an authorized key to access this page."
 msgstr "이 페이지에 접근하려면 인증된 키가 필요합니다."
 
+msgid "You possess the executive veto power to cancel an execution vote at night (limit: once per person)."
+msgstr "밤에 집행 투표를 무효화할 행정 거부권을 보유하고 있습니다 (제한: 사람당 한 번)."
+
+msgid "You voted for {target} (tap another seat to change)"
+msgstr "{target}에게 투표했습니다 (변경하려면 다른 자리를 탭하세요)"
+
+msgid "You were attacked by Werewolves and infected. You are now secretly a Werewolf! Play to help the wolves win!"
+msgstr "늑대인간에게 공격당해 감염되었습니다. 당신은 이제 몰래 늑대인간입니다! 늑대인간 진영의 승리를 위해 플레이하세요!"
+
+msgid "You were eliminated by The ME! Spectating remaining rounds..."
+msgstr "탈락했습니다! 남은 라운드를 관전 중..."
+
+msgid "You were eliminated! Drop your live grenade to take down one player with you into the grave:"
+msgstr "탈락했습니다! 수류탄을 던져 한 명의 플레이어를 함께 무덤으로 보내세요:"
+
+msgid "Your Bound Lover"
+msgstr "당신의 묶인 연인"
+
+msgid "Your Detective is: #{seat} {name} (Protect them!)"
+msgstr "당신의 탐정은: #{seat} {name} (보호하세요!)"
+
+msgid "Your Detective:"
+msgstr "당신의 탐정:"
+
 msgid "Your Name / Nickname"
 msgstr "이름 / 닉네임"
+
+msgid "Your Objective:"
+msgstr "당신의 목표:"
 
 msgid "Your Operatives are deliberating. Keep a strict poker face — no reactions or hints!"
 msgstr "요원들이 상의하고 있습니다. 완벽한 포커페이스를 유지하세요 — 어떤 반응이나 힌트도 안 됩니다!"
 
 msgid "Your Personal Reconnect QR"
 msgstr "개인 재접속 QR"
+
+msgid "Your Question or Category:"
+msgstr "당신의 질문 또는 카테고리:"
+
+msgid "Your Role"
+msgstr "당신의 역할"
+
+msgid "Your Seat"
+msgstr "당신의 좌석"
+
+msgid "Your Secret Answer:"
+msgstr "당신의 비밀 답변:"
+
+msgid "Your Secret Hand"
+msgstr "당신의 비밀 손패"
 
 msgid "Your Secret Phrase"
 msgstr "비밀 문구"
@@ -1255,6 +6964,57 @@ msgstr "추측할 차례입니다!"
 
 msgid "Your Turn, Spymaster!"
 msgstr "스파이마스터 차례입니다!"
+
+msgid "Your bound partner was executed by the town! You are overwhelmed with heartbreak and will perish at dawn unless a Successor steps in!"
+msgstr "당신의 묶인 파트너가 마을에 처형되었습니다! 심장이 찢어질 듯 아파서 후계자가 나타나지 않으면 새벽에 사라집니다!"
+
+msgid "Your bulletin is awaiting Game Master review:"
+msgstr "당신의 게시물은 게임 마스터의 검토를 기다리고 있습니다:"
+
+msgid "Your bulletin was submitted to the Gazette desk. Awaiting morning publication."
+msgstr "당신의 게시물이 신문사에 제출되었습니다. 아침 발행을 기다리는 중입니다."
+
+msgid "Your calendar data is never sold, shared, monetized, or transferred to third parties, advertisers, or external data brokers. It is used solely to provide personal assistant functionality to you."
+msgstr "캘린더 데이터는 절대 판매, 공유, 수익화되지 않으며 제3자, 광고주 또는 외부 데이터 중개자에게 이전되지 않습니다. 개인 비서 기능을 제공하는 용도로만 사용됩니다."
+
+msgid "Your emoji clue is locked in! Waiting for other players..."
+msgstr "이모지 단서가 확정되었습니다! 다른 플레이어들을 기다리는 중..."
+
+msgid "Your faction was defeated. Better luck next game!"
+msgstr "당신 진영이 패배했습니다. 다음 게임에서는 운이 좋으시길!"
+
+msgid "Your faction won the game!"
+msgstr "당신 진영이 게임을 승리했습니다!"
+
+msgid "Your forbidden word is locked:"
+msgstr "당신의 금지 단어가 잠겼습니다:"
+
+msgid "Your identity is secret, and you vote with normal 1x weight."
+msgstr "당신의 정체는 비밀이며 일반 1배 가중치로 투표합니다."
+
+msgid "Your secret card"
+msgstr "당신의 비밀 카드"
+
+msgid "Your secret vote is locked on this nominee"
+msgstr "당신의 비밀 투표가 이 후보자에게 확정되었습니다"
+
+msgid "Your turn to drop a clue! ({cyc})"
+msgstr "단서를 줄 차례입니다! ({cyc})"
+
+msgid "Your word"
+msgstr "당신의 단어"
+
+msgid "Your word was not the Common Word! Figure out the Common Word to steal +3 points!"
+msgstr "당신의 단어가 공통 단어가 아니었습니다! 공통 단어를 찾아 +3점을 노리세요!"
+
+msgid "Your word was not the Common Word! Type the Common Word before time runs out to steal +3 points!"
+msgstr "당신의 단어가 공통 단어가 아니었습니다! 시간 내에 공통 단어를 입력해 +3점을 노리세요!"
+
+msgid "Zero collisions! Everyone gave a distinct answer!"
+msgstr "충돌 제로! 모두가 서로 다른 답변을 했습니다!"
+
+msgid "accused"
+msgstr "용의자"
 
 msgid "actions"
 msgstr "작업"
@@ -1289,6 +7049,12 @@ msgstr "모두"
 msgid "aperture"
 msgstr "조리개"
 
+msgid "assassin"
+msgstr "암살자"
+
+msgid "assignment:"
+msgstr "주제:"
+
 msgid "auto focus detected"
 msgstr "자동 초점 감지됨"
 
@@ -1301,17 +7067,50 @@ msgstr "최선의 추측"
 msgid "blog"
 msgstr "blog"
 
+msgid "by"
+msgstr "by"
+
+msgid "by {author}"
+msgstr "{author} 작성"
+
 msgid "camera make"
 msgstr "카메라 제조사"
 
 msgid "camera model"
 msgstr "카메라 모델"
 
+msgid "cards placed on timeline"
+msgstr "타임라인에 배치된 카드"
+
+msgid "cards to play"
+msgstr "플레이할 카드"
+
 msgid "category:"
 msgstr "카테고리:"
 
+msgid "chars"
+msgstr "글자 수"
+
+msgid "chat..."
+msgstr "chat..."
+
 msgid "chat:"
 msgstr "chat:"
+
+msgid "civilian"
+msgstr "시민"
+
+msgid "claimed"
+msgstr "선언함"
+
+msgid "clash(es)"
+msgstr "충돌 횟수"
+
+msgid "clash(es) detected, but your team survived with lives remaining!"
+msgstr "충돌이 감지되었지만 팀이 남은 생명으로 살아남았습니다!"
+
+msgid "clash(es)!"
+msgstr "충돌!"
 
 msgid "clear"
 msgstr "지우기"
@@ -1331,11 +7130,17 @@ msgstr "크롭 초점 X (%)"
 msgid "crop focus Y (%)"
 msgstr "크롭 초점 Y (%)"
 
+msgid "current speaker"
+msgstr "현재 화자"
+
 msgid "cv"
 msgstr "cv"
 
 msgid "date"
 msgstr "날짜"
+
+msgid "delayed vote"
+msgstr "지연 투표"
 
 msgid "description"
 msgstr "설명"
@@ -1346,14 +7151,89 @@ msgstr "난이도"
 msgid "difficulty:"
 msgstr "난이도:"
 
+msgid "docs"
+msgstr "문서"
+
 msgid "download .ics"
 msgstr ".ics 다운로드"
+
+msgid "e.g. 'I do not trust Player #3, watch them carefully tonight!'"
+msgstr "예: \"3번 플레이어는 신뢰하지 않습니다. 오늘 밤 주의 깊게 지켜보세요!\""
+
+msgid "e.g. 20€ / $20"
+msgstr "예: 20€ / $20"
+
+msgid "e.g. 90s video games, Portuguese cities..."
+msgstr "예: 90년대 비디오 게임, 포르투갈 도시..."
 
 msgid "e.g. 9B3A1C2D"
 msgstr "예: 9B3A1C2D"
 
+msgid "e.g. A sleepy baby hamster"
+msgstr "예: 잠꾸러기 아기 햄스터"
+
+msgid "e.g. A towering shadow demon with red eyes"
+msgstr "예: 붉은 눈의 거대한 그림자 악마"
+
+msgid "e.g. Caffeine"
+msgstr "예: 카페인"
+
+msgid "e.g. Coffee beans, warm socks, sci-fi books, gluten-free snacks..."
+msgstr "예: 원두, 따뜻한 양말, SF 소설, 글루텐 프리 간식..."
+
+msgid "e.g. Dec 24, 2026"
+msgstr "예: 2026년 12월 24일"
+
+msgid "e.g. Espresso"
+msgstr "예: 에스프레소"
+
+msgid "e.g. Excuses for not replying to texts"
+msgstr "예: 문자 답장을 안 하기 위한 변명"
+
+msgid "e.g. Grandma, Lucas, Dad..."
+msgstr "예: 할머니, 루카스, 아빠..."
+
 msgid "e.g. Marco"
 msgstr "예: Marco"
+
+msgid "e.g. Matcha"
+msgstr "예: 말차"
+
+msgid "e.g. Scariest things to find in the dark"
+msgstr "예: 어둠 속에서 발견하면 가장 무서운 것들"
+
+msgid "e.g. Which of these animals are marsupials?"
+msgstr "예: 이 동물 중 어떤 것이对有袋동물입니까?"
+
+msgid "e.g., 90s Movies, Portuguese Food, Video Games..."
+msgstr "예: 90년대 영화, 포르투갈 음식, 비디오 게임..."
+
+msgid "e.g., 90s Music, Portuguese Culture, Anime..."
+msgstr "예: 90년대 음악, 포르투갈 문화, 애니메이션..."
+
+msgid "e.g., Does Avocado count here, or is it the same idea as another player?"
+msgstr "예: 아보카도가 여기에 포함되나요, 아니면 다른 플레이어와 같은 아이디어인가요?"
+
+msgid "e.g., Does a verbal answer count or why is this ranked here?"
+msgstr "예: 구두 답변도 인정되나요, 아니면 왜 이것이 여기에 순위가 매겨졌나요?"
+
+msgid "e.g., Does this count in Portuguese, or is it the same idea as another player?"
+msgstr "예: 이것이 포르투갈어에서도 통하나요, 아니면 다른 플레이어와 같은 아이디어인가요?"
+
+msgid "e.g., European capital city that does not border the sea"
+msgstr "예: 바다와 접해 있지 않은 유럽의 수도"
+
+msgid "e.g., European country that borders at least 3 other countries"
+msgstr "예: 최소 3개의 다른 국가와 국경을 공유하는 유럽 국가"
+
+msgid "e.g., France, Germany, Spain"
+msgstr "예: 프랑스, 독일, 스페인"
+
+msgid "e.g., Star Wars, Portuguese Food, 90s Tech..."
+msgstr "예: 스타 워즈, 포르투갈 요리, 90년대 기술..."
+
+msgid "e.g., Video Games, Travel Disasters, Italian Food..."
+msgstr "예: 비디오 게임, 여행 재앙, 이탈리아 요리..."
 
 msgid "easy"
 msgstr "쉬움"
@@ -1366,6 +7246,9 @@ msgstr "끝"
 
 msgid "enter password to view the calendar."
 msgstr "캘린더를 보려면 비밀번호를 입력하세요."
+
+msgid "evil"
+msgstr "악당"
 
 msgid "extract event"
 msgstr "이벤트 추출"
@@ -1397,20 +7280,35 @@ msgstr "게임"
 msgid "go"
 msgstr "go"
 
+msgid "good"
+msgstr "선한"
+
 msgid "guess"
 msgstr "추측"
 
 msgid "guess time:"
 msgstr "추측 시간:"
 
+msgid "guessed"
+msgstr "맞췄습니다"
+
+msgid "guesses"
+msgstr "추측"
+
 msgid "hard"
 msgstr "어려움"
+
+msgid "holds executive immunity and cannot be voted out"
+msgstr "집행 유예권이 있으며 투표로 쫓겨날 수 없습니다"
 
 msgid "home"
 msgstr "홈"
 
 msgid "ics maker"
 msgstr "ics 생성기"
+
+msgid "innocent"
+msgstr "무고한"
 
 msgid "is Guessing"
 msgstr "님이 추측 중"
@@ -1421,8 +7319,14 @@ msgstr "님이 팀을 위한 힌트를 생각 중입니다."
 msgid "is formulating a clue. Stand by!"
 msgstr "님이 힌트를 생각 중입니다. 대기해 주세요!"
 
+msgid "ito"
+msgstr "ito"
+
 msgid "join"
 msgstr "참여"
+
+msgid "joined the room!"
+msgstr "룸에 참가했습니다!"
 
 msgid "latest posts"
 msgstr "최신 글"
@@ -1433,11 +7337,26 @@ msgstr "위도"
 msgid "lens"
 msgstr "렌즈"
 
+msgid "lied"
+msgstr "거짓말을 했습니다"
+
+msgid "lives"
+msgstr "살아 있음"
+
+msgid "living players"
+msgstr "생존한 플레이어"
+
+msgid "local"
+msgstr "지역"
+
 msgid "location"
 msgstr "위치"
 
 msgid "location name"
 msgstr "위치 이름"
+
+msgid "logged by Mod"
+msgstr "모드에 의해 기록됨"
 
 msgid "longitude"
 msgstr "경도"
@@ -1460,6 +7379,12 @@ msgstr "모드:"
 msgid "movies"
 msgstr "영화"
 
+msgid "nervous"
+msgstr "불안한"
+
+msgid "neutral"
+msgstr "중립"
+
 msgid "new word"
 msgstr "새 단어"
 
@@ -1481,8 +7406,26 @@ msgstr "명사"
 msgid "older →"
 msgstr "이전 →"
 
+msgid "on the agreed suspect."
+msgstr "합의된 용의자에 대해."
+
+msgid "online"
+msgstr "온라인"
+
+msgid "or tap to toggle"
+msgstr "또는 탭하여 전환"
+
 msgid "original"
 msgstr "원본"
+
+msgid "override"
+msgstr "재정의"
+
+msgid "participant"
+msgstr "참가자"
+
+msgid "participants"
+msgstr "참가자들"
 
 msgid "password"
 msgstr "패스워드"
@@ -1520,6 +7463,9 @@ msgstr "사진"
 msgid "photos (select multiple)"
 msgstr "사진 (여러 개 선택)"
 
+msgid "phrase"
+msgstr "구"
+
 msgid "phrases"
 msgstr "문구"
 
@@ -1541,6 +7487,15 @@ msgstr "다시 플레이"
 msgid "players"
 msgstr "플레이어"
 
+msgid "please enter your email"
+msgstr "이메일 주소를 입력하세요"
+
+msgid "pointing"
+msgstr "가리키는"
+
+msgid "posts tagged #%(tag_name)s"
+msgstr "#%(tag_name)s 태그된 게시글"
+
 msgid "press the button to get a word"
 msgstr "버튼을 눌러 단어 받기"
 
@@ -1550,8 +7505,20 @@ msgstr "비공개 (추측 숨기기)"
 msgid "processing status"
 msgstr "처리 상태"
 
+msgid "pts"
+msgstr "점"
+
+msgid "pts at risk"
+msgstr "위험에 놓인 점수"
+
 msgid "public (show guesses)"
 msgstr "공개 (추측 표시)"
+
+msgid "quiet"
+msgstr "조용한"
+
+msgid "remaining in hands"
+msgstr "남은 패"
 
 msgid "request"
 msgstr "요청"
@@ -1561,6 +7528,9 @@ msgstr "다시 뽑기:"
 
 msgid "reveal"
 msgstr "공개"
+
+msgid "roles"
+msgstr "역할"
 
 msgid "room language"
 msgstr "방 언어"
@@ -1574,17 +7544,32 @@ msgstr "라운드 로빈"
 msgid "rounds:"
 msgstr "라운드:"
 
+msgid "said the same thing!"
+msgstr "같은 말을 했어요!"
+
+msgid "say their name out loud!)."
+msgstr "이름을 큰 소리로 말하기!)."
+
+msgid "seconds"
+msgstr "초"
+
 msgid "send"
 msgstr "보내기"
 
 msgid "sentence"
 msgstr "문장"
 
+msgid "set a secret trap word. Avoid matching it!"
+msgstr "비밀 함정 단어를 설정하세요. 일치하지 않게 조심하세요!"
+
 msgid "shutter speed"
 msgstr "셔터 속도"
 
 msgid "skip"
 msgstr "건너뛰기"
+
+msgid "so Watson knows who to protect (do"
+msgstr "와atson이 누구를 보호할지 알 수 있게 (하"
 
 msgid "songs"
 msgstr "노래"
@@ -1595,11 +7580,17 @@ msgstr "처음"
 msgid "start game"
 msgstr "게임 시작"
 
+msgid "sus"
+msgstr "의심스러운"
+
 msgid "text"
 msgstr "텍스트"
 
 msgid "things"
 msgstr "사물"
+
+msgid "this player"
+msgstr "이 플레이어"
 
 msgid "title"
 msgstr "제목"
@@ -1609,6 +7600,12 @@ msgstr "제목은 필수입니다"
 
 msgid "today"
 msgstr "오늘"
+
+msgid "too many attempts — please wait a minute"
+msgstr "시도 횟수가 너무 많습니다 — 1분만 기다려 주세요"
+
+msgid "too many requests — please wait a moment"
+msgstr "요청이 너무 많습니다 — 잠시 기다려 주세요"
 
 msgid "tv shows"
 msgstr "TV 프로그램"
@@ -1628,11 +7625,26 @@ msgstr "url"
 msgid "verb"
 msgstr "동사"
 
+msgid "victim"
+msgstr "희생자"
+
 msgid "view full resolution ↗"
 msgstr "원본 해상도로 보기 ↗"
 
 msgid "view on map"
 msgstr "지도에서 보기"
+
+msgid "virtual"
+msgstr "가상"
+
+msgid "visuals"
+msgstr "비주얼"
+
+msgid "voted"
+msgstr "투표함"
+
+msgid "votes needed"
+msgstr "필요한 투표 수"
 
 msgid "waiting for clue..."
 msgstr "힌트 기다리는 중..."
@@ -1658,6 +7670,9 @@ msgstr "주"
 msgid "what is %(a)s + %(b)s?"
 msgstr "%(a)s + %(b)s 은(는) 얼마인가요?"
 
+msgid "with:"
+msgstr "함께:"
+
 msgid "word"
 msgstr "단어"
 
@@ -1670,14 +7685,128 @@ msgstr "보안 문자가 올바르지 않습니다"
 msgid "wrong password"
 msgstr "비밀번호가 올바르지 않습니다"
 
+msgid "yesterday's execution"
+msgstr "어제의 처형"
+
 msgid "your email"
 msgstr "이메일 주소"
 
 msgid "your name"
 msgstr "이름"
 
+msgid "{count} / {threshold} Needed"
+msgstr "{count} / {threshold} 필요"
+
+msgid "{count} Nominated"
+msgstr "{count}명 지명됨"
+
+msgid "{count} cards"
+msgstr "{count}장의 카드"
+
+msgid "{count} characters"
+msgstr "{count}글자"
+
+msgid "{count} hands"
+msgstr "{count}패"
+
+msgid "{count} players"
+msgstr "{count}명 플레이어"
+
+msgid "{danger} Danger Bullet(s), {silver} Silver Bullet(s)"
+msgstr "위험한 총알 {danger}개, 은총알 {silver}개"
+
+msgid "{done}/{total} locked in"
+msgstr "{done}/{total} 잠김"
+
+msgid "{done}/{total} submitted"
+msgstr "{done}/{total} 제출됨"
+
+msgid "{evil} of {total} evil"
+msgstr "전체 {total}명 중 {evil}명 악인"
+
+msgid "{name} (Seat #{seat})"
+msgstr "{name} (좌석 #{seat})"
+
+msgid "{name} - Reconnect QR"
+msgstr "{name} - 재연결 QR"
+
+msgid "{name} had:"
+msgstr "{name}이(가) 가진 것:"
+
+msgid "{name} is 'The ME'"
+msgstr "{name}이(가) 바로 '그 사람'입니다"
+
+msgid "{name} is speaking in their defense. Listen carefully!"
+msgstr "{name}이(가) 변호를 하고 있습니다. 주의 깊게 들으세요!"
+
+msgid "{name} was banished to Limbo!"
+msgstr "{name}이(가) limbo로 추방되었습니다!"
+
+msgid "{name} was executed by town decree."
+msgstr "{name}이(가) 마을 결정에 의해 처형되었습니다."
+
+msgid "{name} was executed by town vote and won the game solo!"
+msgstr "{name}이(가) 마을 투표로 처형되었지만 단독으로 승리했습니다!"
+
+msgid "{name} wins with {score} points!"
+msgstr "{name}이(가) {score}점으로 승리했습니다!"
+
+msgid "{n} Nominated"
+msgstr "{n}명 지명됨"
+
+msgid "{n} Pending"
+msgstr "{n}명 대기 중"
+
+msgid "{n} evil"
+msgstr "악인 {n}명"
+
+msgid "{n} good"
+msgstr "선인 {n}명"
+
+msgid "{n} hands"
+msgstr "{n}개 손"
+
+msgid "{n} neutral"
+msgstr "중립 {n}명"
+
+msgid "{n} selected (need 2–3)"
+msgstr "{n}명 선택됨 (2~3명 필요)"
+
+msgid "{player} is picking emojis..."
+msgstr "{player}이(가) 이모지를 고르는 중..."
+
+msgid "{p} guesses {t}"
+msgstr "{p}이(가) {t}을(를) 맞히려고 합니다"
+
+msgid "{role} Guide"
+msgstr "{role} 가이드"
+
+msgid "{soul} guessed {target}"
+msgstr "{soul}이(가) {target}을(를) 맞혔습니다"
+
+msgid "{voted} / {total} pointing · {timer}"
+msgstr "{voted} / {total} 투표 중 · {timer}"
+
+msgid "{winner} Victory"
+msgstr "{winner} 승리"
+
+msgid "× Kick"
+msgstr "× 추방"
+
+msgid "— needs a role assigned!"
+msgstr "— 역할을 할당해야 합니다!"
+
 msgid "— none —"
 msgstr "— 없음 —"
+
+msgid "“{answer}” does not start with {letter}! Type a word starting with {letter}."
+msgstr "\"{answer}\"은(는) {letter}(으)로 시작하지 않습니다! {letter}(으)로 시작하는 단어를 입력하세요."
+
+msgid "ℹ️ No players currently in Limbo"
+msgstr "ℹ️ 현재 limbo에 플레이어가 없습니다"
+
+msgid "ℹ️ Nobody was executed yesterday. No victim available to pardon."
+msgstr "ℹ️ 어제 아무도 처형되지 않았습니다. 사면할 피해자가 없습니다."
 
 msgid "← all galleries"
 msgstr "← 모든 갤러리"
@@ -1700,20 +7829,248 @@ msgstr "← 이전"
 msgid "↓ Download PDF"
 msgstr "↓ PDF 다운로드"
 
+msgid "↺ Counter-Clockwise (Left) ➔ Flip ↻"
+msgstr "↺ 반시계 방향 (왼쪽) ➔ 뒤집기 ↻"
+
+msgid "↻ Clockwise (Right) ➔ Flip ↺"
+msgstr "↻ 시계 방향 (오른쪽) ➔ 뒤집기 ↺"
+
+msgid "⏱️ 30s"
+msgstr "⏱️ 30초"
+
+msgid "⏱️ Start 30s Speech"
+msgstr "⏱️ 30초 연설 시작"
+
+msgid "⏳ Wait for dawn to resolve."
+msgstr "⏳ 밤 결과를 확정하려면 새벽을 기다리세요."
+
+msgid "⏳ Waiting for Players to Vote ({cast} / {total} Cast)"
+msgstr "⏳ 플레이어 투표 대기 중 ({cast} / {total} 표 제출)"
+
+msgid "⏹ Stop"
+msgstr "⏹ 정지"
+
+msgid "☀️ Wake Town (Resolve Night)"
+msgstr "☀️ 마을 깨우기 (밤 결과 처리)"
+
+msgid "☠️ Casualties:"
+msgstr "☠️ 희생자:"
+
+msgid "☠️ Kill"
+msgstr "☠️ 살해"
+
+msgid "⚖️ Balanced (~25–33% Evil)"
+msgstr "⚖️ 균형형 (~25–33% 악역)"
+
+msgid "⚖️ True / False Only"
+msgstr "⚖️ 참/거짓만"
+
+msgid "⚖️ Veto Execution & Pardon Mayor (Self-Pardon)"
+msgstr "⚖️ 처형 거부권 및 시장 사면 (자기 사면)"
+
+msgid "⚠️ Mayor has already vetoed this person (limit: 1 veto per person)."
+msgstr "⚠️ 시장이 이미 이 사람을 거부했습니다 (제한: 사람당 1회)."
+
+msgid "⚠️ Need {diff} more role ({total} roles / {players} players)"
+msgstr "⚠️ 역할 {diff}개 더 필요 ({total}역 / {players}플레이어)"
+
+msgid "⚠️ Need {diff} more roles ({total} roles / {players} players)"
+msgstr "⚠️ 역할 {diff}개 더 필요 ({total}역 / {players}플레이어)"
+
+msgid "⚠️ Wolves may be too strong"
+msgstr "⚠️ 늑대가 너무 강할 수 있습니다"
+
+msgid "⚠️ Wolves may be too weak"
+msgstr "⚠️ 늑대가 너무 약할 수 있습니다"
+
 msgid "⚡ Chaos & Specials (Alpha Wolf, Silencer, Detective, Doctor, Sniper, Mayor, Witch...)"
 msgstr "⚡ 카오스 & 스페셜 (알파 울프, 사일런서, 탐정, 의사, 저격수, 시장, 마녀...)"
+
+msgid "⚡ Chaos 15 (Alpha Wolf, Silencer, Serial Killer, Cupid, Jester, Detective, Watson, Doctor, Bodyguard, Angel, Sniper, Witch, Mayor)"
+msgstr "⚡ 카오스 15 (알파울프, 사이렌서, 시리얼킬러, 큐피드, 조커, 탐정, 왓슨, 의사, 바디가드, 엔젤, 스나이퍼, 마녀, 시장)"
+
+msgid "⚡ Notable Events:"
+msgstr "⚡ 주요 이벤트:"
+
+msgid "✅ All Living Players Have Cast Their Ballot!"
+msgstr "✅ 모든 생존 플레이어가 투표했습니다!"
+
+msgid "✅ Approve"
+msgstr "✅ 승인"
+
+msgid "✅ Copied!"
+msgstr "✅ 복사됨!"
 
 msgid "✅ Full Content + UI"
 msgstr "✅ 전체 콘텐츠 + UI"
 
+msgid "✅ Perfect Match ({total} roles / {players} players)"
+msgstr "✅ 완벽한 매칭 ({total}역 / {players}플레이어)"
+
+msgid "✅ VETO ACTIVE (Pardoning {target})"
+msgstr "✅ 거부권 활성 ({target} 사면 중)"
+
+msgid "✅ Yes."
+msgstr "✅ 예."
+
+msgid "✋ Raised Hands Nominations:"
+msgstr "✋举手 지명:"
+
+msgid "✏️ Rename"
+msgstr "✏️ 이름 변경"
+
 msgid "✏️ pictionary"
 msgstr "✏️ pictionary"
+
+msgid "✓ 2 ON"
+msgstr "✓ 2 켜짐"
+
+msgid "✓ ON"
+msgstr "✓ ON"
+
+msgid "✓ request sent — i'll get back to you!"
+msgstr "✓ 요청이 전송되었습니다 — 곧 답변드리겠습니다!"
+
+msgid "✕ Cancel"
+msgstr "✕ 취소"
+
+msgid "✕ OFF"
+msgstr "✕ OFF"
+
+msgid "✨ Auto-Fit Deck to {players} Players & Start"
+msgstr "✨ 덱을 {players} 플레이어에 맞게 자동 조정 및 시작"
+
+msgid "✨ Custom & User Submitted"
+msgstr "✨ 사용자 정의 및 사용자 제출"
+
+msgid "✨ Revived"
+msgstr "✨ 부활됨"
+
+msgid "❌ No."
+msgstr "❌ 아니오."
+
+msgid "❌ Poison Potion already expended"
+msgstr "❌ 독 물약이 이미 사용되었습니다"
+
+msgid "❌ Reject"
+msgstr "❌ 거부"
+
+msgid "❌ Revival Potion already expended"
+msgstr "❌ 부활 물약이 이미 사용되었습니다"
+
+msgid "❌ {excess} extra role ({total} roles / {players} players)"
+msgstr "❌ 초과 역할 {excess}개 (총 {total}역할 / {players}플레이어)"
+
+msgid "❌ {excess} extra roles ({total} roles / {players} players)"
+msgstr "❌ 초과 역할 {excess}개 (총 {total}역할 / {players}플레이어)"
+
+msgid "❓ Can I use my ability tonight?"
+msgstr "❓ 오늘 밤 제 능력을 사용할 수 있나요?"
+
+msgid "❓ Could you clarify your question?"
+msgstr "❓ 질문을 명확히 해주시겠어요?"
+
+msgid "➡️ Next Round"
+msgstr "➡️ 다음 라운드"
+
+msgid "⬅ Prev Player"
+msgstr "⬅ 이전 플레이어"
+
+msgid "⭐ All ({n})"
+msgstr "⭐ 전체 ({n})"
+
+msgid "🌅 Dawn Report:"
+msgstr "🌅 새벽 보고:"
+
+msgid "🌍 Geography & Places"
+msgstr "🌍 지리 및 장소"
 
 msgid "🌐 UI Only (English Words)"
 msgstr "🌐 UI 전용 (영어 단어)"
 
+msgid "🌫️ Limbo"
+msgstr "🌫️ Limbo"
+
+msgid "🌫️ Who is currently in Limbo?"
+msgstr "🌫️ 현재 림보에 있는 사람은 누구인가요?"
+
+msgid "🌱 Revive"
+msgstr "🌱 부활"
+
+msgid "🍕 Culinary & Food"
+msgstr "🍕 요리 및 음식"
+
+msgid "🎁 Secret Santa"
+msgstr "🎁 히든 산타"
+
+msgid "🎁 Secret Santa & Target Matcher"
+msgstr "🎁 히든 산타 & 대상 매칭"
+
+msgid "🎤 SPEAKING NOW"
+msgstr "🎤 지금 발언 중"
+
 msgid "🎨 Emojinary"
 msgstr "🎨 Emojinary"
+
+msgid "🎬 Pop Culture & Cinema"
+msgstr "🎬 팝 컬처 및 영화"
+
+msgid "🎭 Assign Role Manually"
+msgstr "🎭 역할을 수동으로 배정"
+
+msgid "🎯 ASKING"
+msgstr "🎯 질문 중"
+
+msgid "🎯 Ask Room"
+msgstr "🎯 방에 질문"
+
+msgid "🎯 Asking Room"
+msgstr "🎯 방에 질문 중"
+
+msgid "🎯 Change Pre-assigned Role ({role})"
+msgstr "🎯 사전 배정 역할 변경 ({role})"
+
+msgid "🎯 Pre-assign"
+msgstr "🎯 사전 배정"
+
+msgid "🎯 Pre-assign Role"
+msgstr "🎯 역할 사전 배정"
+
+msgid "🎯 Pre-assigned: {role}"
+msgstr "🎯 사전 배정됨: {role}"
+
+msgid "🎯 Sniper ({d}D, {s}S)"
+msgstr "🎯 스나이퍼 ({d}D, {s}S)"
+
+msgid "🎯 TARGET"
+msgstr "🎯 타겟"
+
+msgid "🎯 {n} Pre-assigned"
+msgstr "🎯 {n}명 사전 배정됨"
+
+msgid "🎲 All Question Types (Mixed)"
+msgstr "🎲 모든 질문 유형 (믹스)"
+
+msgid "🎲 Mixed Variety"
+msgstr "🎲 혼합 다양성"
+
+msgid "🎲 Random"
+msgstr "🎲 무작위"
+
+msgid "🎲 Random / Unassigned"
+msgstr "🎲 무작위 / 미배정"
+
+msgid "🎲 Re-roll"
+msgstr "🎲 다시 뽑기"
+
+msgid "🎴 Role"
+msgstr "🎴 역할"
+
+msgid "🏆 View Final Results"
+msgstr "🏆 최종 결과 보기"
+
+msgid "🏹 Hunter (Wolves Only) ⇄"
+msgstr "🏹 사냥꾼 (늑대만) ⇄"
 
 msgid "🐺 Lupus"
 msgstr "🐺 Lupus"
@@ -1724,23 +8081,260 @@ msgstr "🐺 Lupus 허브 & 방"
 msgid "🐺 create lupus"
 msgstr "🐺 lupus 만들기"
 
+msgid "🐾 Nature & Wildlife"
+msgstr "🐾 자연과 야생 동물"
+
+msgid "🐾 Rampage: Victim 1: {n1} | Victim 2: {n2}"
+msgstr "🐾 난동: 피해자 1: {n1} | 피해자 2: {n2}"
+
+msgid "👀 Quick rule question."
+msgstr "👀 빠른 규칙 질문."
+
+msgid "👀 Visual / Eye-Contact Only (No target action required)"
+msgstr "👀 시각/눈짓만 (타겟 행동 불필요)"
+
+msgid "👁️ Peek"
+msgstr "👁️ 몰래 보기"
+
+msgid "👁️ Roles: Visible"
+msgstr "👁️ 역할: 공개됨"
+
+msgid "👈 Select a player above or from the list to start whispering."
+msgstr "👈 속삭이기를 시작할 플레이어를 위에서 또는 목록에서 선택하세요."
+
+msgid "👉 Ask the Mayor silently if they wish to pardon <strong>{name}</strong> (1 veto per person). Nod = Veto, Shake = Pass."
+msgstr "👉 시장에게 <strong>{name}</strong>을(를) 사면할지 조용히 물어보세요 (사람당 거부권 1회). 고개 끄덕임 = 거부, 흔들기 = 패스."
+
+msgid "👉 Point silently at Detective: #{seat} {name}"
+msgstr "👉 조용히 탐정에게 가리키기: #{seat} {name}"
+
+msgid "👉 Voted by ({n}):"
+msgstr "👉 ({n})의 투표:"
+
+msgid "👉 When your role is called, wake up silently and <strong>point your finger</strong> at your target. Do NOT touch or look at your phone."
+msgstr "👉 역할이 호명되면 조용히 깨어 <strong>손가락으로</strong> 타겟을 가리키세요. 전화기를 만지거나 보지 마세요."
+
+msgid "👍 EVIL / BAD"
+msgstr "👍 악역 / 나쁨"
+
+msgid "👍 Understood / Confirmed."
+msgstr "👍 이해됨 / 확인됨."
+
+msgid "👎 GOOD / INNOCENT"
+msgstr "👎 착함 / 무고"
+
+msgid "👑 Make GM"
+msgstr "👑 GM으로 만들기"
+
+msgid "👑 Mythic 20 (5 Wolves, Serial Killer, Cupid, Jester, Wolf Hunter, Detective, Watson, Doctor, Bodyguard, Angel, Witch, Sniper, Mayor, Martyrdom, Gull)"
+msgstr "👑 신화적 20 (늑대 5, 연쇄살인마, 큐피드, 광대, 늑대 사냥꾼, 탐정, 왓슨, 의사, 바디가드, 천사, 마녀, 스나이퍼, 시장, 순교, 속임수)"
+
+msgid "👑 Promote {name} to be the Game Master / Narrator?\\n\\nThey will gain GM controls and an alert to open the GM cockpit on their screen."
+msgstr "👑 {name}을(를) 게임 마스터/내레이터로 승격시킬까요?\\n\\nGM 제어 권한과 화면에서 GM 콕핏을 열 수 있는 알림을 받게 됩니다."
+
+msgid "👑 You (Game Master)"
+msgstr "👑 당신 (게임 마스터)"
+
+msgid "👨‍⚖️ <strong>Mayor was executed yesterday!</strong> The Mayor has executive power to cancel the vote, pardon themselves, and return alive! Ask silently if they wish to exercise self-pardon."
+msgstr "👨‍⚖️ <strong>시장은 어제 처형되었습니다!</strong> 시장은 투표를 취소하고, 자신을 사면하며, 살아서 돌아갈 수 있는 행정 권한이 있습니다. 스스로를 사면할 의향이 있는지 조용히 물어보세요."
+
+msgid "👨‍⚖️ Hidden Mayor"
+msgstr "👨‍⚖️ 숨겨진 시장"
+
+msgid "👨‍⚖️ Public Mayor"
+msgstr "👨‍⚖️ 공개 시장"
+
 msgid "👼 Limbo & Angel (Wolves + Detective + Doctor + Angel + Sniper + Villagers)"
 msgstr "👼 림보 & 천사 (늑대 + 탐정 + 의사 + 천사 + 저격수 + 마을 주민)"
+
+msgid "💀 <strong>Mayor is dead:</strong> Call voice prompt aloud, pause 5–10s to keep dead roles secret, then click Next Stage."
+msgstr "💀 <strong>시장이 사망했습니다:</strong> 음성 프롬프트를 소리 내어 읽고, 사망 역할을 비공개로 유지하기 위해 5~10초 기다린 다음 다음 단계를 클릭하세요."
+
+msgid "💀 Died"
+msgstr "💀 사망"
+
+msgid "💔 Heartbreak: Public"
+msgstr "💔 심쿵 파괴: 공개"
+
+msgid "💔 Heartbreak: Secret"
+msgstr "💔 심쿵 파괴: 비밀"
 
 msgid "💡 In Limbo games, role revelation strictly occurs on permanent death (\"death death\"), never while hovering in Limbo."
 msgstr "💡 림보 게임에서는 역할 공개가 완전한 사망(\"영구 사망\") 시에만 엄격히 이루어지며, 림보에 머무는 동안에는 절대 공개되지 않습니다."
 
+msgid "💡 SmartN"
+msgstr "💡 SmartN"
+
 msgid "💡 The deck adapts automatically to the number of players who join. You can fine-tune every role and good vs. bad balance live in the Pre-Game Lobby before starting."
 msgstr "💡 덱은 참가자 수에 맞춰 자동으로 조정됩니다. 게임 시작 전 대기실에서 모든 역할과 선/악 밸런스를 실시간으로 세부 조정할 수 있습니다."
+
+msgid "💣 {name} fell and dropped a live grenade! Choose who blows up with them:"
+msgstr "💣 {name} 이(가) 넘어지며 수류탄을 떨어뜨렸습니다! 함께 폭발할 사람을 선택하세요:"
+
+msgid "📊 Numbers & Metrics Only"
+msgstr "📊 숫자 및 지표만"
+
+msgid "📜 Exercise Official Veto (Pardon)"
+msgstr "📜 공식 거부권 행사 (사면)"
+
+msgid "📜 History & Inventions"
+msgstr "📜 역사와 발명"
+
+msgid "📢 Public Byline"
+msgstr "📢 공개 서명"
+
+msgid "📱 QR"
+msgstr "📱 QR"
+
+msgid "🔇 Gazette Muted"
+msgstr "🔇 gazette 음소거됨"
+
+msgid "🔇 Gazette Muted this round:"
+msgstr "🔇 이번 라운드에서 gazette가 음소거되었습니다:"
+
+msgid "🔇 Mute (Round)"
+msgstr "🔇 음소거 (라운드)"
+
+msgid "🔇 Mute Gazette"
+msgstr "🔇 gazette 음소거"
+
+msgid "🔇 Muted"
+msgstr "🔇 음소거됨"
+
+msgid "🔊 Unmute"
+msgstr "🔇 음소거 해제"
+
+msgid "🔊 Unmute Gazette"
+msgstr "🔗 gazette 음소거 해제"
+
+msgid "🔊 Unsilence"
+msgstr "🔗 침묵 해제"
+
+msgid "🔊 Unsilence Player (Restore Voice)"
+msgstr "🔗 플레이어 침묵 해제 (음성 복원)"
+
+msgid "🔍 Detective:"
+msgstr "🔗 탐정:"
+
+msgid "🔍 No settings matched your search query. Try clearing the filter."
+msgstr "🔗 검색어와 일치하는 설정이 없습니다. 필터를 지워보세요."
+
+msgid "🔍 Search players..."
+msgstr "🔗 플레이어 검색..."
+
+msgid "🔍 Search settings (e.g. potion, bullet, timer, mayor, gazette)..."
+msgstr "🔗 설정 검색 (예: potion, bullet, timer, mayor, gazette)..."
 
 msgid "🔍 Standard (Wolves + Detective/Seer + Doctor/Guard + Villagers)"
 msgstr "🔍 기본 (늑대 + 탐정/예언자 + 의사/경비 + 마을 주민)"
 
+msgid "🔒 <strong>Keep this screen open.</strong> As soon as the host starts the game, your secret role card will be dealt automatically!"
+msgstr "🔒 <strong>이 화면을 열어두세요.</strong> 호스트가 게임을 시작하면 비밀 역할 카드가 자동으로 배부됩니다!"
+
+msgid "🔒 Hidden"
+msgstr "🔒 숨김"
+
+msgid "🔒 Hide Votes Again"
+msgstr "🔗 투표를 다시 숨기기"
+
+msgid "🔒 Role Hidden"
+msgstr "🔒 역할 숨김"
+
+msgid "🔒 Voter names hidden until locked &amp; revealed"
+msgstr "🔒 투표자 이름은 잠그고 공개할 때까지 숨겨짐"
+
+msgid "🔒 Votes Hidden (Secret Ballot)"
+msgstr "🔒 투표 숨김 (비밀 투표)"
+
+msgid "🔓 Lock &amp; Reveal Who Voted for Who"
+msgstr "🔓 잠그고 누가 누구에게 투표했는지 공개"
+
+msgid "🔓 Votes Revealed to Room"
+msgstr "🔓 투표가 방에 공개됨"
+
+msgid "🔢 1 to 10 Sequence / Order Only"
+msgstr "🔢 1부터 10까지 순서만"
+
+msgid "🔢 Rank It!"
+msgstr "🔢 Rank It!"
+
+msgid "🔢 Rank It! (ito)"
+msgstr "🔢 Rank It! (ito)"
+
+msgid "🔪 Solo Win ⇄"
+msgstr "🔪 솔로 승리 ⇄"
+
 msgid "🕵️ Word Impostor"
 msgstr "🕵️ Word Impostor"
+
+msgid "🕵️ Word Impostor (Poison Word)"
+msgstr "🕵️ Word Impostor (독단어)"
+
+msgid "🕶️ Anonymous"
+msgstr "🕶️ 익명"
+
+msgid "🗞️ Town Gazette Published:"
+msgstr "🗞️ 타운 gazette 발행:"
+
+msgid "🗳️ Trial & Voting:"
+msgstr "🗳️ 재판 및 투표:"
+
+msgid "🙈 Roles: Hidden"
+msgstr "🙈 역할: 숨김"
+
+msgid "🚀 Auto-Fill {diff} Villager & Start"
+msgstr "🚀 {diff}명村民 자동 채우기 및 시작"
+
+msgid "🚀 Auto-Fill {diff} Villagers & Start"
+msgstr "🚀 {diff}명村民 자동 채우기 및 시작"
+
+msgid "🚀 Start Game (Needs Players in Room)"
+msgstr "🚀 게임 시작 (방에 플레이어 필요)"
+
+msgid "🚀 Start Game ({players} Players & Night 1)"
+msgstr "🚀 게임 시작 ({players}명 플레이어 & 밤 1)"
+
+msgid "🛑 Stop!"
+msgstr "🛑 Stop!"
+
+msgid "🛑 Stop! (Categories & Letter)"
+msgstr "🛑 Stop! (카테고리와 글자)"
+
+msgid "🟢 Good: {g} ({gp}%) · 🔴 Evil: {e} ({ep}%) · 🟣 Neutral: {n}"
+msgstr "🟢선한:{g}({gp}%) · 🔴악한:{e}({ep}%) · 🟣중립:{n}"
+
+msgid "🤐 Am I silenced or suppressed?"
+msgstr "🤐내가 침묵당하는 거야? 억압받는 거야?"
+
+msgid "🤐 Don't Say"
+msgstr "🤐 Don't Say"
+
+msgid "🤐 Don't Say the Same Thing as Me"
+msgstr "🤐나와 같은 말은 하지 마"
+
+msgid "🤐 Silence"
+msgstr "🤐침묵"
+
+msgid "🤐 Silence Player (Mute for Day)"
+msgstr "🤐플레이어 침묵시키기 (낮 동안 음소거)"
+
+msgid "🤐 Silenced"
+msgstr "🤐침묵됨"
+
+msgid "🤪 Quirky & Everyday"
+msgstr "🤪특이하고 일상적인"
+
+msgid "🤫 Please stay silent for now."
+msgstr "🤐지금은 조용히 해주세요."
 
 msgid "🧑 Simple / Classic (No special powers — pure Wolves vs Villagers)"
 msgstr "🧑 심플 / 클래식 (특수 능력 없음 — 순수 늑대 vs 마을 주민)"
 
 msgid "🧩 Codenames"
 msgstr "🧩 Codenames"
+
+msgid "🧩 Group Matching Only"
+msgstr "🧩그룹 매칭만"
+
+msgid "🩺 Watson:"
+msgstr "🩺왓슨:"

@@ -2,7 +2,7 @@
 {% load i18n %}
 
 {% block title %}{{ doc.title }} - {% trans "Docs" %} - Marco Silva{% endblock %}
-{% block og_title %}{{ doc.title }} - Marco Silva Docs{% endblock %}
+{% block og_title %}{% blocktrans with doc_title=doc.title %}{{ doc_title }} - Marco Silva Docs{% endblocktrans %}{% endblock %}
 
 {% block extra_css %}
 body {
@@ -437,7 +437,7 @@ body {
       <span class="doc-badge doc-badge-{{ quadrant_meta.accent }}">{{ quadrant_meta.title }}</span>
       {% endif %}
       {% if doc.updated %}
-      <span>Updated {{ doc.updated }}</span>
+      <span>{% blocktrans with updated=doc.updated %}Updated {{ updated }}{% endblocktrans %}</span>
       {% endif %}
       {% for tag in doc.tags %}
       <span class="doc-tag">#{{ tag }}</span>

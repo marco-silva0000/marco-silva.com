@@ -8,6 +8,7 @@ from typing import Any
 
 from django.conf import settings
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 _LEXICON_PATH = Path(__file__).resolve().parent.parent / "emojinary" / "data" / "wiktionary_lexicon.json"
 
@@ -27,14 +28,14 @@ _LANG_ALIAS_TO_LEXICON = {
 LUPUS_CONTENT_LANGUAGES = frozenset({"en", "pt", "it", "it-or", "es", "fr", "el", "ru", "hi", "kn"})
 
 GAME_TYPES = (
-    ("emojinary", "🎨 Emojinary"),
-    ("impostor", "🕵️ Word Impostor (Poison Word)"),
-    ("codenames", "🧩 Codenames"),
-    ("stop", "🛑 Stop! (Categories & Letter)"),
-    ("dontsay", "🤐 Don't Say the Same Thing as Me"),
-    ("rankit", "🔢 Rank It! (ito)"),
-    ("smartn", "💡 SmartN"),
-    ("secretsanta", "🎁 Secret Santa & Target Matcher"),
+    ("emojinary", gettext_lazy("🎨 Emojinary")),
+    ("impostor", gettext_lazy("🕵️ Word Impostor (Poison Word)")),
+    ("codenames", gettext_lazy("🧩 Codenames")),
+    ("stop", gettext_lazy("🛑 Stop! (Categories & Letter)")),
+    ("dontsay", gettext_lazy("🤐 Don't Say the Same Thing as Me")),
+    ("rankit", gettext_lazy("🔢 Rank It! (ito)")),
+    ("smartn", gettext_lazy("💡 SmartN")),
+    ("secretsanta", gettext_lazy("🎁 Secret Santa & Target Matcher")),
 )
 
 
@@ -92,7 +93,7 @@ def get_language_display(lang_code: str | None) -> str:
     norm = normalize_language_code(lang_code)
     for code, label in getattr(settings, "LANGUAGES", [("en", "English")]):
         if code.lower() == norm.lower():
-            return label
+            return str(label)
     return norm.upper()
 
 

@@ -163,10 +163,10 @@
             <span style="font-size: 0.78rem; color: #64748b; margin-left: 0.5rem;">👑 {{ r.gm_name }} · 👥 {{ r.player_count }} {% trans "players" %}</span>
           </div>
           <div style="display: flex; gap: 0.4rem; align-items: center;">
-            <a href="{% url 'gamerooms:lupus:replay' r.code %}" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.5rem; background: #f0fdf4; color: #15803d; border-color: #bbf7d0; text-decoration: none;" title="Download Replay JSON">
+            <a href="{% url 'gamerooms:lupus:replay' r.code %}" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.5rem; background: #f0fdf4; color: #15803d; border-color: #bbf7d0; text-decoration: none;" title="{% trans 'Download Replay JSON' %}">
               💾 {% trans "Replay" %}
             </a>
-            <a href="{% url 'gamerooms:lupus:gm' r.code %}?stay=1" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.5rem; text-decoration: none;" title="View Cockpit">
+            <a href="{% url 'gamerooms:lupus:gm' r.code %}?stay=1" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.5rem; text-decoration: none;" title="{% trans 'View Cockpit' %}">
               {% trans "Cockpit" %}
             </a>
           </div>

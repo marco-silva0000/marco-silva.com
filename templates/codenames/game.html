@@ -285,7 +285,7 @@ body { max-width: 1180px !important; }
       <a href="{% url 'gamerooms:room-list' %}" style="text-decoration:none;font-size:0.85rem;color:var(--cn-muted);font-weight:600;">&larr; {% trans "Rooms" %}</a>
       <h1 class="cn-title">🧩 {{ room.title }}</h1>
       <span class="cn-pill cn-pill-mono">{{ room.code }}</span>
-      <span class="cn-pill" id="phase-badge">Lobby</span>
+      <span class="cn-pill" id="phase-badge">{% trans "Lobby" %}</span>
       {% if language_support %}
       <span class="cn-pill" title="{{ language_support.detail }}" style="background:{% if language_support.content_supported %}#dcfce7;color:#166534;border-color:#86efac{% else %}#fef3c7;color:#92400e;border-color:#fde68a{% endif %};">
         {{ language_support.language_display }} · {% if language_support.content_supported %}{% trans "Content + UI" %}{% else %}{% trans "UI Only" %}{% endif %}
@@ -351,8 +351,8 @@ body { max-width: 1180px !important; }
       <div id="round-status-banner" class="cn-round-banner" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
           <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
-            <span class="cn-pill" id="round-num-pill">Round 1</span>
-            <span class="cn-pill" id="turn-phase-pill">Clue Phase</span>
+            <span class="cn-pill" id="round-num-pill">{% trans "Round" %} 1</span>
+            <span class="cn-pill" id="turn-phase-pill">{% trans "Clue Phase" %}</span>
             <strong id="round-heading" style="font-size:0.92rem;"></strong>
           </div>
         </div>
@@ -412,8 +412,8 @@ body { max-width: 1180px !important; }
         <div id="codenames-grid" class="cn-board"></div>
         <div id="definition-bar" class="cn-def-banner" style="display:none;">
           <div>
-            <strong id="def-word">Word</strong>
-            <span id="def-pos" class="cn-pill" style="margin-left:0.3rem;">noun</span>
+            <strong id="def-word">{% trans "Word" %}</strong>
+            <span id="def-pos" class="cn-pill" style="margin-left:0.3rem;">{% trans "noun" %}</span>
             <span id="def-text" style="color:#334155;margin-left:0.4rem;"></span>
           </div>
           <button type="button" class="cn-btn cn-btn-sm" onclick="document.getElementById('definition-bar').style.display='none'">&times;</button>
@@ -433,7 +433,7 @@ body { max-width: 1180px !important; }
               <span class="cn-pill" id="red-team-pill">0</span>
             </div>
             <div class="cn-role-slot">
-              <span class="cn-role-label">🕶️ {% trans "Spymaster" %} (1 max)</span>
+              <span class="cn-role-label">🕶️ {% trans "Spymaster" %} ({% trans "1 max" %})</span>
               <div id="red-spy-slot" class="cn-slot-content"></div>
               <button type="button" class="cn-btn cn-btn-sm cn-btn-red" onclick="sendAction('join_team',{team:'red',role:'spymaster'})">
                 🔴 {% trans "Join as Spymaster" %}
@@ -455,7 +455,7 @@ body { max-width: 1180px !important; }
               <span class="cn-pill" id="blue-team-pill">0</span>
             </div>
             <div class="cn-role-slot">
-              <span class="cn-role-label">🕶️ {% trans "Spymaster" %} (1 max)</span>
+              <span class="cn-role-label">🕶️ {% trans "Spymaster" %} ({% trans "1 max" %})</span>
               <div id="blue-spy-slot" class="cn-slot-content"></div>
               <button type="button" class="cn-btn cn-btn-sm cn-btn-blue" onclick="sendAction('join_team',{team:'blue',role:'spymaster'})">
                 🔵 {% trans "Join as Spymaster" %}
@@ -606,7 +606,7 @@ body { max-width: 1180px !important; }
       <h3 style="margin:0;">📲 {% trans "Invite Players" %}</h3>
       <button type="button" class="cn-btn cn-btn-sm" onclick="closeModal('modal-invite-qr')">&times;</button>
     </div>
-    <img src="{{ join_qr }}" alt="Join QR" style="width:210px;height:210px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:0.7rem;">
+    <img src="{{ join_qr }}" alt="{% trans 'Join QR' %}" style="width:210px;height:210px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:0.7rem;">
     <div style="display:flex;gap:0.4rem;">
       <input type="text" readonly value="{{ join_url }}" id="invite-url-input" style="flex:1;padding:0.4rem;border:1px solid #cbd5e1;border-radius:7px;font-size:0.75rem;">
       <button type="button" class="cn-btn cn-btn-primary" onclick="copyText('invite-url-input')">{% trans "Copy" %}</button>
@@ -624,7 +624,7 @@ body { max-width: 1180px !important; }
     <div style="background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:0.6rem 0.8rem; border-radius:8px; font-size:0.8rem; margin-bottom:0.75rem; text-align:left; line-height:1.4;">
       <strong>⚠️ {% trans "Personal Secret Seat:" %}</strong> {% trans "Keep this private! Only for you to switch devices or restore your personal Spymaster/Operative seat and cards. Do NOT share this to invite other players." %}
     </div>
-    <img src="{{ player_qr }}" alt="Player QR" style="width:200px;height:200px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:0.7rem;">
+    <img src="{{ player_qr }}" alt="{% trans 'Player QR' %}" style="width:200px;height:200px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:0.7rem;">
     <div style="font-size:0.82rem; font-weight:700; color:var(--cn-muted); margin-bottom:0.35rem;">{{ player_name }}</div>
     <div style="display:flex;gap:0.4rem;">
       <input type="text" readonly value="{{ reconnect_url }}" id="profile-url-input" style="flex:1;padding:0.4rem;border:1px solid #cbd5e1;border-radius:7px;font-size:0.75rem;">
@@ -641,7 +641,7 @@ body { max-width: 1180px !important; }
       <button type="button" class="cn-btn cn-btn-sm" onclick="closeModal('modal-player-qr')">&times;</button>
     </div>
     <p style="font-size:0.82rem;color:var(--cn-muted);margin-top:0;">{% trans "Let this player scan on their phone to take over their personal Spymaster/Operative view." %}</p>
-    <img id="player-qr-img" src="" alt="Individual Player QR" style="width:210px;height:210px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:0.7rem;">
+    <img id="player-qr-img" src="" alt="{% trans 'Individual Player QR' %}" style="width:210px;height:210px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:0.7rem;">
     <div style="display:flex;gap:0.4rem;">
       <input type="text" readonly value="" id="player-qr-url" style="flex:1;padding:0.4rem;border:1px solid #cbd5e1;border-radius:7px;font-size:0.75rem;">
       <button type="button" class="cn-btn cn-btn-primary" onclick="copyText('player-qr-url')">{% trans "Copy" %}</button>
@@ -665,7 +665,171 @@ body { max-width: 1180px !important; }
 </div>
 
 <script src="{% static 'gamerooms/player_badges.js' %}?v={{ version_counter }}"></script>
+{% trans "Error" as t_cn_error %}
+{% trans "Connecting to game room..." as t_cn_connecting %}
+{% trans "this player" as t_cn_this_player %}
+{% trans "Transfer Room Host privileges to {name}?" as t_cn_confirm_transfer_host %}
+{% trans "Remove {name} from the room?" as t_cn_confirm_kick %}
+{% trans "It is not your turn to submit a clue." as t_cn_not_your_turn_clue %}
+{% trans "noun" as t_cn_noun %}
+{% trans "No dictionary definition available." as t_cn_no_definition %}
+{% trans "Personal QR" as t_cn_personal_qr %}
+{% trans "Unable to load player QR code." as t_cn_unable_load_qr %}
+{% trans "No completed Codenames boards yet. Finish a board or end it early to see the full keycard replay here." as t_cn_no_boards_yet %}
+{% trans "Board" as t_cn_board %}
+{% trans "by" as t_cn_by_word %}
+{% trans "No taps" as t_cn_no_taps %}
+{% trans "No turns logged." as t_cn_no_turns_logged %}
+{% trans "Untimed" as t_cn_untimed %}
+{% trans "Open slot" as t_cn_open_slot %}
+{% trans "Red Team" as t_cn_red_team %}
+{% trans "Blue Team" as t_cn_blue_team %}
+{% trans "Clue Phase" as t_cn_clue_phase %}
+{% trans "Your Turn, Spymaster!" as t_cn_your_turn_spymaster %}
+{% trans "Pick 1 word and a number of cards. Your Operatives must guess based on your clue." as t_cn_pick_word_hint %}
+{% trans "GM Oral Spymaster Mode" as t_cn_gm_oral_spymaster %}
+{% trans "Spymaster" as t_cn_spymaster %}
+{% trans "Listen to" as t_cn_listen_to %}
+{% trans "and publish their clue below." as t_cn_publish_clue_below %}
+{% trans "Waiting for Clue..." as t_cn_waiting_for_clue %}
+{% trans "Your Spymaster" as t_cn_your_spymaster %}
+{% trans "is formulating a clue. Stand by!" as t_cn_formulating_stand_by %}
+{% trans "is formulating a clue for their team." as t_cn_formulating_team %}
+{% trans "Guessing Phase" as t_cn_guessing_phase %}
+{% trans "Your Turn to Guess!" as t_cn_your_turn_guess %}
+{% trans "Tap cards on the board that match the clue. When finished or uncertain, tap End Guessing Turn." as t_cn_tap_cards_hint %}
+{% trans "GM Oral Guessing Mode" as t_cn_gm_oral_guessing %}
+{% trans "Tap cards on the board as players make their guesses out loud." as t_cn_tap_cards_oral %}
+{% trans "Operatives are Guessing" as t_cn_ops_guessing %}
+{% trans "Your Operatives are deliberating. Keep a strict poker face — no reactions or hints!" as t_cn_poker_face %}
+{% trans "is Guessing" as t_cn_is_guessing %}
+{% trans "Opponent team is guessing. Wait for them to pass or make an incorrect tap." as t_cn_opponent_guessing %}
+{% trans "Operatives are choosing cards for this round." as t_cn_ops_choosing %}
+{% trans "Lobby" as t_cn_lobby %}
+{% trans "Game Over" as t_cn_game_over %}
+{% trans "Join Red or Blue Team to begin" as t_cn_join_to_begin %}
+{% trans "Match Complete" as t_cn_match_complete %}
+{% trans "Red" as t_cn_red %}
+{% trans "Blue" as t_cn_blue %}
+{% trans "Spymaster is thinking of a clue..." as t_cn_spy_thinking %}
+{% trans "Operatives are guessing!" as t_cn_ops_are_guessing %}
+{% trans "Hide Keycard Overlay" as t_cn_hide_keycard %}
+{% trans "Show Spymaster Keycard" as t_cn_show_keycard %}
+{% trans "GM Oral Mode: ON" as t_cn_gm_oral_on %}
+{% trans "GM Mode: Locked" as t_cn_gm_locked %}
+{% trans "Resume" as t_cn_resume %}
+{% trans "Pause" as t_cn_pause %}
+{% trans "Give a One-Word Clue" as t_cn_give_clue %}
+{% trans "Log Clue for Table Spymaster" as t_cn_log_clue_table %}
+{% trans "Targets" as t_cn_targets %}
+{% trans "Guesses left" as t_cn_guesses_left %}
+{% trans "ASSASSIN" as t_cn_assassin %}
+{% trans "Definition" as t_cn_definition %}
+{% trans "Red Team Wins!" as t_cn_red_wins %}
+{% trans "Blue Team Wins!" as t_cn_blue_wins %}
+{% trans "Board Ended" as t_cn_board_ended %}
+{% trans "Spectator" as t_cn_spectator %}
+{% trans "Operative" as t_cn_operative %}
+{% trans "Move..." as t_cn_move %}
+{% trans "Make Host" as t_cn_make_host %}
+{% trans "Kick" as t_cn_kick %}
+{% trans "Table" as t_cn_table %}
+{% trans "(offline)" as t_cn_offline %}
+{% trans "Unassigned" as t_cn_unassigned %}
+{% trans "Personal Player QR" as t_cn_personal_player_qr %}
+{% trans "Live" as t_cn_live %}
+{% trans "No clues published yet." as t_cn_no_clues_yet %}
+{% trans "civilian" as t_cn_civilian %}
+{% trans "assassin" as t_cn_aff_assassin %}
 <script>
+const I18N = {
+  error: "{{ t_cn_error|escapejs }}",
+  connecting: "{{ t_cn_connecting|escapejs }}",
+  thisPlayer: "{{ t_cn_this_player|escapejs }}",
+  confirmTransferHost: "👑 {{ t_cn_confirm_transfer_host|escapejs }}",
+  confirmKick: "{{ t_cn_confirm_kick|escapejs }}",
+  notYourTurnClue: "{{ t_cn_not_your_turn_clue|escapejs }}",
+  noun: "{{ t_cn_noun|escapejs }}",
+  noDefinition: "{{ t_cn_no_definition|escapejs }}",
+  personalQr: "{{ t_cn_personal_qr|escapejs }}",
+  unableLoadQr: "{{ t_cn_unable_load_qr|escapejs }}",
+  noBoardsYet: "{{ t_cn_no_boards_yet|escapejs }}",
+  board: "{{ t_cn_board|escapejs }}",
+  byWord: "{{ t_cn_by_word|escapejs }}",
+  noTaps: "{{ t_cn_no_taps|escapejs }}",
+  noTurnsLogged: "{{ t_cn_no_turns_logged|escapejs }}",
+  untimed: "∞ {{ t_cn_untimed|escapejs }}",
+  openSlot: "{{ t_cn_open_slot|escapejs }}",
+  redTeam: "🔴 {{ t_cn_red_team|escapejs }}",
+  blueTeam: "🔵 {{ t_cn_blue_team|escapejs }}",
+  cluePhase: "🕶️ {{ t_cn_clue_phase|escapejs }}",
+  yourTurnSpymaster: "{{ t_cn_your_turn_spymaster|escapejs }}",
+  pickWordHint: "{{ t_cn_pick_word_hint|escapejs }}",
+  gmOralSpymaster: "👑 {{ t_cn_gm_oral_spymaster|escapejs }}",
+  spymaster: "{{ t_cn_spymaster|escapejs }}",
+  listenTo: "{{ t_cn_listen_to|escapejs }}",
+  publishClueBelow: "{{ t_cn_publish_clue_below|escapejs }}",
+  waitingForClue: "{{ t_cn_waiting_for_clue|escapejs }}",
+  yourSpymaster: "{{ t_cn_your_spymaster|escapejs }}",
+  formulatingStandBy: "{{ t_cn_formulating_stand_by|escapejs }}",
+  formulatingTeam: "{{ t_cn_formulating_team|escapejs }}",
+  guessingPhase: "🔍 {{ t_cn_guessing_phase|escapejs }}",
+  yourTurnGuess: "{{ t_cn_your_turn_guess|escapejs }}",
+  tapCardsHint: "{{ t_cn_tap_cards_hint|escapejs }}",
+  gmOralGuessing: "👑 {{ t_cn_gm_oral_guessing|escapejs }}",
+  tapCardsOral: "{{ t_cn_tap_cards_oral|escapejs }}",
+  opsGuessing: "🤫 {{ t_cn_ops_guessing|escapejs }}",
+  pokerFace: "{{ t_cn_poker_face|escapejs }}",
+  isGuessing: "{{ t_cn_is_guessing|escapejs }}",
+  opponentGuessing: "{{ t_cn_opponent_guessing|escapejs }}",
+  opsChoosing: "{{ t_cn_ops_choosing|escapejs }}",
+  lobby: "{{ t_cn_lobby|escapejs }}",
+  gameOver: "{{ t_cn_game_over|escapejs }}",
+  joinToBegin: "{{ t_cn_join_to_begin|escapejs }}",
+  matchComplete: "{{ t_cn_match_complete|escapejs }}",
+  red: "{{ t_cn_red|escapejs }}",
+  blue: "{{ t_cn_blue|escapejs }}",
+  spyThinking: "{{ t_cn_spy_thinking|escapejs }}",
+  opsAreGuessing: "{{ t_cn_ops_are_guessing|escapejs }}",
+  hideKeycard: "🙈 {{ t_cn_hide_keycard|escapejs }}",
+  showKeycard: "👁️ {{ t_cn_show_keycard|escapejs }}",
+  gmOralOn: "👑 {{ t_cn_gm_oral_on|escapejs }}",
+  gmLocked: "🔒 {{ t_cn_gm_locked|escapejs }}",
+  resume: "▶️ {{ t_cn_resume|escapejs }}",
+  pause: "⏸️ {{ t_cn_pause|escapejs }}",
+  giveClue: "🕶️ {{ t_cn_give_clue|escapejs }}",
+  logClueTable: "👑 {{ t_cn_log_clue_table|escapejs }}",
+  targets: "{{ t_cn_targets|escapejs }}",
+  guessesLeft: "{{ t_cn_guesses_left|escapejs }}",
+  assassin: "💀 {{ t_cn_assassin|escapejs }}",
+  definition: "{{ t_cn_definition|escapejs }}",
+  redWins: "🔴 {{ t_cn_red_wins|escapejs }}",
+  blueWins: "🔵 {{ t_cn_blue_wins|escapejs }}",
+  boardEnded: "🏁 {{ t_cn_board_ended|escapejs }}",
+  spectator: "{{ t_cn_spectator|escapejs }}",
+  operative: "{{ t_cn_operative|escapejs }}",
+  move: "{{ t_cn_move|escapejs }}",
+  makeHost: "{{ t_cn_make_host|escapejs }}",
+  kick: "{{ t_cn_kick|escapejs }}",
+  table: "{{ t_cn_table|escapejs }}",
+  offline: "{{ t_cn_offline|escapejs }}",
+  unassigned: "{{ t_cn_unassigned|escapejs }}",
+  personalPlayerQr: "{{ t_cn_personal_player_qr|escapejs }}",
+  live: "{{ t_cn_live|escapejs }}",
+  noCluesYet: "{{ t_cn_no_clues_yet|escapejs }}",
+  civilian: "{{ t_cn_civilian|escapejs }}",
+  affAssassin: "{{ t_cn_aff_assassin|escapejs }}"
+};
+function fmt(tpl, vars) {
+  return String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
+}
+function affLabel(aff) {
+  if (aff === 'red') return I18N.red;
+  if (aff === 'blue') return I18N.blue;
+  if (aff === 'civilian') return I18N.civilian;
+  if (aff === 'assassin') return I18N.affAssassin;
+  return aff || '';
+}
 const CODE = "{{ room.code|escapejs }}";
 const PLAYER_NAME = "{{ player_name|escapejs }}";
 const PLAYER_TOKEN = "{{ player_token|escapejs }}";
@@ -723,7 +887,7 @@ function connectWS() {
   ws.onmessage = (ev) => {
     const data = JSON.parse(ev.data);
     if (data.type === 'error') {
-      showError(data.msg || 'Error');
+      showError(data.msg || I18N.error);
       return;
     }
     if (data.type === 'state') {
@@ -741,22 +905,22 @@ function connectWS() {
 
 function sendAction(action, payload) {
   if (!ws || ws.readyState !== WebSocket.OPEN) {
-    showError('Connecting to game room...');
+    showError(I18N.connecting);
     return;
   }
   ws.send(JSON.stringify(Object.assign({ action: action }, payload || {})));
 }
 
 function transferHost(playerId, playerName) {
-  const name = playerName || "this player";
-  if (confirm(`👑 Transfer Room Host privileges to ${name}?`)) {
+  const name = playerName || I18N.thisPlayer;
+  if (confirm(fmt(I18N.confirmTransferHost, { name }))) {
     sendAction('transfer_host', { target_id: playerId });
   }
 }
 
 function confirmKickPlayer(playerId, playerName) {
-  const name = playerName || "this player";
-  if (confirm(`Remove ${name} from the room?`)) {
+  const name = playerName || I18N.thisPlayer;
+  if (confirm(fmt(I18N.confirmKick, { name }))) {
     sendAction('kick_player', { player_id: playerId });
   }
 }
@@ -858,7 +1022,7 @@ function submitClueForm(ev) {
   if (!latestState) return;
   const perms = getPlayerPermissions(latestState);
   if (!perms.canGiveClue) {
-    showError('{% trans "It is not your turn to submit a clue." %}');
+    showError(I18N.notYourTurnClue);
     return;
   }
   const clueInput = document.getElementById('clue-word-input');
@@ -882,8 +1046,8 @@ function showCardDefinition(idx, ev) {
   const card = (latestState.board || [])[idx];
   if (!card) return;
   document.getElementById('def-word').textContent = card.word + (card.word_en && card.word_en.toLowerCase() !== card.word.toLowerCase() ? ` (${card.word_en})` : '');
-  document.getElementById('def-pos').textContent = card.pos || 'noun';
-  document.getElementById('def-text').textContent = card.definition || '{% trans "No dictionary definition available." %}';
+  document.getElementById('def-pos').textContent = card.pos || I18N.noun;
+  document.getElementById('def-text').textContent = card.definition || I18N.noDefinition;
   document.getElementById('definition-bar').style.display = 'flex';
 }
 
@@ -967,12 +1131,12 @@ function showPlayerQR(playerId) {
       return r.json();
     })
     .then((data) => {
-      document.getElementById('player-qr-title').textContent = `📱 ${data.player_name} — {% trans "Personal QR" %}`;
+      document.getElementById('player-qr-title').textContent = `📱 ${data.player_name} — ${I18N.personalQr}`;
       document.getElementById('player-qr-img').src = data.qr;
       document.getElementById('player-qr-url').value = data.url;
       openModal('modal-player-qr');
     })
-    .catch(() => showError('{% trans "Unable to load player QR code." %}'));
+    .catch(() => showError(I18N.unableLoadQr));
 }
 
 function openReplayModal() {
@@ -985,13 +1149,13 @@ function renderReplayViewer(rounds) {
   const viewEl = document.getElementById('replay-viewer');
   if (!rounds || rounds.length === 0) {
     tabsEl.innerHTML = '';
-    viewEl.innerHTML = '<p style="color:#64748b;font-size:0.86rem;">{% trans "No completed Codenames boards yet. Finish a board or end it early to see the full keycard replay here." %}</p>';
+    viewEl.innerHTML = `<p style="color:#64748b;font-size:0.86rem;">${esc(I18N.noBoardsYet)}</p>`;
     return;
   }
   if (activeReplayIdx >= rounds.length) activeReplayIdx = rounds.length - 1;
   tabsEl.innerHTML = rounds.map((r, i) => `
     <button type="button" class="cn-btn cn-btn-sm ${i === activeReplayIdx ? 'cn-btn-primary' : ''}" onclick="activeReplayIdx=${i};renderReplayViewer(latestState.rounds_history)">
-      {% trans "Board" %} #${r.round || i + 1} (${r.winner === 'red' ? '🔴' : (r.winner === 'blue' ? '🔵' : '🏁')})
+      ${esc(I18N.board)} #${r.round || i + 1} (${r.winner === 'red' ? '🔴' : (r.winner === 'blue' ? '🔵' : '🏁')})
     </button>
   `).join('');
 
@@ -1003,8 +1167,8 @@ function renderReplayViewer(rounds) {
     </div>
   `).join('');
   const turnsHtml = (r.turns || []).map((t) => {
-    const guesses = (t.guesses || []).map((g) => `<span class="cn-pill">${esc(g.word)} → ${esc(g.affiliation)}</span>`).join(' ');
-    return `<div class="cn-log-item"><strong>${t.team === 'red' ? '🔴' : '🔵'} ${esc(t.clue_word)} (${esc(t.display_count)})</strong> by ${esc(t.spymaster_name)}<br>${guesses || '<em style="color:#64748b">No taps</em>'}</div>`;
+    const guesses = (t.guesses || []).map((g) => `<span class="cn-pill">${esc(g.word)} → ${esc(affLabel(g.affiliation))}</span>`).join(' ');
+    return `<div class="cn-log-item"><strong>${t.team === 'red' ? '🔴' : '🔵'} ${esc(t.clue_word)} (${esc(t.display_count)})</strong> ${esc(I18N.byWord)} ${esc(t.spymaster_name)}<br>${guesses || `<em style="color:#64748b">${esc(I18N.noTaps)}</em>`}</div>`;
   }).join('');
 
   viewEl.innerHTML = `
@@ -1013,7 +1177,7 @@ function renderReplayViewer(rounds) {
     </div>
     <div class="cn-mini-board">${boardHtml}</div>
     <div class="cn-section-label" style="margin-top:0.85rem;">{% trans "Turn Sequence" %}</div>
-    <div class="cn-log-box">${turnsHtml || '{% trans "No turns logged." %}'}</div>
+    <div class="cn-log-box">${turnsHtml || esc(I18N.noTurnsLogged)}</div>
   `;
 }
 
@@ -1021,7 +1185,7 @@ function updateTimerDisplay(timer) {
   const badge = document.getElementById('timer-badge');
   clearInterval(countdownTimer);
   if (!timer || !timer.duration) {
-    badge.textContent = '∞ {% trans "Untimed" %}';
+    badge.textContent = I18N.untimed;
     return;
   }
   let rem = timer.remaining || 0;
@@ -1064,7 +1228,7 @@ function renderLobbyTeams(s) {
       ${p.is_admin ? '👑 ' : ''}${p.is_table_player ? '🪑 ' : ''}${esc(p.name)}
     </span>
   `;
-  const empty = `<span style="font-size:0.75rem;color:#94a3b8;font-style:italic;">{% trans "Open slot" %}</span>`;
+  const empty = `<span style="font-size:0.75rem;color:#94a3b8;font-style:italic;">${esc(I18N.openSlot)}</span>`;
 
   redSpyEl.innerHTML = redSpy.length ? redSpy.map(chip).join('') : empty;
   redOpsEl.innerHTML = redOps.length ? redOps.map(chip).join('') : empty;
@@ -1087,45 +1251,45 @@ function renderRoundBanner(s, perms) {
   const headEl = document.getElementById('round-heading');
   const subEl = document.getElementById('round-subtext');
 
-  if (numEl) numEl.textContent = `{% trans "Board" %} #${s.round_num || 1}`;
-  const teamLabel = s.turn_team === 'red' ? '🔴 {% trans "Red Team" %}' : '🔵 {% trans "Blue Team" %}';
+  if (numEl) numEl.textContent = `${I18N.board} #${s.round_num || 1}`;
+  const teamLabel = s.turn_team === 'red' ? I18N.redTeam : I18N.blueTeam;
 
   if (s.turn_phase === 'spymaster_clue') {
-    if (phaseEl) phaseEl.textContent = '🕶️ {% trans "Clue Phase" %}';
+    if (phaseEl) phaseEl.textContent = I18N.cluePhase;
     if (perms.isActiveSpymaster) {
-      if (headEl) headEl.innerHTML = `${teamLabel} — {% trans "Your Turn, Spymaster!" %}`;
-      if (subEl) subEl.textContent = '{% trans "Pick 1 word and a number of cards. Your Operatives must guess based on your clue." %}';
+      if (headEl) headEl.innerHTML = `${esc(teamLabel)} — ${esc(I18N.yourTurnSpymaster)}`;
+      if (subEl) subEl.textContent = I18N.pickWordHint;
     } else if (perms.isModUnlocked) {
-      if (headEl) headEl.innerHTML = `👑 {% trans "GM Oral Spymaster Mode" %}`;
-      if (subEl) subEl.textContent = `{% trans "Listen to" %} ${esc(s.active_spymaster_name || 'Spymaster')} {% trans "and publish their clue below." %}`;
+      if (headEl) headEl.innerHTML = esc(I18N.gmOralSpymaster);
+      if (subEl) subEl.textContent = `${I18N.listenTo} ${s.active_spymaster_name || I18N.spymaster} ${I18N.publishClueBelow}`;
     } else if (perms.myTeam === s.turn_team && !perms.isSpectator) {
-      if (headEl) headEl.innerHTML = `${teamLabel} — {% trans "Waiting for Clue..." %}`;
-      if (subEl) subEl.textContent = `{% trans "Your Spymaster" %} (${esc(s.active_spymaster_name || 'Spymaster')}) {% trans "is formulating a clue. Stand by!" %}`;
+      if (headEl) headEl.innerHTML = `${esc(teamLabel)} — ${esc(I18N.waitingForClue)}`;
+      if (subEl) subEl.textContent = `${I18N.yourSpymaster} (${s.active_spymaster_name || I18N.spymaster}) ${I18N.formulatingStandBy}`;
     } else {
-      if (headEl) headEl.innerHTML = `${teamLabel} — {% trans "Clue Phase" %}`;
-      if (subEl) subEl.textContent = `${esc(s.active_spymaster_name || 'Spymaster')} {% trans "is formulating a clue for their team." %}`;
+      if (headEl) headEl.innerHTML = `${esc(teamLabel)} — ${esc(I18N.cluePhase.replace(/^🕶️\s*/, ''))}`;
+      if (subEl) subEl.textContent = `${s.active_spymaster_name || I18N.spymaster} ${I18N.formulatingTeam}`;
     }
   } else {
-    if (phaseEl) phaseEl.textContent = '🔍 {% trans "Guessing Phase" %}';
+    if (phaseEl) phaseEl.textContent = I18N.guessingPhase;
     const clueWord = (s.current_clue && s.current_clue.word) ? s.current_clue.word.toUpperCase() : '—';
     const clueCount = (s.current_clue && s.current_clue.display_count) || '?';
     const clueDisplay = `"${esc(clueWord)}" (${esc(clueCount)})`;
 
     if (perms.isActiveOperative) {
-      if (headEl) headEl.innerHTML = `${teamLabel} — {% trans "Your Turn to Guess!" %} ${clueDisplay}`;
-      if (subEl) subEl.textContent = '{% trans "Tap cards on the board that match the clue. When finished or uncertain, tap End Guessing Turn." %}';
+      if (headEl) headEl.innerHTML = `${esc(teamLabel)} — ${esc(I18N.yourTurnGuess)} ${clueDisplay}`;
+      if (subEl) subEl.textContent = I18N.tapCardsHint;
     } else if (perms.isModUnlocked) {
-      if (headEl) headEl.innerHTML = `👑 {% trans "GM Oral Guessing Mode" %} ${clueDisplay}`;
-      if (subEl) subEl.textContent = '{% trans "Tap cards on the board as players make their guesses out loud." %}';
+      if (headEl) headEl.innerHTML = `${esc(I18N.gmOralGuessing)} ${clueDisplay}`;
+      if (subEl) subEl.textContent = I18N.tapCardsOral;
     } else if (perms.myTeam === s.turn_team && perms.myRole === 'spymaster' && !perms.isSpectator) {
-      if (headEl) headEl.innerHTML = `🤫 {% trans "Operatives are Guessing" %} ${clueDisplay}`;
-      if (subEl) subEl.textContent = '{% trans "Your Operatives are deliberating. Keep a strict poker face — no reactions or hints!" %}';
+      if (headEl) headEl.innerHTML = `${esc(I18N.opsGuessing)} ${clueDisplay}`;
+      if (subEl) subEl.textContent = I18N.pokerFace;
     } else if (perms.myTeam && perms.myTeam !== s.turn_team && !perms.isSpectator) {
-      if (headEl) headEl.innerHTML = `⏳ ${teamLabel} {% trans "is Guessing" %} ${clueDisplay}`;
-      if (subEl) subEl.textContent = '{% trans "Opponent team is guessing. Wait for them to pass or make an incorrect tap." %}';
+      if (headEl) headEl.innerHTML = `⏳ ${esc(teamLabel)} ${esc(I18N.isGuessing)} ${clueDisplay}`;
+      if (subEl) subEl.textContent = I18N.opponentGuessing;
     } else {
-      if (headEl) headEl.innerHTML = `👀 ${teamLabel} {% trans "is Guessing" %} ${clueDisplay}`;
-      if (subEl) subEl.textContent = '{% trans "Operatives are choosing cards for this round." %}';
+      if (headEl) headEl.innerHTML = `👀 ${esc(teamLabel)} ${esc(I18N.isGuessing)} ${clueDisplay}`;
+      if (subEl) subEl.textContent = I18N.opsChoosing;
     }
   }
 }
@@ -1141,7 +1305,7 @@ function renderState(s) {
   const perms = getPlayerPermissions(s);
 
   document.getElementById('phase-badge').textContent =
-    s.phase === 'lobby' ? '{% trans "Lobby" %}' : (s.phase === 'playing' ? `{% trans "Board" %} #${s.round_num || 1}` : '{% trans "Game Over" %}');
+    s.phase === 'lobby' ? I18N.lobby : (s.phase === 'playing' ? `${I18N.board} #${s.round_num || 1}` : I18N.gameOver);
   document.getElementById('deck-count').textContent = s.custom_deck_count || 0;
   document.getElementById('red-left').textContent = s.red_remaining || 0;
   document.getElementById('blue-left').textContent = s.blue_remaining || 0;
@@ -1153,14 +1317,14 @@ function renderState(s) {
 
   const banner = document.getElementById('turn-banner');
   if (s.phase === 'lobby') {
-    banner.textContent = '{% trans "Join Red or Blue Team to begin" %}';
+    banner.textContent = I18N.joinToBegin;
   } else if (s.phase === 'gameover') {
-    banner.textContent = s.win_reason || '{% trans "Match Complete" %}';
+    banner.textContent = s.win_reason || I18N.matchComplete;
   } else {
-    const teamText = s.turn_team === 'red' ? '🔴 {% trans "Red" %}' : '🔵 {% trans "Blue" %}';
+    const teamText = s.turn_team === 'red' ? `🔴 ${I18N.red}` : `🔵 ${I18N.blue}`;
     banner.textContent = s.turn_phase === 'spymaster_clue'
-      ? `${teamText} {% trans "Spymaster is thinking of a clue..." %}`
-      : `${teamText} {% trans "Operatives are guessing!" %}`;
+      ? `${teamText} ${I18N.spyThinking}`
+      : `${teamText} ${I18N.opsAreGuessing}`;
   }
 
   updateTimerDisplay(s.timer);
@@ -1169,7 +1333,7 @@ function renderState(s) {
   const keyBtn = document.getElementById('keycard-toggle-btn');
   if (s.can_see_keycard && s.phase === 'playing') {
     keyBtn.style.display = 'inline-flex';
-    keyBtn.textContent = keycardVisible ? '🙈 {% trans "Hide Keycard Overlay" %}' : '👁️ {% trans "Show Spymaster Keycard" %}';
+    keyBtn.textContent = keycardVisible ? I18N.hideKeycard : I18N.showKeycard;
   } else {
     keyBtn.style.display = 'none';
   }
@@ -1181,9 +1345,7 @@ function renderState(s) {
     const gmText = document.getElementById('gm-mod-lock-text');
     if (gmCb) gmCb.checked = perms.isModUnlocked;
     if (gmText) {
-      gmText.textContent = perms.isModUnlocked
-        ? '👑 {% trans "GM Oral Mode: ON" %}'
-        : '🔒 {% trans "GM Mode: Locked" %}';
+      gmText.textContent = perms.isModUnlocked ? I18N.gmOralOn : I18N.gmLocked;
     }
     document.getElementById('gm-redraw-btn').style.display = s.phase === 'playing' ? 'inline-flex' : 'none';
     const autoBalBtn = document.getElementById('gm-autobalance-btn');
@@ -1192,7 +1354,7 @@ function renderState(s) {
     document.getElementById('gm-end-btn').style.display = s.phase === 'playing' ? 'inline-flex' : 'none';
     const hasTimer = Boolean(s.timer && (s.timer.duration > 0 || s.timer.paused));
     document.getElementById('gm-pause-btn').style.display = (s.phase === 'playing' && hasTimer) ? 'inline-flex' : 'none';
-    document.getElementById('gm-pause-btn').textContent = (s.timer && s.timer.paused) ? '▶️ {% trans "Resume" %}' : '⏸️ {% trans "Pause" %}';
+    document.getElementById('gm-pause-btn').textContent = (s.timer && s.timer.paused) ? I18N.resume : I18N.pause;
     document.getElementById('gm-add15-btn').style.display = (s.phase === 'playing' && hasTimer) ? 'inline-flex' : 'none';
   }
 
@@ -1207,10 +1369,10 @@ function renderState(s) {
     const clueHeading = document.getElementById('clue-box-heading');
     const clueModBadge = document.getElementById('clue-mod-badge');
     if (perms.isActiveSpymaster) {
-      if (clueHeading) clueHeading.textContent = '🕶️ {% trans "Give a One-Word Clue" %}';
+      if (clueHeading) clueHeading.textContent = I18N.giveClue;
       if (clueModBadge) clueModBadge.style.display = 'none';
     } else {
-      if (clueHeading) clueHeading.textContent = '👑 {% trans "Log Clue for Table Spymaster" %}';
+      if (clueHeading) clueHeading.textContent = I18N.logClueTable;
       if (clueModBadge) clueModBadge.style.display = 'inline-flex';
     }
     const suggWrap = document.getElementById('suggestions-wrap');
@@ -1218,7 +1380,7 @@ function renderState(s) {
     if (s.spymaster_suggestions && s.spymaster_suggestions.length > 0 && perms.isActiveSpymaster) {
       suggWrap.style.display = 'block';
       suggList.innerHTML = s.spymaster_suggestions.map((sg) => `
-        <button type="button" class="cn-chip" title="{% trans 'Targets' %}: ${esc((sg.targets || []).join(', '))}"
+        <button type="button" class="cn-chip" title="${esc(I18N.targets)}: ${esc((sg.targets || []).join(', '))}"
                 onclick="applySuggestion('${esc(sg.clue)}', ${Number(sg.count) || 1})">
           ${esc(sg.clue)} (${Number(sg.count) || 1}) · ${esc((sg.targets || []).join(', '))}
         </button>
@@ -1238,7 +1400,7 @@ function renderState(s) {
     const clue = s.current_clue || {};
     document.getElementById('active-clue-display').textContent = `${clue.word || '—'} (${clue.display_count || '?'})`;
     const gLeft = s.guesses_remaining >= 99 ? '∞' : String(s.guesses_remaining || 0);
-    document.getElementById('guesses-left-badge').textContent = `{% trans "Guesses left" %}: ${gLeft}`;
+    document.getElementById('guesses-left-badge').textContent = `${I18N.guessesLeft}: ${gLeft}`;
     document.getElementById('end-turn-btn').style.display = perms.canEndTurn ? 'inline-flex' : 'none';
   } else {
     opBar.style.display = 'none';
@@ -1263,13 +1425,13 @@ function renderState(s) {
       const enSub = (c.word_en && c.word_en.toLowerCase() !== c.word.toLowerCase())
         ? `<div class="cn-tile-en">${esc(c.word_en)}</div>` : '';
       const keyTag = (!c.revealed && showAff)
-        ? `<span class="cn-key-tag ${esc(aff)}">${esc(aff)}</span>` : '';
+        ? `<span class="cn-key-tag ${esc(aff)}">${esc(affLabel(aff))}</span>` : '';
       const revMeta = c.revealed
-        ? `<div class="cn-tile-meta">${c.revealed_by ? `✓ ${esc(c.revealed_by)} · ` : ''}<span style="font-weight:800; text-transform:uppercase;">${aff === 'assassin' ? '💀 ASSASSIN' : esc(aff)}</span></div>` : '';
+        ? `<div class="cn-tile-meta">${c.revealed_by ? `✓ ${esc(c.revealed_by)} · ` : ''}<span style="font-weight:800; text-transform:uppercase;">${aff === 'assassin' ? esc(I18N.assassin) : esc(affLabel(aff))}</span></div>` : '';
       const isClickable = perms.canTapCards && !c.revealed;
       return `
         <div class="${classes.join(' ')}" ${isClickable ? `role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();guessCard(${c.index});}"` : ''} onclick="guessCard(${c.index})">
-          <button type="button" class="cn-def-btn" title="{% trans 'Definition' %}" onclick="showCardDefinition(${c.index}, event)">📖</button>
+          <button type="button" class="cn-def-btn" title="${esc(I18N.definition)}" onclick="showCardDefinition(${c.index}, event)">📖</button>
           <div class="cn-tile-word">${esc(c.word)}</div>
           ${enSub}
           ${keyTag}
@@ -1309,7 +1471,7 @@ function renderState(s) {
   const goPanel = document.getElementById('gameover-panel');
   if (s.phase === 'gameover') {
     goPanel.style.display = 'block';
-    const winLabel = s.winner === 'red' ? '🔴 {% trans "Red Team Wins!" %}' : (s.winner === 'blue' ? '🔵 {% trans "Blue Team Wins!" %}' : '🏁 {% trans "Board Ended" %}');
+    const winLabel = s.winner === 'red' ? I18N.redWins : (s.winner === 'blue' ? I18N.blueWins : I18N.boardEnded);
     document.getElementById('gameover-title').textContent = winLabel;
     document.getElementById('gameover-reason').textContent = s.win_reason || '';
     document.getElementById('gameover-host-actions').style.display = perms.isAdmin ? 'flex' : 'none';
@@ -1323,22 +1485,22 @@ function renderState(s) {
   document.getElementById('players-list').innerHTML = players.map((p) => {
     const teamCls = p.team === 'red' ? 'team-red' : (p.team === 'blue' ? 'team-blue' : '');
     const roleBadge = p.is_spectator
-      ? '👁️ {% trans "Spectator" %}'
-      : (p.role === 'spymaster' ? '🕶️ {% trans "Spymaster" %}' : '🔍 {% trans "Operative" %}');
+      ? `👁️ ${esc(I18N.spectator)}`
+      : (p.role === 'spymaster' ? `🕶️ ${esc(I18N.spymaster)}` : `🔍 ${esc(I18N.operative)}`);
     const modAssign = perms.isAdmin ? `
       <select onchange="assignPlayerTeam('${esc(p.id)}', this)" style="font-size:0.7rem;padding:0.15rem;border:1px solid #cbd5e1;border-radius:5px;">
-        <option value="">{% trans "Move..." %}</option>
-        <option value="red:spymaster">🔴 Spymaster</option>
-        <option value="red:operative">🔴 Operative</option>
-        <option value="blue:spymaster">🔵 Spymaster</option>
-        <option value="blue:operative">🔵 Operative</option>
-        <option value="spectator">👁️ Spectator</option>
+        <option value="">${esc(I18N.move)}</option>
+        <option value="red:spymaster">🔴 ${esc(I18N.spymaster)}</option>
+        <option value="red:operative">🔴 ${esc(I18N.operative)}</option>
+        <option value="blue:spymaster">🔵 ${esc(I18N.spymaster)}</option>
+        <option value="blue:operative">🔵 ${esc(I18N.operative)}</option>
+        <option value="spectator">👁️ ${esc(I18N.spectator)}</option>
       </select>
     ` : '';
     const transferBtn = (perms.isAdmin && s.me && p.id !== s.me.id)
-      ? `<button type="button" class="cn-btn cn-btn-sm" onclick="transferHost('${esc(p.id)}','${esc(p.name)}')" title="Make Host">👑</button>` : '';
+      ? `<button type="button" class="cn-btn cn-btn-sm" onclick="transferHost('${esc(p.id)}','${esc(p.name)}')" title="${esc(I18N.makeHost)}">👑</button>` : '';
     const kickBtn = (perms.isAdmin && s.me && p.id !== s.me.id)
-      ? `<button type="button" class="cn-btn cn-btn-sm" style="color:#ef4444;" onclick="confirmKickPlayer('${esc(p.id)}','${esc(p.name)}')" title="Kick">&times;</button>` : '';
+      ? `<button type="button" class="cn-btn cn-btn-sm" style="color:#ef4444;" onclick="confirmKickPlayer('${esc(p.id)}','${esc(p.name)}')" title="${esc(I18N.kick)}">&times;</button>` : '';
     const playerColor = p.team === 'red' ? '#dc2626' : (p.team === 'blue' ? '#2563eb' : (p.color || '#64748b'));
     const avatar = renderPlayerAvatarHtml({ ...p, color: playerColor }, 'player-avatar-xs');
     return `
@@ -1348,12 +1510,12 @@ function renderState(s) {
           <div>
             <strong>${esc(p.name)}</strong>
             ${p.is_admin ? '👑' : ''}
-            ${p.is_table_player ? '<span class="cn-pill">🪑 Table</span>' : (p.connected ? '' : '<span style="color:#94a3b8">(offline)</span>')}
-            <div style="font-size:0.7rem;color:#475569;">${p.team ? (p.team === 'red' ? '🔴 Red' : '🔵 Blue') : '⚪ Unassigned'} · ${roleBadge}</div>
+            ${p.is_table_player ? `<span class="cn-pill">🪑 ${esc(I18N.table)}</span>` : (p.connected ? '' : `<span style="color:#94a3b8">${esc(I18N.offline)}</span>`)}
+            <div style="font-size:0.7rem;color:#475569;">${p.team ? (p.team === 'red' ? `🔴 ${esc(I18N.red)}` : `🔵 ${esc(I18N.blue)}`) : `⚪ ${esc(I18N.unassigned)}`} · ${roleBadge}</div>
           </div>
         </div>
         <div style="display:flex;gap:0.25rem;align-items:center;">
-          <button type="button" class="cn-btn cn-btn-sm" onclick="showPlayerQR('${esc(p.id)}')" title="{% trans 'Personal Player QR' %}">📱 QR</button>
+          <button type="button" class="cn-btn cn-btn-sm" onclick="showPlayerQR('${esc(p.id)}')" title="${esc(I18N.personalPlayerQr)}">📱 QR</button>
           ${modAssign}
           ${transferBtn}
           ${kickBtn}
@@ -1369,10 +1531,10 @@ function renderState(s) {
     turnsList.push({ ...s.current_turn, live: true });
   }
   turnsEl.innerHTML = turnsList.reverse().map((t) => {
-    const guesses = (t.guesses || []).map((g) => `<span class="cn-pill">${esc(g.word)} → ${esc(g.affiliation)}</span>`).join(' ');
-    const liveBadge = t.live ? '<span class="cn-pill" style="background:#eff6ff;color:#2563eb;border-color:#bfdbfe;margin-left:0.35rem;">⚡ {% trans "Live" %}</span>' : '';
+    const guesses = (t.guesses || []).map((g) => `<span class="cn-pill">${esc(g.word)} → ${esc(affLabel(g.affiliation))}</span>`).join(' ');
+    const liveBadge = t.live ? `<span class="cn-pill" style="background:#eff6ff;color:#2563eb;border-color:#bfdbfe;margin-left:0.35rem;">⚡ ${esc(I18N.live)}</span>` : '';
     return `<div class="cn-log-item"><strong>${t.team === 'red' ? '🔴' : '🔵'} ${esc(t.clue_word)} (${esc(t.display_count)})</strong>${liveBadge}<br>${guesses || '<span style="color:#64748b">—</span>'}</div>`;
-  }).join('') || '<div style="color:#64748b">{% trans "No clues published yet." %}</div>';
+  }).join('') || `<div style="color:#64748b">${esc(I18N.noCluesYet)}</div>`;
 
   // Chat Log (supports both text and legacy msg)
   const chatEl = document.getElementById('chat-log-box');

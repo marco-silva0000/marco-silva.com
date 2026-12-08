@@ -53,7 +53,7 @@ def lupus_hub(request):
             "title": (state.get("title") if state else None) or r.title,
             "created_at": r.created_at,
             "has_password": r.has_password,
-            "gm_name": (state.get("gm_name") if state else None) or r.creator or "Game Master",
+            "gm_name": (state.get("gm_name") if state else None) or r.creator or _("Game Master"),
             "player_count": len(state.get("players", {})) if state else 0,
             "living_count": (
                 sum(1 for p in state.get("players", {}).values() if p.get("status") == "alive") if state else 0
@@ -149,7 +149,7 @@ def lupus_hub(request):
 def create_room(request):
     """Create a new Lupus game room and initialize the GM dashboard."""
     if request.method == "POST":
-        title = request.POST.get("title", "").strip() or "Lupus Night"
+        title = request.POST.get("title", "").strip() or _("Lupus Night")
         password = request.POST.get("password", "").strip()
         theme = request.POST.get("theme", "werewolf")
         discussion_timer = int(request.POST.get("discussion_timer", 300))
@@ -160,7 +160,7 @@ def create_room(request):
         limbo_on = request.POST.get("limbo_enabled") == "1"
 
         # Create gamerooms.Room
-        gm_name = request.POST.get("gm_name", "Game Master").strip() or "Game Master"
+        gm_name = request.POST.get("gm_name", "").strip() or _("Game Master")
         room = Room.objects.create(
             title=title,
             password=password,
@@ -201,7 +201,7 @@ def create_room(request):
             "public_martyrdom": request.POST.get("martyrdom_type", "public") == "public",
         }
 
-        gm_name = request.POST.get("gm_name", "Game Master").strip() or "Game Master"
+        gm_name = request.POST.get("gm_name", "").strip() or _("Game Master")
 
         state = create_initial_state(
             code=room.code,
@@ -310,7 +310,7 @@ def export_replay(request, code):
     code = code.upper()
     state = get_game(code)
     if not state:
-        raise Http404("Game not found.")
+        raise Http404(_("Game not found."))
     replay_data = export_game_replay(state)
     response = JsonResponse(replay_data, json_dumps_params={"indent": 2})
     response["Content-Disposition"] = f'attachment; filename="lupus_replay_{code.lower()}.json"'
@@ -413,7 +413,7 @@ def player_view(request, code):
     code = code.upper()
     state = get_game(code)
     if not state:
-        raise Http404("Game room not found.")
+        raise Http404(_("Game room not found."))
 
     if state.get("next_room_code"):
         next_code = state["next_room_code"]
@@ -466,7 +466,7 @@ def player_reconnect(request, code, token):
     code = code.upper()
     state = get_game(code)
     if not state:
-        raise Http404("Room not found.")
+        raise Http404(_("Room not found."))
 
     matched_player = None
     for p in state["players"].values():
@@ -478,7 +478,7 @@ def player_reconnect(request, code, token):
         return render(
             request,
             "lupus/unauthorized.html",
-            {"message": "Invalid player reconnect token.", "code": code},
+            {"message": _("Invalid player reconnect token."), "code": code},
             status=404,
         )
 

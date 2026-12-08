@@ -11,36 +11,36 @@
 
   <section style="margin-bottom: 1.5rem;">
     <h2 style="font-size: 1.2rem; margin-bottom: 0.5rem;">{% trans "1. Overview" %}</h2>
-    <p>The <strong>Homelab Telegram Bot</strong> is a private personal productivity assistant developed by Marco Silva. It integrates with Google Calendar to help authorized users view their personal schedule and add calendar entries directly via Telegram.</p>
+    <p>{% blocktrans %}The <strong>Homelab Telegram Bot</strong> is a private personal productivity assistant developed by Marco Silva. It integrates with Google Calendar to help authorized users view their personal schedule and add calendar entries directly via Telegram.{% endblocktrans %}</p>
   </section>
 
   <section style="margin-bottom: 1.5rem;">
     <h2 style="font-size: 1.2rem; margin-bottom: 0.5rem;">{% trans "2. Information We Access" %}</h2>
-    <p>When you connect your Google Account, the bot requests access to the <code>https://www.googleapis.com/auth/calendar</code> scope. This access is used strictly to:</p>
+    <p>{% blocktrans %}When you connect your Google Account, the bot requests access to the <code>https://www.googleapis.com/auth/calendar</code> scope. This access is used strictly to:{% endblocktrans %}</p>
     <ul style="margin: 0.5rem 0 0.5rem 1.5rem;">
-      <li>Read upcoming calendar events to present daily briefings and schedule summaries.</li>
-      <li>Create or update calendar events upon your explicit command in Telegram.</li>
+      <li>{% trans "Read upcoming calendar events to present daily briefings and schedule summaries." %}</li>
+      <li>{% trans "Create or update calendar events upon your explicit command in Telegram." %}</li>
     </ul>
   </section>
 
   <section style="margin-bottom: 1.5rem;">
     <h2 style="font-size: 1.2rem; margin-bottom: 0.5rem;">{% trans "3. Data Storage & Security" %}</h2>
-    <p>We do not store your calendar contents on external servers. OAuth access and refresh tokens are stored securely and encrypted in a private, self-hosted homelab environment with strict firewall isolation and access controls. No calendar data is retained beyond immediate display.</p>
+    <p>{% trans "We do not store your calendar contents on external servers. OAuth access and refresh tokens are stored securely and encrypted in a private, self-hosted homelab environment with strict firewall isolation and access controls. No calendar data is retained beyond immediate display." %}</p>
   </section>
 
   <section style="margin-bottom: 1.5rem;">
     <h2 style="font-size: 1.2rem; margin-bottom: 0.5rem;">{% trans "4. Third-Party Sharing" %}</h2>
-    <p>Your calendar data is never sold, shared, monetized, or transferred to third parties, advertisers, or external data brokers. It is used solely to provide personal assistant functionality to you.</p>
+    <p>{% trans "Your calendar data is never sold, shared, monetized, or transferred to third parties, advertisers, or external data brokers. It is used solely to provide personal assistant functionality to you." %}</p>
   </section>
 
   <section style="margin-bottom: 1.5rem;">
     <h2 style="font-size: 1.2rem; margin-bottom: 0.5rem;">{% trans "5. Revoking Access & Data Deletion" %}</h2>
-    <p>You may revoke the bot's access to your Google Account at any time by visiting <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a>. Upon revocation, the bot will immediately lose all ability to access your Google Calendar.</p>
+    <p>{% blocktrans %}You may revoke the bot's access to your Google Account at any time by visiting <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a>. Upon revocation, the bot will immediately lose all ability to access your Google Calendar.{% endblocktrans %}</p>
   </section>
 
   <section style="margin-bottom: 1.5rem;">
     <h2 style="font-size: 1.2rem; margin-bottom: 0.5rem;">{% trans "6. Contact" %}</h2>
-    <p>If you have questions about this privacy policy, please contact Marco Silva at <a href="mailto:mail@marco-silva.com">mail@marco-silva.com</a>.</p>
+    <p>{% blocktrans %}If you have questions about this privacy policy, please contact Marco Silva at <a href="mailto:mail@marco-silva.com">mail@marco-silva.com</a>.{% endblocktrans %}</p>
   </section>
 </main>
 {% endblock %}

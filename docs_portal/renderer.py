@@ -8,17 +8,19 @@ from typing import Any
 
 import markdown
 from django.conf import settings
+from django.utils.translation import get_language, gettext
+from django.utils.translation import gettext_lazy as _
 
 DOCS_ROOT = (Path(settings.BASE_DIR) / "docs").resolve()
 
-QUADRANTS: list[tuple[str, str, str, str]] = [
-    ("tutorials", "Tutorials", "Learning-oriented lessons", "emerald"),
-    ("how-to", "How-To Guides", "Problem-oriented recipes", "blue"),
-    ("reference", "Reference", "Information-oriented specifications", "purple"),
-    ("explanation", "Explanation", "Understanding-oriented architecture", "amber"),
+QUADRANTS: list[tuple[str, Any, Any, str]] = [
+    ("tutorials", _("Tutorials"), _("Learning-oriented lessons"), "emerald"),
+    ("how-to", _("How-To Guides"), _("Problem-oriented recipes"), "blue"),
+    ("reference", _("Reference"), _("Information-oriented specifications"), "purple"),
+    ("explanation", _("Explanation"), _("Understanding-oriented architecture"), "amber"),
 ]
 
-QUADRANT_MAP: dict[str, dict[str, str]] = {
+QUADRANT_MAP: dict[str, dict[str, Any]] = {
     slug: {"slug": slug, "title": title, "subtitle": subtitle, "accent": accent}
     for slug, title, subtitle, accent in QUADRANTS
 }
@@ -40,14 +42,14 @@ _ALERT_BLOCKQUOTE_RE = re.compile(
 )
 
 _ALERT_META = {
-    "NOTE": ("note", "ℹ️", "Note"),
-    "TIP": ("tip", "💡", "Tip"),
-    "IMPORTANT": ("important", "📌", "Important"),
-    "WARNING": ("warning", "⚠️", "Warning"),
-    "CAUTION": ("caution", "🚨", "Caution"),
+    "NOTE": ("note", "ℹ️", _("Note")),
+    "TIP": ("tip", "💡", _("Tip")),
+    "IMPORTANT": ("important", "📌", _("Important")),
+    "WARNING": ("warning", "⚠️", _("Warning")),
+    "CAUTION": ("caution", "🚨", _("Caution")),
 }
 
-_RENDER_CACHE: dict[tuple[str, int], dict[str, Any]] = {}
+_RENDER_CACHE: dict[tuple[str, int, str], dict[str, Any]] = {}
 _NAV_CACHE: tuple[tuple[tuple[str, int], ...], list[dict[str, Any]]] | None = None
 
 
@@ -147,7 +149,8 @@ def render_doc_file(path: Path) -> dict[str, Any]:
     """Parse frontmatter, render Markdown with math/mermaid safety, and cache by mtime."""
     resolved = path.resolve()
     mtime_ns = resolved.stat().st_mtime_ns
-    cache_key = (str(resolved), mtime_ns)
+    lang = get_language() or "en"
+    cache_key = (str(resolved), mtime_ns, lang)
     if cache_key in _RENDER_CACHE:
         return _RENDER_CACHE[cache_key]
 
@@ -197,7 +200,7 @@ def render_doc_file(path: Path) -> dict[str, Any]:
             "toc": {
                 "permalink": "#",
                 "permalink_class": "doc-permalink",
-                "permalink_title": "Link to this section",
+                "permalink_title": gettext("Link to this section"),
                 "toc_depth": "2-3",
             }
         },
@@ -261,7 +264,7 @@ def get_docs_navigation() -> list[dict[str, Any]]:
     global _NAV_CACHE
 
     mtime_sig: list[tuple[str, int]] = []
-    for q_slug, _, _, _ in QUADRANTS:
+    for q_slug, _q_title, _q_subtitle, _q_accent in QUADRANTS:
         q_dir = DOCS_ROOT / q_slug
         if q_dir.is_dir():
             mtime_sig.append((q_slug, q_dir.stat().st_mtime_ns))
@@ -307,9 +310,15 @@ def get_prev_next(
     slug: str | None,
 ) -> tuple[dict[str, str] | None, dict[str, str] | None]:
     """Return previous and next document descriptors in reading order."""
-    ordered: list[dict[str, str]] = [{"title": "Documentation Hub", "url": "/docs/", "quadrant": ""}]
+    ordered: list[dict[str, str]] = [{"title": gettext("Documentation Hub"), "url": "/docs/", "quadrant": ""}]
     for group in nav:
-        ordered.append({"title": f"{group['title']} Overview", "url": group["url"], "quadrant": group["title"]})
+        ordered.append(
+            {
+                "title": gettext("%(quadrant)s Overview") % {"quadrant": group["title"]},
+                "url": group["url"],
+                "quadrant": group["title"],
+            }
+        )
         for item in group["items"]:
             ordered.append({"title": item["title"], "url": item["url"], "quadrant": group["title"]})
 

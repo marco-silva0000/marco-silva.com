@@ -4,6 +4,7 @@ from zoneinfo import ZoneInfo
 
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from gamerooms.security import sanitize_header_filename, sanitize_ics_field
@@ -22,7 +23,7 @@ def ics_extract(request):
     url = request.POST.get("url", "").strip()
 
     if not text and not url:
-        return JsonResponse({"error": "Provide text or a URL."}, status=400)
+        return JsonResponse({"error": _("Provide text or a URL.")}, status=400)
 
     source = text or f"Content from {url}"
     if text and url:
@@ -40,9 +41,9 @@ def ics_download(request):
     try:
         data = json.loads(request.body)
         if not isinstance(data, dict):
-            return JsonResponse({"error": "Invalid JSON object."}, status=400)
+            return JsonResponse({"error": _("Invalid JSON object.")}, status=400)
     except (json.JSONDecodeError, UnicodeDecodeError):
-        return JsonResponse({"error": "Invalid JSON payload."}, status=400)
+        return JsonResponse({"error": _("Invalid JSON payload.")}, status=400)
 
     title = sanitize_ics_field(data.get("title", "Event"), default="Event")
     dtstart = _parse_dt(data.get("start")) or datetime.now(TZ)

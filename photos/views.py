@@ -1,6 +1,8 @@
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.html import escape
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from photologue.models import Gallery, Photo
 
@@ -120,8 +122,9 @@ def _handle_upload(request):
 def photo_request(request, slug):
     """Handle purchase request — sends email, stores nothing."""
     if is_rate_limited(request, scope="photo_request", limit=10, window_seconds=60):
+        msg = escape(_("too many requests — please wait a moment"))
         return HttpResponse(
-            '<p style="color: red; font-size: 0.85rem;">too many requests — please wait a moment</p>',
+            f'<p style="color: red; font-size: 0.85rem;">{msg}</p>',
             status=429,
         )
 
@@ -130,7 +133,8 @@ def photo_request(request, slug):
     message = request.POST.get("message", "").strip()
 
     if not email:
-        return HttpResponse('<p style="color: red; font-size: 0.85rem;">please enter your email</p>')
+        msg = escape(_("please enter your email"))
+        return HttpResponse(f'<p style="color: red; font-size: 0.85rem;">{msg}</p>')
 
     try:
         from .tasks import send_purchase_request_email
@@ -143,4 +147,5 @@ def photo_request(request, slug):
 
         logging.getLogger(__name__).exception("Failed to queue purchase request email")
 
-    return HttpResponse('<p style="color: green; font-size: 0.85rem;">✓ request sent — i\'ll get back to you!</p>')
+    msg = escape(_("✓ request sent — i'll get back to you!"))
+    return HttpResponse(f'<p style="color: green; font-size: 0.85rem;">{msg}</p>')

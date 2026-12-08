@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load i18n static %}
-{% block title %}🐺 {{ state.title }} - {{ state.me.name|default:"Player" }}{% endblock %}
+{% block title %}{% trans "Player" as t_default_player %}🐺 {{ state.title }} - {{ state.me.name|default:t_default_player }}{% endblock %}
 
 {% block nav %}{% endblock %}
 {% block footer %}{% endblock %}
@@ -979,17 +979,17 @@ html, body {
       <div style="min-width: 0;">
         <div class="app-brand-title" style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
           <span>{{ state.title }}</span>
-          <span class="badge" style="background: #1e293b; color: #94a3b8; border: 1px solid #334155; font-family: ui-monospace, monospace; font-size: 0.65rem; padding: 0.05rem 0.35rem;" title="Deployment Version">{{ app_version }}</span>
+          <span class="badge" style="background: #1e293b; color: #94a3b8; border: 1px solid #334155; font-family: ui-monospace, monospace; font-size: 0.65rem; padding: 0.05rem 0.35rem;" title="{% trans "Deployment Version" %}">{{ app_version }}</span>
         </div>
         <div class="app-brand-sub">
-          Room <span class="app-room-pill" dir="ltr">{{ code }}</span> &bull; <strong id="topbar-my-name"><bdi>{{ state.me.name }}</bdi></strong>
-          <button type="button" onclick="promptRenameSelf()" style="background: none; border: none; padding: 0 2px; cursor: pointer; font-size: 0.72rem; color: #94a3b8;" title="Change your name">✏️</button>
-          <span id="ws-status-indicator" class="ws-status-pill ws-connected" title="Connection status">● Online</span>
+          {% trans "Room" %} <span class="app-room-pill" dir="ltr">{{ code }}</span> &bull; <strong id="topbar-my-name"><bdi>{{ state.me.name }}</bdi></strong>
+          <button type="button" onclick="promptRenameSelf()" style="background: none; border: none; padding: 0 2px; cursor: pointer; font-size: 0.72rem; color: #94a3b8;" title="{% trans "Change your name" %}">✏️</button>
+          <span id="ws-status-indicator" class="ws-status-pill ws-connected" title="{% trans "Connection status" %}">● {% trans "Online" %}</span>
         </div>
       </div>
     </div>
     <div class="app-topbar-right">
-      <select id="player-lang-select" onchange="changePlayerLanguage(this.value)" style="background: #1f2937; color: #94a3b8; border: 1px solid rgba(255,255,255,0.18); border-radius: 6px; font-size: 0.72rem; padding: 2px 4px; cursor: pointer; outline: none; margin-inline-end: 0.35rem;" title="Change Language / Idioma">
+      <select id="player-lang-select" onchange="changePlayerLanguage(this.value)" style="background: #1f2937; color: #94a3b8; border: 1px solid rgba(255,255,255,0.18); border-radius: 6px; font-size: 0.72rem; padding: 2px 4px; cursor: pointer; outline: none; margin-inline-end: 0.35rem;" title="{% trans "Change Language / Idioma" %}">
         <option value="af">🇿🇦 Afrikaans</option>
         <option value="sq">🇦🇱 Albanian</option>
         <option value="ar">🇸🇦 العربية</option>
@@ -1056,9 +1056,9 @@ html, body {
         <option value="yi">🇮🇱 ייִדיש</option>
       </select>
       <button id="btn-topbar-gameover" onclick="openPlayerModal('gameover-modal')" class="btn btn-sm" style="display: none; background: #7c3aed; color: #fff; border-color: #6d28d9; font-weight: 700; padding: 0.25rem 0.65rem; font-size: 0.78rem;">
-        🏆 Results
+        🏆 {% trans "Results" %}
       </button>
-      <div id="topbar-timer-chip" class="topbar-timer-chip dir-ltr" dir="ltr" title="Remaining Phase Time">
+      <div id="topbar-timer-chip" class="topbar-timer-chip dir-ltr" dir="ltr" title="{% trans "Remaining Phase Time" %}">
         <span>⏱️</span>
         <span id="topbar-timer-val" dir="ltr">05:00</span>
       </div>
@@ -1079,32 +1079,32 @@ html, body {
     <!-- ========================================== -->
     <section class="tab-screen" id="tab-content-table">
       <div id="table-gazette-banner" style="display: none; background: #1e293b; border: 1px solid #d97706; border-radius: 12px; padding: 0.7rem 0.9rem; margin-bottom: 0.65rem; color: #f8fafc;">
-        <div style="font-size: 0.76rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; margin-bottom: 0.35rem;">📢 Published Gazette</div>
+        <div style="font-size: 0.76rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; margin-bottom: 0.35rem;">📢 {% trans "Published Gazette" %}</div>
         <div id="table-gazette-banner-list" style="display: block;"></div>
       </div>
       <div class="player-panel">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.35rem;">
           <div style="display: flex; align-items: center; gap: 0.45rem;">
             <h3 style="font-size: 0.95rem; margin: 0; color: #f8fafc; font-weight: 700;">
-              👥 Seating Stage
+              👥 {% trans "Seating Stage" %}
             </h3>
             <span id="table-alive-badge" class="badge badge-alive" style="font-size: 0.72rem; padding: 0.15rem 0.5rem;">
-              <span id="table-alive-count">--</span> Alive
+              <span id="table-alive-count">--</span> {% trans "Alive" %}
             </span>
           </div>
           <div style="display: inline-flex; border: 1px solid #334155; border-radius: 6px; overflow: hidden; font-size: 0.78rem;">
-            <button id="p-btn-layout-u" onclick="setPlayerTableLayout('figure_u')" class="btn btn-sm" style="border: none; border-radius: 0; padding: 0.25rem 0.55rem; font-size: 0.75rem; background: #2563eb; color: #ffffff;">🧲 U-Table</button>
-            <button id="p-btn-layout-ring" onclick="setPlayerTableLayout('ring')" class="btn btn-sm" style="border: none; border-radius: 0; border-left: 1px solid #334155; padding: 0.25rem 0.55rem; font-size: 0.75rem; background: #1e293b; color: #94a3b8;">⭕ Ring</button>
-            <button id="p-btn-layout-list" onclick="setPlayerTableLayout('list')" class="btn btn-sm" style="border: none; border-radius: 0; border-left: 1px solid #334155; padding: 0.25rem 0.55rem; font-size: 0.75rem; background: #1e293b; color: #94a3b8;">📋 List</button>
+            <button id="p-btn-layout-u" onclick="setPlayerTableLayout('figure_u')" class="btn btn-sm" style="border: none; border-radius: 0; padding: 0.25rem 0.55rem; font-size: 0.75rem; background: #2563eb; color: #ffffff;">🧲 {% trans "U-Table" %}</button>
+            <button id="p-btn-layout-ring" onclick="setPlayerTableLayout('ring')" class="btn btn-sm" style="border: none; border-radius: 0; border-left: 1px solid #334155; padding: 0.25rem 0.55rem; font-size: 0.75rem; background: #1e293b; color: #94a3b8;">⭕ {% trans "Ring" %}</button>
+            <button id="p-btn-layout-list" onclick="setPlayerTableLayout('list')" class="btn btn-sm" style="border: none; border-radius: 0; border-left: 1px solid #334155; padding: 0.25rem 0.55rem; font-size: 0.75rem; background: #1e293b; color: #94a3b8;">📋 {% trans "List" %}</button>
           </div>
         </div>
 
         <!-- Visual Stage for Player View -->
         <div id="p-table-visual-stage" class="table-stage-wrapper">
           <svg id="p-table-track-svg" class="table-track-svg" viewBox="0 0 1000 750" preserveAspectRatio="none"></svg>
-          <div id="p-u-gm-podium" class="u-gm-podium">🎤 Game Master</div>
+          <div id="p-u-gm-podium" class="u-gm-podium">🎤 {% trans "Game Master" %}</div>
           <div id="p-table-center-content" class="table-center-content" style="display: none;">
-            <div style="font-size: 1.05rem; font-weight: 800; color: #f8fafc;">TABLE CENTER</div>
+            <div style="font-size: 1.05rem; font-weight: 800; color: #f8fafc;">{% trans "TABLE CENTER" %}</div>
             <div id="p-ring-center-phase" style="font-size: 0.78rem; color: #94a3b8; font-weight: 600; margin-top: 0.15rem;"></div>
           </div>
           <div id="p-table-seats-container" class="table-seats-container"></div>
@@ -1120,10 +1120,10 @@ html, body {
     <section class="tab-screen" id="tab-content-play">
       <!-- Promoted to Game Master Banner -->
       <div id="promoted-gm-banner" style="display: none; background: linear-gradient(135deg, #78350f, #b45309); border: 2px solid #fbbf24; border-radius: 12px; padding: 0.9rem 1.1rem; color: #fffbeb; font-weight: 600; margin-bottom: 0.85rem; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35); text-align: center;">
-        <div style="font-size: 1.1rem; margin-bottom: 0.4rem;">👑 You are the Game Master / Narrator!</div>
-        <div style="font-size: 0.85rem; opacity: 0.95; margin-bottom: 0.6rem;">You have been given full control to lead and narrate this game.</div>
+        <div style="font-size: 1.1rem; margin-bottom: 0.4rem;">👑 {% trans "You are the Game Master / Narrator!" %}</div>
+        <div style="font-size: 0.85rem; opacity: 0.95; margin-bottom: 0.6rem;">{% trans "You have been given full control to lead and narrate this game." %}</div>
         <a id="promoted-gm-link" href="#" class="btn btn-warning" style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.5rem 1.25rem; font-size: 0.9rem; text-decoration: none; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border-radius: 8px;">
-          🚀 Open GM Cockpit
+          🚀 {% trans "Open GM Cockpit" %}
         </a>
       </div>
 
@@ -1135,14 +1135,14 @@ html, body {
       <div id="player-lobby-view" style="display: {% if state.phase == 'lobby' %}block{% else %}none{% endif %}; text-align: center;">
         <div style="background: #111827; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 1.5rem 1.15rem; box-shadow: 0 4px 16px rgba(0,0,0,0.25); margin-bottom: 0.65rem;">
           <div style="font-size: 3rem; line-height: 1; margin-bottom: 0.4rem;">🐺</div>
-          <h2 style="font-size: 1.25rem; margin: 0 0 0.35rem; font-weight: 700; color: #ffffff;">Table Gathering</h2>
+          <h2 style="font-size: 1.25rem; margin: 0 0 0.35rem; font-weight: 700; color: #ffffff;">{% trans "Table Gathering" %}</h2>
           <p style="font-size: 0.9rem; color: #94a3b8; line-height: 1.45; margin: 0 auto 1.25rem; max-width: 320px;">
-            Waiting for the Game Master to set roles and start the game...
+            {% trans "Waiting for the Game Master to set roles and start the game..." %}
           </p>
 
           <div style="background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem; margin-bottom: 1.25rem; text-align: left;">
             <div style="font-size: 0.78rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.5px; display: flex; justify-content: space-between;">
-              <span>👥 Players in Room:</span>
+              <span>👥 {% trans "Players in Room:" %}</span>
               <span id="lobby-player-count" style="color: #38bdf8; font-weight: 800;">{{ state.players|length }}</span>
             </div>
             <div id="lobby-players-chips" style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
@@ -1151,12 +1151,12 @@ html, body {
           </div>
 
           <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.45; border-top: 1px dashed #334155; padding-top: 0.85rem; margin-bottom: 1rem;">
-            🔒 <strong>Keep this screen open.</strong> As soon as the host starts the game, your secret role card will be dealt automatically!
+            {% blocktrans %}🔒 <strong>Keep this screen open.</strong> As soon as the host starts the game, your secret role card will be dealt automatically!{% endblocktrans %}
           </div>
 
           <div>
             <button onclick="openPlayerModal('all-roles-modal')" class="btn" style="width: 100%; background: #1e293b; border: 1px solid #334155; font-size: 0.9rem; color: #f8fafc; min-height: 44px;">
-              📚 All Roles Guide &amp; Cheat Sheet
+              📚 {% trans "All Roles Guide & Cheat Sheet" %}
             </button>
           </div>
         </div>
@@ -1166,27 +1166,27 @@ html, body {
       <div id="player-active-view" style="display: {% if state.phase != 'lobby' %}block{% else %}none{% endif %};">
         <!-- Silence Alert Banner -->
         <div id="silence-alert-box" class="silence-alert" style="display: {% if state.me.is_silenced %}block{% else %}none{% endif %};">
-          🤐 <strong>SILENCED TODAY!</strong><br>
-          <span style="font-size: 0.85rem; font-weight: normal; opacity: 0.95;">A spell binds your lips. You cannot speak, whisper, or signal until nightfall.</span>
+          🤐 <strong>{% trans "SILENCED TODAY!" %}</strong><br>
+          <span style="font-size: 0.85rem; font-weight: normal; opacity: 0.95;">{% trans "A spell binds your lips. You cannot speak, whisper, or signal until nightfall." %}</span>
         </div>
 
         <!-- Limbo Screen (Angel Guess) -->
         <div id="limbo-box" class="limbo-card" style="display: {% if state.me.status == 'limbo' %}block{% else %}none{% endif %};">
           <div style="font-size: 2.5rem; line-height: 1;">🌫️</div>
-          <h3 style="margin: 0.35rem 0 0.4rem; font-size: 1.2rem; color: #fbbf24; font-weight: 700;">You are in Limbo!</h3>
+          <h3 style="margin: 0.35rem 0 0.4rem; font-size: 1.2rem; color: #fbbf24; font-weight: 700;">{% trans "You are in Limbo!" %}</h3>
           <p style="font-size: 0.88rem; color: #cbd5e1; margin-bottom: 0.85rem; line-height: 1.45;">
-            You have one chance to return to the living. Can you guess who the <strong>Angel</strong> is?
+            {% blocktrans %}You have one chance to return to the living. Can you guess who the <strong>Angel</strong> is?{% endblocktrans %}
           </p>
           <div id="limbo-guess-controls" style="display: {% if state.can_guess_angel %}flex{% else %}none{% endif %}; gap: 0.5rem; justify-content: center; align-items: center; flex-wrap: wrap;">
             <select id="angel-guess-select" style="padding: 0.55rem; font-size: 0.95rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; min-width: 180px;">
               <!-- Filled dynamically -->
             </select>
             <button onclick="submitAngelGuess()" class="btn btn-primary" style="background: #e65100; border-color: #e65100; min-height: 44px; font-weight: 700;">
-              Guess Angel
+              {% trans "Guess Angel" %}
             </button>
           </div>
           <div id="limbo-wait-notice" style="display: {% if state.can_guess_angel %}none{% else %}block{% endif %}; font-size: 0.84rem; color: #fde68a; background: rgba(15,23,42,0.7); border: 1px solid #92400e; border-radius: 8px; padding: 0.55rem 0.75rem;">
-            ⏳ Wait for the Game Master to call your Limbo guessing stage during the night.
+            ⏳ {% trans "Wait for the Game Master to call your Limbo guessing stage during the night." %}
           </div>
           <div id="angel-guess-result" style="font-size: 0.9rem; margin-top: 0.65rem; font-weight: 700;"></div>
         </div>
@@ -1194,16 +1194,16 @@ html, body {
         <!-- Martyrdom Detonation Trigger Card (when eliminated) -->
         <div id="martyrdom-detonation-box" style="display: none; background: #450a0a; border: 2px solid #ef4444; border-radius: 12px; padding: 1rem; margin-bottom: 0.65rem; text-align: center;">
           <div style="font-size: 2.2rem; line-height: 1;">💣💥</div>
-          <h3 style="margin: 0.35rem 0 0.4rem; font-size: 1.15rem; color: #fca5a5; font-weight: 800;">MARTYRDOM: LIVE GRENADE ACTIVATED!</h3>
+          <h3 style="margin: 0.35rem 0 0.4rem; font-size: 1.15rem; color: #fca5a5; font-weight: 800;">{% trans "MARTYRDOM: LIVE GRENADE ACTIVATED!" %}</h3>
           <p style="font-size: 0.85rem; color: #fecaca; margin-bottom: 0.75rem; line-height: 1.4;">
-            You were eliminated! Drop your live grenade to take down one player with you into the grave:
+            {% trans "You were eliminated! Drop your live grenade to take down one player with you into the grave:" %}
           </p>
           <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center; flex-wrap: wrap;">
             <select id="martyrdom-detonate-select" style="padding: 0.5rem; font-size: 0.9rem; border-radius: 8px; border: 1px solid #7f1d1d; background: #1c1917; color: #fff; min-width: 180px;">
               <!-- Filled dynamically -->
             </select>
             <button onclick="submitMartyrdomDetonate()" class="btn btn-primary" style="background: #dc2626; border-color: #dc2626; min-height: 40px; font-weight: 800;">
-              💥 Detonate Grenade
+              💥 {% trans "Detonate Grenade" %}
             </button>
           </div>
         </div>
@@ -1212,19 +1212,19 @@ html, body {
         <div id="martyrdom-arm-box" style="display: none; background: #1c1917; border: 1px solid #78350f; border-radius: 10px; padding: 0.65rem 0.85rem; margin-bottom: 0.65rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
             <div style="font-weight: 700; font-size: 0.85rem; color: #fbbf24; display: flex; align-items: center; gap: 0.3rem;">
-              <span>💣 Prime Live Grenade Revenge</span>
+              <span>💣 {% trans "Prime Live Grenade Revenge" %}</span>
             </div>
-            <span id="martyrdom-armed-status" style="font-size: 0.75rem; color: #94a3b8;">Unarmed</span>
+            <span id="martyrdom-armed-status" style="font-size: 0.75rem; color: #94a3b8;">{% trans "Unarmed" %}</span>
           </div>
           <div style="display: flex; gap: 0.4rem; align-items: center;">
             <select id="martyrdom-arm-select" style="flex: 1; min-width: 0; padding: 0.4rem 0.55rem; border-radius: 6px; background: #0c0a09; border: 1px solid #78350f; color: #fff; font-size: 0.82rem;">
-              <option value="">-- Choose revenge victim --</option>
+              <option value="">{% trans "-- Choose revenge victim --" %}</option>
             </select>
             <button type="button" onclick="submitMartyrdomArm()" class="btn btn-sm" style="background: #b45309; border-color: #b45309; color: #fff; font-weight: 700; white-space: nowrap;">
-              Arm
+              {% trans "Arm" %}
             </button>
             <button type="button" id="btn-clear-martyrdom-target" onclick="clearMartyrdomTarget()" class="btn btn-sm" style="display: none; background: #292524; border-color: #44403c; color: #f87171; font-weight: 700; white-space: nowrap;">
-              Clear
+              {% trans "Clear" %}
             </button>
           </div>
         </div>
@@ -1233,10 +1233,10 @@ html, body {
         <div class="timer-banner">
           <div>
             <div id="timer-label" style="font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 0.8px;">
-              {{ state.timer.label|default:"Discussion" }}
+              {% trans "Discussion" as t_default_discussion %}{{ state.timer.label|default:t_default_discussion }}
             </div>
             <div style="font-size: 0.82rem; color: #94a3b8; margin-top: 0.15rem;">
-              Phase: <strong id="phase-text" style="color: #38bdf8;">{{ state.phase|title }}</strong> · Round <span id="round-num" style="color: #ffffff; font-weight: 700;">{{ state.round_number }}</span>
+              {% trans "Phase:" %} <strong id="phase-text" style="color: #38bdf8;">{{ state.phase|title }}</strong> · {% trans "Round" %} <span id="round-num" style="color: #ffffff; font-weight: 700;">{{ state.round_number }}</span>
             </div>
           </div>
           <div id="timer-val" class="timer-val">05:00</div>
@@ -1246,19 +1246,19 @@ html, body {
         <div id="player-pointing-card" style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 0.65rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
             <div style="font-weight: 700; font-size: 0.88rem; color: #f8fafc; display: flex; align-items: center; gap: 0.35rem;">
-              <span id="pointing-title-text">👉 Point Finger at Player</span>
+              <span id="pointing-title-text">👉 {% trans "Point Finger at Player" %}</span>
             </div>
-            <span id="player-pointing-status" style="font-size: 0.75rem; color: #94a3b8;">Not pointing</span>
+            <span id="player-pointing-status" style="font-size: 0.75rem; color: #94a3b8;">{% trans "Not pointing" %}</span>
           </div>
           <div style="display: flex; gap: 0.4rem; align-items: center;">
             <select id="player-pointing-select" style="flex: 1; min-width: 0; padding: 0.45rem 0.6rem; border-radius: 8px; background: #0f172a; border: 1px solid #475569; color: #fff; font-size: 0.85rem;">
-              <option value="">-- Choose player --</option>
+              <option value="">{% trans "-- Choose player --" %}</option>
             </select>
             <button type="button" id="btn-submit-point" onclick="sendPlayerPoint()" class="btn btn-sm" style="background: #38bdf8; border-color: #38bdf8; color: #0f172a; font-weight: 700; white-space: nowrap;">
-              👉 Point
+              👉 {% trans "Point" %}
             </button>
             <button type="button" id="btn-clear-point" onclick="clearPlayerPoint()" class="btn btn-sm" style="background: rgba(255,255,255,0.08); border-color: #475569; color: #cbd5e1; white-space: nowrap; display: none;">
-              ✕ Clear
+              ✕ {% trans "Clear" %}
             </button>
           </div>
         </div>
@@ -1266,39 +1266,40 @@ html, body {
         <!-- Night Mode (Eyes Closed Anti-Cheat Screen) -->
         <div id="night-screen-box" style="display: none; background: #0f172a; color: #fff; padding: 1.5rem 1.15rem; border-radius: 14px; margin-bottom: 0.65rem; border: 2px solid #3b82f6; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
           <div style="font-size: 2.75rem; margin-bottom: 0.4rem;">😴</div>
-          <h3 id="night-title-text" style="margin-top: 0; font-size: 1.2rem; color: #93c5fd; font-weight: 800;">🌙 Night Phase — Eyes Closed</h3>
+          <h3 id="night-title-text" style="margin-top: 0; font-size: 1.2rem; color: #93c5fd; font-weight: 800;">🌙 {% trans "Night Phase — Eyes Closed" %}</h3>
           <p id="night-desc-text" style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 0.85rem; line-height: 1.45;">
-            Put your head down and close your eyes. Listen to the Game Master's voice.
+            {% trans "Put your head down and close your eyes. Listen to the Game Master's voice." %}
           </p>
           
           <div id="night-rule-text" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.82rem; color: #94a3b8; line-height: 1.4; margin-bottom: 0.5rem;">
-            👉 When your role is called, wake up silently and <strong>point your finger</strong> at your target. Do NOT touch or look at your phone.
+            {% blocktrans %}👉 When your role is called, wake up silently and <strong>point your finger</strong> at your target. Do NOT touch or look at your phone.{% endblocktrans %}
           </div>
 
           <!-- Secret Detective Reveal pushed by GM -->
           <div id="player-detective-reveal" style="display: none; background: #1e293b; border: 2px solid #a855f7; border-radius: 10px; padding: 0.85rem 1rem; margin-top: 0.85rem; text-align: left;">
-            <div style="font-size: 0.75rem; color: #d8b4fe; font-weight: 700; text-transform: uppercase;">🔍 Game Master Secret Revelation:</div>
+            <div style="font-size: 0.75rem; color: #d8b4fe; font-weight: 700; text-transform: uppercase;">🔍 {% trans "Game Master Secret Revelation:" %}</div>
             <div id="player-detective-reveal-text" style="font-size: 1.05rem; font-weight: 800; color: #fff; margin-top: 0.25rem;"></div>
           </div>
         </div>
 
         <!-- Silence / Limbo Speech Block Banner -->
         <div id="cannot-speak-banner" style="display: none; background: #3b0764; border: 1px solid #9333ea; border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 0.65rem; color: #f3e8ff;">
-          <div style="font-weight: 800; font-size: 0.95rem;">🤐 Forced Silence Active!</div>
+          <div style="font-weight: 800; font-size: 0.95rem;">🤐 {% trans "Forced Silence Active!" %}</div>
           <div style="font-size: 0.82rem; margin-top: 0.2rem; color: #e9d5ff;">
-            You cannot speak, whisper, or gesture during daytime discussion! (You are still permitted to cast votes).
+            {% trans "You cannot speak, whisper, or gesture during daytime discussion! (You are still permitted to cast votes)." %}
           </div>
         </div>
 
         <!-- Town Ghost Spectral Messaging Widget -->
         <div id="ghost-message-card" style="display: none; background: #1e1b4b; border: 1px solid #6366f1; border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 0.65rem;">
-          <div style="font-weight: 800; font-size: 0.92rem; color: #a5b4fc;">👻 Spectral Message to the Town</div>
+          <div style="font-weight: 800; font-size: 0.92rem; color: #a5b4fc;">👻 {% trans "Spectral Message to the Town" %}</div>
           <div style="font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; margin-bottom: 0.5rem;">
-            As a Ghost, you cannot vote or die, but you can transmit a secret spectral clue. The Game Master will review and announce it at dawn!
+            {% trans "As a Ghost, you cannot vote or die, but you can transmit a secret spectral clue. The Game Master will review and announce it at dawn!" %}
           </div>
           <div style="display: flex; gap: 0.4rem;">
-            <input id="ghost-message-input" type="text" maxlength="160" placeholder="Type your spectral clue here..." style="flex: 1; min-width: 0; padding: 0.45rem 0.65rem; border-radius: 6px; background: #0f172a; border: 1px solid #475569; color: #fff; font-size: 0.85rem;">
-            <button onclick="sendGhostMessage()" class="btn btn-sm" style="background: #6366f1; border-color: #6366f1; color: #fff; font-weight: 700; white-space: nowrap;">Send Clue</button>
+            {% trans "Type your spectral clue here..." as t_ghost_ph %}
+            <input id="ghost-message-input" type="text" maxlength="160" placeholder="{{ t_ghost_ph }}" style="flex: 1; min-width: 0; padding: 0.45rem 0.65rem; border-radius: 6px; background: #0f172a; border: 1px solid #475569; color: #fff; font-size: 0.85rem;">
+            <button onclick="sendGhostMessage()" class="btn btn-sm" style="background: #6366f1; border-color: #6366f1; color: #fff; font-weight: 700; white-space: nowrap;">{% trans "Send Clue" %}</button>
           </div>
           <div id="ghost-message-status" style="font-size: 0.75rem; color: #38bdf8; margin-top: 0.35rem; display: none;"></div>
         </div>
@@ -1306,20 +1307,20 @@ html, body {
         <!-- Lover Heartbreak Warning Banner -->
         <div id="heartbreak-warning-banner" style="display: none; background: #450a0a; border: 2px solid #ef4444; border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; color: #fef2f2;">
           <div style="font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; gap: 0.35rem;">
-            <span>💔</span> <span>Grief-Stricken Lover</span>
+            <span>💔</span> <span>{% trans "Grief-Stricken Lover" %}</span>
           </div>
           <div style="font-size: 0.82rem; margin-top: 0.25rem; color: #fca5a5; line-height: 1.4;">
-            Your bound partner was executed by the town! You are overwhelmed with heartbreak and will perish at dawn unless a Successor steps in!
+            {% trans "Your bound partner was executed by the town! You are overwhelmed with heartbreak and will perish at dawn unless a Successor steps in!" %}
           </div>
         </div>
 
         <!-- Successor Waiting Card -->
         <div id="successor-waiting-card" style="display: none; background: #042f2e; border: 2px solid #14b8a6; border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; color: #ccfbf1;">
           <div style="font-weight: 800; font-size: 0.98rem; display: flex; align-items: center; gap: 0.35rem; color: #2dd4bf;">
-            <span>⏳</span> <span>Successor (Inheritor) — Waiting in the Wings</span>
+            <span>⏳</span> <span>{% trans "Successor (Inheritor) — Waiting in the Wings" %}</span>
           </div>
           <div style="font-size: 0.82rem; margin-top: 0.25rem; color: #99f6e4; line-height: 1.45;">
-            You are observing the battle. The moment any player permanently falls, you will immediately inherit their role, faction, and abilities! If a lover dies, you will step in as the new partner and avert heartbreak!
+            {% trans "You are observing the battle. The moment any player permanently falls, you will immediately inherit their role, faction, and abilities! If a lover dies, you will step in as the new partner and avert heartbreak!" %}
           </div>
         </div>
 
@@ -1327,15 +1328,15 @@ html, body {
         <div id="player-gazette-card" style="background: #1e293b; border: 1px solid #d97706; border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; color: #f8fafc;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; flex-wrap: wrap; gap: 0.35rem;">
             <div style="font-weight: 800; font-size: 0.95rem; color: #f59e0b; display: flex; align-items: center; gap: 0.35rem;">
-              <span id="gazette-title-text">🗞️ Town Gazette</span>
+              <span id="gazette-title-text">🗞️ {% trans "Town Gazette" %}</span>
             </div>
-            <span id="gazette-quota-badge" style="font-size: 0.72rem; color: #cbd5e1; background: #334155; padding: 0.15rem 0.45rem; border-radius: 999px;">1 post per day</span>
+            <span id="gazette-quota-badge" style="font-size: 0.72rem; color: #cbd5e1; background: #334155; padding: 0.15rem 0.45rem; border-radius: 999px;">{% trans "1 post per day" %}</span>
           </div>
 
           <!-- Published Gazette Feed for Today (Shown Above Form for Mobile Visibility) -->
           <div id="gazette-published-feed" style="display: none; margin-top: 0.35rem; margin-bottom: 0.65rem; border-bottom: 1px solid #334155; padding-bottom: 0.55rem;">
             <div id="gazette-feed-title" style="font-size: 0.78rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; margin-bottom: 0.35rem;">
-              📢 Today's Published Gazette:
+              📢 {% trans "Today's Published Gazette:" %}
             </div>
             <div id="gazette-feed-list" style="display: block;"></div>
           </div>
@@ -1343,17 +1344,18 @@ html, body {
           <!-- Submission Form -->
           <div id="gazette-submit-form" style="margin-top: 0.4rem;">
             <div id="gazette-desc-text" style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.35rem;">
-              Submit a headline, tip, or suspicion. The Game Master will review and publish it at the start of the day:
+              {% trans "Submit a headline, tip, or suspicion. The Game Master will review and publish it at the start of the day:" %}
             </div>
-            <textarea id="gazette-message-input" maxlength="200" rows="2" placeholder="e.g. 'I do not trust Player #3, watch them carefully tonight!'" style="width: 100%; box-sizing: border-box; padding: 0.45rem 0.65rem; border-radius: 8px; background: #0f172a; border: 1px solid #475569; color: #fff; font-size: 16px; resize: none; margin-bottom: 0.4rem;"></textarea>
+            {% trans "e.g. 'I do not trust Player #3, watch them carefully tonight!'" as t_gazette_ph %}
+            <textarea id="gazette-message-input" maxlength="200" rows="2" placeholder="{{ t_gazette_ph }}" style="width: 100%; box-sizing: border-box; padding: 0.45rem 0.65rem; border-radius: 8px; background: #0f172a; border: 1px solid #475569; color: #fff; font-size: 16px; resize: none; margin-bottom: 0.4rem;"></textarea>
             
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem;">
               <label style="font-size: 0.8rem; color: #cbd5e1; display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;">
                 <input type="checkbox" id="gazette-anon-checkbox" style="cursor: pointer;">
-                <span id="gazette-anon-text">🕶️ Post Anonymously</span>
+                <span id="gazette-anon-text">🕶️ {% trans "Post Anonymously" %}</span>
               </label>
               <button id="btn-submit-gazette" onclick="sendGazetteBulletin()" class="btn btn-sm" style="background: #d97706; border-color: #d97706; color: #fff; font-weight: 700;">
-                📰 Send to Gazette
+                📰 {% trans "Send to Gazette" %}
               </button>
             </div>
             <div id="gazette-submit-status" style="font-size: 0.78rem; color: #38bdf8; margin-top: 0.35rem; display: none;"></div>
@@ -1361,14 +1363,14 @@ html, body {
 
           <!-- Already submitted / quota reached notification -->
           <div id="gazette-submitted-notice" style="display: none; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.82rem; color: #a7f3d0; margin-top: 0.4rem;">
-            ✓ Your bulletin was submitted to the Gazette desk. Awaiting morning publication.
+            ✓ {% trans "Your bulletin was submitted to the Gazette desk. Awaiting morning publication." %}
           </div>
         </div>
 
         <!-- Active Cards in Play (Configurable by GM) -->
         <div id="active-cards-box" style="display: none; background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 0.75rem 0.95rem; margin-bottom: 0.65rem;">
           <div style="font-size: 0.82rem; font-weight: 800; color: #93c5fd; margin-bottom: 0.45rem; display: flex; align-items: center; justify-content: space-between;">
-            <span>🃏 Active Cards in Play</span>
+            <span>🃏 {% trans "Active Cards in Play" %}</span>
             <span id="active-cards-total" style="font-size: 0.72rem; color: #94a3b8; font-weight: 600;"></span>
           </div>
           <div id="active-cards-list" style="display: flex; flex-wrap: wrap; gap: 0.4rem;"></div>
@@ -1376,7 +1378,7 @@ html, body {
 
         <!-- Morning Dawn Report -->
         <div id="dawn-box" style="display: none; background: #2e1d05; border: 1px solid #92400e; border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">
-          <h3 id="dawn-title-text" style="margin-top: 0; font-size: 1rem; color: #fde68a; font-weight: 700;">☀️ Dawn Report</h3>
+          <h3 id="dawn-title-text" style="margin-top: 0; font-size: 1rem; color: #fde68a; font-weight: 700;">☀️ {% trans "Dawn Report" %}</h3>
           <ul id="dawn-report-list" style="margin: 0; padding-left: 1.25rem; font-size: 0.88rem; color: #fef3c7; line-height: 1.45;"></ul>
         </div>
 
@@ -1395,13 +1397,13 @@ html, body {
         <div style="border-bottom: 1px solid #334155; padding-bottom: 0.5rem; margin-bottom: 0.65rem; display: flex; justify-content: space-between; align-items: center;">
           <div>
             <h3 id="p-chat-title" style="margin: 0; font-size: 1.05rem; color: #38bdf8; display: flex; align-items: center; gap: 0.4rem;">
-              <span>💬</span> <span>Host Direct Messages</span>
+              <span>💬</span> <span>{% trans "Host Direct Messages" %}</span>
             </h3>
             <div id="p-chat-desc" style="font-size: 0.76rem; color: #94a3b8; margin-top: 0.2rem;">
-              Send a discreet private question or note to the Game Master without alerting other players.
+              {% trans "Send a discreet private question or note to the Game Master without alerting other players." %}
             </div>
           </div>
-          <span style="font-size: 0.72rem; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.15rem 0.45rem; border-radius: 999px; white-space: nowrap;">🔒 Private</span>
+          <span style="font-size: 0.72rem; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.15rem 0.45rem; border-radius: 999px; white-space: nowrap;">🔒 {% trans "Private" %}</span>
         </div>
 
         <!-- Message History List -->
@@ -1410,18 +1412,23 @@ html, body {
         </div>
 
         <!-- Quick Prompts for Player -->
+        {% trans "❓ Can I use my ability tonight?" as t_qp_ability %}
+        {% trans "🌫️ Who is currently in Limbo?" as t_qp_limbo %}
+        {% trans "🤐 Am I silenced or suppressed?" as t_qp_silenced %}
+        {% trans "👀 Quick rule question." as t_qp_rule %}
         <div id="player-chat-quick-prompts" style="display: flex; gap: 0.35rem; overflow-x: auto; padding-bottom: 0.4rem; margin-bottom: 0.4rem; -webkit-overflow-scrolling: touch;">
-          <button type="button" onclick="quickFillPlayerChat('❓ Can I use my ability tonight?')" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid #334155; white-space: nowrap;">❓ Use power tonight?</button>
-          <button type="button" onclick="quickFillPlayerChat('🌫️ Who is currently in Limbo?')" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid #334155; white-space: nowrap;">🌫️ Who in Limbo?</button>
-          <button type="button" onclick="quickFillPlayerChat('🤐 Am I silenced or suppressed?')" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid #334155; white-space: nowrap;">🤐 Am I silenced?</button>
-          <button type="button" onclick="quickFillPlayerChat('👀 Quick rule question.')" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid #334155; white-space: nowrap;">👀 Rule question</button>
+          <button type="button" onclick="quickFillPlayerChat('{{ t_qp_ability|escapejs }}')" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid #334155; white-space: nowrap;">❓ {% trans "Use power tonight?" %}</button>
+          <button type="button" onclick="quickFillPlayerChat('{{ t_qp_limbo|escapejs }}')" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid #334155; white-space: nowrap;">🌫️ {% trans "Who in Limbo?" %}</button>
+          <button type="button" onclick="quickFillPlayerChat('{{ t_qp_silenced|escapejs }}')" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid #334155; white-space: nowrap;">🤐 {% trans "Am I silenced?" %}</button>
+          <button type="button" onclick="quickFillPlayerChat('{{ t_qp_rule|escapejs }}')" class="btn btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid #334155; white-space: nowrap;">👀 {% trans "Rule question" %}</button>
         </div>
 
         <!-- Composer -->
+        {% trans "Type private message to Host... (Press Enter)" as t_chat_ph %}
         <form id="player-chat-form" onsubmit="sendPlayerDirectMessage(event)" style="display: flex; gap: 0.5rem; align-items: center; margin: 0;">
-          <input type="text" id="player-chat-input" maxlength="500" placeholder="Type private message to Host... (Press Enter)" style="flex: 1; min-width: 0; min-height: 48px; padding: 0.65rem 0.85rem; border-radius: 10px; background: #0f172a; border: 1.5px solid #334155; color: #fff; font-size: 1rem; outline: none; box-sizing: border-box;" autocomplete="off" />
+          <input type="text" id="player-chat-input" maxlength="500" placeholder="{{ t_chat_ph }}" style="flex: 1; min-width: 0; min-height: 48px; padding: 0.65rem 0.85rem; border-radius: 10px; background: #0f172a; border: 1.5px solid #334155; color: #fff; font-size: 1rem; outline: none; box-sizing: border-box;" autocomplete="off" />
           <button type="submit" id="btn-player-chat-send" class="btn btn-primary" style="min-height: 48px; padding: 0.55rem 1.15rem; font-size: 0.95rem; font-weight: 700; white-space: nowrap; border-radius: 10px; display: inline-flex; align-items: center; gap: 0.35rem;">
-            <span>Send</span> <span>➤</span>
+            <span>{% trans "Send" %}</span> <span>➤</span>
           </button>
         </form>
       </div>
@@ -1435,23 +1442,23 @@ html, body {
         <div class="notes-header">
           <div>
             <h3 class="notes-title">
-              <span>📝 Investigation Notepad</span>
+              <span>📝 {% trans "Investigation Notepad" %}</span>
             </h3>
             <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.15rem;">
-              Private to you · <span id="notes-save-status" style="color: #4ade80; font-weight: 700;">Auto-saved</span>
+              {% trans "Private to you" %} · <span id="notes-save-status" style="color: #4ade80; font-weight: 700;">{% trans "Auto-saved" %}</span>
             </div>
           </div>
           <div class="notes-tools">
-            <button type="button" onclick="autoFillPlayerRoster(false)" class="btn btn-sm" title="Populate or append player roster">
-              👥 Roster
+            <button type="button" onclick="autoFillPlayerRoster(false)" class="btn btn-sm" title="{% trans "Populate or append player roster" %}">
+              👥 {% trans "Roster" %}
             </button>
-            <button type="button" onclick="copyPlayerNotes()" class="btn btn-sm" title="Copy notes to clipboard">
-              📋 Copy
+            <button type="button" onclick="copyPlayerNotes()" class="btn btn-sm" title="{% trans "Copy notes to clipboard" %}">
+              📋 {% trans "Copy" %}
             </button>
-            <button type="button" onclick="clearPlayerNotes()" class="btn btn-sm" style="background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" title="Clear notepad">
-              🗑️ Clear
+            <button type="button" onclick="clearPlayerNotes()" class="btn btn-sm" style="background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" title="{% trans "Clear notepad" %}">
+              🗑️ {% trans "Clear" %}
             </button>
-            <button type="button" id="btn-toggle-notes" onclick="togglePlayerNotes()" class="btn btn-sm" style="font-size: 1rem; padding: 0.15rem 0.65rem;" title="Collapse/Expand">
+            <button type="button" id="btn-toggle-notes" onclick="togglePlayerNotes()" class="btn btn-sm" style="font-size: 1rem; padding: 0.15rem 0.65rem;" title="{% trans "Collapse/Expand" %}">
               −
             </button>
           </div>
@@ -1461,28 +1468,37 @@ html, body {
           <!-- Quick Action Tells (Emojis) -->
           <div class="notes-subrow">
             <div class="notes-subrow-label">
-              <span>⚡ Quick Action Tells</span>
-              <span style="font-weight: normal; text-transform: none; font-size: 0.72rem; color: #94a3b8;">Tap to insert</span>
+              <span>⚡ {% trans "Quick Action Tells" %}</span>
+              <span style="font-weight: normal; text-transform: none; font-size: 0.72rem; color: #94a3b8;">{% trans "Tap to insert" %}</span>
             </div>
+            {% trans "voted" as t_snip_voted %}
+            {% trans "delayed vote" as t_snip_delayed %}
+            {% trans "quiet" as t_snip_quiet %}
+            {% trans "nervous" as t_snip_nervous %}
+            {% trans "sus" as t_snip_sus %}
+            {% trans "innocent" as t_snip_innocent %}
+            {% trans "accused" as t_snip_accused %}
+            {% trans "lied" as t_snip_lied %}
+            {% trans "claimed" as t_snip_claimed %}
             <div class="notes-chips-container">
-              <button type="button" onclick="insertNoteSnippet('🗳️ voted ')" class="notes-emoji-chip">🗳️ Voted</button>
-              <button type="button" onclick="insertNoteSnippet('⏱️ delayed vote ')" class="notes-emoji-chip">⏱️ Delayed Vote</button>
-              <button type="button" onclick="insertNoteSnippet('🤫 quiet ')" class="notes-emoji-chip">🤫 Quiet</button>
-              <button type="button" onclick="insertNoteSnippet('😰 nervous ')" class="notes-emoji-chip">😰 Nervous</button>
-              <button type="button" onclick="insertNoteSnippet('🐺 sus ')" class="notes-emoji-chip">🐺 Sus</button>
-              <button type="button" onclick="insertNoteSnippet('🛡️ innocent ')" class="notes-emoji-chip">🛡️ Innocent</button>
-              <button type="button" onclick="insertNoteSnippet('🎯 accused ')" class="notes-emoji-chip">🎯 Accused</button>
-              <button type="button" onclick="insertNoteSnippet('🤥 lied ')" class="notes-emoji-chip">🤥 Lie</button>
-              <button type="button" onclick="insertNoteSnippet('👁️ claimed ')" class="notes-emoji-chip">👁️ Claimed</button>
-              <button type="button" onclick="insertNoteSnippet('• ')" class="notes-emoji-chip" style="font-weight: 800;">• Bullet</button>
+              <button type="button" onclick="insertNoteSnippet('🗳️ {{ t_snip_voted|escapejs }} ')" class="notes-emoji-chip">🗳️ {% trans "Voted" %}</button>
+              <button type="button" onclick="insertNoteSnippet('⏱️ {{ t_snip_delayed|escapejs }} ')" class="notes-emoji-chip">⏱️ {% trans "Delayed Vote" %}</button>
+              <button type="button" onclick="insertNoteSnippet('🤫 {{ t_snip_quiet|escapejs }} ')" class="notes-emoji-chip">🤫 {% trans "Quiet" %}</button>
+              <button type="button" onclick="insertNoteSnippet('😰 {{ t_snip_nervous|escapejs }} ')" class="notes-emoji-chip">😰 {% trans "Nervous" %}</button>
+              <button type="button" onclick="insertNoteSnippet('🐺 {{ t_snip_sus|escapejs }} ')" class="notes-emoji-chip">🐺 {% trans "Sus" %}</button>
+              <button type="button" onclick="insertNoteSnippet('🛡️ {{ t_snip_innocent|escapejs }} ')" class="notes-emoji-chip">🛡️ {% trans "Innocent" %}</button>
+              <button type="button" onclick="insertNoteSnippet('🎯 {{ t_snip_accused|escapejs }} ')" class="notes-emoji-chip">🎯 {% trans "Accused" %}</button>
+              <button type="button" onclick="insertNoteSnippet('🤥 {{ t_snip_lied|escapejs }} ')" class="notes-emoji-chip">🤥 {% trans "Lie" %}</button>
+              <button type="button" onclick="insertNoteSnippet('👁️ {{ t_snip_claimed|escapejs }} ')" class="notes-emoji-chip">👁️ {% trans "Claimed" %}</button>
+              <button type="button" onclick="insertNoteSnippet('• ')" class="notes-emoji-chip" style="font-weight: 800;">• {% trans "Bullet" %}</button>
             </div>
           </div>
 
           <!-- Roles in Play Chips -->
           <div class="notes-subrow">
             <div class="notes-subrow-label">
-              <span>🎭 Roles in Play</span>
-              <span style="font-weight: normal; text-transform: none; font-size: 0.72rem; color: #94a3b8;">Tap to tag suspected role</span>
+              <span>🎭 {% trans "Roles in Play" %}</span>
+              <span style="font-weight: normal; text-transform: none; font-size: 0.72rem; color: #94a3b8;">{% trans "Tap to tag suspected role" %}</span>
             </div>
             <div id="notes-role-chips" class="notes-chips-container">
               <!-- Populated from state.roles_in_play / ROLES_CATALOGUE -->
@@ -1492,8 +1508,8 @@ html, body {
           <!-- Player Mention Chips -->
           <div class="notes-subrow">
             <div class="notes-subrow-label">
-              <span>👤 Mention Player</span>
-              <span style="font-weight: normal; text-transform: none; font-size: 0.72rem; color: #94a3b8;">Type @ or tap below</span>
+              <span>👤 {% trans "Mention Player" %}</span>
+              <span style="font-weight: normal; text-transform: none; font-size: 0.72rem; color: #94a3b8;">{% trans "Type @ or tap below" %}</span>
             </div>
             <div id="notes-player-chips" class="notes-chips-container">
               <!-- Filled dynamically from state.players -->
@@ -1501,11 +1517,13 @@ html, body {
           </div>
 
           <!-- Canvas / Textarea -->
+          {% trans "Jot down suspicions, tells, vote patterns, or defense contradictions..." as t_notes_ph1 %}
+          {% trans "Tip: Type @ to mention a player, or tap the quick emoji buttons above." as t_notes_ph2 %}
           <div class="notes-canvas-wrapper">
             <textarea
               id="player-notes-textarea"
               class="notes-textarea"
-              placeholder="Jot down suspicions, tells, vote patterns, or defense contradictions...&#10;Tip: Type @ to mention a player, or tap the quick emoji buttons above."
+              placeholder="{{ t_notes_ph1 }}&#10;{{ t_notes_ph2 }}"
               oninput="handleNotesInput()"
             ></textarea>
             <!-- @ Autocomplete Dropdown -->
@@ -1514,9 +1532,9 @@ html, body {
 
           <!-- Footer Info & Quick Helpers -->
           <div class="notes-footer">
-            <span id="notes-char-count">0 characters</span>
+            <span id="notes-char-count">{% trans "0 characters" %}</span>
             <span id="notes-toast" style="color: #818cf8; font-weight: 700; transition: opacity 0.2s;"></span>
-            <span>🔒 Only you can see this</span>
+            <span>🔒 {% trans "Only you can see this" %}</span>
           </div>
         </div>
       </div>
@@ -1533,16 +1551,16 @@ html, body {
             <span style="font-size: 2rem; line-height: 1;">👤</span>
             <div>
               <div style="display: flex; align-items: center; gap: 0.45rem;">
-                <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #ffffff;" id="info-player-name">{{ state.me.name }}</h3>
-                <button type="button" onclick="promptRenameSelf()" class="btn btn-sm" style="min-height: 22px; padding: 0.1rem 0.45rem; font-size: 0.72rem; background: #334155; border: 1px solid #475569; color: #cbd5e1;" title="Change your name">✏️ Edit</button>
+                    <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #ffffff;" id="info-player-name">{{ state.me.name }}</h3>
+                <button type="button" onclick="promptRenameSelf()" class="btn btn-sm" style="min-height: 22px; padding: 0.1rem 0.45rem; font-size: 0.72rem; background: #334155; border: 1px solid #475569; color: #cbd5e1;" title="{% trans "Change your name" %}">✏️ {% trans "Edit" %}</button>
               </div>
               <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.15rem;">
-                Room <span class="app-room-pill">{{ code }}</span> · <span id="info-player-seat">Seat #{% if state.me.seat_number %}{{ state.me.seat_number }}{% else %}--{% endif %}</span>
+                {% trans "Room" %} <span class="app-room-pill">{{ code }}</span> · <span id="info-player-seat">{% trans "Seat" %} #{% if state.me.seat_number %}{{ state.me.seat_number }}{% else %}--{% endif %}</span>
               </div>
             </div>
           </div>
           <div>
-            <span class="badge badge-{{ state.me.status }}" id="info-status-pill" style="font-size: 0.8rem; padding: 0.25rem 0.6rem;">{{ state.me.status }}</span>
+            <span class="badge badge-{{ state.me.status }}" id="info-status-pill" style="font-size: 0.8rem; padding: 0.25rem 0.6rem;">{{ state.me.status_display|default:state.me.status }}</span>
           </div>
         </div>
       </div>
@@ -1558,17 +1576,20 @@ html, body {
               <div style="display: flex; align-items: center; gap: 0.6rem;">
                 <span id="role-emoji" class="role-emoji">{{ state.me.role.emoji|default:"🎴" }}</span>
                 <div>
-                  <h2 id="role-name" class="role-title">{{ state.me.role.name|default:"Role Unassigned" }}</h2>
-                  <span id="role-faction" class="role-faction-badge">{{ state.me.role.faction|default:"Waiting for GM" }}</span>
+                  {% trans "Role Unassigned" as t_role_unassigned %}
+                  {% trans "Waiting for GM" as t_waiting_gm %}
+                  <h2 id="role-name" class="role-title">{{ state.me.role.name|default:t_role_unassigned }}</h2>
+                  <span id="role-faction" class="role-faction-badge">{{ state.me.role.faction|default:t_waiting_gm }}</span>
                 </div>
               </div>
               <div class="card-status-pill" id="card-status-pill">
-                🔒 Tap to hide
+                🔒 {% trans "Tap to hide" %}
               </div>
             </div>
             
+            {% trans "Please wait for the game master to deal roles." as t_wait_deal %}
             <p id="role-desc" class="role-description">
-              {{ state.me.role.description|default:"Please wait for the game master to deal roles." }}
+              {{ state.me.role.description|default:t_wait_deal }}
             </p>
 
             <!-- Packmates / Lover Info -->
@@ -1577,7 +1598,7 @@ html, body {
             <!-- How to Play Quick Modal Trigger -->
             <div id="role-guide-btn-wrap" style="margin-top: 0.65rem; display: {% if state.phase != 'lobby' and state.me.role and state.me.role.guide %}flex{% else %}none{% endif %}; justify-content: flex-end;">
               <button type="button" onclick="event.stopPropagation(); openPlayerModal('my-role-guide-modal')" onpointerdown="event.stopPropagation()" class="btn btn-sm" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 0.8rem; border-radius: 999px; padding: 0.35rem 0.85rem; cursor: pointer;">
-                📖 How to Play this Role
+                📖 {% trans "How to Play this Role" %}
               </button>
             </div>
           </div>
@@ -1586,9 +1607,9 @@ html, body {
           <div id="reveal-overlay" class="reveal-overlay">
             <div class="shield-icon" id="shield-icon">👁️</div>
             <div>
-              <div class="shield-title" id="shield-title">Touch &amp; Hold to Peek Role</div>
-              <div class="shield-desc" id="shield-desc">Hold finger down · Releases to hide</div>
-              <div class="shield-tap-hint">or tap to toggle</div>
+              <div class="shield-title" id="shield-title">{% trans "Touch & Hold to Peek Role" %}</div>
+              <div class="shield-desc" id="shield-desc">{% trans "Hold finger down · Releases to hide" %}</div>
+              <div class="shield-tap-hint">{% trans "or tap to toggle" %}</div>
             </div>
           </div>
         </div>
@@ -1597,30 +1618,31 @@ html, body {
       <!-- Reconnection Link & Room Tools Card -->
       <div class="player-panel" style="margin-bottom: 0.65rem;">
         <h4 style="margin: 0 0 0.5rem; font-size: 0.85rem; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.5px; font-weight: 700;">
-          🔗 Reconnection &amp; Room Tools
+          🔗 {% trans "Reconnection & Room Tools" %}
         </h4>
         <p style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.45; margin: 0 0 0.75rem;">
-          Save your secret link so you can return or switch devices without losing your seat.
+          {% trans "Save your secret link so you can return or switch devices without losing your seat." %}
         </p>
         <div style="display: flex; flex-direction: column; gap: 0.5rem;">
           <button type="button" onclick="copyReconnectLink(this)" class="btn" style="width: 100%; background: #1e293b; border: 1px solid #38bdf8; color: #38bdf8; font-weight: 700; min-height: 44px; font-size: 0.9rem;">
-            📋 Copy Secret Reconnect Link
+            📋 {% trans "Copy Secret Reconnect Link" %}
           </button>
           <button type="button" onclick="openPlayerModal('all-roles-modal')" class="btn" style="width: 100%; background: #1e293b; border: 1px solid #334155; color: #f8fafc; min-height: 44px; font-size: 0.9rem;">
-            📚 All Roles Catalogue &amp; Strategy
+            📚 {% trans "All Roles Catalogue & Strategy" %}
           </button>
           <button type="button" onclick="promptRenameSelf()" class="btn" style="width: 100%; background: #1e293b; border: 1px solid #475569; color: #f8fafc; font-size: 0.9rem; min-height: 42px;">
-            ✏️ Change My Player Name
+            ✏️ {% trans "Change My Player Name" %}
           </button>
-          <button type="button" onclick="triggerForceReload('Refreshing game to latest version...')" class="btn" style="width: 100%; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; font-size: 0.85rem; min-height: 40px;">
-            🔄 Reload &amp; Sync Latest Version
+          {% trans "Refreshing game to latest version..." as t_refreshing_ver %}
+          <button type="button" onclick="triggerForceReload('{{ t_refreshing_ver|escapejs }}')" class="btn" style="width: 100%; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; font-size: 0.85rem; min-height: 40px;">
+            🔄 {% trans "Reload & Sync Latest Version" %}
           </button>
           <a href="{% url 'gamerooms:room-list' %}" class="btn" style="width: 100%; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; text-decoration: none; min-height: 44px; font-weight: 600; font-size: 0.9rem;">
-            🚪 Leave Game Room
+            🚪 {% trans "Leave Game Room" %}
           </a>
         </div>
         <div style="font-size: 0.75rem; color: #94a3b8; display: flex; justify-content: space-between; align-items: center; padding-top: 0.45rem; border-top: 1px solid #334155; margin-top: 0.45rem;">
-          <span>System Version</span>
+          <span>{% trans "System Version" %}</span>
           <span style="font-family: ui-monospace, monospace; color: #cbd5e1;" id="p-reconnect-version">{{ app_version }}</span>
         </div>
       </div>
@@ -1629,51 +1651,51 @@ html, body {
   </div><!-- end #player-app-grid -->
 
   <div style="text-align: center; font-size: 0.72rem; color: #64748b; padding: 1.5rem 0 5rem; font-family: ui-monospace, monospace;">
-    Lupus Party Game · <span id="p-footer-version">{{ app_version }}</span>
+    {% trans "Lupus Party Game" %} · <span id="p-footer-version">{{ app_version }}</span>
   </div>
 </div><!-- end .player-container -->
 
 <!-- Fixed Native App Bottom Navigation Bar -->
-<nav class="app-bottom-bar" id="app-bottom-bar" aria-label="Game App Tabs">
+<nav class="app-bottom-bar" id="app-bottom-bar" aria-label="{% trans "Game App Tabs" %}">
   <button type="button" class="bottom-tab-btn" id="b-tab-table" onclick="setAppTab('table')">
     <div class="bottom-tab-icon-wrap">
       <span class="bottom-tab-icon">👥</span>
       <span id="b-alive-count" class="bottom-tab-badge badge-counter">--</span>
     </div>
-    <span class="bottom-tab-label" id="b-lbl-table">Table</span>
+    <span class="bottom-tab-label" id="b-lbl-table">{% trans "Table" %}</span>
   </button>
   <button type="button" class="bottom-tab-btn active" id="b-tab-play" onclick="setAppTab('play')">
     <div class="bottom-tab-icon-wrap">
       <span class="bottom-tab-icon">⚡</span>
       <span id="b-play-badge" class="bottom-tab-badge" style="display: none;">!</span>
     </div>
-    <span class="bottom-tab-label" id="b-lbl-play">Game</span>
+    <span class="bottom-tab-label" id="b-lbl-play">{% trans "Game" %}</span>
   </button>
   <button type="button" class="bottom-tab-btn" id="b-tab-chat" onclick="setAppTab('chat')">
     <div class="bottom-tab-icon-wrap">
       <span class="bottom-tab-icon">💬</span>
       <span id="b-chat-badge" class="bottom-tab-badge" style="display: none;">0</span>
     </div>
-    <span class="bottom-tab-label" id="b-lbl-chat">Host Chat</span>
+    <span class="bottom-tab-label" id="b-lbl-chat">{% trans "Host Chat" %}</span>
   </button>
   <button type="button" class="bottom-tab-btn" id="b-tab-notes" onclick="setAppTab('notes')">
     <div class="bottom-tab-icon-wrap">
       <span class="bottom-tab-icon">📝</span>
     </div>
-    <span class="bottom-tab-label" id="b-lbl-notes">Notes</span>
+    <span class="bottom-tab-label" id="b-lbl-notes">{% trans "Notes" %}</span>
   </button>
   <button type="button" class="bottom-tab-btn" id="b-tab-info" onclick="setAppTab('info')">
     <div class="bottom-tab-icon-wrap">
       <span class="bottom-tab-icon">🎴</span>
     </div>
-    <span class="bottom-tab-label" id="b-lbl-info">My Role</span>
+    <span class="bottom-tab-label" id="b-lbl-info">{% trans "My Role" %}</span>
   </button>
 </nav>
 
 <!-- Floating Shortcut Button (preserved for tests) -->
 <div id="floating-notes-pill" class="floating-notes-pill" style="display: none;" onclick="openAndScrollToNotes()">
   <span>📝</span>
-  <span>Notes</span>
+  <span>{% trans "Notes" %}</span>
 </div>
 
 <!-- Modal: My Role Quick Guide & Strategy -->
@@ -1681,39 +1703,39 @@ html, body {
   <div class="modal-content" style="max-height: 85vh; overflow-y: auto; text-align: left; padding: 1.25rem;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 0.6rem; margin-bottom: 1rem;">
       <h3 style="margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 0.4rem; color: #f8fafc;">
-        <span id="guide-modal-emoji">🎴</span> <span id="guide-modal-title">Role Guide</span>
+        <span id="guide-modal-emoji">🎴</span> <span id="guide-modal-title">{% trans "Role Guide" %}</span>
       </h3>
-      <button onclick="closePlayerModal('my-role-guide-modal')" class="btn btn-sm" style="min-height: 30px; padding: 0.15rem 0.55rem;">&times; Close</button>
+      <button onclick="closePlayerModal('my-role-guide-modal')" class="btn btn-sm" style="min-height: 30px; padding: 0.15rem 0.55rem;">&times; {% trans "Close" %}</button>
     </div>
 
     <div style="margin-bottom: 0.85rem;">
-      <span id="guide-modal-faction" class="badge" style="font-size: 0.72rem;">Faction</span>
+      <span id="guide-modal-faction" class="badge" style="font-size: 0.72rem;">{% trans "Faction" %}</span>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem; line-height: 1.45;">
       <div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 0.65rem 0.85rem;">
-        <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.2rem;">🎯 Your Objective:</div>
+        <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.2rem;">🎯 {% trans "Your Objective:" %}</div>
         <div id="guide-modal-objective" style="color: #cbd5e1;">-</div>
       </div>
 
       <div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 0.65rem 0.85rem;">
-        <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.2rem;">☀️ Day Conversation &amp; Bluffing:</div>
+        <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.2rem;">☀️ {% trans "Day Conversation & Bluffing:" %}</div>
         <div id="guide-modal-day" style="color: #cbd5e1;">-</div>
       </div>
 
       <div id="guide-modal-night-wrap" style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 0.65rem 0.85rem;">
-        <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.2rem;">🌙 Night Action:</div>
+        <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.2rem;">🌙 {% trans "Night Action:" %}</div>
         <div id="guide-modal-night" style="color: #cbd5e1;">-</div>
       </div>
 
       <div style="background: #451a03; border: 1px solid #92400e; border-radius: 8px; padding: 0.65rem 0.85rem;">
-        <div style="font-weight: 700; color: #fde68a; margin-bottom: 0.2rem;">💡 Pro Tip:</div>
+        <div style="font-weight: 700; color: #fde68a; margin-bottom: 0.2rem;">💡 {% trans "Pro Tip:" %}</div>
         <div id="guide-modal-protip" style="color: #fef3c7;">-</div>
       </div>
     </div>
 
     <div style="margin-top: 1.25rem;">
-      <button onclick="closePlayerModal('my-role-guide-modal')" class="btn btn-primary" style="width: 100%;">Understood</button>
+      <button onclick="closePlayerModal('my-role-guide-modal')" class="btn btn-primary" style="width: 100%;">{% trans "Understood" %}</button>
     </div>
   </div>
 </div>
@@ -1723,31 +1745,31 @@ html, body {
   <div class="modal-content" style="max-height: 85vh; overflow-y: auto; text-align: left; padding: 1.25rem;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 0.6rem; margin-bottom: 1rem;">
       <h3 style="margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 0.4rem; color: #f8fafc;">
-        <span>📚</span> Roles Cheat Sheet
+        <span>📚</span> {% trans "Roles Cheat Sheet" %}
       </h3>
-      <button onclick="closePlayerModal('all-roles-modal')" class="btn btn-sm" style="min-height: 30px; padding: 0.15rem 0.55rem;">&times; Close</button>
+      <button onclick="closePlayerModal('all-roles-modal')" class="btn btn-sm" style="min-height: 30px; padding: 0.15rem 0.55rem;">&times; {% trans "Close" %}</button>
     </div>
 
     <p style="font-size: 0.82rem; color: #94a3b8; margin-top: 0; margin-bottom: 0.85rem;">
-      Here is how the roles work in this game. Browse while waiting for the host to deal cards.
+      {% trans "Here is how the roles work in this game. Browse while waiting for the host to deal cards." %}
     </p>
 
     {% if roles_by_category %}
       <!-- 🟢 GOOD FACTION -->
       {% if roles_by_category.good %}
       <div style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #4ade80; margin: 1rem 0 0.4rem; padding-bottom: 0.25rem; border-bottom: 1px solid #166534;">
-        🟢 Good / Civilians Alignment ({{ roles_by_category.good|length }})
+        🟢 {% trans "Good / Civilians Alignment" %} ({{ roles_by_category.good|length }})
       </div>
       {% for role in roles_by_category.good %}
       <div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 0.75rem; margin-bottom: 0.65rem; border-left: 4px solid #22c55e;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <strong style="font-size: 0.95rem; color: #f8fafc;">{{ role.emoji }} {{ role.name }}</strong>
-          <span class="badge" style="font-size: 0.68rem; background: #052e16; color: #86efac; border: 1px solid #166534;">Good</span>
+          <span class="badge" style="font-size: 0.68rem; background: #052e16; color: #86efac; border: 1px solid #166534;">{% trans "Good" %}</span>
         </div>
         <p style="font-size: 0.82rem; color: #cbd5e1; margin: 0.35rem 0 0.4rem; line-height: 1.4;">{{ role.description }}</p>
         {% if role.guide.pro_tip %}
         <div style="font-size: 0.76rem; color: #fef3c7; background: #451a03; padding: 0.35rem 0.5rem; border-radius: 4px; border: 1px solid #92400e;">
-          💡 <strong>Tip:</strong> {{ role.guide.pro_tip }}
+          💡 <strong>{% trans "Tip:" %}</strong> {{ role.guide.pro_tip }}
         </div>
         {% endif %}
       </div>
@@ -1757,18 +1779,18 @@ html, body {
       <!-- 🔴 BAD FACTION -->
       {% if roles_by_category.bad %}
       <div style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #f87171; margin: 1.25rem 0 0.4rem; padding-bottom: 0.25rem; border-bottom: 1px solid #991b1b;">
-        🔴 Bad / Werewolf Alignment ({{ roles_by_category.bad|length }})
+        🔴 {% trans "Bad / Werewolf Alignment" %} ({{ roles_by_category.bad|length }})
       </div>
       {% for role in roles_by_category.bad %}
       <div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 0.75rem; margin-bottom: 0.65rem; border-left: 4px solid #ef4444;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <strong style="font-size: 0.95rem; color: #f8fafc;">{{ role.emoji }} {{ role.name }}</strong>
-          <span class="badge" style="font-size: 0.68rem; background: #450a0a; color: #fca5a5; border: 1px solid #991b1b;">Evil</span>
+          <span class="badge" style="font-size: 0.68rem; background: #450a0a; color: #fca5a5; border: 1px solid #991b1b;">{% trans "Evil" %}</span>
         </div>
         <p style="font-size: 0.82rem; color: #cbd5e1; margin: 0.35rem 0 0.4rem; line-height: 1.4;">{{ role.description }}</p>
         {% if role.guide.pro_tip %}
         <div style="font-size: 0.76rem; color: #fef3c7; background: #451a03; padding: 0.35rem 0.5rem; border-radius: 4px; border: 1px solid #92400e;">
-          💡 <strong>Tip:</strong> {{ role.guide.pro_tip }}
+          💡 <strong>{% trans "Tip:" %}</strong> {{ role.guide.pro_tip }}
         </div>
         {% endif %}
       </div>
@@ -1778,18 +1800,18 @@ html, body {
       <!-- 🟡 NEUTRAL / SOLO FACTION -->
       {% if roles_by_category.neutral %}
       <div style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #facc15; margin: 1.25rem 0 0.4rem; padding-bottom: 0.25rem; border-bottom: 1px solid #854d0e;">
-        🟡 Neutral &amp; Solo Alignments ({{ roles_by_category.neutral|length }})
+        🟡 {% trans "Neutral & Solo Alignments" %} ({{ roles_by_category.neutral|length }})
       </div>
       {% for role in roles_by_category.neutral %}
       <div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 0.75rem; margin-bottom: 0.65rem; border-left: 4px solid #eab308;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <strong style="font-size: 0.95rem; color: #f8fafc;">{{ role.emoji }} {{ role.name }}</strong>
-          <span class="badge" style="font-size: 0.68rem; background: #422006; color: #fde047; border: 1px solid #854d0e;">Neutral</span>
+          <span class="badge" style="font-size: 0.68rem; background: #422006; color: #fde047; border: 1px solid #854d0e;">{% trans "Neutral" %}</span>
         </div>
         <p style="font-size: 0.82rem; color: #cbd5e1; margin: 0.35rem 0 0.4rem; line-height: 1.4;">{{ role.description }}</p>
         {% if role.guide.pro_tip %}
         <div style="font-size: 0.76rem; color: #fef3c7; background: #451a03; padding: 0.35rem 0.5rem; border-radius: 4px; border: 1px solid #92400e;">
-          💡 <strong>Tip:</strong> {{ role.guide.pro_tip }}
+          💡 <strong>{% trans "Tip:" %}</strong> {{ role.guide.pro_tip }}
         </div>
         {% endif %}
       </div>
@@ -1799,18 +1821,18 @@ html, body {
       <!-- 🟣 ADD-ON / MID-GAME ROLES -->
       {% if roles_by_category.addon %}
       <div style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #c084fc; margin: 1.25rem 0 0.4rem; padding-bottom: 0.25rem; border-bottom: 1px solid #581c87;">
-        🟣 Add-on &amp; Mid-Game Roles ({{ roles_by_category.addon|length }})
+        🟣 {% trans "Add-on & Mid-Game Roles" %} ({{ roles_by_category.addon|length }})
       </div>
       {% for role in roles_by_category.addon %}
       <div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 0.75rem; margin-bottom: 0.65rem; border-left: 4px solid #a855f7;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <strong style="font-size: 0.95rem; color: #f8fafc;">{{ role.emoji }} {{ role.name }}</strong>
-          <span class="badge" style="font-size: 0.68rem; background: #3b0764; color: #d8b4fe; border: 1px solid #7e22ce;">Mid-Game Only</span>
+          <span class="badge" style="font-size: 0.68rem; background: #3b0764; color: #d8b4fe; border: 1px solid #7e22ce;">{% trans "Mid-Game Only" %}</span>
         </div>
         <p style="font-size: 0.82rem; color: #cbd5e1; margin: 0.35rem 0 0.4rem; line-height: 1.4;">{{ role.description }}</p>
         {% if role.guide.pro_tip %}
         <div style="font-size: 0.76rem; color: #fef3c7; background: #451a03; padding: 0.35rem 0.5rem; border-radius: 4px; border: 1px solid #92400e;">
-          💡 <strong>Tip:</strong> {{ role.guide.pro_tip }}
+          💡 <strong>{% trans "Tip:" %}</strong> {{ role.guide.pro_tip }}
         </div>
         {% endif %}
       </div>
@@ -1830,7 +1852,7 @@ html, body {
         </p>
         {% if role.guide.pro_tip %}
         <div style="font-size: 0.76rem; color: #fef3c7; background: #451a03; padding: 0.35rem 0.5rem; border-radius: 4px; border: 1px solid #92400e;">
-          💡 <strong>Tip:</strong> {{ role.guide.pro_tip }}
+          💡 <strong>{% trans "Tip:" %}</strong> {{ role.guide.pro_tip }}
         </div>
         {% endif %}
       </div>
@@ -1838,7 +1860,7 @@ html, body {
     {% endif %}
 
     <div style="margin-top: 1rem;">
-      <button onclick="closePlayerModal('all-roles-modal')" class="btn btn-primary" style="width: 100%;">Done</button>
+      <button onclick="closePlayerModal('all-roles-modal')" class="btn btn-primary" style="width: 100%;">{% trans "Done" %}</button>
     </div>
   </div>
 </div>
@@ -1849,27 +1871,27 @@ html, body {
     <!-- Outcome Header Banner (Victory / Defeat / Draw) -->
     <div id="gameover-header-card" style="padding: 1.25rem 1rem; border-radius: 12px; text-align: center; margin-bottom: 1.15rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
       <div id="gameover-outcome-emoji" style="font-size: 3rem; margin-bottom: 0.25rem;">🎉</div>
-      <h2 id="gameover-outcome-title" style="margin: 0 0 0.35rem; font-size: 1.65rem; font-weight: 900; letter-spacing: 0.5px;">VICTORY</h2>
+      <h2 id="gameover-outcome-title" style="margin: 0 0 0.35rem; font-size: 1.65rem; font-weight: 900; letter-spacing: 0.5px;">{% trans "VICTORY" %}</h2>
       <div id="gameover-outcome-subtitle" style="font-size: 0.95rem; font-weight: 600; opacity: 0.95; line-height: 1.4;">
-        Your faction won the game!
+        {% trans "Your faction won the game!" %}
       </div>
       <div id="gameover-winner-pill" style="display: inline-block; margin-top: 0.75rem; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
-        Town Victory
+        {% trans "Town Victory" %}
       </div>
     </div>
 
     <!-- Personal Recap Card -->
     <div style="background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1.15rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
       <div>
-        <div style="font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Your Role</div>
+        <div style="font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">{% trans "Your Role" %}</div>
         <div id="gameover-my-role-display" style="font-size: 1.05rem; font-weight: 800; color: #f8fafc; margin-top: 0.15rem;">
           -
         </div>
       </div>
       <div>
-        <div style="font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; font-weight: 700; text-align: right;">Final Status</div>
+        <div style="font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; font-weight: 700; text-align: right;">{% trans "Final Status" %}</div>
         <div id="gameover-my-status-display" style="text-align: right; margin-top: 0.15rem;">
-          <span class="badge badge-alive">ALIVE</span>
+          <span class="badge badge-alive">{% trans "ALIVE" %}</span>
         </div>
       </div>
     </div>
@@ -1877,7 +1899,7 @@ html, body {
     <!-- Roster Role Reveal Header -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
       <h4 style="margin: 0; font-size: 0.95rem; color: #f8fafc; font-weight: 800; display: flex; align-items: center; gap: 0.35rem;">
-        <span>🎭</span> All Players' Revealed Roles
+        <span>🎭</span> {% trans "All Players' Revealed Roles" %}
       </h4>
       <span id="gameover-player-count" style="font-size: 0.75rem; color: #94a3b8;">-</span>
     </div>
@@ -1888,9 +1910,9 @@ html, body {
         <thead>
           <tr style="background: #1e293b; color: #94a3b8; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #334155;">
             <th style="padding: 0.5rem 0.65rem; width: 42px;">#</th>
-            <th style="padding: 0.5rem 0.65rem;">Player</th>
-            <th style="padding: 0.5rem 0.65rem;">Role</th>
-            <th style="padding: 0.5rem 0.65rem; text-align: right;">Status</th>
+            <th style="padding: 0.5rem 0.65rem;">{% trans "Player" %}</th>
+            <th style="padding: 0.5rem 0.65rem;">{% trans "Role" %}</th>
+            <th style="padding: 0.5rem 0.65rem; text-align: right;">{% trans "Status" %}</th>
           </tr>
         </thead>
         <tbody id="gameover-roster-tbody">
@@ -1903,9 +1925,9 @@ html, body {
     <div id="gameover-replay-section" style="margin-bottom: 1.15rem; display: none;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
         <h4 style="margin: 0; font-size: 0.95rem; color: #f8fafc; font-weight: 800; display: flex; align-items: center; gap: 0.35rem;">
-          <span>🎬</span> Game Replay Timeline
+          <span>🎬</span> {% trans "Game Replay Timeline" %}
         </h4>
-        <span style="font-size: 0.72rem; color: #94a3b8;">Round-by-Round Breakdown</span>
+        <span style="font-size: 0.72rem; color: #94a3b8;">{% trans "Round-by-Round Breakdown" %}</span>
       </div>
 
       <!-- Round selector tabs / pills -->
@@ -1921,21 +1943,425 @@ html, body {
 
     <!-- Modal Actions -->
     <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-      <button onclick="triggerWinningFactionConfetti()" class="btn btn-warning" style="min-height: 44px; font-weight: 800; background: #a855f7; border-color: #9333ea; color: #fff; padding: 0.5rem 0.9rem;" title="Throw victory confetti">
-        🎉 Confetti
+      <button onclick="triggerWinningFactionConfetti()" class="btn btn-warning" style="min-height: 44px; font-weight: 800; background: #a855f7; border-color: #9333ea; color: #fff; padding: 0.5rem 0.9rem;" title="{% trans "Throw victory confetti" %}">
+        🎉 {% trans "Confetti" %}
       </button>
       <button onclick="closePlayerModal('gameover-modal')" class="btn btn-primary" style="flex: 1; min-height: 44px; font-weight: 700;">
-        👀 Inspect Table &amp; Seating
+        👀 {% trans "Inspect Table & Seating" %}
       </button>
       <button onclick="closePlayerModal('gameover-modal'); setAppTab('chat');" class="btn btn-secondary" style="flex: 1; min-height: 44px; font-weight: 700; background: #334155; border-color: #475569; color: #f8fafc;">
-        💬 Discuss in Host Chat
+        💬 {% trans "Discuss in Host Chat" %}
       </button>
     </div>
   </div>
 </div>
 
+{% trans "Peeking" as t_js_peeking %}
+{% trans "Release to hide" as t_js_release_to_hide %}
+{% trans "Tap anywhere to hide" as t_js_tap_anywhere_to_hide %}
+{% trans "Link Copied to Clipboard!" as t_js_link_copied %}
+{% trans "Copy this link to reconnect anytime:" as t_js_copy_reconnect_prompt %}
+{% trans "Online" as t_js_online %}
+{% trans "Removed from Table" as t_js_removed_from_table %}
+{% trans "You have been removed from this table by the Game Master." as t_js_removed_from_table_desc %}
+{% trans "Return to Games" as t_js_return_to_games %}
+{% trans "An error occurred." as t_js_error_occurred %}
+{% trans "Reconnecting..." as t_js_reconnecting %}
+{% trans "Enter your new player name:" as t_js_enter_new_name %}
+{% trans "Updating Game Version" as t_js_updating_game_version %}
+{% trans "A new version of the website is ready. Synchronizing..." as t_js_new_version_ready %}
+{% trans "Reloading fresh assets in 1 second..." as t_js_reloading_assets %}
+{% trans "New version detected on server: {version}" as t_js_new_version_detected %}
+{% trans "-- Select a living player --" as t_js_select_living_player %}
+{% trans "Host:" as t_js_host_colon %}
+{% trans "You" as t_js_you %}
+{% trans "Seat" as t_js_seat %}
+{% trans "Packmates:" as t_js_packmates_colon %}
+{% trans "Saboteur Intel:" as t_js_saboteur_intel_colon %}
+{% trans "Pack uncovered citizen role:" as t_js_pack_uncovered_role %}
+{% trans "Your Detective:" as t_js_your_detective_colon %}
+{% trans "Deflect suspicion & protect them from execution!" as t_js_watson_hint %}
+{% trans "Ammunition:" as t_js_ammunition_colon %}
+{% trans "{danger} Danger Bullet(s), {silver} Silver Bullet(s)" as t_js_sniper_ammo_fmt %}
+{% trans "Silver bullets safe; hold fire 2 rounds to earn silver!" as t_js_sniper_hint %}
+{% trans "You possess the executive veto power to cancel an execution vote at night (limit: once per person)." as t_js_mayor_can_cancel %}
+{% trans "You do not have vote-canceling powers in this game." as t_js_mayor_no_cancel %}
+{% trans "Public Mayor:" as t_js_public_mayor_colon %}
+{% trans "You hold official executive immunity! You cannot be voted out by town execution, and your daytime vote counts double (2x)." as t_js_public_mayor_desc %}
+{% trans "Hidden Mayor:" as t_js_hidden_mayor_colon %}
+{% trans "Your identity is secret, and you vote with normal 1x weight." as t_js_hidden_mayor_desc %}
+{% trans "Bound Lover:" as t_js_bound_lover_colon %}
+{% trans "Obsessive Partner" as t_js_obsessive_partner %}
+{% trans "Win only if everyone else dies!" as t_js_obsessive_win %}
+{% trans "Citizen Partner" as t_js_citizen_partner %}
+{% trans "Form a 2-vote block!" as t_js_citizen_win %}
+{% trans "YOU WERE BITTEN!" as t_js_you_were_bitten %}
+{% trans "You were attacked by Werewolves and infected. You are now secretly a Werewolf! Play to help the wolves win!" as t_js_bitten_desc %}
+{% trans "WOLF RAMPAGE ACTIVE!" as t_js_wolf_rampage %}
+{% trans "The Wolf Cub was killed! Your pack strikes with TWO KILLS tonight!" as t_js_wolf_rampage_desc %}
+{% trans "None (Unarmed)" as t_js_none_unarmed %}
+{% trans "Public Martyrdom:" as t_js_public_martyrdom_colon %}
+{% trans "Live grenade is primed on:" as t_js_martyrdom_primed_on %}
+{% trans "If you are eliminated, your grenade immediately blows them up with you in public!" as t_js_martyrdom_public_desc %}
+{% trans "Hidden Martyrdom (Stealth Trap):" as t_js_hidden_martyrdom_colon %}
+{% trans "If eliminated, you will NOT detonate immediately. Instead, on the night immediately following your death, you will awaken in secret to trigger an explosive booby trap on your victim!" as t_js_hidden_martyrdom_desc %}
+{% trans "Hacker Intel:" as t_js_hacker_intel_colon %}
+{% trans "Evaluated scan:" as t_js_evaluated_scan %}
+{% trans "Use this insight to lead daytime deduction." as t_js_hacker_use_insight %}
+{% trans "Hacker Mission:" as t_js_hacker_mission_colon %}
+{% trans "On Night 1, the GM will wake you to silently point at a group of 2–3 players to scan for evil presence!" as t_js_hacker_mission_desc %}
+{% trans "{role} Guide" as t_js_role_guide_fmt %}
+{% trans "-- Choose revenge victim --" as t_js_choose_revenge_victim %}
+{% trans "Armed:" as t_js_armed_colon %}
+{% trans "Selected" as t_js_selected %}
+{% trans "Unarmed" as t_js_unarmed %}
+{% trans "-- Choose player --" as t_js_choose_player %}
+{% trans "Unknown" as t_js_unknown %}
+{% trans "Pointing at" as t_js_pointing_at %}
+{% trans "Not pointing" as t_js_not_pointing %}
+{% trans "GAME OVER" as t_js_game_over %}
+{% trans "Game concluded." as t_js_game_concluded %}
+{% trans "Finished" as t_js_finished %}
+{% trans "Draw / All Perished" as t_js_draw_all_perished %}
+{% trans "Lovers Victory" as t_js_lovers_victory %}
+{% trans "Jester Solo Victory" as t_js_jester_victory %}
+{% trans "Serial Killer Solo Victory" as t_js_sk_victory %}
+{% trans "Werewolves Victory" as t_js_wolves_victory %}
+{% trans "Town / Villagers Victory" as t_js_town_victory %}
+{% trans "{winner} Victory" as t_js_winner_victory_fmt %}
+{% trans "DRAW / NO SURVIVORS" as t_js_draw_no_survivors %}
+{% trans "VICTORY!" as t_js_victory_bang %}
+{% trans "DEFEAT" as t_js_defeat %}
+{% trans "All players have fallen. There are no survivors." as t_js_all_fallen %}
+{% trans "Love conquered all! You and your lover survived together!" as t_js_lovers_sub %}
+{% trans "Congratulations! Your faction successfully claimed victory!" as t_js_won_sub %}
+{% trans "Your faction was defeated. Better luck next game!" as t_js_lost_sub %}
+{% trans "{count} players" as t_js_players_count_fmt %}
+{% trans "Round {round}" as t_js_round_fmt %}
+{% trans "Dawn Report:" as t_js_dawn_report_colon %}
+{% trans "Casualties:" as t_js_casualties_colon %}
+{% trans "Eliminated" as t_js_eliminated %}
+{% trans "Town Gazette Published:" as t_js_gazette_published_colon %}
+{% trans "Trial & Voting:" as t_js_trial_voting_colon %}
+{% trans "Votes:" as t_js_votes_colon %}
+{% trans "Raised Hands Nominations:" as t_js_raised_hands_noms_colon %}
+{% trans "{count} hands" as t_js_hands_count_fmt %}
+{% trans "Notable Events:" as t_js_notable_events_colon %}
+{% trans "Rename yourself" as t_js_rename_yourself %}
+{% trans "Confirmed Good" as t_js_confirmed_good %}
+{% trans "Public Mayor" as t_js_public_mayor %}
+{% trans "Waiting Successor" as t_js_waiting_successor %}
+{% trans "Heartbroken" as t_js_heartbroken %}
+{% trans "No players seated." as t_js_no_players_seated %}
+{% trans "ASKING" as t_js_asking %}
+{% trans "Arm Raised" as t_js_arm_raised %}
+{% trans "Your Bound Lover" as t_js_your_bound_lover %}
+{% trans "Dead" as t_js_dead %}
+{% trans "Limbo" as t_js_limbo %}
+{% trans "Silenced" as t_js_silenced %}
+{% trans "EVIL (BAD)" as t_js_evil_bad %}
+{% trans "GOOD (INNOCENT)" as t_js_good_innocent %}
+{% trans "Your Detective is: #{seat} {name} (Protect them!)" as t_js_watson_reveal_fmt %}
+{% trans "Please select a living player for your live grenade." as t_js_select_grenade_target %}
+{% trans "Spectral clue sent to Game Master for review!" as t_js_ghost_sent %}
+{% trans "Please write a message before submitting." as t_js_write_msg_first %}
+{% trans "Submitting to Game Master..." as t_js_submitting_gm %}
+{% trans "Muted for this round" as t_js_gazette_quota_muted %}
+{% trans "Awaiting Review" as t_js_gazette_quota_pending %}
+{% trans "1 at a time (unlimited)" as t_js_gazette_quota_alive %}
+{% trans "Waiting for role assignment from the Game Master before you can submit to the Gazette." as t_js_gazette_wait_role %}
+{% trans "You have been muted by the Game Master for the rest of this round." as t_js_gazette_muted_notice %}
+{% trans "Your bulletin is awaiting Game Master review:" as t_js_gazette_submitted_waiting %}
+{% trans "You can submit another once this one is approved or rejected." as t_js_gazette_submit_another %}
+{% trans "Villager" as t_js_villager %}
+{% trans "{count} cards" as t_js_cards_count_fmt %}
+{% trans "No messages yet. Send a message to chat silently with the Game Master." as t_js_chat_empty %}
+{% trans "Game Master" as t_js_game_master %}
+{% trans "Town Nominations" as t_js_town_nominations %}
+{% trans "Threshold: {count} votes needed (50%). You can raise your hand for multiple candidates!" as t_js_nom_threshold_fmt %}
+{% trans "{count} Nominated" as t_js_nominated_count_fmt %}
+{% trans "Nominee" as t_js_nominee %}
+{% trans "Circular Inquiry In Progress" as t_js_circular_inquiry %}
+{% trans "Clockwise" as t_js_clockwise %}
+{% trans "Counter-Clockwise" as t_js_counter_clockwise %}
+{% trans "Who wants to nominate {target}?" as t_js_who_nominate_fmt %}
+{% trans "ARM RAISED! (Tap to Lower)" as t_js_arm_raised_lower %}
+{% trans "Raise Arm to Nominate {name}" as t_js_raise_arm_fmt %}
+{% trans "You are dead and cannot raise your arm." as t_js_dead_no_arm %}
+{% trans "Arms raised around table:" as t_js_arms_raised_table %}
+{% trans "{count} / {threshold} Needed" as t_js_needed_fmt %}
+{% trans "You are dead and cannot participate in town nominations." as t_js_dead_no_nom %}
+{% trans "Hand Raised" as t_js_hand_raised %}
+{% trans "Raise Hand" as t_js_raise_hand %}
+{% trans "NOMINATED" as t_js_nominated_badge %}
+{% trans "Hands raised:" as t_js_hands_raised_colon %}
+{% trans "Accused Defense Speech" as t_js_defense_speech %}
+{% trans "YOU ARE ON TRIAL!" as t_js_you_on_trial %}
+{% trans "You have 30 seconds to address the town and defend your innocence. Speak clearly to the room!" as t_js_trial_desc %}
+{% trans "{name} is speaking in their defense. Listen carefully!" as t_js_speaking_defense_fmt %}
+{% trans "RUNOFF REVOTE" as t_js_runoff_revote %}
+{% trans "Final Execution Ballot" as t_js_final_ballot %}
+{% trans "Votes Revealed!" as t_js_votes_revealed %}
+{% trans "Secret Ballot ({cast}/{living} Cast)" as t_js_secret_ballot_fmt %}
+{% trans "Tied vote runoff! If another tie occurs, {none} today." as t_js_runoff_desc_fmt %}
+{% trans "NO ONE is eliminated" as t_js_no_one_eliminated %}
+{% trans "The Game Master has locked and revealed everyone's vote!" as t_js_gm_revealed_votes %}
+{% trans "Tap a nominee on your screen to cast your secret execution vote (or abstain). Votes stay hidden until the GM locks & reveals!" as t_js_secret_ballot_desc %}
+{% trans "Final Ballot Inquiry" as t_js_final_ballot_inquiry %}
+{% trans "Who votes to ELIMINATE {target}?" as t_js_who_eliminate_fmt %}
+{% trans "VOTING TO ELIMINATE (Tap to Remove)" as t_js_voting_eliminate_remove %}
+{% trans "Vote to Eliminate {name}" as t_js_vote_eliminate_fmt %}
+{% trans "Votes on {name}:" as t_js_votes_on_fmt %}
+{% trans "Only living players may vote to execute." as t_js_only_living_vote %}
+{% trans "Voted by:" as t_js_voted_by_colon %}
+{% trans "No one" as t_js_no_one %}
+{% trans "Your secret vote is locked on this nominee" as t_js_secret_vote_locked %}
+{% trans "Secret Ballot (votes hidden until GM reveals)" as t_js_secret_ballot_hidden %}
+{% trans "Voted (Change)" as t_js_voted_change %}
+{% trans "Vote to Execute" as t_js_vote_to_execute %}
+{% trans "Abstained:" as t_js_abstained_colon %}
+{% trans "Abstained (Ballot Cast)" as t_js_abstained_cast %}
+{% trans "Abstain (No Execution)" as t_js_abstain_btn %}
+{% trans "SECOND TIE — TOWN SPARED!" as t_js_second_tie_title %}
+{% trans "The runoff vote resulted in a second tie. By town law, {none} today!" as t_js_second_tie_desc_fmt %}
+{% trans "MAYOR HOLDS IMMUNITY!" as t_js_mayor_immune_title %}
+{% trans "The Public Mayor received the most votes, but {immune} by the town!" as t_js_mayor_immune_desc_fmt %}
+{% trans "holds executive immunity and cannot be voted out" as t_js_mayor_immune_clause %}
+{% trans "SOLO JESTER VICTORY!" as t_js_jester_win_title %}
+{% trans "The Jester" as t_js_the_jester %}
+{% trans "{name} was executed by town vote and won the game solo!" as t_js_jester_win_desc_fmt %}
+{% trans "SENT TO LIMBO" as t_js_sent_to_limbo %}
+{% trans "Player" as t_js_player_fallback %}
+{% trans "{name} was banished to Limbo!" as t_js_banished_limbo_fmt %}
+{% trans "EXECUTED" as t_js_executed %}
+{% trans "{name} was executed by town decree." as t_js_executed_desc_fmt %}
+{% trans "TOWN AT PEACE" as t_js_town_at_peace %}
+{% trans "No one was eliminated today." as t_js_no_one_eliminated_today %}
+{% trans "Timer" as t_js_timer %}
+{% trans "No players in room yet!" as t_js_no_players_yet %}
+{% trans "Roster filled!" as t_js_roster_filled %}
+{% trans "All players already in notes!" as t_js_all_in_notes %}
+{% trans "Added {count} player to roster!" as t_js_added_1_roster_fmt %}
+{% trans "Added {count} players to roster!" as t_js_added_n_roster_fmt %}
+{% trans "No roles available" as t_js_no_roles_available %}
+{% trans "Insert {name} ({faction})" as t_js_insert_role_fmt %}
+{% trans "1 character" as t_js_1_character %}
+{% trans "{count} characters" as t_js_n_characters_fmt %}
+{% trans "Copied notes!" as t_js_copied_notes %}
+{% trans "Are you sure you want to clear your notepad?" as t_js_confirm_clear_notes %}
+{% trans "Notes cleared" as t_js_notes_cleared %}
+{% trans "Expand notepad" as t_js_expand_notepad %}
+{% trans "Collapse notepad" as t_js_collapse_notepad %}
+{% trans "Waiting for players to join..." as t_js_waiting_players_join %}
+{% trans "Mention {name} ({status})" as t_js_mention_player_fmt %}
+
 <script src="{% static 'vendor/js-confetti.browser.js' %}"></script>
 <script>
+  const I18N = {
+    peeking: "{{ t_js_peeking|escapejs }}",
+    release_to_hide: "{{ t_js_release_to_hide|escapejs }}",
+    tap_anywhere_to_hide: "{{ t_js_tap_anywhere_to_hide|escapejs }}",
+    link_copied: "{{ t_js_link_copied|escapejs }}",
+    copy_reconnect_prompt: "{{ t_js_copy_reconnect_prompt|escapejs }}",
+    online: "{{ t_js_online|escapejs }}",
+    removed_from_table: "{{ t_js_removed_from_table|escapejs }}",
+    removed_from_table_desc: "{{ t_js_removed_from_table_desc|escapejs }}",
+    return_to_games: "{{ t_js_return_to_games|escapejs }}",
+    error_occurred: "{{ t_js_error_occurred|escapejs }}",
+    reconnecting: "{{ t_js_reconnecting|escapejs }}",
+    enter_new_name: "{{ t_js_enter_new_name|escapejs }}",
+    updating_game_version: "{{ t_js_updating_game_version|escapejs }}",
+    new_version_ready: "{{ t_js_new_version_ready|escapejs }}",
+    reloading_assets: "{{ t_js_reloading_assets|escapejs }}",
+    new_version_detected: "{{ t_js_new_version_detected|escapejs }}",
+    select_living_player: "{{ t_js_select_living_player|escapejs }}",
+    host_colon: "{{ t_js_host_colon|escapejs }}",
+    you: "{{ t_js_you|escapejs }}",
+    seat: "{{ t_js_seat|escapejs }}",
+    packmates_colon: "{{ t_js_packmates_colon|escapejs }}",
+    saboteur_intel_colon: "{{ t_js_saboteur_intel_colon|escapejs }}",
+    pack_uncovered_role: "{{ t_js_pack_uncovered_role|escapejs }}",
+    your_detective_colon: "{{ t_js_your_detective_colon|escapejs }}",
+    watson_hint: "{{ t_js_watson_hint|escapejs }}",
+    ammunition_colon: "{{ t_js_ammunition_colon|escapejs }}",
+    sniper_ammo_fmt: "{{ t_js_sniper_ammo_fmt|escapejs }}",
+    sniper_hint: "{{ t_js_sniper_hint|escapejs }}",
+    mayor_can_cancel: "{{ t_js_mayor_can_cancel|escapejs }}",
+    mayor_no_cancel: "{{ t_js_mayor_no_cancel|escapejs }}",
+    public_mayor_colon: "{{ t_js_public_mayor_colon|escapejs }}",
+    public_mayor_desc: "{{ t_js_public_mayor_desc|escapejs }}",
+    hidden_mayor_colon: "{{ t_js_hidden_mayor_colon|escapejs }}",
+    hidden_mayor_desc: "{{ t_js_hidden_mayor_desc|escapejs }}",
+    bound_lover_colon: "{{ t_js_bound_lover_colon|escapejs }}",
+    obsessive_partner: "{{ t_js_obsessive_partner|escapejs }}",
+    obsessive_win: "{{ t_js_obsessive_win|escapejs }}",
+    citizen_partner: "{{ t_js_citizen_partner|escapejs }}",
+    citizen_win: "{{ t_js_citizen_win|escapejs }}",
+    you_were_bitten: "{{ t_js_you_were_bitten|escapejs }}",
+    bitten_desc: "{{ t_js_bitten_desc|escapejs }}",
+    wolf_rampage: "{{ t_js_wolf_rampage|escapejs }}",
+    wolf_rampage_desc: "{{ t_js_wolf_rampage_desc|escapejs }}",
+    none_unarmed: "{{ t_js_none_unarmed|escapejs }}",
+    public_martyrdom_colon: "{{ t_js_public_martyrdom_colon|escapejs }}",
+    martyrdom_primed_on: "{{ t_js_martyrdom_primed_on|escapejs }}",
+    martyrdom_public_desc: "{{ t_js_martyrdom_public_desc|escapejs }}",
+    hidden_martyrdom_colon: "{{ t_js_hidden_martyrdom_colon|escapejs }}",
+    hidden_martyrdom_desc: "{{ t_js_hidden_martyrdom_desc|escapejs }}",
+    hacker_intel_colon: "{{ t_js_hacker_intel_colon|escapejs }}",
+    evaluated_scan: "{{ t_js_evaluated_scan|escapejs }}",
+    hacker_use_insight: "{{ t_js_hacker_use_insight|escapejs }}",
+    hacker_mission_colon: "{{ t_js_hacker_mission_colon|escapejs }}",
+    hacker_mission_desc: "{{ t_js_hacker_mission_desc|escapejs }}",
+    role_guide_fmt: "{{ t_js_role_guide_fmt|escapejs }}",
+    choose_revenge_victim: "{{ t_js_choose_revenge_victim|escapejs }}",
+    armed_colon: "{{ t_js_armed_colon|escapejs }}",
+    selected: "{{ t_js_selected|escapejs }}",
+    unarmed: "{{ t_js_unarmed|escapejs }}",
+    choose_player: "{{ t_js_choose_player|escapejs }}",
+    unknown: "{{ t_js_unknown|escapejs }}",
+    pointing_at: "{{ t_js_pointing_at|escapejs }}",
+    not_pointing: "{{ t_js_not_pointing|escapejs }}",
+    game_over: "{{ t_js_game_over|escapejs }}",
+    game_concluded: "{{ t_js_game_concluded|escapejs }}",
+    finished: "{{ t_js_finished|escapejs }}",
+    draw_all_perished: "{{ t_js_draw_all_perished|escapejs }}",
+    lovers_victory: "{{ t_js_lovers_victory|escapejs }}",
+    jester_victory: "{{ t_js_jester_victory|escapejs }}",
+    sk_victory: "{{ t_js_sk_victory|escapejs }}",
+    wolves_victory: "{{ t_js_wolves_victory|escapejs }}",
+    town_victory: "{{ t_js_town_victory|escapejs }}",
+    winner_victory_fmt: "{{ t_js_winner_victory_fmt|escapejs }}",
+    draw_no_survivors: "{{ t_js_draw_no_survivors|escapejs }}",
+    victory_bang: "{{ t_js_victory_bang|escapejs }}",
+    defeat: "{{ t_js_defeat|escapejs }}",
+    all_fallen: "{{ t_js_all_fallen|escapejs }}",
+    lovers_sub: "{{ t_js_lovers_sub|escapejs }}",
+    won_sub: "{{ t_js_won_sub|escapejs }}",
+    lost_sub: "{{ t_js_lost_sub|escapejs }}",
+    players_count_fmt: "{{ t_js_players_count_fmt|escapejs }}",
+    round_fmt: "{{ t_js_round_fmt|escapejs }}",
+    dawn_report_colon: "{{ t_js_dawn_report_colon|escapejs }}",
+    casualties_colon: "{{ t_js_casualties_colon|escapejs }}",
+    eliminated: "{{ t_js_eliminated|escapejs }}",
+    gazette_published_colon: "{{ t_js_gazette_published_colon|escapejs }}",
+    trial_voting_colon: "{{ t_js_trial_voting_colon|escapejs }}",
+    votes_colon: "{{ t_js_votes_colon|escapejs }}",
+    raised_hands_noms_colon: "{{ t_js_raised_hands_noms_colon|escapejs }}",
+    hands_count_fmt: "{{ t_js_hands_count_fmt|escapejs }}",
+    notable_events_colon: "{{ t_js_notable_events_colon|escapejs }}",
+    rename_yourself: "{{ t_js_rename_yourself|escapejs }}",
+    confirmed_good: "{{ t_js_confirmed_good|escapejs }}",
+    public_mayor: "{{ t_js_public_mayor|escapejs }}",
+    waiting_successor: "{{ t_js_waiting_successor|escapejs }}",
+    heartbroken: "{{ t_js_heartbroken|escapejs }}",
+    no_players_seated: "{{ t_js_no_players_seated|escapejs }}",
+    asking: "{{ t_js_asking|escapejs }}",
+    arm_raised: "{{ t_js_arm_raised|escapejs }}",
+    your_bound_lover: "{{ t_js_your_bound_lover|escapejs }}",
+    dead: "{{ t_js_dead|escapejs }}",
+    limbo: "{{ t_js_limbo|escapejs }}",
+    silenced: "{{ t_js_silenced|escapejs }}",
+    evil_bad: "{{ t_js_evil_bad|escapejs }}",
+    good_innocent: "{{ t_js_good_innocent|escapejs }}",
+    watson_reveal_fmt: "{{ t_js_watson_reveal_fmt|escapejs }}",
+    select_grenade_target: "{{ t_js_select_grenade_target|escapejs }}",
+    ghost_sent: "{{ t_js_ghost_sent|escapejs }}",
+    write_msg_first: "{{ t_js_write_msg_first|escapejs }}",
+    submitting_gm: "{{ t_js_submitting_gm|escapejs }}",
+    gazette_quota_muted: "{{ t_js_gazette_quota_muted|escapejs }}",
+    gazette_quota_pending: "{{ t_js_gazette_quota_pending|escapejs }}",
+    gazette_quota_alive: "{{ t_js_gazette_quota_alive|escapejs }}",
+    gazette_wait_role: "{{ t_js_gazette_wait_role|escapejs }}",
+    gazette_muted_notice: "{{ t_js_gazette_muted_notice|escapejs }}",
+    gazette_submitted_waiting: "{{ t_js_gazette_submitted_waiting|escapejs }}",
+    gazette_submit_another: "{{ t_js_gazette_submit_another|escapejs }}",
+    villager: "{{ t_js_villager|escapejs }}",
+    cards_count_fmt: "{{ t_js_cards_count_fmt|escapejs }}",
+    chat_empty: "{{ t_js_chat_empty|escapejs }}",
+    game_master: "{{ t_js_game_master|escapejs }}",
+    town_nominations: "{{ t_js_town_nominations|escapejs }}",
+    nom_threshold_fmt: "{{ t_js_nom_threshold_fmt|escapejs }}",
+    nominated_count_fmt: "{{ t_js_nominated_count_fmt|escapejs }}",
+    nominee: "{{ t_js_nominee|escapejs }}",
+    circular_inquiry: "{{ t_js_circular_inquiry|escapejs }}",
+    clockwise: "{{ t_js_clockwise|escapejs }}",
+    counter_clockwise: "{{ t_js_counter_clockwise|escapejs }}",
+    who_nominate_fmt: "{{ t_js_who_nominate_fmt|escapejs }}",
+    arm_raised_lower: "{{ t_js_arm_raised_lower|escapejs }}",
+    raise_arm_fmt: "{{ t_js_raise_arm_fmt|escapejs }}",
+    dead_no_arm: "{{ t_js_dead_no_arm|escapejs }}",
+    arms_raised_table: "{{ t_js_arms_raised_table|escapejs }}",
+    needed_fmt: "{{ t_js_needed_fmt|escapejs }}",
+    dead_no_nom: "{{ t_js_dead_no_nom|escapejs }}",
+    hand_raised: "{{ t_js_hand_raised|escapejs }}",
+    raise_hand: "{{ t_js_raise_hand|escapejs }}",
+    nominated_badge: "{{ t_js_nominated_badge|escapejs }}",
+    hands_raised_colon: "{{ t_js_hands_raised_colon|escapejs }}",
+    defense_speech: "{{ t_js_defense_speech|escapejs }}",
+    you_on_trial: "{{ t_js_you_on_trial|escapejs }}",
+    trial_desc: "{{ t_js_trial_desc|escapejs }}",
+    speaking_defense_fmt: "{{ t_js_speaking_defense_fmt|escapejs }}",
+    runoff_revote: "{{ t_js_runoff_revote|escapejs }}",
+    final_ballot: "{{ t_js_final_ballot|escapejs }}",
+    votes_revealed: "{{ t_js_votes_revealed|escapejs }}",
+    secret_ballot_fmt: "{{ t_js_secret_ballot_fmt|escapejs }}",
+    runoff_desc_fmt: "{{ t_js_runoff_desc_fmt|escapejs }}",
+    no_one_eliminated: "{{ t_js_no_one_eliminated|escapejs }}",
+    gm_revealed_votes: "{{ t_js_gm_revealed_votes|escapejs }}",
+    secret_ballot_desc: "{{ t_js_secret_ballot_desc|escapejs }}",
+    final_ballot_inquiry: "{{ t_js_final_ballot_inquiry|escapejs }}",
+    who_eliminate_fmt: "{{ t_js_who_eliminate_fmt|escapejs }}",
+    voting_eliminate_remove: "{{ t_js_voting_eliminate_remove|escapejs }}",
+    vote_eliminate_fmt: "{{ t_js_vote_eliminate_fmt|escapejs }}",
+    votes_on_fmt: "{{ t_js_votes_on_fmt|escapejs }}",
+    only_living_vote: "{{ t_js_only_living_vote|escapejs }}",
+    voted_by_colon: "{{ t_js_voted_by_colon|escapejs }}",
+    no_one: "{{ t_js_no_one|escapejs }}",
+    secret_vote_locked: "{{ t_js_secret_vote_locked|escapejs }}",
+    secret_ballot_hidden: "{{ t_js_secret_ballot_hidden|escapejs }}",
+    voted_change: "{{ t_js_voted_change|escapejs }}",
+    vote_to_execute: "{{ t_js_vote_to_execute|escapejs }}",
+    abstained_colon: "{{ t_js_abstained_colon|escapejs }}",
+    abstained_cast: "{{ t_js_abstained_cast|escapejs }}",
+    abstain_btn: "{{ t_js_abstain_btn|escapejs }}",
+    second_tie_title: "{{ t_js_second_tie_title|escapejs }}",
+    second_tie_desc_fmt: "{{ t_js_second_tie_desc_fmt|escapejs }}",
+    mayor_immune_title: "{{ t_js_mayor_immune_title|escapejs }}",
+    mayor_immune_desc_fmt: "{{ t_js_mayor_immune_desc_fmt|escapejs }}",
+    mayor_immune_clause: "{{ t_js_mayor_immune_clause|escapejs }}",
+    jester_win_title: "{{ t_js_jester_win_title|escapejs }}",
+    the_jester: "{{ t_js_the_jester|escapejs }}",
+    jester_win_desc_fmt: "{{ t_js_jester_win_desc_fmt|escapejs }}",
+    sent_to_limbo: "{{ t_js_sent_to_limbo|escapejs }}",
+    player_fallback: "{{ t_js_player_fallback|escapejs }}",
+    banished_limbo_fmt: "{{ t_js_banished_limbo_fmt|escapejs }}",
+    executed: "{{ t_js_executed|escapejs }}",
+    executed_desc_fmt: "{{ t_js_executed_desc_fmt|escapejs }}",
+    town_at_peace: "{{ t_js_town_at_peace|escapejs }}",
+    no_one_eliminated_today: "{{ t_js_no_one_eliminated_today|escapejs }}",
+    timer: "{{ t_js_timer|escapejs }}",
+    no_players_yet: "{{ t_js_no_players_yet|escapejs }}",
+    roster_filled: "{{ t_js_roster_filled|escapejs }}",
+    all_in_notes: "{{ t_js_all_in_notes|escapejs }}",
+    added_1_roster_fmt: "{{ t_js_added_1_roster_fmt|escapejs }}",
+    added_n_roster_fmt: "{{ t_js_added_n_roster_fmt|escapejs }}",
+    no_roles_available: "{{ t_js_no_roles_available|escapejs }}",
+    insert_role_fmt: "{{ t_js_insert_role_fmt|escapejs }}",
+    one_character: "{{ t_js_1_character|escapejs }}",
+    n_characters_fmt: "{{ t_js_n_characters_fmt|escapejs }}",
+    copied_notes: "{{ t_js_copied_notes|escapejs }}",
+    confirm_clear_notes: "{{ t_js_confirm_clear_notes|escapejs }}",
+    notes_cleared: "{{ t_js_notes_cleared|escapejs }}",
+    expand_notepad: "{{ t_js_expand_notepad|escapejs }}",
+    collapse_notepad: "{{ t_js_collapse_notepad|escapejs }}",
+    waiting_players_join: "{{ t_js_waiting_players_join|escapejs }}",
+    mention_player_fmt: "{{ t_js_mention_player_fmt|escapejs }}"
+  };
+
+  function i18nFmt(tpl, vars) {
+    return String(tpl || "").replace(/\{(\w+)\}/g, (_, k) => (vars && vars[k] !== undefined ? vars[k] : ""));
+  }
+
   const ROOM_CODE = "{{ code }}";
   const MY_TOKEN = "{{ player.token }}";
   const MY_PID = "{{ player.id }}";
@@ -1984,11 +2410,11 @@ html, body {
     if (isHeld) {
       isPeeking = true;
       roleCard.classList.add("is-holding");
-      statusPill.innerHTML = "👁️ Peeking &bull; Release to hide";
+      statusPill.innerHTML = `👁️ ${escapeHtml(I18N.peeking)} &bull; ${escapeHtml(I18N.release_to_hide)}`;
     } else {
       isCardRevealed = true;
       roleCard.classList.remove("is-holding");
-      statusPill.innerHTML = "🔒 Tap anywhere to hide";
+      statusPill.innerHTML = `🔒 ${escapeHtml(I18N.tap_anywhere_to_hide)}`;
     }
   }
 
@@ -2135,7 +2561,7 @@ html, body {
     const origText = btn ? btn.innerHTML : "";
     function showCopied() {
       if (btn) {
-        btn.innerHTML = "✓ Link Copied to Clipboard!";
+        btn.innerHTML = `✓ ${escapeHtml(I18N.link_copied)}`;
         btn.style.borderColor = "#22c55e";
         btn.style.color = "#4ade80";
         setTimeout(() => {
@@ -2147,10 +2573,10 @@ html, body {
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(showCopied).catch(() => {
-        prompt("Copy this link to reconnect anytime:", url);
+        prompt(I18N.copy_reconnect_prompt, url);
       });
     } else {
-      prompt("Copy this link to reconnect anytime:", url);
+      prompt(I18N.copy_reconnect_prompt, url);
     }
   }
 
@@ -2191,7 +2617,7 @@ html, body {
       const ind = document.getElementById("ws-status-indicator");
       if (ind) {
         ind.className = "ws-status-pill ws-connected";
-        ind.innerText = "● Online";
+        ind.innerText = "● " + I18N.online;
       }
       const savedLang = localStorage.getItem("lupus_lang") || "en";
       applyDirectionality(savedLang);
@@ -2223,12 +2649,12 @@ html, body {
         document.querySelector(".player-container").innerHTML = `
           <div style="background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:2.5rem 1.5rem; text-align:center; margin-top:2rem; box-shadow:0 4px 16px rgba(0,0,0,0.05);">
             <div style="font-size:3.5rem; margin-bottom:0.75rem;">👋</div>
-            <h2 style="font-size:1.35rem; color:#0f172a; margin:0 0 0.5rem; font-weight:700;">Removed from Table</h2>
+            <h2 style="font-size:1.35rem; color:#0f172a; margin:0 0 0.5rem; font-weight:700;">${escapeHtml(I18N.removed_from_table)}</h2>
             <p style="font-size:0.9rem; color:#64748b; line-height:1.5; margin-bottom:1.5rem;">
-              ${escapeHtml(msg.message || "You have been removed from this table by the Game Master.")}
+              ${escapeHtml(msg.message || I18N.removed_from_table_desc)}
             </p>
             <a href="/games/lupus/create/" class="btn btn-primary" style="display:inline-flex; width:auto; text-decoration:none;">
-              Return to Games
+              ${escapeHtml(I18N.return_to_games)}
             </a>
           </div>
         `;
@@ -2252,7 +2678,7 @@ html, body {
           setTimeout(() => { st.style.display = "none"; }, 5000);
         }
       } else if (msg.type === "error") {
-        alert(msg.message || "An error occurred.");
+        alert(msg.message || I18N.error_occurred);
       }
     };
 
@@ -2261,7 +2687,7 @@ html, body {
       const ind = document.getElementById("ws-status-indicator");
       if (ind) {
         ind.className = "ws-status-pill ws-reconnecting";
-        ind.innerText = "● Reconnecting...";
+        ind.innerText = "● " + I18N.reconnecting;
       }
       setTimeout(connectWS, 2000);
     };
@@ -2278,7 +2704,7 @@ html, body {
   function promptRenameSelf() {
     if (!currentGameState || !currentGameState.me) return;
     const current = currentGameState.me.name;
-    const newName = prompt("Enter your new player name:", current);
+    const newName = prompt(I18N.enter_new_name, current);
     if (newName && newName.trim() && newName.trim() !== current) {
       sendPlayerAction("rename_player", { player_id: currentGameState.me.id, name: newName.trim() });
     }
@@ -2291,9 +2717,9 @@ html, body {
     banner.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,0.96);z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:1.5rem;font-family:system-ui,-apple-system,sans-serif;";
     banner.innerHTML = `
       <div style="font-size:3.5rem;margin-bottom:0.75rem;animation:pulse 1s infinite alternate;">🔄</div>
-      <h2 style="margin:0 0 0.5rem;font-size:1.35rem;color:#38bdf8;font-weight:800;">Updating Game Version</h2>
-      <p style="margin:0 0 1rem;font-size:0.95rem;color:#94a3b8;max-width:380px;line-height:1.5;">${escapeHtml(reason || "A new version of the website is ready. Synchronizing...")}</p>
-      <div style="font-size:0.8rem;color:#64748b;font-family:monospace;">Reloading fresh assets in 1 second...</div>
+      <h2 style="margin:0 0 0.5rem;font-size:1.35rem;color:#38bdf8;font-weight:800;">${escapeHtml(I18N.updating_game_version)}</h2>
+      <p style="margin:0 0 1rem;font-size:0.95rem;color:#94a3b8;max-width:380px;line-height:1.5;">${escapeHtml(reason || I18N.new_version_ready)}</p>
+      <div style="font-size:0.8rem;color:#64748b;font-family:monospace;">${escapeHtml(I18N.reloading_assets)}</div>
       <style>@keyframes pulse { from { transform: scale(0.95); opacity: 0.8; } to { transform: scale(1.05); opacity: 1; } }</style>
     `;
     document.body.appendChild(banner);
@@ -2310,7 +2736,7 @@ html, body {
       const alreadyReloaded = sessionStorage.getItem("lupus_reloaded_commit");
       if (alreadyReloaded !== state.commit_hash) {
         sessionStorage.setItem("lupus_reloaded_commit", state.commit_hash);
-        triggerForceReload(`New version detected on server: ${state.app_version || state.commit_hash}`);
+        triggerForceReload(i18nFmt(I18N.new_version_detected, { version: state.app_version || state.commit_hash }));
       }
     }
   }
@@ -2346,7 +2772,7 @@ html, body {
   function populateLivingPlayers(selectId, players, includeSelf) {
     const sel = document.getElementById(selectId);
     if (!sel) return;
-    const opts = [{ value: "", text: "-- Select a living player --" }];
+    const opts = [{ value: "", text: I18N.select_living_player }];
     (players || []).forEach(p => {
       if (p.status === "alive" && (includeSelf !== false || !p.is_me)) {
         opts.push({ value: p.id, text: `#${p.seat_number || ''} ${p.name}` });
@@ -2371,7 +2797,7 @@ html, body {
     const bcBox = document.getElementById("gm-announcement-box");
     if (state.broadcast_message) {
       bcBox.style.display = "block";
-      bcBox.innerHTML = `📢 <strong>Host:</strong> ${escapeHtml(state.broadcast_message)}`;
+      bcBox.innerHTML = `📢 <strong>${escapeHtml(I18N.host_colon)}</strong> ${escapeHtml(state.broadcast_message)}`;
     } else {
       bcBox.style.display = "none";
     }
@@ -2406,7 +2832,7 @@ html, body {
           chip.style.borderColor = "#38bdf8";
           chip.style.color = "#38bdf8";
           chip.style.background = "rgba(56, 189, 248, 0.15)";
-          chip.innerHTML = `⭐ <strong>${escapeHtml(p.name)} (You)</strong>`;
+          chip.innerHTML = `⭐ <strong>${escapeHtml(p.name)} (${escapeHtml(I18N.you)})</strong>`;
         } else {
           chip.innerText = p.name;
         }
@@ -2514,7 +2940,7 @@ html, body {
       if (topName) topName.innerText = me.name;
       const infoSeat = document.getElementById("info-player-seat");
       if (infoSeat) {
-        infoSeat.innerText = me.seat_number ? `Seat #${me.seat_number}` : "Seat --";
+        infoSeat.innerText = me.seat_number ? `${I18N.seat} #${me.seat_number}` : `${I18N.seat} --`;
       }
       const infoStatus = document.getElementById("info-status-pill");
       if (infoStatus) {
@@ -2570,52 +2996,54 @@ html, body {
       if (me.role.faction === "wolves") {
         const pack = state.players.filter(p => p.is_pack_mate).map(p => p.name);
         if (pack.length > 0) {
-          secretNotes.push(`🐺 <strong>Packmates:</strong> ${escapeHtml(pack.join(", "))}`);
+          secretNotes.push(`🐺 <strong>${escapeHtml(I18N.packmates_colon)}</strong> ${escapeHtml(pack.join(", "))}`);
         }
         if (state.saboteur_stolen_role) {
-          secretNotes.push(`🐺⚡ <strong>Saboteur Intel:</strong> Pack uncovered citizen role: <strong>${escapeHtml(state.saboteur_stolen_role.name)}</strong>`);
+          secretNotes.push(`🐺⚡ <strong>${escapeHtml(I18N.saboteur_intel_colon)}</strong> ${escapeHtml(I18N.pack_uncovered_role)} <strong>${escapeHtml(state.saboteur_stolen_role.name)}</strong>`);
         }
       }
       if (me.watson_detective_name) {
-        secretNotes.push(`🔍 <strong>Your Detective:</strong> ${escapeHtml(me.watson_detective_name)} <span style="font-size:0.75rem; color:#94a3b8;">(Deflect suspicion & protect them from execution!)</span>`);
+        secretNotes.push(`🔍 <strong>${escapeHtml(I18N.your_detective_colon)}</strong> ${escapeHtml(me.watson_detective_name)} <span style="font-size:0.75rem; color:#94a3b8;">(${escapeHtml(I18N.watson_hint)})</span>`);
       }
       if (me.role.id === "sniper") {
-        secretNotes.push(`🎯 <strong>Ammunition:</strong> ${me.sniper_danger_bullets || 0} Danger Bullet(s), ${me.sniper_silver_bullets || 0} Silver Bullet(s) <span style="font-size:0.75rem; color:#94a3b8;">(Silver bullets safe; hold fire 2 rounds to earn silver!)</span>`);
+        const ammoStr = i18nFmt(escapeHtml(I18N.sniper_ammo_fmt), { danger: me.sniper_danger_bullets || 0, silver: me.sniper_silver_bullets || 0 });
+        secretNotes.push(`🎯 <strong>${escapeHtml(I18N.ammunition_colon)}</strong> ${ammoStr} <span style="font-size:0.75rem; color:#94a3b8;">(${escapeHtml(I18N.sniper_hint)})</span>`);
       }
       if (me.role.id === "mayor") {
         const canCancel = (state.settings && state.settings.mayor_can_cancel_vote !== false);
-        const cancelNote = canCancel
-          ? "You possess the executive veto power to cancel an execution vote at night (limit: once per person)."
-          : "You do not have vote-canceling powers in this game.";
+        const cancelNote = canCancel ? I18N.mayor_can_cancel : I18N.mayor_no_cancel;
         if (me.is_public_mayor) {
-          secretNotes.push(`👨‍⚖️ <strong>Public Mayor:</strong> You hold official executive immunity! You cannot be voted out by town execution, and your daytime vote counts double (2x). ${cancelNote}`);
+          secretNotes.push(`👨‍⚖️ <strong>${escapeHtml(I18N.public_mayor_colon)}</strong> ${escapeHtml(I18N.public_mayor_desc)} ${escapeHtml(cancelNote)}`);
         } else {
-          secretNotes.push(`👨‍⚖️ <strong>Hidden Mayor:</strong> Your identity is secret, and you vote with normal 1x weight. ${cancelNote}`);
+          secretNotes.push(`👨‍⚖️ <strong>${escapeHtml(I18N.hidden_mayor_colon)}</strong> ${escapeHtml(I18N.hidden_mayor_desc)} ${escapeHtml(cancelNote)}`);
         }
       }
       if (me.lover_name) {
         const loverEmoji = me.lover_type === 'obsessive' ? '❤️‍🔥' : '💞';
-        secretNotes.push(`${loverEmoji} <strong>Bound Lover:</strong> ${escapeHtml(me.lover_name)} <span style="font-size:0.75rem; color:#94a3b8;">(${me.lover_type === 'obsessive' ? 'Obsessive Partner &bull; Win only if everyone else dies!' : 'Citizen Partner &bull; Form a 2-vote block!'})</span>`);
+        const loverSub = me.lover_type === 'obsessive'
+          ? `${escapeHtml(I18N.obsessive_partner)} &bull; ${escapeHtml(I18N.obsessive_win)}`
+          : `${escapeHtml(I18N.citizen_partner)} &bull; ${escapeHtml(I18N.citizen_win)}`;
+        secretNotes.push(`${loverEmoji} <strong>${escapeHtml(I18N.bound_lover_colon)}</strong> ${escapeHtml(me.lover_name)} <span style="font-size:0.75rem; color:#94a3b8;">(${loverSub})</span>`);
       }
       if (me.gull_converted || (me.role.id === "gull" && me.role.faction === "wolves")) {
-        secretNotes.push(`<div style="background: rgba(220, 38, 38, 0.25); border: 1px solid #ef4444; border-radius: 6px; padding: 0.5rem; margin-top: 0.35rem; color: #fca5a5; font-size: 0.85rem; line-height: 1.4;">🐺 <strong>YOU WERE BITTEN!</strong> You were attacked by Werewolves and infected. You are now secretly a <strong>Werewolf</strong>! Play to help the wolves win!</div>`);
+        secretNotes.push(`<div style="background: rgba(220, 38, 38, 0.25); border: 1px solid #ef4444; border-radius: 6px; padding: 0.5rem; margin-top: 0.35rem; color: #fca5a5; font-size: 0.85rem; line-height: 1.4;">🐺 <strong>${escapeHtml(I18N.you_were_bitten)}</strong> ${escapeHtml(I18N.bitten_desc)}</div>`);
       }
       if (state.wolf_cub_rampage && (me.role.faction === "wolves" || me.gull_converted)) {
-        secretNotes.push(`<div style="background: rgba(147, 51, 234, 0.25); border: 1px solid #a855f7; border-radius: 6px; padding: 0.5rem; margin-top: 0.35rem; color: #d8b4fe; font-size: 0.85rem; line-height: 1.4;">🐾 <strong>WOLF RAMPAGE ACTIVE!</strong> The Wolf Cub was killed! Your pack strikes with <strong>TWO KILLS</strong> tonight!</div>`);
+        secretNotes.push(`<div style="background: rgba(147, 51, 234, 0.25); border: 1px solid #a855f7; border-radius: 6px; padding: 0.5rem; margin-top: 0.35rem; color: #d8b4fe; font-size: 0.85rem; line-height: 1.4;">🐾 <strong>${escapeHtml(I18N.wolf_rampage)}</strong> ${escapeHtml(I18N.wolf_rampage_desc)}</div>`);
       }
       if (me.role.id === "martyrdom") {
         if (me.is_public_martyrdom !== false) {
-          const primedName = me.martyrdom_target_name ? escapeHtml(me.martyrdom_target_name) : "None (Unarmed)";
-          secretNotes.push(`💣 <strong>Public Martyrdom:</strong> Live grenade is primed on: <strong style="color: #f87171;">${primedName}</strong>. If you are eliminated, your grenade immediately blows them up with you in public!`);
+          const primedName = me.martyrdom_target_name ? escapeHtml(me.martyrdom_target_name) : escapeHtml(I18N.none_unarmed);
+          secretNotes.push(`💣 <strong>${escapeHtml(I18N.public_martyrdom_colon)}</strong> ${escapeHtml(I18N.martyrdom_primed_on)} <strong style="color: #f87171;">${primedName}</strong>. ${escapeHtml(I18N.martyrdom_public_desc)}`);
         } else {
-          secretNotes.push(`💣 <strong>Hidden Martyrdom (Stealth Trap):</strong> If eliminated, you will NOT detonate immediately. Instead, on the night immediately following your death, you will awaken in secret to trigger an explosive booby trap on your victim!`);
+          secretNotes.push(`💣 <strong>${escapeHtml(I18N.hidden_martyrdom_colon)}</strong> ${escapeHtml(I18N.hidden_martyrdom_desc)}`);
         }
       }
       if (me.role.id === "hacker") {
         if (state.hacker_result) {
-          secretNotes.push(`💻 <strong>Hacker Intel:</strong> Evaluated scan: <strong>${escapeHtml(state.hacker_result)}</strong>! Use this insight to lead daytime deduction.`);
+          secretNotes.push(`💻 <strong>${escapeHtml(I18N.hacker_intel_colon)}</strong> ${escapeHtml(I18N.evaluated_scan)} <strong>${escapeHtml(state.hacker_result)}</strong>! ${escapeHtml(I18N.hacker_use_insight)}`);
         } else {
-          secretNotes.push(`💻 <strong>Hacker Mission:</strong> On Night 1, the GM will wake you to silently point at a group of 2–3 players to scan for evil presence!`);
+          secretNotes.push(`💻 <strong>${escapeHtml(I18N.hacker_mission_colon)}</strong> ${escapeHtml(I18N.hacker_mission_desc)}`);
         }
       }
       const notesEl = document.getElementById("role-secret-notes");
@@ -2632,7 +3060,7 @@ html, body {
 
       if (me.role.guide) {
         document.getElementById("guide-modal-emoji").innerText = me.role.emoji || "🎴";
-        document.getElementById("guide-modal-title").innerText = `${me.role.name} Guide`;
+        document.getElementById("guide-modal-title").innerText = i18nFmt(I18N.role_guide_fmt, { role: me.role.name });
         const facEl = document.getElementById("guide-modal-faction");
         facEl.innerText = (me.role.faction || "").toUpperCase();
         facEl.style.background = me.role.faction === "wolves" ? "#fee2e2" : (me.role.faction === "town" ? "#dcfce7" : "#f3e8ff");
@@ -2689,7 +3117,7 @@ html, body {
         mDetonateBox.style.display = "block";
         const mDetSel = document.getElementById("martyrdom-detonate-select");
         if (mDetSel) {
-          const livingOpts = [{ value: "", text: "-- Choose revenge victim --" }];
+          const livingOpts = [{ value: "", text: I18N.choose_revenge_victim }];
           state.players.forEach(p => {
             if (p.id !== me.id && p.status === "alive") {
               livingOpts.push({ value: p.id, text: `#${p.seat_number} ${p.name}` });
@@ -2716,7 +3144,7 @@ html, body {
         const mArmSel = document.getElementById("martyrdom-arm-select");
         const mArmStatus = document.getElementById("martyrdom-armed-status");
         const mClearBtn = document.getElementById("btn-clear-martyrdom-target");
-        const livingOpts = [{ value: "", text: "-- Choose revenge victim --" }];
+        const livingOpts = [{ value: "", text: I18N.choose_revenge_victim }];
         state.players.forEach(p => {
           if (p.id !== me.id && p.status === "alive") {
             livingOpts.push({ value: p.id, text: `#${p.seat_number} ${p.name}` });
@@ -2724,10 +3152,10 @@ html, body {
         });
         syncSelectOptions(mArmSel, livingOpts, me.martyrdom_target_id || "");
         if (me.martyrdom_target_id) {
-          mArmStatus.innerHTML = `💣 Armed: <strong style="color: #f87171;">${escapeHtml(me.martyrdom_target_name || 'Selected')}</strong>`;
+          mArmStatus.innerHTML = `💣 ${escapeHtml(I18N.armed_colon)} <strong style="color: #f87171;">${escapeHtml(me.martyrdom_target_name || I18N.selected)}</strong>`;
           if (mClearBtn) mClearBtn.style.display = "inline-block";
         } else {
-          mArmStatus.innerText = "Unarmed";
+          mArmStatus.innerText = I18N.unarmed;
           if (mClearBtn) mClearBtn.style.display = "none";
         }
       } else {
@@ -2756,7 +3184,7 @@ html, body {
         const clearBtn = document.getElementById("btn-clear-point");
         const myTargetId = state.my_point_target_id || (state.player_points && state.player_points[me.id]);
 
-        const opts = [{ value: "", text: "-- Choose player --" }];
+        const opts = [{ value: "", text: I18N.choose_player }];
         state.players.forEach(p => {
           if (p.id !== me.id && (p.status === "alive" || p.status === "limbo")) {
             opts.push({ value: p.id, text: `#${p.seat_number} ${p.name}` });
@@ -2766,11 +3194,11 @@ html, body {
 
         if (myTargetId) {
           const tgt = state.players.find(p => p.id === myTargetId);
-          const tgtName = tgt ? tgt.name : "Unknown";
-          pointStatus.innerHTML = `👉 Pointing at <strong style="color: #38bdf8;">${escapeHtml(tgtName)}</strong>`;
+          const tgtName = tgt ? tgt.name : I18N.unknown;
+          pointStatus.innerHTML = `👉 ${escapeHtml(I18N.pointing_at)} <strong style="color: #38bdf8;">${escapeHtml(tgtName)}</strong>`;
           clearBtn.style.display = "inline-block";
         } else {
-          pointStatus.innerText = "Not pointing";
+          pointStatus.innerText = I18N.not_pointing;
           clearBtn.style.display = "none";
         }
       }
@@ -2806,7 +3234,7 @@ html, body {
   let lastGameoverShown = false;
 
   function calculatePlayerOutcome(me, winner) {
-    if (!winner) return { won: false, isTie: false, title: "GAME OVER", subtitle: "Game concluded.", pill: "Finished" };
+    if (!winner) return { won: false, isTie: false, title: I18N.game_over, subtitle: I18N.game_concluded, pill: I18N.finished };
 
     const roleId = me && me.role ? me.role.id : null;
     const faction = me && me.role ? me.role.faction : null;
@@ -2817,37 +3245,37 @@ html, body {
 
     if (winner === "tie") {
       won = false;
-      pill = "Draw / All Perished";
+      pill = I18N.draw_all_perished;
     } else if (winner === "lovers") {
       won = isLover;
-      pill = "Lovers Victory";
+      pill = I18N.lovers_victory;
     } else if (winner === "jester") {
       won = (roleId === "jester");
-      pill = "Jester Solo Victory";
+      pill = I18N.jester_victory;
     } else if (winner === "serial_killer") {
       won = (roleId === "serial_killer");
-      pill = "Serial Killer Solo Victory";
+      pill = I18N.sk_victory;
     } else if (winner === "wolves") {
       won = (faction === "wolves");
-      pill = "Werewolves Victory";
+      pill = I18N.wolves_victory;
     } else if (winner === "town") {
       won = (faction === "town");
-      pill = "Town / Villagers Victory";
+      pill = I18N.town_victory;
     } else {
       won = (faction === winner);
-      pill = `${winner.toUpperCase()} Victory`;
+      pill = i18nFmt(I18N.winner_victory_fmt, { winner: winner.toUpperCase() });
     }
 
-    const title = winner === "tie" ? "DRAW / NO SURVIVORS" : (won ? "🎉 VICTORY!" : "💀 DEFEAT");
+    const title = winner === "tie" ? I18N.draw_no_survivors : (won ? `🎉 ${I18N.victory_bang}` : `💀 ${I18N.defeat}`);
     let subtitle = "";
     if (winner === "tie") {
-      subtitle = "All players have fallen. There are no survivors.";
+      subtitle = I18N.all_fallen;
     } else if (won) {
       subtitle = isLover && winner === "lovers"
-        ? "Love conquered all! You and your lover survived together!"
-        : "Congratulations! Your faction successfully claimed victory!";
+        ? I18N.lovers_sub
+        : I18N.won_sub;
     } else {
-      subtitle = "Your faction was defeated. Better luck next game!";
+      subtitle = I18N.lost_sub;
     }
 
     return { won, isTie: winner === "tie", title, subtitle, pill };
@@ -2945,12 +3373,12 @@ html, body {
       myRoleEl.innerHTML = `${state.me.role.emoji || ''} ${escapeHtml(state.me.role.name)} <span style="font-size:0.75rem; color:#94a3b8; font-weight:600;">(${state.me.role.faction})</span>`;
     }
     if (myStatusEl && state.me) {
-      myStatusEl.innerHTML = `<span class="badge badge-${state.me.status}">${state.me.status.toUpperCase()}</span>`;
+      myStatusEl.innerHTML = `<span class="badge badge-${state.me.status}">${escapeHtml((state.me.status_display || state.me.status).toUpperCase())}</span>`;
     }
 
     // Count
     const countEl = document.getElementById("gameover-player-count");
-    if (countEl) countEl.innerText = `${(state.players || []).length} players`;
+    if (countEl) countEl.innerText = i18nFmt(I18N.players_count_fmt, { count: (state.players || []).length });
 
     // Revealed roster table
     const tbody = document.getElementById("gameover-roster-tbody");
@@ -2961,10 +3389,10 @@ html, body {
         tr.style.borderBottom = "1px solid #1e293b";
         if (p.is_me) tr.style.background = "rgba(56, 189, 248, 0.12)";
 
-        const roleText = p.role ? `${p.role.emoji || ''} ${escapeHtml(p.role.name)}` : "Unknown";
+        const roleText = p.role ? `${p.role.emoji || ''} ${escapeHtml(p.role.name)}` : escapeHtml(I18N.unknown);
         const factionText = p.role ? p.role.faction : "-";
         const fColor = factionText === "wolves" ? "#f87171" : (factionText === "town" ? "#4ade80" : "#c084fc");
-        const meTag = p.is_me ? " <strong style='color:#38bdf8;'>(You)</strong>" : "";
+        const meTag = p.is_me ? ` <strong style='color:#38bdf8;'>(${escapeHtml(I18N.you)})</strong>` : "";
         const loverTag = p.is_lover ? (p.lover_type === 'obsessive' ? " ❤️‍🔥" : " 💞") : "";
 
         tr.innerHTML = `
@@ -2977,7 +3405,7 @@ html, body {
             <div style="font-size: 0.72rem; color: ${fColor}; text-transform: uppercase; font-weight: 700;">${factionText}</div>
           </td>
           <td style="padding: 0.5rem 0.65rem; text-align: right;">
-            <span class="badge badge-${p.status}">${p.status.toUpperCase()}</span>
+            <span class="badge badge-${p.status}">${escapeHtml((p.status_display || p.status).toUpperCase())}</span>
           </td>
         `;
         tbody.appendChild(tr);
@@ -3030,14 +3458,14 @@ html, body {
         <strong style="font-size:0.95rem; color:#f8fafc; display:flex; align-items:center; gap:0.35rem;">
           <span>${isNight ? '🌙' : '☀️'}</span> ${escapeHtml(step.title)}
         </strong>
-        <span style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">Round ${step.round}</span>
+        <span style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">${escapeHtml(i18nFmt(I18N.round_fmt, { round: step.round }))}</span>
       </div>
     `;
 
     if (step.dawn_report && step.dawn_report.length > 0) {
       html += `
         <div style="margin-bottom:0.65rem;">
-          <div style="font-size:0.75rem; font-weight:700; color:#fbbf24; margin-bottom:0.25rem;">🌅 Dawn Report:</div>
+          <div style="font-size:0.75rem; font-weight:700; color:#fbbf24; margin-bottom:0.25rem;">🌅 ${escapeHtml(I18N.dawn_report_colon)}</div>
           <div style="background:#1e293b; border-radius:6px; padding:0.45rem 0.65rem; font-size:0.78rem; line-height:1.4; color:#e2e8f0;">
             ${step.dawn_report.map(r => `<div>${escapeHtml(r)}</div>`).join("")}
           </div>
@@ -3048,12 +3476,12 @@ html, body {
     if (step.deaths && step.deaths.length > 0) {
       html += `
         <div style="margin-bottom:0.65rem;">
-          <div style="font-size:0.75rem; font-weight:700; color:#f87171; margin-bottom:0.25rem;">☠️ Casualties:</div>
+          <div style="font-size:0.75rem; font-weight:700; color:#f87171; margin-bottom:0.25rem;">☠️ ${escapeHtml(I18N.casualties_colon)}</div>
           <div style="display:flex; flex-direction:column; gap:0.25rem;">
             ${step.deaths.map(d => `
               <div style="background:#450a0a; border:1px solid #7f1d1d; border-radius:6px; padding:0.35rem 0.55rem; font-size:0.78rem; color:#fca5a5; display:flex; justify-content:space-between; align-items:center;">
                 <strong>${escapeHtml(d.name)}</strong>
-                <span>${d.role ? escapeHtml(d.role) : (d.cause || 'Eliminated')}</span>
+                <span>${d.role ? escapeHtml(d.role) : escapeHtml(d.cause || I18N.eliminated)}</span>
               </div>
             `).join("")}
           </div>
@@ -3064,7 +3492,7 @@ html, body {
     if (step.bulletins && step.bulletins.length > 0) {
       html += `
         <div style="margin-bottom:0.65rem;">
-          <div style="font-size:0.75rem; font-weight:700; color:#38bdf8; margin-bottom:0.25rem;">🗞️ Town Gazette Published:</div>
+          <div style="font-size:0.75rem; font-weight:700; color:#38bdf8; margin-bottom:0.25rem;">🗞️ ${escapeHtml(I18N.gazette_published_colon)}</div>
           <div style="display:flex; flex-direction:column; gap:0.25rem;">
             ${step.bulletins.map(b => `
               <div style="background:#082f49; border:1px solid #0369a1; border-radius:6px; padding:0.35rem 0.55rem; font-size:0.78rem; color:#bae6fd;">
@@ -3079,20 +3507,20 @@ html, body {
     if (step.voting || step.execution || (step.nominations && step.nominations.length > 0)) {
       html += `
         <div style="margin-bottom:0.65rem;">
-          <div style="font-size:0.75rem; font-weight:700; color:#a78bfa; margin-bottom:0.25rem;">🗳️ Trial &amp; Voting:</div>
+          <div style="font-size:0.75rem; font-weight:700; color:#a78bfa; margin-bottom:0.25rem;">🗳️ ${escapeHtml(I18N.trial_voting_colon)}</div>
           <div style="background:#1e1b4b; border:1px solid #4338ca; border-radius:6px; padding:0.45rem 0.65rem; font-size:0.78rem; color:#c7d2fe;">
             ${step.execution ? `<div style="font-weight:700; margin-bottom:0.3rem;">⚖️ ${escapeHtml(step.execution)}</div>` : ''}
             ${step.voting && step.voting.votes && Object.keys(step.voting.votes).length > 0 ? `
               <div style="font-size:0.74rem; color:#94a3b8; margin-top:0.25rem;">
-                Votes: ${Object.entries(step.voting.votes).map(([v, c]) => `${escapeHtml(v)} ➔ ${escapeHtml(c)}`).join(", ")}
+                ${escapeHtml(I18N.votes_colon)} ${Object.entries(step.voting.votes).map(([v, c]) => `${escapeHtml(v)} ➔ ${escapeHtml(c)}`).join(", ")}
               </div>
             ` : ''}
             ${step.hand_raises && Object.keys(step.hand_raises).length > 0 ? `
               <div style="margin-top:0.35rem; font-size:0.75rem;">
-                <div style="font-weight:700; color:#fbbf24;">✋ Raised Hands Nominations:</div>
+                <div style="font-weight:700; color:#fbbf24;">✋ ${escapeHtml(I18N.raised_hands_noms_colon)}</div>
                 ${Object.entries(step.hand_raises).map(([c, voters]) => `
                   <div style="margin-top:0.15rem; color:#fde68a;">
-                    🎯 <strong>${escapeHtml(c)}</strong>: ${voters.length} hands (${voters.map(v => escapeHtml(v)).join(", ")})
+                    🎯 <strong>${escapeHtml(c)}</strong>: ${escapeHtml(i18nFmt(I18N.hands_count_fmt, { count: voters.length }))} (${voters.map(v => escapeHtml(v)).join(", ")})
                   </div>
                 `).join("")}
               </div>
@@ -3105,7 +3533,7 @@ html, body {
     if (step.events && step.events.length > 0) {
       html += `
         <div>
-          <div style="font-size:0.75rem; font-weight:700; color:#e2e8f0; margin-bottom:0.25rem;">⚡ Notable Events:</div>
+          <div style="font-size:0.75rem; font-weight:700; color:#e2e8f0; margin-bottom:0.25rem;">⚡ ${escapeHtml(I18N.notable_events_colon)}</div>
           <ul style="margin:0; padding-inline-start:1.1rem; font-size:0.78rem; color:#cbd5e1; line-height:1.4;">
             ${step.events.map(ev => `<li>${escapeHtml(ev)}</li>`).join("")}
           </ul>
@@ -3167,14 +3595,14 @@ html, body {
     state.players.forEach(p => {
       const item = document.createElement("div");
       item.className = "player-item";
-      const meTag = p.is_me ? " <strong style='color:#38bdf8;'>(You)</strong>" : "";
-      const meRenameBtn = p.is_me ? ` <button onclick="promptRenameSelf()" style="background:none; border:none; padding:0 2px; cursor:pointer; font-size:0.75rem; color:#94a3b8;" title="Rename yourself">✏️</button>` : "";
+      const meTag = p.is_me ? ` <strong style='color:#38bdf8;'>(${escapeHtml(I18N.you)})</strong>` : "";
+      const meRenameBtn = p.is_me ? ` <button onclick="promptRenameSelf()" style="background:none; border:none; padding:0 2px; cursor:pointer; font-size:0.75rem; color:#94a3b8;" title="${escapeHtml(I18N.rename_yourself)}">✏️</button>` : "";
       const silencedTag = p.is_silenced ? " 🤐" : "";
       const loverTag = p.is_lover ? (p.lover_type === 'obsessive' ? " ❤️‍🔥" : " 💞") : "";
-      const travelerTag = p.is_traveler ? " 🧳<span style='font-size:0.75rem; color:#4ade80;'>[Confirmed Good]</span>" : "";
-      const mayorTag = p.is_public_mayor ? " 👨‍⚖️<span style='font-size:0.75rem; color:#facc15;'>[Public Mayor]</span>" : "";
-      const successorTag = (p.is_successor || p.status === 'waiting') ? " ⏳<span style='font-size:0.75rem; color:#38bdf8;'>[Waiting Successor]</span>" : "";
-      const heartbreakTag = p.pending_heartbreak ? " 💔<span style='font-size:0.75rem; color:#f87171;'>[Heartbroken]</span>" : "";
+      const travelerTag = p.is_traveler ? ` 🧳<span style='font-size:0.75rem; color:#4ade80;'>[${escapeHtml(I18N.confirmed_good)}]</span>` : "";
+      const mayorTag = p.is_public_mayor ? ` 👨‍⚖️<span style='font-size:0.75rem; color:#facc15;'>[${escapeHtml(I18N.public_mayor)}]</span>` : "";
+      const successorTag = (p.is_successor || p.status === 'waiting') ? ` ⏳<span style='font-size:0.75rem; color:#38bdf8;'>[${escapeHtml(I18N.waiting_successor)}]</span>` : "";
+      const heartbreakTag = p.pending_heartbreak ? ` 💔<span style='font-size:0.75rem; color:#f87171;'>[${escapeHtml(I18N.heartbroken)}]</span>` : "";
       const seatBadge = p.seat_number ? `<span style="font-size:0.75rem; font-weight:700; color:#94a3b8; background:#0f172a; border:1px solid #334155; padding:0.1rem 0.35rem; border-radius:4px; margin-right:0.35rem; font-family:ui-monospace, monospace;">#${p.seat_number}</span>` : "";
 
       const roleBadge = p.role ? `<span style="font-size:0.75rem; font-weight:700; color:#cbd5e1; background:rgba(30,41,59,0.9); border:1px solid #475569; padding:0.1rem 0.4rem; border-radius:4px; margin-left:0.4rem;">${p.role.emoji || ''} ${escapeHtml(p.role.name)}</span>` : "";
@@ -3184,7 +3612,7 @@ html, body {
           ${seatBadge}
           <span>${escapeHtml(p.name)}${meTag}${meRenameBtn}${silencedTag}${loverTag}${travelerTag}${mayorTag}${successorTag}${heartbreakTag}${roleBadge}</span>
         </div>
-        <span class="badge badge-${p.status}">${p.status.toUpperCase()}</span>
+        <span class="badge badge-${p.status}">${escapeHtml((p.status_display || p.status).toUpperCase())}</span>
       `;
       listContainer.appendChild(item);
     });
@@ -3206,7 +3634,7 @@ html, body {
       trackSvg.innerHTML = "";
       podiumEl.style.display = "none";
       centerEl.style.display = "none";
-      seatsWrap.innerHTML = "<div style='position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#94a3b8; font-size:0.85rem;'>No players seated.</div>";
+      seatsWrap.innerHTML = `<div style='position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#94a3b8; font-size:0.85rem;'>${escapeHtml(I18N.no_players_seated)}</div>`;
       return;
     }
 
@@ -3229,7 +3657,7 @@ html, body {
       // RING
       podiumEl.style.display = "none";
       centerEl.style.display = "block";
-      document.getElementById("p-ring-center-phase").innerText = state.phase.toUpperCase();
+      document.getElementById("p-ring-center-phase").innerText = (state.phase_display || state.phase).toUpperCase();
       trackSvg.innerHTML = `
         <ellipse cx="500" cy="375" rx="380" ry="262" fill="none" stroke="rgba(99, 102, 241, 0.4)" stroke-width="4" stroke-dasharray="8 8" />
       `;
@@ -3252,36 +3680,36 @@ html, body {
     const isActiveSuspect = Boolean(isVotingActive && to.active && to.active_suspect_id === p.id);
     const hasHandRaised = Boolean(isVotingActive && to.active && (to.hands_raised_ids || []).includes(p.id));
 
-    const suspectBadgeHtml = isActiveSuspect ? '<span class="u-seat-suspect-badge">🎯 ASKING</span>' : '';
-    const handBadgeHtml = hasHandRaised ? '<span class="u-seat-hand-badge" title="Arm Raised">✋</span>' : '';
+    const suspectBadgeHtml = isActiveSuspect ? `<span class="u-seat-suspect-badge">🎯 ${escapeHtml(I18N.asking)}</span>` : '';
+    const handBadgeHtml = hasHandRaised ? `<span class="u-seat-hand-badge" title="${escapeHtml(I18N.arm_raised)}">✋</span>` : '';
 
     const node = document.createElement("div");
     node.className = `u-seat-node ${p.status} ${isMe ? 'is-me' : ''} ${isActiveSuspect ? 'is-active-suspect' : ''}`;
     node.style.left = `${x.toFixed(1)}%`;
     node.style.top = `${y.toFixed(1)}%`;
 
-    const meTag = isMe ? '<span style="color:#38bdf8; font-weight:800; font-size:0.6rem;">(You)</span>' : '';
-    const loverTag = p.is_lover ? ` <span style="font-size:0.75rem;" title="Your Bound Lover">${p.lover_type === 'obsessive' ? '❤️‍🔥' : '💞'}</span>` : '';
+    const meTag = isMe ? `<span style="color:#38bdf8; font-weight:800; font-size:0.6rem;">(${escapeHtml(I18N.you)})</span>` : '';
+    const loverTag = p.is_lover ? ` <span style="font-size:0.75rem;" title="${escapeHtml(I18N.your_bound_lover)}">${p.lover_type === 'obsessive' ? '❤️‍🔥' : '💞'}</span>` : '';
     
     // Status text on seat node - Concealed during active play, revealed upon GameOver!
     let seatSubtext = "";
     if (p.role) {
-      seatSubtext = `${p.role.emoji || ''} ${p.role.name}`;
+      seatSubtext = `${p.role.emoji || ''} ${escapeHtml(p.role.name)}`;
       if (p.status === "dead") seatSubtext += " (💀)";
     } else if (p.is_traveler) {
-      seatSubtext = "🧳 Confirmed Good";
+      seatSubtext = `🧳 ${escapeHtml(I18N.confirmed_good)}`;
     } else if (p.is_public_mayor) {
-      seatSubtext = "👨‍⚖️ Public Mayor";
+      seatSubtext = `👨‍⚖️ ${escapeHtml(I18N.public_mayor)}`;
     } else if (p.is_successor || p.status === "waiting") {
-      seatSubtext = "⏳ Waiting Successor";
+      seatSubtext = `⏳ ${escapeHtml(I18N.waiting_successor)}`;
     } else if (p.pending_heartbreak) {
-      seatSubtext = "💔 Heartbroken";
+      seatSubtext = `💔 ${escapeHtml(I18N.heartbroken)}`;
     } else if (p.status === "dead") {
-      seatSubtext = "💀 Dead";
+      seatSubtext = `💀 ${escapeHtml(I18N.dead)}`;
     } else if (p.status === "limbo") {
-      seatSubtext = "🌫️ Limbo";
+      seatSubtext = `🌫️ ${escapeHtml(I18N.limbo)}`;
     } else if (p.is_silenced) {
-      seatSubtext = "🤐 Silenced";
+      seatSubtext = `🤐 ${escapeHtml(I18N.silenced)}`;
     }
 
     node.innerHTML = `
@@ -3289,7 +3717,7 @@ html, body {
       <div class="u-seat-header">
         <span class="u-seat-num">#${p.seat_number || (idx + 1)}</span>
         <span class="u-seat-status" style="color: ${p.status === 'alive' ? '#22c55e' : (p.status === 'limbo' ? '#f59e0b' : '#ef4444')};">
-          ${p.status.toUpperCase()}
+          ${escapeHtml((p.status_display || p.status).toUpperCase())}
         </span>
       </div>
       <div class="u-seat-name">${escapeHtml(p.name)} ${meTag}${loverTag}</div>
@@ -3314,11 +3742,11 @@ html, body {
 
     if (state.revealed_inspect) {
       detReveal.style.display = "block";
-      const thumbIcon = state.revealed_inspect.is_evil ? "👍 EVIL (BAD)" : "👎 GOOD (INNOCENT)";
+      const thumbIcon = state.revealed_inspect.is_evil ? `👍 ${I18N.evil_bad}` : `👎 ${I18N.good_innocent}`;
       detRevealText.innerText = `${state.revealed_inspect.target_name}: ${thumbIcon}`;
     } else if (state.revealed_watson) {
       detReveal.style.display = "block";
-      detRevealText.innerText = `🕵️‍♂️ Your Detective is: #${state.revealed_watson.seat_number || '?'} ${state.revealed_watson.detective_name} (Protect them!)`;
+      detRevealText.innerText = "🕵️‍♂️ " + i18nFmt(I18N.watson_reveal_fmt, { seat: state.revealed_watson.seat_number || '?', name: state.revealed_watson.detective_name });
     } else {
       detReveal.style.display = "none";
     }
@@ -3364,7 +3792,7 @@ html, body {
     const sel = document.getElementById("martyrdom-detonate-select");
     const targetId = sel ? sel.value : null;
     if (!targetId) {
-      alert("Please select a living player for your live grenade.");
+      alert(I18N.select_grenade_target);
       return;
     }
     socket.send(JSON.stringify({
@@ -3401,7 +3829,7 @@ html, body {
     if (input) input.value = "";
     if (status) {
       status.style.display = "block";
-      status.innerText = "✓ Spectral clue sent to Game Master for review!";
+      status.innerText = "✓ " + I18N.ghost_sent;
       setTimeout(() => { status.style.display = "none"; }, 4000);
     }
   }
@@ -3415,7 +3843,7 @@ html, body {
       if (status) {
         status.style.display = "block";
         status.style.color = "#f87171";
-        status.innerText = "Please write a message before submitting.";
+        status.innerText = I18N.write_msg_first;
         setTimeout(() => { status.style.display = "none"; }, 3000);
       }
       return;
@@ -3430,7 +3858,7 @@ html, body {
     if (status) {
       status.style.display = "block";
       status.style.color = "#38bdf8";
-      status.innerText = "Submitting to Game Master...";
+      status.innerText = I18N.submitting_gm;
     }
   }
 
@@ -3460,11 +3888,11 @@ html, body {
 
     if (badge) {
       if (me.is_gazette_muted) {
-        badge.innerText = u.gazette_quota_muted || "🔇 Muted for this round";
+        badge.innerText = u.gazette_quota_muted || ("🔇 " + I18N.gazette_quota_muted);
       } else if (me.has_pending_bulletin) {
-        badge.innerText = u.gazette_quota_pending || "⏳ Awaiting Review";
+        badge.innerText = u.gazette_quota_pending || ("⏳ " + I18N.gazette_quota_pending);
       } else {
-        badge.innerText = u.gazette_quota_alive || "1 at a time (unlimited)";
+        badge.innerText = u.gazette_quota_alive || I18N.gazette_quota_alive;
       }
     }
 
@@ -3473,18 +3901,18 @@ html, body {
         formEl.style.display = "none";
         noticeEl.style.display = "block";
         noticeEl.style.color = "#fbbf24";
-        noticeEl.innerText = "⏳ Waiting for role assignment from the Game Master before you can submit to the Gazette.";
+        noticeEl.innerText = "⏳ " + I18N.gazette_wait_role;
       } else if (me.is_gazette_muted) {
         formEl.style.display = "none";
         noticeEl.style.display = "block";
         noticeEl.style.color = "#f87171";
-        noticeEl.innerText = u.gazette_muted_notice || "🔇 You have been muted by the Game Master for the rest of this round.";
+        noticeEl.innerText = u.gazette_muted_notice || ("🔇 " + I18N.gazette_muted_notice);
       } else if (me.has_pending_bulletin) {
         formEl.style.display = "none";
         noticeEl.style.display = "block";
         noticeEl.style.color = "#a7f3d0";
         const pendMsg = me.my_pending_bulletin ? ` "${escapeHtml(me.my_pending_bulletin.message)}"` : '';
-        noticeEl.innerHTML = `<div>✓ ${u.gazette_submitted_waiting || "Your bulletin is awaiting Game Master review:"}</div><div style="font-style:italic; margin-top:0.3rem; color:#f1f5f9;">${pendMsg}</div><div style="font-size:0.75rem; color:#94a3b8; margin-top:0.3rem;">You can submit another once this one is approved or rejected.</div>`;
+        noticeEl.innerHTML = `<div>✓ ${escapeHtml(u.gazette_submitted_waiting || I18N.gazette_submitted_waiting)}</div><div style="font-style:italic; margin-top:0.3rem; color:#f1f5f9;">${pendMsg}</div><div style="font-size:0.75rem; color:#94a3b8; margin-top:0.3rem;">${escapeHtml(I18N.gazette_submit_another)}</div>`;
       } else {
         formEl.style.display = "block";
         noticeEl.style.display = "none";
@@ -3495,7 +3923,7 @@ html, body {
     const renderBulletinHtml = (b) => `
       <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.55rem 0.75rem; margin-bottom:0.35rem; word-break:break-word; overflow-wrap:anywhere;">
         <div style="font-size:0.75rem; color:#f59e0b; font-weight:700; margin-bottom:0.15rem;">
-          📢 ${escapeHtml(b.byline || 'Villager')}:
+          📢 ${escapeHtml(b.byline || I18N.villager)}:
         </div>
         <div style="font-size:0.85rem; color:#e2e8f0; font-style:italic;">
           "${escapeHtml(b.message || '')}"
@@ -3533,7 +3961,7 @@ html, body {
     }
     box.style.display = "block";
     const totalCount = roles.reduce((acc, r) => acc + (r.count || 1), 0);
-    if (totalEl) totalEl.innerText = `${totalCount} cards`;
+    if (totalEl) totalEl.innerText = i18nFmt(I18N.cards_count_fmt, { count: totalCount });
     list.innerHTML = roles.map(r => {
       const borderColor = r.faction === "wolves" ? "#ef4444" : (r.faction === "town" ? "#22c55e" : "#a855f7");
       const countBadge = (r.count && r.count > 1) ? `<span style="color:#94a3b8;font-weight:700;">×${r.count}</span>` : "";
@@ -3581,7 +4009,7 @@ html, body {
     }
 
     if (dms.length === 0) {
-      const emptyText = (state.ui_strings && state.ui_strings.chat_empty) || "No messages yet. Send a message to chat silently with the Game Master.";
+      const emptyText = (state.ui_strings && state.ui_strings.chat_empty) || I18N.chat_empty;
       feed.innerHTML = `
         <div style="text-align: center; color: #64748b; font-size: 0.82rem; padding: 2.5rem 1rem;">
           💬 ${escapeHtml(emptyText)}
@@ -3597,7 +4025,7 @@ html, body {
       const align = isFromGM ? "flex-start" : "flex-end";
       const bg = isFromGM ? "#1e293b" : "#0369a1";
       const border = isFromGM ? "1px solid #334155" : "1px solid #0284c7";
-      const senderLabel = isFromGM ? "🎙️ Game Master" : "You";
+      const senderLabel = isFromGM ? ("🎙️ " + I18N.game_master) : I18N.you;
       const timeStr = m.created_at ? new Date(m.created_at * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "";
       return `
         <div style="align-self: ${align}; max-width: 82%; background: ${bg}; border: ${border}; border-radius: 10px; padding: 0.45rem 0.65rem; color: #fff; font-size: 0.85rem; box-shadow: 0 2px 6px rgba(0,0,0,0.25); text-align: start;">
@@ -3638,55 +4066,56 @@ html, body {
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.4rem;">
           <div>
             <h3 style="margin:0; font-size:1.1rem; color:#c084fc; display:flex; align-items:center; gap:0.35rem;">
-              <span>🗳️ Town Nominations</span>
+              <span>🗳️ ${escapeHtml(I18N.town_nominations)}</span>
             </h3>
             <p style="margin:0.2rem 0 0; font-size:0.8rem; color:#94a3b8;">
-              Threshold: <strong>${v.threshold_votes}</strong> votes needed (50%). You can raise your hand for multiple candidates!
+              ${i18nFmt(escapeHtml(I18N.nom_threshold_fmt), { count: `<strong>${v.threshold_votes}</strong>` })}
             </p>
           </div>
           <span style="font-size:0.75rem; font-weight:700; background:#3b0764; color:#d8b4fe; border:1px solid #7e22ce; padding:0.2rem 0.55rem; border-radius:999px;">
-            ${(v.official_nominee_ids || []).length} Nominated
+            ${escapeHtml(i18nFmt(I18N.nominated_count_fmt, { count: (v.official_nominee_ids || []).length }))}
           </span>
         </div>
       `;
 
       if (v.turn_order && v.turn_order.active && v.turn_order.active_suspect_id) {
         const to = v.turn_order;
-        const suspectName = to.active_suspect_name || "Nominee";
+        const suspectName = to.active_suspect_name || I18N.nominee;
         const suspectSeat = to.active_suspect_seat || "";
         const isMyHandRaised = Boolean(to.is_my_hand_raised);
         const handsCount = to.hands_raised_count || 0;
         const threshold = v.threshold_votes || 1;
+        const targetHtml = `<span style="color: #f59e0b;">#${suspectSeat} ${escapeHtml(suspectName)}</span>`;
 
         html += `
           <div style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); border: 2px solid #f59e0b; border-radius: 12px; padding: 1rem; margin-bottom: 0.85rem; box-shadow: 0 4px 18px rgba(245, 158, 11, 0.25);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-              <span style="font-size: 0.75rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.5px;">🎯 Circular Inquiry In Progress</span>
+              <span style="font-size: 0.75rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.5px;">🎯 ${escapeHtml(I18N.circular_inquiry)}</span>
               <span style="font-size: 0.72rem; background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4); padding: 0.15rem 0.45rem; border-radius: 999px;">
-                ${to.direction === 'clockwise' ? '↻ Clockwise' : '↺ Counter-Clockwise'}
+                ${to.direction === 'clockwise' ? ('↻ ' + escapeHtml(I18N.clockwise)) : ('↺ ' + escapeHtml(I18N.counter_clockwise))}
               </span>
             </div>
 
             <div style="font-size: 1.15rem; font-weight: 900; color: #fff; margin-bottom: 0.75rem;">
-              Who wants to nominate <span style="color: #f59e0b;">#${suspectSeat} ${escapeHtml(suspectName)}</span>?
+              ${i18nFmt(escapeHtml(I18N.who_nominate_fmt), { target: targetHtml })}
             </div>
 
             ${isAlive ? `
               <div style="margin-bottom: 0.65rem;">
                 <button onclick="playerToggleArmRaise()" class="btn" style="width: 100%; min-height: 52px; font-size: 1.1rem; font-weight: 900; border-radius: 10px; transition: all 0.2s; ${isMyHandRaised ? 'background:#f59e0b; color:#0f172a; border: 2px solid #fef08a; box-shadow: 0 0 16px rgba(245, 158, 11, 0.6);' : 'background:#2563eb; color:#fff; border: 2px solid #60a5fa; box-shadow: 0 4px 14px rgba(37,99,235,0.3);'}">
-                  ${isMyHandRaised ? '<span style="display:inline-block; animation:bounceHand 0.7s infinite alternate;">✋</span> ARM RAISED! (Tap to Lower)' : `✋ Raise Arm to Nominate ${escapeHtml(suspectName)}`}
+                  ${isMyHandRaised ? `<span style="display:inline-block; animation:bounceHand 0.7s infinite alternate;">✋</span> ${escapeHtml(I18N.arm_raised_lower)}` : `✋ ${escapeHtml(i18nFmt(I18N.raise_arm_fmt, { name: suspectName }))}`}
                 </button>
               </div>
             ` : `
               <div style="background: #450a0a; color: #fca5a5; border: 1px solid #991b1b; padding: 0.5rem; border-radius: 8px; font-size: 0.8rem; text-align: center; margin-bottom: 0.5rem;">
-                💀 You are dead and cannot raise your arm.
+                💀 ${escapeHtml(I18N.dead_no_arm)}
               </div>
             `}
 
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #cbd5e1;">
-              <span>Arms raised around table:</span>
+              <span>${escapeHtml(I18N.arms_raised_table)}</span>
               <strong style="font-size: 0.95rem; color: ${handsCount >= threshold ? '#34d399' : '#f59e0b'};">
-                ✋ ${handsCount} / ${threshold} Needed
+                ✋ ${escapeHtml(i18nFmt(I18N.needed_fmt, { count: handsCount, threshold: threshold }))}
               </strong>
             </div>
           </div>
@@ -3694,7 +4123,7 @@ html, body {
       }
 
       if (!isAlive) {
-        html += `<div style="background:#450a0a; color:#fca5a5; border:1px solid #991b1b; padding:0.6rem 0.8rem; border-radius:8px; font-size:0.82rem; margin-bottom:0.75rem;">💀 You are dead and cannot participate in town nominations.</div>`;
+        html += `<div style="background:#450a0a; color:#fca5a5; border:1px solid #991b1b; padding:0.6rem 0.8rem; border-radius:8px; font-size:0.82rem; margin-bottom:0.75rem;">💀 ${escapeHtml(I18N.dead_no_nom)}</div>`;
       }
 
       html += `<div style="display:flex; flex-direction:column; gap:0.5rem;">`;
@@ -3704,7 +4133,7 @@ html, body {
         const hasMyVote = cand.has_my_vote;
         const myVoteBtn = isAlive ? `
           <button onclick="playerVoteNominate('${cand.id}')" class="btn" style="min-height:40px; padding:0.35rem 0.85rem; font-size:0.85rem; ${hasMyVote ? 'background:#7c3aed; color:#fff; border-color:#7c3aed; font-weight:700;' : 'background:#0f172a; color:#cbd5e1; border-color:#475569;'}">
-            ${hasMyVote ? '✋ Hand Raised' : 'Raise Hand'}
+            ${hasMyVote ? ('✋ ' + escapeHtml(I18N.hand_raised)) : escapeHtml(I18N.raise_hand)}
           </button>
         ` : '';
 
@@ -3713,10 +4142,10 @@ html, body {
             <div>
               <div style="font-weight:700; font-size:0.92rem; color:#f8fafc;">
                 #${cand.seat_number} ${escapeHtml(cand.name)}
-                ${isNom ? '<span style="font-size:0.68rem; font-weight:800; background:#052e16; color:#4ade80; border:1px solid #166534; padding:0.1rem 0.35rem; border-radius:4px; margin-left:0.3rem;">NOMINATED</span>' : ''}
+                ${isNom ? `<span style="font-size:0.68rem; font-weight:800; background:#052e16; color:#4ade80; border:1px solid #166534; padding:0.1rem 0.35rem; border-radius:4px; margin-left:0.3rem;">${escapeHtml(I18N.nominated_badge)}</span>` : ''}
               </div>
               <div style="font-size:0.75rem; color:#94a3b8; margin-top:0.1rem;">
-                Hands raised: <strong style="color:${cand.vote_count >= v.threshold_votes ? '#4ade80' : '#c084fc'};">${cand.vote_count}</strong> / ${v.threshold_votes}
+                ${escapeHtml(I18N.hands_raised_colon)} <strong style="color:${cand.vote_count >= v.threshold_votes ? '#4ade80' : '#c084fc'};">${cand.vote_count}</strong> / ${v.threshold_votes}
               </div>
             </div>
             <div>
@@ -3728,23 +4157,23 @@ html, body {
       html += `</div>`;
 
     } else if (stage === "defense") {
-      const defName = v.defense_player_name || "Nominee";
+      const defName = v.defense_player_name || I18N.nominee;
       const isMe = v.defense_player_id === me.id;
 
       html += `
         <div style="text-align:center; padding:0.5rem 0;">
           <div style="font-size:2.5rem; line-height:1; margin-bottom:0.35rem;">⚖️</div>
-          <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#a5b4fc;">Accused Defense Speech</h3>
+          <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#a5b4fc;">${escapeHtml(I18N.defense_speech)}</h3>
           ${isMe ? `
             <div style="background:#1e1b4b; border:2px solid #6366f1; border-radius:10px; padding:0.85rem; margin-top:0.5rem;">
-              <div style="font-size:1rem; font-weight:800; color:#c7d2fe;">🎤 YOU ARE ON TRIAL!</div>
+              <div style="font-size:1rem; font-weight:800; color:#c7d2fe;">🎤 ${escapeHtml(I18N.you_on_trial)}</div>
               <p style="font-size:0.85rem; color:#a5b4fc; margin:0.35rem 0 0; line-height:1.4;">
-                You have 30 seconds to address the town and defend your innocence. Speak clearly to the room!
+                ${escapeHtml(I18N.trial_desc)}
               </p>
             </div>
           ` : `
             <p style="font-size:0.9rem; color:#cbd5e1; margin:0.25rem 0 0;">
-              🎤 <strong>${escapeHtml(defName)}</strong> is speaking in their defense. Listen carefully!
+              🎤 ${i18nFmt(escapeHtml(I18N.speaking_defense_fmt), { name: `<strong>${escapeHtml(defName)}</strong>` })}
             </p>
           `}
         </div>
@@ -3760,51 +4189,52 @@ html, body {
         <div style="margin-bottom:0.75rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
             <h3 style="margin:0; font-size:1.1rem; color:${isRevote ? '#fbbf24' : '#f87171'}; display:flex; align-items:center; gap:0.35rem;">
-              <span>${isRevote ? '⚡ RUNOFF REVOTE' : '⚖️ Final Execution Ballot'}</span>
+              <span>${isRevote ? ('⚡ ' + escapeHtml(I18N.runoff_revote)) : ('⚖️ ' + escapeHtml(I18N.final_ballot))}</span>
             </h3>
             <span style="font-size:0.74rem; font-weight:700; padding:0.18rem 0.55rem; border-radius:999px; background:${revealed ? '#065f46' : '#312e81'}; color:${revealed ? '#a7f3d0' : '#c7d2fe'}; border:1px solid ${revealed ? '#10b981' : '#6366f1'};">
-              ${revealed ? '🔓 Votes Revealed!' : `🔒 Secret Ballot (${castCount}/${livingCount} Cast)`}
+              ${revealed ? ('🔓 ' + escapeHtml(I18N.votes_revealed)) : ('🔒 ' + escapeHtml(i18nFmt(I18N.secret_ballot_fmt, { cast: castCount, living: livingCount })))}
             </span>
           </div>
           <p style="margin:0.2rem 0 0; font-size:0.82rem; color:#94a3b8;">
             ${isRevote 
-              ? 'Tied vote runoff! If another tie occurs, <strong>NO ONE is eliminated today</strong>.' 
+              ? i18nFmt(escapeHtml(I18N.runoff_desc_fmt), { none: `<strong>${escapeHtml(I18N.no_one_eliminated)}</strong>` })
               : (revealed
-                ? 'The Game Master has locked and revealed everyone\'s vote!'
-                : 'Tap a nominee on your screen to cast your secret execution vote (or abstain). Votes stay hidden until the GM locks &amp; reveals!')}
+                ? escapeHtml(I18N.gm_revealed_votes)
+                : escapeHtml(I18N.secret_ballot_desc))}
           </p>
         </div>
       `;
 
       if (v.turn_order && v.turn_order.active && v.turn_order.active_suspect_id) {
         const to = v.turn_order;
-        const suspectName = to.active_suspect_name || "Nominee";
+        const suspectName = to.active_suspect_name || I18N.nominee;
         const suspectSeat = to.active_suspect_seat || "";
         const isMyHandRaised = Boolean(to.is_my_hand_raised);
         const handsCount = to.hands_raised_count || 0;
+        const targetHtml = `<span style="color: #f59e0b;">#${suspectSeat} ${escapeHtml(suspectName)}</span>`;
 
         html += `
           <div style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); border: 2px solid #f59e0b; border-radius: 12px; padding: 1rem; margin-bottom: 0.85rem; box-shadow: 0 4px 18px rgba(245, 158, 11, 0.25);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-              <span style="font-size: 0.75rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.5px;">🎯 Final Ballot Inquiry</span>
+              <span style="font-size: 0.75rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.5px;">🎯 ${escapeHtml(I18N.final_ballot_inquiry)}</span>
             </div>
             <div style="font-size: 1.15rem; font-weight: 900; color: #fff; margin-bottom: 0.75rem;">
-              Who votes to ELIMINATE <span style="color: #f59e0b;">#${suspectSeat} ${escapeHtml(suspectName)}</span>?
+              ${i18nFmt(escapeHtml(I18N.who_eliminate_fmt), { target: targetHtml })}
             </div>
             ${isAlive ? `
               <div style="margin-bottom: 0.5rem;">
                 <button onclick="playerToggleArmRaise()" class="btn" style="width: 100%; min-height: 50px; font-size: 1.05rem; font-weight: 900; border-radius: 10px; ${isMyHandRaised ? 'background:#f59e0b; color:#0f172a; border: 2px solid #fef08a;' : 'background:#dc2626; color:#fff; border: 2px solid #f87171;'}">
-                  ${isMyHandRaised ? '✋ VOTING TO ELIMINATE (Tap to Remove)' : `✋ Vote to Eliminate ${escapeHtml(suspectName)}`}
+                  ${isMyHandRaised ? ('✋ ' + escapeHtml(I18N.voting_eliminate_remove)) : `✋ ${escapeHtml(i18nFmt(I18N.vote_eliminate_fmt, { name: suspectName }))}`}
                 </button>
               </div>
             ` : ''}
-            ${revealed ? `<div style="font-size:0.8rem; color:#cbd5e1;">Votes on ${escapeHtml(suspectName)}: <strong>${handsCount}</strong></div>` : ''}
+            ${revealed ? `<div style="font-size:0.8rem; color:#cbd5e1;">${escapeHtml(i18nFmt(I18N.votes_on_fmt, { name: suspectName }))} <strong>${handsCount}</strong></div>` : ''}
           </div>
         `;
       }
 
       if (!isAlive) {
-        html += `<div style="background:#450a0a; color:#fca5a5; border:1px solid #991b1b; padding:0.6rem 0.8rem; border-radius:8px; font-size:0.82rem; margin-bottom:0.75rem;">💀 Only living players may vote to execute.</div>`;
+        html += `<div style="background:#450a0a; color:#fca5a5; border:1px solid #991b1b; padding:0.6rem 0.8rem; border-radius:8px; font-size:0.82rem; margin-bottom:0.75rem;">💀 ${escapeHtml(I18N.only_living_vote)}</div>`;
       }
 
       html += `<div style="display:flex; flex-direction:column; gap:0.5rem;">`;
@@ -3814,16 +4244,16 @@ html, body {
         const voterNames = cand.voter_names || [];
         const voteDetailsHtml = revealed
           ? `<div style="font-size:0.78rem; color:#e2e8f0; margin-top:0.2rem;">
-               Votes: <strong style="color:#f87171;">${cand.vote_count}</strong> &middot;
-               <span style="color:#cbd5e1;">Voted by: ${voterNames.length > 0 ? voterNames.map(escapeHtml).join(', ') : '<em>No one</em>'}</span>
+               ${escapeHtml(I18N.votes_colon)} <strong style="color:#f87171;">${cand.vote_count}</strong> &middot;
+               <span style="color:#cbd5e1;">${escapeHtml(I18N.voted_by_colon)} ${voterNames.length > 0 ? voterNames.map(escapeHtml).join(', ') : `<em>${escapeHtml(I18N.no_one)}</em>`}</span>
              </div>`
           : `<div style="font-size:0.75rem; color:${isMyChoice ? '#fca5a5' : '#94a3b8'}; margin-top:0.15rem;">
-               ${isMyChoice ? '✓ Your secret vote is locked on this nominee' : '🔒 Secret Ballot (votes hidden until GM reveals)'}
+               ${isMyChoice ? ('✓ ' + escapeHtml(I18N.secret_vote_locked)) : ('🔒 ' + escapeHtml(I18N.secret_ballot_hidden))}
              </div>`;
         const voteBtnHtml = isAlive
           ? `<div>
                <button onclick="playerVoteFinal(${isMyChoice ? 'null' : `'${cand.id}'`})" class="btn" style="min-height:40px; padding:0.35rem 0.85rem; font-size:0.85rem; ${isMyChoice ? 'background:#dc2626; color:#fff; border-color:#dc2626; font-weight:700;' : 'background:#1e293b; color:#f87171; border-color:#991b1b;'}">
-                 ${isMyChoice ? '✓ Voted (Change)' : 'Vote to Execute'}
+                 ${isMyChoice ? ('✓ ' + escapeHtml(I18N.voted_change)) : escapeHtml(I18N.vote_to_execute)}
                </button>
              </div>`
           : '';
@@ -3840,14 +4270,14 @@ html, body {
         `;
       });
       if (revealed && v.abstained_names && v.abstained_names.length > 0) {
-        html += `<div style="font-size:0.78rem; color:#cbd5e1; padding:0.35rem 0.5rem;">🕊️ <strong>Abstained:</strong> ${v.abstained_names.map(escapeHtml).join(', ')}</div>`;
+        html += `<div style="font-size:0.78rem; color:#cbd5e1; padding:0.35rem 0.5rem;">🕊️ <strong>${escapeHtml(I18N.abstained_colon)}</strong> ${v.abstained_names.map(escapeHtml).join(', ')}</div>`;
       }
       if (isAlive) {
         const isAbstained = Boolean(v.my_abstained);
         html += `
           <div style="margin-top:0.5rem; text-align:center;">
             <button onclick="playerVoteFinal(null)" class="btn" style="min-height:38px; padding:0.35rem 1rem; background:${isAbstained ? '#065f46' : '#1e293b'}; color:${isAbstained ? '#a7f3d0' : '#94a3b8'}; border:1px solid ${isAbstained ? '#10b981' : '#475569'}; font-size:0.82rem; font-weight:${isAbstained ? '800' : '600'};">
-              ${isAbstained ? '✓ Abstained (Ballot Cast)' : '🕊️ Abstain (No Execution)'}
+              ${isAbstained ? ('✓ ' + escapeHtml(I18N.abstained_cast)) : ('🕊️ ' + escapeHtml(I18N.abstain_btn))}
             </button>
           </div>
         `;
@@ -3862,9 +4292,9 @@ html, body {
         html += `
           <div style="text-align:center; padding:0.5rem 0;">
             <div style="font-size:2.8rem; line-height:1; margin-bottom:0.35rem;">🕊️</div>
-            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#4ade80;">SECOND TIE — TOWN SPARED!</h3>
+            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#4ade80;">${escapeHtml(I18N.second_tie_title)}</h3>
             <p style="font-size:0.88rem; color:#cbd5e1; margin:0; line-height:1.45;">
-              The runoff vote resulted in a second tie. By town law, <strong>NO ONE is eliminated today!</strong>
+              ${i18nFmt(escapeHtml(I18N.second_tie_desc_fmt), { none: `<strong>${escapeHtml(I18N.no_one_eliminated)}</strong>` })}
             </p>
           </div>
         `;
@@ -3872,9 +4302,9 @@ html, body {
         html += `
           <div style="text-align:center; padding:0.5rem 0;">
             <div style="font-size:2.8rem; line-height:1; margin-bottom:0.35rem;">👨‍⚖️</div>
-            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#facc15;">MAYOR HOLDS IMMUNITY!</h3>
+            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#facc15;">${escapeHtml(I18N.mayor_immune_title)}</h3>
             <p style="font-size:0.88rem; color:#cbd5e1; margin:0; line-height:1.45;">
-              The Public Mayor received the most votes, but <strong>holds executive immunity and cannot be voted out</strong> by the town!
+              ${i18nFmt(escapeHtml(I18N.mayor_immune_desc_fmt), { immune: `<strong>${escapeHtml(I18N.mayor_immune_clause)}</strong>` })}
             </p>
           </div>
         `;
@@ -3882,9 +4312,9 @@ html, body {
         html += `
           <div style="text-align:center; padding:0.5rem 0;">
             <div style="font-size:2.8rem; line-height:1; margin-bottom:0.35rem;">🃏</div>
-            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#fb7185;">SOLO JESTER VICTORY!</h3>
+            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#fb7185;">${escapeHtml(I18N.jester_win_title)}</h3>
             <p style="font-size:0.88rem; color:#cbd5e1; margin:0; line-height:1.45;">
-              <strong>${escapeHtml(victName || 'The Jester')}</strong> was executed by town vote and won the game solo!
+              ${i18nFmt(escapeHtml(I18N.jester_win_desc_fmt), { name: `<strong>${escapeHtml(victName || I18N.the_jester)}</strong>` })}
             </p>
           </div>
         `;
@@ -3892,9 +4322,9 @@ html, body {
         html += `
           <div style="text-align:center; padding:0.5rem 0;">
             <div style="font-size:2.8rem; line-height:1; margin-bottom:0.35rem;">🌫️</div>
-            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#fbbf24;">SENT TO LIMBO</h3>
+            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#fbbf24;">${escapeHtml(I18N.sent_to_limbo)}</h3>
             <p style="font-size:0.88rem; color:#cbd5e1; margin:0; line-height:1.45;">
-              <strong>${escapeHtml(victName || 'Player')}</strong> was banished to Limbo!
+              ${i18nFmt(escapeHtml(I18N.banished_limbo_fmt), { name: `<strong>${escapeHtml(victName || I18N.player_fallback)}</strong>` })}
             </p>
           </div>
         `;
@@ -3902,9 +4332,9 @@ html, body {
         html += `
           <div style="text-align:center; padding:0.5rem 0;">
             <div style="font-size:2.8rem; line-height:1; margin-bottom:0.35rem;">🪦</div>
-            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#f87171;">EXECUTED</h3>
+            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#f87171;">${escapeHtml(I18N.executed)}</h3>
             <p style="font-size:0.88rem; color:#cbd5e1; margin:0; line-height:1.45;">
-              <strong>${escapeHtml(victName || 'Player')}</strong> was executed by town decree.
+              ${i18nFmt(escapeHtml(I18N.executed_desc_fmt), { name: `<strong>${escapeHtml(victName || I18N.player_fallback)}</strong>` })}
             </p>
           </div>
         `;
@@ -3912,9 +4342,9 @@ html, body {
         html += `
           <div style="text-align:center; padding:0.5rem 0;">
             <div style="font-size:2.8rem; line-height:1; margin-bottom:0.35rem;">☀️</div>
-            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#94a3b8;">TOWN AT PEACE</h3>
+            <h3 style="margin:0 0 0.35rem; font-size:1.15rem; color:#94a3b8;">${escapeHtml(I18N.town_at_peace)}</h3>
             <p style="font-size:0.88rem; color:#64748b; margin:0;">
-              No one was eliminated today.
+              ${escapeHtml(I18N.no_one_eliminated_today)}
             </p>
           </div>
         `;
@@ -3954,7 +4384,7 @@ html, body {
   function syncTimer(timer) {
     if (!timer) return;
     const labelEl = document.getElementById("timer-label");
-    if (labelEl) labelEl.innerText = timer.label || "Timer";
+    if (labelEl) labelEl.innerText = timer.label || I18N.timer;
     if (timerInterval) clearInterval(timerInterval);
 
     function update() {
@@ -4051,7 +4481,7 @@ html, body {
     if (!notesTextarea) return;
     const players = (currentGameState && currentGameState.players) ? currentGameState.players : [];
     if (players.length === 0) {
-      showNotesToast("No players in room yet! 👥");
+      showNotesToast(I18N.no_players_yet + " 👥");
       return;
     }
 
@@ -4060,14 +4490,14 @@ html, body {
       notesTextarea.value = generatePlayerRosterScaffold(players);
       saveNotesToStorage();
       updateCharCount();
-      showNotesToast("Roster filled! 👥");
+      showNotesToast(I18N.roster_filled + " 👥");
       return;
     }
 
     // Append players who are not yet in the notes
     const missing = players.filter(p => !notesTextarea.value.includes(`@${p.name}`));
     if (missing.length === 0) {
-      showNotesToast("All players already in notes! ✓");
+      showNotesToast(I18N.all_in_notes + " ✓");
       return;
     }
 
@@ -4075,7 +4505,8 @@ html, body {
     notesTextarea.value = notesTextarea.value + separator + generatePlayerRosterScaffold(missing);
     saveNotesToStorage();
     updateCharCount();
-    showNotesToast(`Added ${missing.length} player${missing.length > 1 ? 's' : ''} to roster! 👥`);
+    const addedTpl = missing.length === 1 ? I18N.added_1_roster_fmt : I18N.added_n_roster_fmt;
+    showNotesToast(i18nFmt(addedTpl, { count: missing.length }) + " 👥");
   }
 
   function renderRoleChips(state) {
@@ -4088,7 +4519,7 @@ html, body {
 
     container.innerHTML = "";
     if (!roles || roles.length === 0) {
-      container.innerHTML = "<span style='font-size:0.75rem; color:#94a3b8;'>No roles available</span>";
+      container.innerHTML = `<span style='font-size:0.75rem; color:#94a3b8;'>${escapeHtml(I18N.no_roles_available)}</span>`;
       return;
     }
 
@@ -4099,7 +4530,7 @@ html, body {
       const borderColor = r.faction === "wolves" ? "#ef4444" : (r.faction === "town" ? "#22c55e" : "#a855f7");
       chip.style.borderLeft = `3px solid ${borderColor}`;
       chip.innerHTML = `<span>${r.emoji}</span> <span>${escapeHtml(r.name)}</span>`;
-      chip.title = `Insert ${r.name} (${r.faction})`;
+      chip.title = i18nFmt(I18N.insert_role_fmt, { name: r.name, faction: r.faction });
       chip.onclick = () => insertNoteSnippet(`${r.emoji} ${r.name} `);
       container.appendChild(chip);
     });
@@ -4115,7 +4546,7 @@ html, body {
     const el = document.getElementById("notes-char-count");
     if (!el || !notesTextarea) return;
     const count = notesTextarea.value.length;
-    el.innerText = `${count} character${count === 1 ? '' : 's'}`;
+    el.innerText = count === 1 ? I18N.one_character : i18nFmt(I18N.n_characters_fmt, { count: count });
   }
 
   function saveNotesToStorage() {
@@ -4160,26 +4591,26 @@ html, body {
     if (!notesTextarea || !notesTextarea.value) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(notesTextarea.value).then(() => {
-        showNotesToast("Copied notes! 📋");
+        showNotesToast(I18N.copied_notes + " 📋");
       }).catch(() => {
         notesTextarea.select();
         document.execCommand("copy");
-        showNotesToast("Copied notes! 📋");
+        showNotesToast(I18N.copied_notes + " 📋");
       });
     } else {
       notesTextarea.select();
       document.execCommand("copy");
-      showNotesToast("Copied notes! 📋");
+      showNotesToast(I18N.copied_notes + " 📋");
     }
   }
 
   function clearPlayerNotes() {
     if (!notesTextarea || !notesTextarea.value.trim()) return;
-    if (confirm("Are you sure you want to clear your notepad?")) {
+    if (confirm(I18N.confirm_clear_notes)) {
       notesTextarea.value = "";
       saveNotesToStorage();
       updateCharCount();
-      showNotesToast("Notes cleared 🗑️");
+      showNotesToast(I18N.notes_cleared + " 🗑️");
     }
   }
 
@@ -4195,7 +4626,7 @@ html, body {
     if (body && btn) {
       body.style.display = notesCollapsed ? "none" : "block";
       btn.innerText = notesCollapsed ? "+" : "−";
-      btn.title = notesCollapsed ? "Expand notepad" : "Collapse notepad";
+      btn.title = notesCollapsed ? I18N.expand_notepad : I18N.collapse_notepad;
     }
   }
 
@@ -4215,7 +4646,7 @@ html, body {
     const players = (currentGameState && currentGameState.players) ? currentGameState.players : [];
     container.innerHTML = "";
     if (players.length === 0) {
-      container.innerHTML = "<span style='font-size:0.75rem; color:#94a3b8;'>Waiting for players to join...</span>";
+      container.innerHTML = `<span style='font-size:0.75rem; color:#94a3b8;'>${escapeHtml(I18N.waiting_players_join)}</span>`;
       return;
     }
     players.forEach(p => {
@@ -4224,7 +4655,7 @@ html, body {
       chip.className = "notes-chip";
       const statusIcon = p.status === "alive" ? "🟢" : (p.status === "limbo" ? "🟡" : "💀");
       chip.innerHTML = `${statusIcon} @${escapeHtml(p.name)}`;
-      chip.title = `Mention ${p.name} (${p.status})`;
+      chip.title = i18nFmt(I18N.mention_player_fmt, { name: p.name, status: p.status_display || p.status });
       chip.onclick = () => insertNoteSnippet(`@${p.name} `);
       container.appendChild(chip);
     });
@@ -4270,7 +4701,7 @@ html, body {
       item.className = `ac-item ${idx === 0 ? 'selected' : ''}`;
       item.dataset.index = idx;
       const statusColor = p.status === 'alive' ? '#16a34a' : (p.status === 'limbo' ? '#d97706' : '#dc2626');
-      const isMe = p.is_me ? ' <span style="color:#2563eb; font-size:0.75rem;">(You)</span>' : '';
+      const isMe = p.is_me ? ` <span style="color:#2563eb; font-size:0.75rem;">(${escapeHtml(I18N.you)})</span>` : '';
       const seatBadge = p.seat_number ? `<span style="font-size:0.72rem; font-weight:700; color:#94a3b8; background:#0f172a; border:1px solid #334155; padding:0.1rem 0.35rem; border-radius:4px; margin-right:0.35rem;">#${p.seat_number}</span>` : '';
 
       item.innerHTML = `
@@ -4278,7 +4709,7 @@ html, body {
           ${seatBadge}
           <strong style="color:#f8fafc; font-size:0.9rem;">${escapeHtml(p.name)}</strong>${isMe}
         </div>
-        <span style="font-size:0.7rem; font-weight:700; color:${statusColor}; text-transform:uppercase;">${p.status}</span>
+        <span style="font-size:0.7rem; font-weight:700; color:${statusColor}; text-transform:uppercase;">${escapeHtml(p.status_display || p.status)}</span>
       `;
 
       item.addEventListener("pointerdown", (e) => {

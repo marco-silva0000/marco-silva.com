@@ -4,6 +4,15 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v183] - 2026-12-08
+
+### Added & Improved
+- **Full-Codebase i18n Audit & Local LLM Translation Pipeline (CT 104 `qwen4:35b`, 0 Cloud Tokens)**:
+  - **Codebase-Wide Translation Hooks (`2,768` strings)**: Audited all HTML templates and Python modules across `blog/`, `photos/`, `tools/`, `docs_portal/`, `website/`, `gamerooms/`, `lupus/`, `emojinary/`, `codenames/`, `impostor/`, `stop/`, `dontsay/`, `rankit/`, `smartn/`, and `secretsanta/`. Migrated `<script>` UI strings to safe `{% trans "..." as ... %}` + `{{ var|escapejs }}` `const I18N` bindings across game templates so apostrophes and quotes never break JS syntax.
+  - **Upgraded Extraction & Compilation (`scripts/translations_tool.py`)**: Replaced naive regex extraction with quote-aware template (`trans`/`translate`/`blocktrans`) + Python `ast.parse` extraction, added `zh_CN`/`zh_TW`/`it_OR` `.po`/`.mo` alias mirroring, and wired `get_locale_dir()` into `import-csv`.
+  - **Zero-Cloud-Token Translator (`scripts/translate_with_local_llm.py`)**: Built a stdlib OpenAI-compatible localization runner targeting CT 104 `qwen4:35b` (`reasoning_effort="none"`, strict `json_object`, placeholder validation, recursive half-chunk split retry, and immediate per-chunk `.po`/`.mo`/CSV persistence); documented usage in `locale/TRANSLATION_RESUME.md`.
+  - **23 Priority Languages Localized (99.7%–100.0%)**: Translated and compiled `.po`/`.mo` catalogs across all 23 priority languages (`ar`, `az`, `de`, `el`, `es`, `fa`, `fi`, `fr`, `hi`, `it`, `it-or`, `ja`, `kn`, `ko`, `nl`, `pl`, `pt`, `ru`, `sv`, `sw`, `ur`, `zh-cn`, `zh-tw`).
+
 ## [v182] - 2026-12-08
 
 ### Added & Improved

@@ -19,12 +19,12 @@
       <h2 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem;">{% trans "Room Setup" %}</h2>
       <div style="margin-bottom: 0.75rem;">
         <label style="font-size: 0.85rem; font-weight: 500;">{% trans "Room Title" %}</label><br>
-        <input type="text" name="title" value="Lupus Game Night" required
+        <input type="text" name="title" value="{% trans 'Lupus Game Night' %}" required
           style="width: 100%; padding: 0.4rem; font-size: 0.9rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
       </div>
       <div style="margin-bottom: 0.75rem;">
         <label style="font-size: 0.85rem; font-weight: 500;">{% trans "Game Master Display Name" %}</label><br>
-        <input type="text" name="gm_name" value="Game Master"
+        <input type="text" name="gm_name" value="{% trans 'Game Master' %}"
           style="width: 100%; padding: 0.4rem; font-size: 0.9rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
       </div>
       <div>

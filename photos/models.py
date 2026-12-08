@@ -1,6 +1,7 @@
 import os
 
 from django.db import models
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from photologue.models import Gallery, Photo
 
@@ -149,7 +150,7 @@ class PhotoExtension(models.Model):
         verbose_name_plural = _("photo extensions")
 
     def __str__(self):
-        return f"Extension: {self.photo.title}"
+        return gettext("Extension: %(title)s") % {"title": self.photo.title}
 
     @property
     def has_location(self):

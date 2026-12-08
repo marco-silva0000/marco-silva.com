@@ -8,6 +8,7 @@ from pathlib import Path
 from django.conf import settings
 from django.http import FileResponse, Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
+from django.utils.translation import gettext as _
 
 _CONTENT_TYPE_MAP = {
     ".wasm": "application/wasm",
@@ -28,7 +29,7 @@ def visuals_serve(request: HttpRequest, subpath: str = "") -> HttpResponse:
             rel_path = subpath.lstrip("/") or "index.html"
             target = (root / rel_path).resolve()
             if not target.is_relative_to(root) or not target.is_file():
-                raise Http404("Visuals asset not found")
+                raise Http404(_("Visuals asset not found"))
 
             suffix = target.suffix.lower()
             content_type = (
@@ -44,4 +45,4 @@ def visuals_serve(request: HttpRequest, subpath: str = "") -> HttpResponse:
 
     if subpath == "":
         return render(request, "visuals_unavailable.html")
-    raise Http404("Visuals bundle not configured")
+    raise Http404(_("Visuals bundle not configured"))

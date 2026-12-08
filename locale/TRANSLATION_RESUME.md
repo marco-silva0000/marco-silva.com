@@ -1,6 +1,33 @@
 # Translation Run & Resume Reference
 
-_Updated 2026-11-15 with credit-optimized `agy` settings (`gemini-3.8-flash-low`, `--effort low`, 6-language batching, local prefill, and cognate tracking) across 578 total discovered strings._
+_Updated 2026-12-08 with zero-cloud-token local LLM pipeline (`scripts/translate_with_local_llm.py` targeting CT 104 `qwen4:35b` at `http://192.168.1.104:11434/v1`)._
+
+## Local LLM Pipeline (0 Cloud Tokens — Recommended)
+
+Uses the self-hosted `qwen4:35b` endpoint on CT 104 with `reasoning_effort="none"` and strict `json_object` mode, automatic placeholder validation, recursive chunk-split retries, and immediate per-chunk `.po`/`.mo` compilation:
+
+```bash
+cd ~/projects/marco-silva.com
+
+# 1. Extract new i18n strings and run 0-token local prefill:
+uv run python scripts/translations_tool.py extract
+uv run python scripts/translations_tool.py prefill
+uv run python scripts/translations_tool.py status
+
+# 2. Preview local LLM batches (dry-run):
+uv run python scripts/translate_with_local_llm.py --tier priority --dry-run
+
+# 3. Translate 13 core or 23 priority languages using CT 104 qwen4:35b:
+uv run python scripts/translate_with_local_llm.py --tier core
+uv run python scripts/translate_with_local_llm.py --tier priority
+
+# 4. Translate all remaining languages (all 64 non-English locales):
+uv run python scripts/translate_with_local_llm.py --tier all
+```
+
+---
+
+_Legacy Antigravity CLI notes below (2026-11-15 with credit-optimized `agy` settings across 578 earlier strings)._
 
 ## Recommended Model & Credit-Saving Configuration
 

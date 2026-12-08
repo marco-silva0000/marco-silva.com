@@ -23,6 +23,7 @@ Supported Languages:
 """
 
 import argparse
+import ast
 import csv
 import glob
 import json
@@ -397,42 +398,113 @@ def write_po_file(lang: str, entries: dict[str, str], po_path: Path):
         except Exception:
             pass
 
-    if lang == "it-or":
-        for alias_dir in (LOCALE_DIR / "it_OR" / "LC_MESSAGES", LOCALE_DIR / "it-or" / "LC_MESSAGES"):
-            alias_dir.mkdir(parents=True, exist_ok=True)
-            dst_po = alias_dir / "django.po"
-            dst_mo = alias_dir / "django.mo"
-            if dst_po.resolve() != po_path.resolve():
-                shutil.copy2(po_path, dst_po)
-            if mo_path.exists() and dst_mo.resolve() != mo_path.resolve():
-                shutil.copy2(mo_path, dst_mo)
+    mirror_map = {
+        "it-or": [LOCALE_DIR / "it_OR" / "LC_MESSAGES", LOCALE_DIR / "it-or" / "LC_MESSAGES"],
+        "zh-cn": [
+            LOCALE_DIR / "zh_CN" / "LC_MESSAGES",
+            LOCALE_DIR / "zh-CN" / "LC_MESSAGES",
+            LOCALE_DIR / "zh-cn" / "LC_MESSAGES",
+        ],
+        "zh-tw": [
+            LOCALE_DIR / "zh_TW" / "LC_MESSAGES",
+            LOCALE_DIR / "zh-TW" / "LC_MESSAGES",
+            LOCALE_DIR / "zh-tw" / "LC_MESSAGES",
+        ],
+    }
+    for alias_dir in mirror_map.get(lang, ()):
+        alias_dir.mkdir(parents=True, exist_ok=True)
+        dst_po = alias_dir / "django.po"
+        dst_mo = alias_dir / "django.mo"
+        if dst_po.resolve() != po_path.resolve():
+            shutil.copy2(po_path, dst_po)
+        if mo_path.exists() and dst_mo.resolve() != mo_path.resolve():
+            shutil.copy2(mo_path, dst_mo)
+
+
+def _unescape_template_literal(raw: str) -> str:
+    """Unescape simple backslash sequences inside Django template trans literals."""
+    return raw.replace('\\"', '"').replace("\\'", "'").replace("\\\\", "\\")
+
+
+_TRANS_DQ_RE = re.compile(
+    r'\{%\s*(?:trans|translate)\s+"((?:\\.|[^"\\])*)"'
+    r'(?:\s+(?:noop|context\s+(?:"[^"]*"|\'[^\']*\')|as\s+[a-zA-Z0-9_]+))*\s*%\}'
+)
+_TRANS_SQ_RE = re.compile(
+    r"\{%\s*(?:trans|translate)\s+'((?:\\.|[^'\\])*)'"
+    r'(?:\s+(?:noop|context\s+(?:"[^"]*"|\'[^\']*\')|as\s+[a-zA-Z0-9_]+))*\s*%\}'
+)
+_BLOCKTRANS_RE = re.compile(
+    r"\{%\s*(?:blocktrans|blocktranslate)\b([^%]*)\s*%\}(.*?)\{%\s*end(?:blocktrans|blocktranslate)\s*%\}",
+    re.DOTALL,
+)
+_VAR_INTERP_RE = re.compile(r"\{\{\s*([a-zA-Z_][a-zA-Z0-9_\.]*)\s*\}\}")
+_GETTEXT_CALL_NAMES = frozenset({"_", "gettext", "gettext_lazy", "ugettext", "ugettext_lazy"})
 
 
 def extract_translatable_strings() -> dict[str, list[str]]:
     """Scan all HTML templates and Python files to discover translatable strings."""
-    found = {}
+    found: dict[str, set[str]] = {}
 
     # HTML templates
     template_paths = sorted(glob.glob(str(BASE_DIR / "templates/**/*.html"), recursive=True))
     for tp in template_paths:
         rel = os.path.relpath(tp, BASE_DIR)
         content = Path(tp).read_text(encoding="utf-8", errors="ignore")
-        for m in re.finditer(r'{%\s*trans\s+["\']([^"\']+)["\']\s*%}', content):
-            s = m.group(1).strip()
-            if s:
-                found.setdefault(s, set()).add(rel)
+        for pat in (_TRANS_DQ_RE, _TRANS_SQ_RE):
+            for m in pat.finditer(content):
+                s = _unescape_template_literal(m.group(1)).strip()
+                if s:
+                    found.setdefault(s, set()).add(rel)
 
-    # Python files
+        for m in _BLOCKTRANS_RE.finditer(content):
+            attrs, body = m.group(1), m.group(2)
+            if re.search(r"\{%\s*plural\b", body):
+                continue
+            normalized = _VAR_INTERP_RE.sub(lambda vm: f"%({vm.group(1).split('.')[0]})s", body)
+            if re.search(r"\btrimmed\b", attrs):
+                normalized = " ".join(normalized.split())
+            else:
+                normalized = normalized.strip()
+            if normalized and "{%" not in normalized:
+                found.setdefault(normalized, set()).add(rel)
+
+    # Python files via AST parsing (handles apostrophes, multiline, and implicit concatenation)
+    excluded_parts = {"venv", ".venv", "migrations"}
+    excluded_files = {
+        "generate_locales.py",
+        "generate_all_64_locales.py",
+        "translations_tool.py",
+        "translate_with_local_llm.py",
+        "translate_with_agy.py",
+        "translate_chunks_agy.py",
+        "conftest.py",
+    }
     py_paths = sorted(glob.glob(str(BASE_DIR / "**/*.py"), recursive=True))
     for pp in py_paths:
-        if "venv" in pp or ".venv" in pp or "migrations" in pp or "generate_locales" in pp or "translations_tool" in pp:
+        path_obj = Path(pp)
+        if any(part in excluded_parts for part in path_obj.parts):
             continue
+        if path_obj.name in excluded_files:
+            continue
+        if path_obj.name == "tests.py" or path_obj.name.startswith("test_") or path_obj.name.startswith("tests_"):
+            continue
+        if "tests" in path_obj.parts:
+            continue
+
         rel = os.path.relpath(pp, BASE_DIR)
-        content = Path(pp).read_text(encoding="utf-8", errors="ignore")
-        for m in re.finditer(r'(?<![a-zA-Z0-9_])_\(\s*["\']([^"\']+)["\']\s*\)', content):
-            s = m.group(1).strip()
-            if s:
-                found.setdefault(s, set()).add(rel)
+        content = path_obj.read_text(encoding="utf-8", errors="ignore")
+        try:
+            tree = ast.parse(content, filename=rel)
+        except SyntaxError:
+            continue
+
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _GETTEXT_CALL_NAMES:
+                if node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                    s = node.args[0].value.strip()
+                    if s:
+                        found.setdefault(s, set()).add(rel)
 
     # Also include any existing keys from generate_locales if available
     try:
@@ -624,7 +696,7 @@ def cmd_import_csv(args):
 
     # Write updated catalogs and recompile .mo
     for lang in import_langs:
-        po_path = LOCALE_DIR / lang / "LC_MESSAGES" / "django.po"
+        po_path = get_locale_dir(lang) / "LC_MESSAGES" / "django.po"
         write_po_file(lang, catalogs[lang], po_path)
 
     print(f"Import complete from {csv_path}!")
