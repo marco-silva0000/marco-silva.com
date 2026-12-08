@@ -1450,7 +1450,7 @@ Private,templates/lupus/player.html,Private,خصوصی
 Private 1-on-1 whispers between Host and players,templates/lupus/gm_dashboard.html,Private 1-on-1 whispers between Host and players,پیام‌های خصوصی بین مجری و بازیکنان
 Private guesses,templates/emojinary/game.html,Private guesses,حدس‌های خصوصی
 Private to you,templates/lupus/player.html,Private to you,خصوصی برای شما
-Pro Tip:,"templates/lupus/gm_dashboard.html, templates/lupus/player.html",Pro Tip:,
+Pro Tip:,"templates/lupus/gm_dashboard.html, templates/lupus/player.html",Pro Tip:,نکته حرفه‌ای:
 Problem-oriented recipes,docs_portal/renderer.py,Problem-oriented recipes,دستورالعمل‌های مسئله‌محور
 Proceed to Defense,templates/lupus/gm_dashboard.html,Proceed to Defense,رفتن به مرحله دفاع
 Proceed to Final Ballot,templates/lupus/gm_dashboard.html,Proceed to Final Ballot,رفتن به رأی‌گیری نهایی
@@ -2188,7 +2188,7 @@ Waiting for players to join...,templates/lupus/player.html,Waiting for players t
 Waiting for role assignment from the Game Master before you can submit to the Gazette.,templates/lupus/player.html,Waiting for role assignment from the Game Master before you can submit to the Gazette.,در انتظار تعیین نقش از سوی مستر بازی پیش از آنکه بتوانید به روزنامه بسپارید.
 Waiting for role assignment.,templates/lupus/gm_dashboard.html,Waiting for role assignment.,در انتظار تعیین نقش.
 Waiting for the Game Master to set roles and start the game...,templates/lupus/player.html,Waiting for the Game Master to set roles and start the game...,در انتظار تعیین نقش‌ها و شروع بازی توسط مستر بازی...
-Waiting for the Host to start the match... You can add custom categories in the meantime!,templates/stop/game.html,Waiting for the Host to start the match... You can add custom categories in the meantime!,
+Waiting for the Host to start the match... You can add custom categories in the meantime!,templates/stop/game.html,Waiting for the Host to start the match... You can add custom categories in the meantime!,در انتظار شروع مسابقه توسط میزبان... در این فاصله می‌توانید دسته‌بندی‌های دلخواه اضافه کنید!
 Waiting for the host to start the game...,"templates/rankit/game.html, templates/smartn/game.html",Waiting for the host to start the game...,...در انتظار شروع بازی توسط میزبان
 Waiting for {player} — or type your oral clue below:,templates/impostor/game.html,Waiting for {player} — or type your oral clue below:,در انتظار {player} — یا سرنخ شفاهی خود را در زیر بنویسید:
 Waiting for {player}'s clue... ({cyc}),templates/impostor/game.html,Waiting for {player}'s clue... ({cyc}),در انتظار راهنمای {player}... ({cyc})
