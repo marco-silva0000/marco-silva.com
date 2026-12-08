@@ -350,7 +350,9 @@ def test_websocket_dontsay_round(db):
         await communicator_guest.send_json_to({"action": "submit_answer", "answer": "Paris"})
 
         # Since all active connected players submitted, game should reveal
-        msg_rev = await _recv_until(communicator_host, lambda m: m.get("phase") == "reveal")
+        msg_rev = await _recv_until(
+            communicator_host, lambda m: m.get("phase") == "reveal" and bool(m.get("round_results"))
+        )
         assert msg_rev["phase"] == "reveal"
         assert msg_rev["round_results"]["total_clashes"] == 1
 
@@ -1074,7 +1076,7 @@ class TestDontSayAIIntegration:
             # Players submit -> reveals with AI commentary
             await comm_h.send_json_to({"action": "submit_answer", "answer": "Germany"})
             await comm_g.send_json_to({"action": "submit_answer", "answer": "Alemanha"})
-            rev = await _recv_until(comm_h, lambda m: m.get("phase") == "reveal")
+            rev = await _recv_until(comm_h, lambda m: m.get("phase") == "reveal" and bool(m.get("round_results")))
             assert rev["round_results"]["ai_commentary"] == "Double Germany trouble!"
 
             # Host invokes ai_rejudge_round via WS
@@ -1248,7 +1250,7 @@ class TestDontSayGameplayFixes:
             save_game(room.code, cur)
 
             await h.send_json_to({"action": "round_timeout", "round_num": rnum})
-            rev = await _recv_until(g, lambda m: m.get("phase") == "reveal")
+            rev = await _recv_until(g, lambda m: m.get("phase") == "reveal" and bool(m.get("round_results")))
             h_pid = h_after["viewer"]["id"]
             assert rev["round_results"]["player_results"][h_pid]["raw_answer"] == "Switzerland"
 
@@ -1465,7 +1467,7 @@ class TestDontSayGameplayFixes:
             await _recv_until(h, lambda m: m.get("phase") == "answering")
             await h.send_json_to({"action": "submit_answer", "answer": "Water"})
             await g.send_json_to({"action": "submit_answer", "answer": "Água"})
-            await _recv_until(h, lambda m: m.get("phase") == "reveal")
+            await _recv_until(h, lambda m: m.get("phase") == "reveal" and bool(m.get("round_results")))
 
             await h.send_json_to({"action": "ai_check_duplicates"})
             s_dup = await _recv_until(h, lambda m: bool((m.get("round_results") or {}).get("ai_duplicate_report")))

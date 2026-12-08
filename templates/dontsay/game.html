@@ -1152,7 +1152,7 @@ function handleAnswerAck(data) {
     answerDirty = curVal !== serverLockedAnswer;
     renderAnswerStatusUI();
   } else {
-    if ((data.phase && data.phase !== "answering") || (data.msg || "").toLowerCase().includes("time")) {
+    if ((data.answer_phase && data.answer_phase !== "answering") || (data.msg || "").toLowerCase().includes("time")) {
       roundTimeExpired = true;
     }
     renderAnswerStatusUI(`⚠️ ${data.msg || I18N.couldNotSave}`, "error");

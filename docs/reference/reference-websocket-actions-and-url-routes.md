@@ -289,5 +289,5 @@ Consumers performing asynchronous AI generation, semantic evaluation, or comment
 In response to `submit_answer`, `DontSayConsumer` sends a direct per-socket confirmation so clients can show save state and handle network lag:
 
 ```json
-{"type": "answer_ack", "ok": true, "seq": 1, "answer": "Lisbon", "round_num": 1, "phase": "answering", "server_time": 1733600000.5, "msg": ""}
+{"type": "answer_ack", "ok": true, "seq": 1, "answer": "Lisbon", "round_num": 1, "answer_phase": "answering", "server_time": 1733600000.5, "msg": ""}
 ```

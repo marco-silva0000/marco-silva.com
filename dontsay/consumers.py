@@ -324,7 +324,7 @@ class DontSayConsumer(AsyncJsonWebsocketConsumer):
                         "seq": seq,
                         "answer": saved_ans,
                         "round_num": state.get("round_num"),
-                        "phase": state.get("phase"),
+                        "answer_phase": state.get("phase"),
                         "server_time": time.time(),
                         "msg": "" if ok else "Time's up or round already closed.",
                     }
