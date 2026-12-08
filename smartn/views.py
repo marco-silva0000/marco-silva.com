@@ -3,6 +3,7 @@
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
 from gamerooms.language_support import get_game_language_support
@@ -74,6 +75,11 @@ def game_play(request, code):
     if player.get("is_admin"):
         request.session[f"smartn_admin_{code}"] = True
 
+    room_lang = getattr(room, "language", "en") or "en"
+    if state is not None and state.get("language") != room_lang:
+        state["language"] = room_lang
+        save_game(code, state)
+
     share_urls = get_room_share_urls(request, room, "smartn", player["token"])
     sanitized_state = get_sanitized_player_view(state, viewer_id=player["id"])
     lang_support = get_game_language_support("smartn", getattr(room, "language", "en"))
@@ -108,7 +114,7 @@ def player_qr(request, code, token):
         player = find_player_by_id(state, token)
 
     if not player:
-        raise Http404("Player seat not found.")
+        raise Http404(_("Player seat not found."))
 
     reconnect_path = reverse("gamerooms:smartn:reconnect", kwargs={"code": code, "token": player["token"]})
     reconnect_url = build_public_url(request, reconnect_path)

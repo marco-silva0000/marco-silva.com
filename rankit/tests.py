@@ -27,6 +27,7 @@ from rankit.game_state import (
     play_card,
     propose_swap,
     reject_swap,
+    reroll_prompt,
     retract_card,
     reveal_timeline,
     set_card_clue,
@@ -37,8 +38,19 @@ from website.asgi import application
 
 
 @pytest.fixture(autouse=True)
-def clean_redis_fallback():
+def clean_redis_fallback(monkeypatch):
     from rankit import game_state
+
+    monkeypatch.setattr(
+        "gamerooms.prompt_engine.evaluator.get_ai_status",
+        lambda force=False: {"available": False, "model": "qwen4:35b", "endpoint": ""},
+    )
+    monkeypatch.setattr(
+        "rankit.game_state.get_ai_status",
+        lambda force=False: {"available": False, "model": "qwen4:35b", "endpoint": ""},
+    )
+    monkeypatch.setattr("rankit.game_state.generate_rankit_ai_prompt", lambda **kwargs: None)
+    monkeypatch.setattr("rankit.game_state.generate_rankit_reveal_commentary", lambda **kwargs: "")
 
     game_state._fallback_store.clear()
     yield
@@ -688,3 +700,131 @@ def test_game_play_view_renders_hide_numbers_and_place_modal(client, db):
     assert "modal-place-card" in html
     assert "toggleHideAllNumbers" in html
     assert "confirmPlaceCardAt" in html
+
+
+class TestRankItAIIntegration:
+    def test_ai_prompt_generation_nsfw_guard_reroll_and_zero_spoiler_commentary(self, monkeypatch):
+        captured_calls = []
+
+        def _fake_prompt(**kwargs):
+            captured_calls.append(kwargs)
+            return {
+                "id": "ai_rk_1",
+                "title": "Things to pack on Mars (from Toothbrush to Nuclear Reactor)",
+                "low": "Toothbrush",
+                "high": "Nuclear Reactor",
+                "is_ai_generated": True,
+                "custom_theme": kwargs.get("custom_theme", ""),
+            }
+
+        monkeypatch.setattr("rankit.game_state.generate_rankit_ai_prompt", _fake_prompt)
+        monkeypatch.setattr(
+            "rankit.game_state.generate_rankit_reveal_commentary",
+            lambda **kwargs: "Surprisingly bold placement for card #50!",
+        )
+
+        state = create_game("RKAIT1")
+        state, host, _ = add_player(state, "Alice", is_admin=True)
+        state, bob, _ = add_player(state, "Bob")
+        update_settings(
+            state,
+            {"ai_prompts": True, "custom_theme": "Mars Colony", "allow_nsfw": False, "ai_commentary": True},
+        )
+
+        assert start_level(state) is True
+        assert captured_calls and captured_calls[-1]["allow_nsfw"] is False
+        assert state["current_prompt"]["is_ai_generated"] is True
+
+        # Play one card each onto timeline
+        host_card = state["players"][host["id"]]["hand"][0]
+        bob_card = state["players"][bob["id"]]["hand"][0]
+        assert play_card(state, host["id"], host_card["card_id"], position=0)[0] is True
+        assert play_card(state, bob["id"], bob_card["card_id"], position=1)[0] is True
+        assert len(state["timeline"]) == 2
+
+        # Zero-spoiler check: commentary must NOT appear before timeline reveal
+        view_pre = get_sanitized_player_view(state, viewer_id=bob["id"])
+        assert view_pre["ai_commentary"] == ""
+
+        # Reroll prompt mid-level returns cards to hands
+        monkeypatch.setattr(
+            "rankit.game_state.generate_rankit_ai_prompt",
+            lambda **kwargs: {
+                "id": "ai_rk_2",
+                "title": "Movie villains from mildly annoying to pure evil",
+                "low": "School bully",
+                "high": "Planet destroyer",
+                "is_ai_generated": True,
+                "custom_theme": "",
+            },
+        )
+        ok_reroll, _ = reroll_prompt(state, prefer_ai=True)
+        assert ok_reroll is True
+        assert state["timeline"] == []
+        assert state["players"][host["id"]]["hand"][0]["played"] is False
+        assert "villains" in state["current_prompt"]["title"].lower()
+
+        # Re-play and reveal -> commentary becomes visible post-reveal
+        assert play_card(state, host["id"], host_card["card_id"], position=0)[0] is True
+        ok_rev, _ = reveal_timeline(state, host["id"])
+        assert ok_rev is True
+        view_post = get_sanitized_player_view(state, viewer_id=bob["id"])
+        assert "bold placement" in view_post["ai_commentary"]
+
+    def test_rankit_ws_reroll_prompt_and_js_syntax(self, db, client, monkeypatch):
+        import re
+        import shutil
+        import subprocess
+        import tempfile
+
+        room = Room.objects.create(code="RKWSAI", title="RankIt AI WS", game_type="rankit")
+        monkeypatch.setattr(
+            "rankit.game_state.generate_rankit_ai_prompt",
+            lambda **kwargs: {
+                "id": "ai_rk_ws",
+                "title": "AI Spectrum from tiny pebble to giant planet",
+                "low": "Pebble",
+                "high": "Planet",
+                "is_ai_generated": True,
+                "custom_theme": "",
+            },
+        )
+
+        async def _run():
+            host = WebsocketCommunicator(application, f"/ws/games/rankit/{room.code}/")
+            assert (await host.connect())[0]
+            await host.send_json_to({"action": "join", "name": "Host", "token": "t1", "is_admin": True})
+            await host.receive_json_from(timeout=3)
+
+            await host.send_json_to({"action": "start_game"})
+            s1 = await host.receive_json_from(timeout=3)
+            while s1.get("type") != "state":
+                s1 = await host.receive_json_from(timeout=3)
+            assert s1["state"]["phase"] == "playing"
+
+            await host.send_json_to({"action": "reroll_prompt"})
+            events = []
+            got_state = None
+            for _ in range(10):
+                msg = await host.receive_json_from(timeout=3)
+                events.append(msg.get("event") or msg.get("type"))
+                if msg.get("type") == "state":
+                    got_state = msg
+                    break
+            assert got_state is not None
+            assert "AI Spectrum" in got_state["state"]["current_prompt"]["title"]
+            await host.disconnect()
+
+        async_to_sync(_run)()
+
+        if shutil.which("node"):
+            resp = client.get(reverse("gamerooms:rankit:play", kwargs={"code": "RKWSAI"}) + "?name=Host")
+            assert resp.status_code == 200
+            for s in re.findall(r"<script[^>]*>(.*?)</script>", resp.content.decode("utf-8"), flags=re.S):
+                if not s.strip():
+                    continue
+                with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as tf:
+                    tf.write(s)
+                    tf_path = tf.name
+                proc = subprocess.run(["node", "--check", tf_path], capture_output=True, text=True)
+                assert proc.returncode == 0, f"JS syntax error in rankit/game.html: {proc.stderr}"

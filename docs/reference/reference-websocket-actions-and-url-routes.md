@@ -117,6 +117,9 @@ All consumers inherit and handle the following standard JSON action packets:
 | `toggle_validity`| `{"player_id": str, "valid": bool}` | Host | Overrides word validity in the validation grid. |
 | `toggle_clash` | `{"player_id": str, "is_clash": bool}` | Host | Manually forces or clears duplicate clash status. |
 | `redraw_round` | `{}` | Host | Rerolls active categories and letter before submission starts. |
+| `ai_rejudge_round` | `{}` | Host | Re-runs batched AI Judge, semantic clash merging, and commentary during Reveal. |
+| `ai_check_duplicates` | `{"host_note"?: str}` | Host | Scans revealed valid answers for conceptual/multilingual duplicates and updates clashes. |
+| `ai_clarify` | `{"player_id"?: str, "question"?: str}` | Host | Requests detailed AI explanation for the round or a specific player's submission. |
 | `next_round` | `{}` | Host | Advances match to the next round sheet. |
 
 ### 5.2 Don't Say (`dontsay`)
@@ -124,10 +127,17 @@ All consumers inherit and handle the following standard JSON action packets:
 | Action Name | Key Parameters | Role | Description |
 | :--- | :--- | :--- | :--- |
 | `submit_the_me_answer` | `{"answer": str}` | The ME | Locks secret forbidden anchor word in The ME mode. |
-| `submit_answer` | `{"answer": str}` | Player | Secretly submits round answer before timer expires. |
+| `submit_answer` | `{"answer": str, "client_game_time"?: float, "round_num"?: int, "seq"?: int}` | Player | Secretly submits or updates round answer; returns direct `answer_ack`. |
+| `round_timeout` | `{"round_num"?: int}` | Any Player | Triggers synchronized timer expiry evaluation and reveal once deadline passes. |
+| `toggle_obscure` | `{"player_id": str}` | Host | Awards or cancels `+50` uniqueness / rarity bonus on a valid unique reveal card. |
 | `adjudicate_oral_round`| `{"results": dict}` | Host | Manually enters oral table eliminations or points. |
-| `reveal_round` | `{}` | Host | Ends submission phase and triggers fuzzy clustering. |
-| `ai_arbitrate` | `{"clean_key": str}` | Host | Dispatches semantic AI verification for unrecognized words. |
+| `reveal_round` | `{}` | Host | Ends submission phase and triggers clustering and optional batched AI judging. |
+| `reroll_prompt` | `{"prefer_ai": bool}` | Host | Draws a fresh prompt mid-round and resets current round submissions. |
+| `ai_arbitrate` | `{"player_id": str}` | Host | Dispatches live AI verification for a specific player's revealed answer. |
+| `ai_rejudge_round` | `{}` | Host | Re-evaluates all revealed answers, semantic clashes, and commentary via AI. |
+| `ai_check_duplicates` | `{"apply_merges"?: bool, "host_note"?: str}` | Host | Scans revealed answers for conceptual and multilingual same-idea collisions. |
+| `ai_clarify` | `{"player_id"?: str, "question"?: str}` | Host | Requests detailed multi-sentence AI reasoning, edge-case notes, and ruling suggestions. |
+| `ai_check_oral` | `{"answers": dict}` | Host | Evaluates typed oral-table answers via AI and returns `oral_ai_suggestions`. |
 
 ### 5.3 Rank It! (*ito*) (`rankit`)
 
@@ -141,6 +151,7 @@ All consumers inherit and handle the following standard JSON action packets:
 | `reject_swap` | `{}` | Player / Host | Dismisses pending timeline swap proposal. |
 | `move_timeline_card` | `{"from_idx": int, "to_idx": int}`| Host | Directly shifts card position along the timeline. |
 | `reveal_timeline` | `{}` | Host | Triggers left-to-right card reveal and clash verification. |
+| `reroll_prompt` | `{}` | Host / Moderator | Draws a fresh spectrum theme mid-level and returns placed cards to players' hands. |
 | `start_level` | `{"level": int}` | Host | Deals cards and starts new spectrum level. |
 
 ### 5.4 SmartN (`smartn`)
@@ -150,6 +161,8 @@ All consumers inherit and handle the following standard JSON action packets:
 | `pick_capsule` | `{"slot": int, "prediction": str}` | Active Player | Opens capsule; prediction used for `order` rank mode. |
 | `pass_turn` | `{}` | Active Player | Safely passes and banks unbanked basket points. |
 | `host_arbitrate` | `{"slot": int, "is_correct": bool}` | Host | Taps revealed capsule to flip between Correct and Bust. |
+| `ai_clarify_capsule` | `{"slot": int, "question"?: str}` | Host / Couch | Fact-checks and explains an already-revealed capsule with optional table question. |
+| `reroll_card` | `{}` | Host / Couch | Deals a fresh card (AI-preferred) and resets current round baskets/capsules. |
 | `add_offline_player` | `{"name": str}` | Host | Registers couch participant into the local turn order. |
 | `toggle_mode` | `{"mode": "single_device" \| "multi_device"}` | Host | Switches couch pass-and-play mode. |
 
@@ -260,4 +273,21 @@ When a client submits an invalid, unauthorized, or malformed action:
   "type": "error",
   "msg": "Only the host/moderator can approve swap proposals."
 }
+```
+
+### 6.4 AI Thinking Status Events
+
+Consumers performing asynchronous AI generation, semantic evaluation, or commentary (`dontsay`, `stop`, `rankit`, `impostor`, `smartn`) broadcast transient group events around offloaded `asyncio.to_thread()` calls:
+
+```json
+{"type": "game_event", "event": "ai_thinking", "message": "🤖 AI is thinking..."}
+{"type": "game.event", "event_type": "ai_thinking", "message": "🤖 AI Judge is thinking..."}
+```
+
+### 6.5 Answer Submission Acknowledgement (`dontsay`)
+
+In response to `submit_answer`, `DontSayConsumer` sends a direct per-socket confirmation so clients can show save state and handle network lag:
+
+```json
+{"type": "answer_ack", "ok": true, "seq": 1, "answer": "Lisbon", "round_num": 1, "phase": "answering", "server_time": 1733600000.5, "msg": ""}
 ```

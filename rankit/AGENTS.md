@@ -48,8 +48,9 @@ In `get_sanitized_player_view`:
 - Always store `cleared_level` when advancing rounds so modal banners accurately celebrate the cleared level (e.g. "Level 1 Cleared!") while preparing "Level 2".
 - Cards dealt per player scales with level if `cards_per_player == "level_based"` (Level 1: 1 card, Level 2: 2 cards, Level 3: 3 cards).
 
-### 4. Opt-In Adult / NSFW Card Guard
-- Adult / spicy 18+ prompts are strictly guarded behind `allow_nsfw: True` in settings. Default is `False`. Never deal NSFW prompts unless the host explicitly enables the toggle.
+### 4. Opt-In Adult / NSFW Card Guard & AI Prompts
+- Adult / spicy 18+ prompts are strictly guarded behind `allow_nsfw: True` in settings. Default is `False`. Never deal NSFW prompts—and always forward `allow_nsfw` into `generate_rankit_ai_prompt()`—unless the host explicitly enables the toggle.
+- AI reveal commentary (`ai_commentary`) MUST remain masked (`""`) in `get_sanitized_player_view()` until `timeline_revealed` is `True`.
 
 ---
 
@@ -82,9 +83,14 @@ In `get_sanitized_player_view`:
 // Host initiates timeline reveal
 {"action": "reveal_timeline"}
 
+// Host draws a new spectrum theme mid-level (returning timeline cards to hands)
+{"action": "reroll_prompt"}
+
 // Host advances to next level
 {"action": "play_again"}
 ```
+
+AI settings: `ai_prompts`, `ai_commentary`, and `custom_theme` (max 80 chars). Consumers emit `ai_thinking` / `ai_thinking_done` `game_event` frames during LLM calls.
 
 ---
 

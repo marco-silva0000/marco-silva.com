@@ -1,10 +1,12 @@
 """WebSocket consumer for real-time 'Rank It!' (ito cooperative party game)."""
 
+import asyncio
 from typing import Optional
 
 from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 
+from gamerooms.ai_helpers import get_room_lock
 from gamerooms.models import create_user_prompt_suggestion
 
 from .game_state import (
@@ -21,6 +23,7 @@ from .game_state import (
     play_card,
     propose_swap,
     reject_swap,
+    reroll_prompt,
     retract_card,
     reveal_timeline,
     save_game,
@@ -86,11 +89,33 @@ class RankitConsumer(AsyncJsonWebsocketConsumer):
             update_settings(state, content.get("settings", {}))
             await self.broadcast_sync()
 
-        elif action in ("start_game", "start_level") and self._is_admin(state):
-            from_lvl = content.get("from_level")
-            success = start_level(state, from_level=from_lvl)
-            if success:
-                await self.broadcast_sync()
+        elif action in ("start_game", "start_level"):
+            async with get_room_lock("rankit", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return
+                from_lvl = content.get("from_level")
+                settings = state.get("settings", {})
+                if settings.get("ai_prompts") or str(settings.get("custom_theme") or "").strip():
+                    await self.send_ai_thinking("✨ Generating AI spectrum theme...")
+                success = await asyncio.to_thread(start_level, state, from_level=from_lvl)
+                if success:
+                    await self.broadcast_sync()
+                else:
+                    await self.send_ai_thinking_done()
+
+        elif action == "reroll_prompt":
+            async with get_room_lock("rankit", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return
+                prefer_ai = bool(content.get("prefer_ai", True))
+                await self.send_ai_thinking("🎲 Generating a fresh spectrum theme...")
+                ok, _msg = await asyncio.to_thread(reroll_prompt, state, prefer_ai)
+                if ok:
+                    await self.broadcast_sync()
+                else:
+                    await self.send_ai_thinking_done()
 
         elif action == "change_color":
             target_pid = content.get("player_id") or self.player_id
@@ -163,10 +188,18 @@ class RankitConsumer(AsyncJsonWebsocketConsumer):
             except (ValueError, TypeError):
                 pass
 
-        elif action == "reveal_timeline" and self._is_admin(state):
-            ok, msg = reveal_timeline(state, self.player_id)
-            if ok:
-                await self.broadcast_sync()
+        elif action == "reveal_timeline":
+            async with get_room_lock("rankit", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return
+                if state.get("settings", {}).get("ai_commentary", True) and state.get("timeline"):
+                    await self.send_ai_thinking("🤖 AI Host is reviewing the timeline...")
+                ok, msg = await asyncio.to_thread(reveal_timeline, state, self.player_id)
+                if ok:
+                    await self.broadcast_sync()
+                else:
+                    await self.send_ai_thinking_done()
 
         elif action == "chat":
             await self._handle_chat(state, content)
@@ -245,6 +278,21 @@ class RankitConsumer(AsyncJsonWebsocketConsumer):
                 "message": msg,
                 "prompt_id": prompt.prompt_id if prompt else None,
             }
+        )
+
+    async def game_event(self, event):
+        await self.send_json(event)
+
+    async def send_ai_thinking(self, message: str):
+        await self.channel_layer.group_send(
+            self.group_name,
+            {"type": "game.event", "event_type": "ai_thinking", "message": message},
+        )
+
+    async def send_ai_thinking_done(self):
+        await self.channel_layer.group_send(
+            self.group_name,
+            {"type": "game.event", "event_type": "ai_thinking_done"},
         )
 
     async def broadcast_sync(self):

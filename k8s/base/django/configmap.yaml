@@ -15,3 +15,5 @@ data:
   PLANZ_PASSWORD: changeme
   GOOGLE_CALENDAR_ICAL_URL: ""
   CELERY_BROKER_URL: "redis://redis:6379/0"
+  OLLAMA_URL: "http://192.168.1.104:11434"
+  OLLAMA_MODEL: "qwen4:35b"

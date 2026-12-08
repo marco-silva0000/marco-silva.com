@@ -159,7 +159,7 @@ body { max-width: 1080px !important; }
       <a href="{% url 'gamerooms:room-list' %}" style="text-decoration:none;font-size:0.85rem;color:var(--imp-muted);font-weight:600;">&larr; {% trans "Rooms" %}</a>
       <h1 class="imp-title">🕵️ {{ room.title }}</h1>
       <span class="imp-pill imp-pill-mono">{{ room.code }}</span>
-      <span class="imp-pill" id="phase-badge">Lobby</span>
+      <span class="imp-pill" id="phase-badge">{% trans "Lobby" %}</span>
       {% if language_support %}
       <span class="imp-pill" title="{{ language_support.detail }}" style="background:{% if language_support.content_supported %}#dcfce7;color:#166534;border-color:#86efac{% else %}#fef3c7;color:#92400e;border-color:#fde68a{% endif %};">
         {{ language_support.language_display }} · {% if language_support.content_supported %}{% trans "Content + UI" %}{% else %}{% trans "UI Only" %}{% endif %}
@@ -175,6 +175,12 @@ body { max-width: 1080px !important; }
 
   <!-- Error / Notice Toast Banner -->
   <div id="error-banner" style="display:none; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; padding:0.6rem 0.85rem; border-radius:8px; font-size:0.84rem; font-weight:600; margin-bottom:0.85rem;"></div>
+
+  <!-- Live AI Thinking Banner -->
+  <div id="ai-thinking-banner" style="display:none; align-items:center; justify-content:center; gap:0.5rem; background:linear-gradient(90deg,#ede9fe,#e0e7ff); border:1px solid #c4b5fd; color:#4c1d95; font-weight:700; font-size:0.86rem; padding:0.6rem 1rem; border-radius:999px; margin-bottom:0.85rem;">
+    <span>🤖</span>
+    <span id="ai-thinking-text">{% trans "AI is thinking..." %}</span>
+  </div>
 
   <div class="imp-grid">
     <!-- Main Column -->
@@ -203,13 +209,13 @@ body { max-width: 1080px !important; }
         <div id="gm-toolbar" style="display:none; padding:0.55rem 0.7rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:0.75rem;">
           <div class="imp-section-label" style="margin-bottom:0.35rem;">👑 {% trans "Participating Host Controls (Zero-Spoiler)" %}</div>
           <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-            <button type="button" id="btn-blind-redraw" class="imp-btn" onclick="if(confirm('Redraw new secret words and pick a new Impostor for this round?'))sendAction('blind_redraw')" style="display:none;">🎲 {% trans "New Game / Redraw" %}</button>
+            <button type="button" id="btn-blind-redraw" class="imp-btn" onclick="if(confirm(I18N.confirmBlindRedraw))sendAction('blind_redraw')" style="display:none;">🎲 {% trans "New Game / Redraw" %}</button>
             <button type="button" id="btn-skip-turn" class="imp-btn" onclick="sendAction('skip_turn')" style="display:none;">⏭️ {% trans "Skip Turn" %}</button>
-            <button type="button" id="btn-open-vote" class="imp-btn imp-btn-amber" onclick="if(confirm('Open the Discussion & Voting phase early?'))sendAction('start_voting')" style="display:none;">🗳️ {% trans "Start Voting Early" %}</button>
-            <button type="button" id="btn-tally-votes" class="imp-btn imp-btn-primary" onclick="if(confirm('Tally votes and reveal the accused player\'s word now?'))sendAction('tally_votes')" style="display:none;">🧮 {% trans "Tally Votes Now" %}</button>
+            <button type="button" id="btn-open-vote" class="imp-btn imp-btn-amber" onclick="if(confirm(I18N.confirmOpenVote))sendAction('start_voting')" style="display:none;">🗳️ {% trans "Start Voting Early" %}</button>
+            <button type="button" id="btn-tally-votes" class="imp-btn imp-btn-primary" onclick="if(confirm(I18N.confirmTallyVotes))sendAction('tally_votes')" style="display:none;">🧮 {% trans "Tally Votes Now" %}</button>
             <button type="button" id="btn-timer-pause" class="imp-btn" onclick="toggleTimerPause()" style="display:none;">⏸️ {% trans "Pause Timer" %}</button>
             <button type="button" id="btn-timer-add" class="imp-btn" onclick="sendAction('timer_control', {command:'add', seconds:15})" style="display:none;">+15s</button>
-            <button type="button" id="btn-end-game" class="imp-btn imp-btn-danger" onclick="if(confirm('End the match and show final standings?'))sendAction('end_game')" style="display:none;">🛑 {% trans "End Match" %}</button>
+            <button type="button" id="btn-end-game" class="imp-btn imp-btn-danger" onclick="if(confirm(I18N.confirmEndGame))sendAction('end_game')" style="display:none;">🛑 {% trans "End Match" %}</button>
           </div>
         </div>
 
@@ -232,15 +238,18 @@ body { max-width: 1080px !important; }
             {% trans "Give indirect one-word clues without exposing the word or stepping on the hidden Lethal Taboo Poison Word. Even the Host plays blind without spoilers!" %}
           </div>
           <div id="host-settings-box" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:0.85rem; margin-bottom:0.85rem;">
-            <div class="imp-section-label">⚙️ {% trans "Match Rules" %}</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+              <div class="imp-section-label" style="margin-bottom:0;">⚙️ {% trans "Match Rules" %}</div>
+              <span id="ai-status-pill" class="imp-pill" style="display:none;"></span>
+            </div>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.65rem;">
               <div>
                 <label style="font-size:0.78rem; font-weight:600;">{% trans "Poison Word Mode" %}</label>
                 <select id="set-poison-mode" onchange="saveSettings()" style="width:100%; padding:0.35rem; font-size:0.82rem; border-radius:6px; border:1px solid #cbd5e1;">
-                  <option value="undercover_blind">🕵️ Undercover Blind (Impostor thinks they are Citizen)</option>
-                  <option value="undercover_informed">🎭 Undercover Informed (Impostor knows Poison Word)</option>
-                  <option value="poisoned_citizen">🍷 Poisoned Citizen ("The Drunk" + Blank Impostor)</option>
-                  <option value="classic_blank">⬜ Classic Blank (Impostor has no word)</option>
+                  <option value="undercover_blind">🕵️ {% trans "Undercover Blind (Impostor thinks they are Citizen)" %}</option>
+                  <option value="undercover_informed">🎭 {% trans "Undercover Informed (Impostor knows Poison Word)" %}</option>
+                  <option value="poisoned_citizen">🍷 {% trans 'Poisoned Citizen ("The Drunk" + Blank Impostor)' %}</option>
+                  <option value="classic_blank">⬜ {% trans "Classic Blank (Impostor has no word)" %}</option>
                 </select>
               </div>
               <div>
@@ -271,9 +280,9 @@ body { max-width: 1080px !important; }
               <div>
                 <label style="font-size:0.78rem; font-weight:600;">{% trans "Time Limit Preset" %}</label>
                 <select id="set-time-mode" onchange="applyTimePreset()" style="width:100%; padding:0.35rem; font-size:0.82rem; border-radius:6px; border:1px solid #cbd5e1;">
-                  <option value="untimed">♾️ No Time Limits (Casual)</option>
-                  <option value="timed">⏱️ Timed (45s / 30s / 15s)</option>
-                  <option value="custom">🛠️ Custom Timers</option>
+                  <option value="untimed">♾️ {% trans "No Time Limits (Casual)" %}</option>
+                  <option value="timed">⏱️ {% trans "Timed (45s / 30s / 15s)" %}</option>
+                  <option value="custom">🛠️ {% trans "Custom Timers" %}</option>
                 </select>
               </div>
               <div>
@@ -302,6 +311,19 @@ body { max-width: 1080px !important; }
               <label style="font-size:0.8rem; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
                 <input type="checkbox" id="set-custom-deck" checked onchange="saveSettings()"> 🃏 {% trans "Allow Player Custom Pair Deck" %}
               </label>
+              <label style="font-size:0.8rem; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+                <input type="checkbox" id="set-ai-pairs" onchange="saveSettings()"> ✨ {% trans "AI-Generated Secret Word Pairs" %}
+              </label>
+              <label style="font-size:0.8rem; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+                <input type="checkbox" id="set-ai-steal-check" checked onchange="saveSettings()"> 🧠 {% trans "AI Semantic Last-Chance Steal Verification" %}
+              </label>
+              <label style="font-size:0.8rem; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+                <input type="checkbox" id="set-ai-commentary" checked onchange="saveSettings()"> 🤖 {% trans "AI Detective Round Recap" %}
+              </label>
+            </div>
+            <div style="margin-top:0.6rem;">
+              <label for="set-custom-theme" style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.2rem;">🎨 {% trans "Custom AI Theme (Optional)" %}</label>
+              <input type="text" id="set-custom-theme" maxlength="80" placeholder="{% trans 'e.g., Star Wars, Portuguese Food, 90s Tech...' %}" onchange="saveSettings()" style="width:100%; padding:0.4rem 0.6rem; font-size:0.82rem; border-radius:6px; border:1px solid #cbd5e1; box-sizing:border-box;">
             </div>
           </div>
           <div id="table-player-row" style="display:none; margin-bottom:0.75rem; align-items:center; gap:0.5rem; flex-wrap:wrap;">
@@ -350,8 +372,8 @@ body { max-width: 1080px !important; }
           </details>
           <div id="impostor-table-view" class="imp-table-arena">
             <div class="imp-table-felt">
-              <div id="imp-table-instruction" style="font-size:0.84rem; font-weight:700; color:#ecfdf5;">👉 Tap a seat to point at who you suspect!</div>
-              <div id="imp-table-progress" style="font-size:0.74rem; color:#a7f3d0; margin-top:0.15rem;">0 pointing</div>
+              <div id="imp-table-instruction" style="font-size:0.84rem; font-weight:700; color:#ecfdf5;">👉 {% trans "Tap a seat to point at who you suspect!" %}</div>
+              <div id="imp-table-progress" style="font-size:0.74rem; color:#a7f3d0; margin-top:0.15rem;">0 {% trans "pointing" %}</div>
             </div>
             <div id="vote-grid" class="imp-vote-grid"></div>
           </div>
@@ -377,6 +399,9 @@ body { max-width: 1080px !important; }
         <!-- Reveal Truth Panel -->
         <div id="reveal-panel" style="display:none; background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:0.95rem; margin-bottom:0.85rem;">
           <div id="reveal-outcome" style="font-size:1rem; font-weight:800; color:#14532d; margin-bottom:0.65rem;"></div>
+          <div id="reveal-ai-commentary" style="display:none; background:linear-gradient(135deg,#f5f3ff,#eff6ff); border:1px solid #c4b5fd; border-radius:8px; padding:0.55rem 0.8rem; color:#4c1d95; font-size:0.85rem; font-weight:600; margin-bottom:0.65rem;">
+            <span style="font-weight:800;">🤖 {% trans "AI Narrator:" %}</span> <span id="reveal-ai-commentary-text"></span>
+          </div>
           <div id="reveal-words-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0.55rem; margin-bottom:0.75rem;"></div>
           <div id="reveal-votes-list" style="font-size:0.8rem; color:#334155; margin-bottom:0.75rem;"></div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -425,15 +450,15 @@ body { max-width: 1080px !important; }
     </p>
     <div style="margin-bottom:0.65rem;">
       <label style="font-size:0.8rem; font-weight:600;">🟢 {% trans "Citizen Word (Majority)" %}</label>
-      <input type="text" id="custom-citizen" maxlength="60" placeholder="e.g. Espresso" style="width:100%; padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+      <input type="text" id="custom-citizen" maxlength="60" placeholder="{% trans 'e.g. Espresso' %}" style="width:100%; padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
     </div>
     <div style="margin-bottom:0.65rem;">
       <label style="font-size:0.8rem; font-weight:600;">☠️ {% trans "Poison Word (Impostor / Drunk)" %}</label>
-      <input type="text" id="custom-poison" maxlength="60" placeholder="e.g. Matcha" style="width:100%; padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+      <input type="text" id="custom-poison" maxlength="60" placeholder="{% trans 'e.g. Matcha' %}" style="width:100%; padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
     </div>
     <div style="margin-bottom:0.65rem;">
       <label style="font-size:0.8rem; font-weight:600;">🧨 {% trans "Lethal Taboo Word (Optional instant elimination trap)" %}</label>
-      <input type="text" id="custom-lethal" maxlength="60" placeholder="e.g. Caffeine" style="width:100%; padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+      <input type="text" id="custom-lethal" maxlength="60" placeholder="{% trans 'e.g. Caffeine' %}" style="width:100%; padding:0.4rem; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
     </div>
     <div style="margin-bottom:0.85rem;">
       <label style="font-size:0.8rem; font-weight:600;">{% trans "Category" %}</label>
@@ -450,7 +475,7 @@ body { max-width: 1080px !important; }
       <h3 style="margin:0; font-size:1.05rem;">📲 {% trans "Invite Players" %}</h3>
       <button type="button" class="imp-btn" onclick="closeModal('modal-invite-qr')">✕</button>
     </div>
-    {% if join_qr %}<img src="{{ join_qr }}" alt="Room QR" style="max-width:210px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:0.65rem;">{% endif %}
+    {% if join_qr %}<img src="{{ join_qr }}" alt="{% trans 'Room QR' %}" style="max-width:210px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:0.65rem;">{% endif %}
     <div style="font-size:0.8rem; word-break:break-all; background:#f8fafc; padding:0.5rem; border-radius:6px; border:1px solid #e2e8f0;">{{ join_url }}</div>
   </div>
 </div>
@@ -465,10 +490,10 @@ body { max-width: 1080px !important; }
     <div style="background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:0.6rem 0.8rem; border-radius:8px; font-size:0.8rem; margin-bottom:0.75rem; text-align:left; line-height:1.4;">
       <strong>⚠️ {% trans "Personal Secret Seat:" %}</strong> {% trans "Keep this private! Only for you to switch devices or restore your personal seat and secret cards. Do NOT share this to invite other players." %}
     </div>
-    {% if player_qr %}<img src="{{ player_qr }}" alt="Reconnect QR" style="max-width:190px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:0.65rem;">{% endif %}
+    {% if player_qr %}<img src="{{ player_qr }}" alt="{% trans 'Reconnect QR' %}" style="max-width:190px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:0.65rem;">{% endif %}
     <div style="font-size:0.82rem; font-weight:700; color:#475569; margin-bottom:0.35rem;">{{ player_name }}</div>
     <div style="margin-bottom:0.65rem;">
-      <button type="button" class="imp-btn primary" onclick="navigator.clipboard.writeText('{{ reconnect_url }}'); this.textContent='✅ Copied!';">📋 {% trans "Copy Reconnect Link" %}</button>
+      <button type="button" class="imp-btn primary" onclick="navigator.clipboard.writeText('{{ reconnect_url|escapejs }}'); this.textContent=I18N.copied;">📋 {% trans "Copy Reconnect Link" %}</button>
     </div>
     <div style="margin-top:0.5rem; border-top:1px solid #e2e8f0; padding-top:0.65rem;">
       <button type="button" class="imp-btn" onclick="sendAction('toggle_spectator'); closeModal('modal-profile');">👀 {% trans "Toggle Spectator Mode" %}</button>
@@ -484,14 +509,205 @@ body { max-width: 1080px !important; }
       <button type="button" class="imp-btn" onclick="closeModal('modal-player-qr')">✕</button>
     </div>
     <p style="font-size:0.8rem; color:#475569;">{% trans "Scan this QR code on the player's phone to join as this player:" %}</p>
-    <img id="player-qr-img" src="" alt="Player QR" style="display:none; max-width:210px; border-radius:10px; border:1px solid #e2e8f0; margin:0 auto 0.65rem;">
+    <img id="player-qr-img" src="" alt="{% trans 'Player QR' %}" style="display:none; max-width:210px; border-radius:10px; border:1px solid #e2e8f0; margin:0 auto 0.65rem;">
     <div id="player-qr-url" style="font-size:0.72rem; color:#64748b; word-break:break-all; margin-bottom:0.65rem;"></div>
     <a id="player-qr-open-link" href="#" target="_blank" rel="noopener" class="imp-btn primary" style="display:none; text-decoration:none;">🔗 {% trans "Open Player Link" %}</a>
   </div>
 </div>
 
 <script src="{% static 'gamerooms/player_badges.js' %}?v={{ version_counter }}"></script>
+{% trans "Redraw new secret words and pick a new Impostor for this round?" as t_imp_confirm_redraw %}
+{% trans "Open the Discussion & Voting phase early?" as t_imp_confirm_open_vote %}
+{% trans "Tally votes and reveal the accused player's word now?" as t_imp_confirm_tally %}
+{% trans "End the match and show final standings?" as t_imp_confirm_end_game %}
+{% trans "Copied!" as t_imp_copied %}
+{% trans "Player QR" as t_imp_player_qr_title %}
+{% trans "Loading..." as t_imp_loading %}
+{% trans "Failed to load QR code." as t_imp_failed_load_qr %}
+{% trans "Show Role & Word" as t_imp_show_role_word %}
+{% trans "Hide Role & Word" as t_imp_hide_role_word %}
+{% trans "Role Hidden" as t_imp_role_hidden %}
+{% trans "Lethal Taboo Poison Word is active — avoid obvious giveaways!" as t_imp_lethal_active %}
+{% trans "Secret Word" as t_imp_secret_word %}
+{% trans "NO WORD — BLUFF!" as t_imp_no_word_bluff %}
+{% trans "Lethal Word" as t_imp_lethal_word %}
+{% trans "AI is thinking..." as t_imp_ai_thinking %}
+{% trans "this player" as t_imp_this_player %}
+{% trans "Consensus Pick: Accuse {name} and reveal their secret word?" as t_imp_confirm_accuse %}
+{% trans "Confirm that the caught Impostor figured out the Common Word (Impostor steals the win)?" as t_imp_confirm_steal_ok %}
+{% trans "Confirm that the caught Impostor guessed wrong or passed (Citizens win)?" as t_imp_confirm_steal_fail %}
+{% trans "Transfer Room Host privileges to {name}?" as t_imp_confirm_transfer_host %}
+{% trans "Remove {name} from the room?" as t_imp_confirm_kick %}
+{% trans "Enter both Citizen Word and Poison Word." as t_imp_enter_both_words %}
+{% trans "Lobby" as t_imp_phase_lobby %}
+{% trans "Clues (Pass {cur}/{total})" as t_imp_phase_clue %}
+{% trans "Table Vote (Word #{num})" as t_imp_phase_voting %}
+{% trans "Last-Chance Steal" as t_imp_phase_last_chance %}
+{% trans "Reveal (Word #{num})" as t_imp_phase_reveal %}
+{% trans "Game Over" as t_imp_phase_gameover %}
+{% trans "Untimed" as t_imp_untimed %}
+{% trans "Category" as t_imp_category %}
+{% trans "Resume" as t_imp_resume %}
+{% trans "Pause" as t_imp_pause %}
+{% trans "AI Online ({model})" as t_imp_ai_online %}
+{% trans "AI Offline (Fallback)" as t_imp_ai_offline %}
+{% trans "It's your turn! Type your clue:" as t_imp_your_turn_clue %}
+{% trans "current speaker" as t_imp_current_speaker %}
+{% trans "Moderator — Type oral clue spoken by {player} (or pick speaker):" as t_imp_mod_oral_clue %}
+{% trans "Waiting for {player} — or type your oral clue below:" as t_imp_waiting_clue_or_oral %}
+{% trans "Current Turn" as t_imp_current_turn %}
+{% trans "Lobby — {count} players ready (need 2+ to start, 3+ recommended)" as t_imp_lobby_headline %}
+{% trans "Round {cur}/{total}" as t_imp_round_label %}
+{% trans "Your turn to drop a clue! ({cyc})" as t_imp_your_turn_headline %}
+{% trans "Waiting for {player}'s clue... ({cyc})" as t_imp_waiting_turn_headline %}
+{% trans "Discussion & Suspicion Vote ({count} voted)" as t_imp_voting_headline %}
+{% trans "Caught Impostor attempting Last-Chance Steal!" as t_imp_last_chance_headline %}
+{% trans "Word #{num} Reveal" as t_imp_reveal_headline %}
+{% trans "Final Match Standings" as t_imp_final_standings_headline %}
+{% trans "Needs vote" as t_imp_needs_vote %}
+{% trans "Tap a suspect's seat to log vote for {name}" as t_imp_table_inst_mod %}
+{% trans 'Point & discuss, then click "🔍 Reveal Word (Consensus)" on the agreed suspect!' as t_imp_table_inst_consensus_admin %}
+{% trans "You are pointing at {target} — discuss & reach table consensus!" as t_imp_table_inst_consensus_pointing %}
+{% trans "Tap a seat to point at who you suspect while discussing!" as t_imp_table_inst_consensus_tap %}
+{% trans "You voted for {target} (tap another seat to change)" as t_imp_table_inst_individual_voted %}
+{% trans "Tap any other seat on the table to vote!" as t_imp_table_inst_individual_tap %}
+{% trans "Spectating / poisoned out — watching the table vote" as t_imp_table_inst_spectating %}
+{% trans "No Time Limit" as t_imp_no_time_limit %}
+{% trans "{voted} / {total} pointing · {timer}" as t_imp_table_progress %}
+{% trans "Spoke" as t_imp_spoke %}
+{% trans "No clue logged" as t_imp_no_clue_logged %}
+{% trans "Pointed by: {voters}" as t_imp_pointed_by %}
+{% trans "Eliminated / Out" as t_imp_eliminated_out %}
+{% trans "Pointing → {target}" as t_imp_pointing_to %}
+{% trans "Your Seat" as t_imp_your_seat %}
+{% trans "You Pointed Here ✓" as t_imp_you_pointed_here %}
+{% trans "Tap to point 👉" as t_imp_tap_to_point %}
+{% trans "Reveal {name}'s Word" as t_imp_reveal_players_word %}
+{% trans "NO WORD (Blank Card)" as t_imp_no_word_blank %}
+{% trans "SUSPECT CARD REVEALED — WRONG WORD!" as t_imp_suspect_revealed_wrong %}
+{% trans "{name} had:" as t_imp_player_had %}
+{% trans "That is NOT the Common Word — {name} is the Impostor! However, they still have one chance to figure out the Common Word below:" as t_imp_not_common_word_note %}
+{% trans "Your word was not the Common Word! Type the Common Word before time runs out to steal +3 points!" as t_imp_steal_timed %}
+{% trans "Your word was not the Common Word! Figure out the Common Word to steal +3 points!" as t_imp_steal_untimed %}
+{% trans "Have the caught Impostor guess the Common Word out loud (use the buttons below) or type their guess:" as t_imp_steal_admin %}
+{% trans "Waiting to see if the caught Impostor can figure out the Common Word..." as t_imp_steal_wait %}
+{% trans "Round Complete" as t_imp_round_complete %}
+{% trans "CITIZEN WORD" as t_imp_citizen_word_upper %}
+{% trans "POISON WORD" as t_imp_poison_word_upper %}
+{% trans "LETHAL TABOO" as t_imp_lethal_taboo_upper %}
+{% trans "Off" as t_imp_off %}
+{% trans "IMPOSTOR" as t_imp_impostor_upper %}
+{% trans 'Poisoned Citizen ("The Drunk"):' as t_imp_poisoned_citizen %}
+{% trans "AI Verified Steal" as t_imp_ai_verified_steal %}
+{% trans "Steal Guess:" as t_imp_steal_guess %}
+{% trans "SUCCESS!" as t_imp_success %}
+{% trans "FAILED" as t_imp_failed %}
+{% trans "Votes:" as t_imp_votes %}
+{% trans "New Game (Deal Word & Redraw Impostor)" as t_imp_new_game_btn %}
+{% trans "Round {loop}" as t_imp_round_loop %}
+{% trans "logged by Mod" as t_imp_logged_by_mod %}
+{% trans "Show Reconnect QR" as t_imp_show_reconnect_qr %}
+{% trans "Make Host" as t_imp_make_host %}
+{% trans "Remove" as t_imp_remove %}
 <script>
+const I18N = {
+  confirmBlindRedraw: "{{ t_imp_confirm_redraw|escapejs }}",
+  confirmOpenVote: "{{ t_imp_confirm_open_vote|escapejs }}",
+  confirmTallyVotes: "{{ t_imp_confirm_tally|escapejs }}",
+  confirmEndGame: "{{ t_imp_confirm_end_game|escapejs }}",
+  copied: "✅ {{ t_imp_copied|escapejs }}",
+  playerQrTitle: "📱 {{ t_imp_player_qr_title|escapejs }}",
+  loading: "{{ t_imp_loading|escapejs }}",
+  failedLoadQr: "{{ t_imp_failed_load_qr|escapejs }}",
+  showRoleWord: "👁️ {{ t_imp_show_role_word|escapejs }}",
+  hideRoleWord: "🙈 {{ t_imp_hide_role_word|escapejs }}",
+  roleHidden: "🔒 {{ t_imp_role_hidden|escapejs }}",
+  lethalActive: "☠️ {{ t_imp_lethal_active|escapejs }}",
+  secretWord: "🔒 {{ t_imp_secret_word|escapejs }}",
+  noWordBluff: "⬜ {{ t_imp_no_word_bluff|escapejs }}",
+  lethalWord: "{{ t_imp_lethal_word|escapejs }}",
+  aiThinking: "{{ t_imp_ai_thinking|escapejs }}",
+  thisPlayer: "{{ t_imp_this_player|escapejs }}",
+  confirmAccuse: "{{ t_imp_confirm_accuse|escapejs }}",
+  confirmStealOk: "{{ t_imp_confirm_steal_ok|escapejs }}",
+  confirmStealFail: "{{ t_imp_confirm_steal_fail|escapejs }}",
+  confirmTransferHost: "👑 {{ t_imp_confirm_transfer_host|escapejs }}",
+  confirmKick: "{{ t_imp_confirm_kick|escapejs }}",
+  enterBothWords: "{{ t_imp_enter_both_words|escapejs }}",
+  phaseLobby: "⏳ {{ t_imp_phase_lobby|escapejs }}",
+  phaseClue: "🕵️ {{ t_imp_phase_clue|escapejs }}",
+  phaseVoting: "🗳️ {{ t_imp_phase_voting|escapejs }}",
+  phaseLastChance: "⚡ {{ t_imp_phase_last_chance|escapejs }}",
+  phaseReveal: "🎭 {{ t_imp_phase_reveal|escapejs }}",
+  phaseGameover: "🏆 {{ t_imp_phase_gameover|escapejs }}",
+  untimed: "♾️ {{ t_imp_untimed|escapejs }}",
+  category: "{{ t_imp_category|escapejs }}",
+  resume: "▶️ {{ t_imp_resume|escapejs }}",
+  pause: "⏸️ {{ t_imp_pause|escapejs }}",
+  aiOnline: "🟢 {{ t_imp_ai_online|escapejs }}",
+  aiOffline: "🟡 {{ t_imp_ai_offline|escapejs }}",
+  yourTurnClue: "🎙️ {{ t_imp_your_turn_clue|escapejs }}",
+  currentSpeaker: "{{ t_imp_current_speaker|escapejs }}",
+  modOralClue: "👑 {{ t_imp_mod_oral_clue|escapejs }}",
+  waitingClueOrOral: "🎙️ {{ t_imp_waiting_clue_or_oral|escapejs }}",
+  currentTurn: "{{ t_imp_current_turn|escapejs }}",
+  lobbyHeadline: "⏳ {{ t_imp_lobby_headline|escapejs }}",
+  roundLabel: "{{ t_imp_round_label|escapejs }}",
+  yourTurnHeadline: "🎙️ {{ t_imp_your_turn_headline|escapejs }}",
+  waitingTurnHeadline: "⏳ {{ t_imp_waiting_turn_headline|escapejs }}",
+  votingHeadline: "🗳️ {{ t_imp_voting_headline|escapejs }}",
+  lastChanceHeadline: "⚡ {{ t_imp_last_chance_headline|escapejs }}",
+  revealHeadline: "🎭 {{ t_imp_reveal_headline|escapejs }}",
+  finalStandingsHeadline: "🏆 {{ t_imp_final_standings_headline|escapejs }}",
+  needsVote: "{{ t_imp_needs_vote|escapejs }}",
+  tableInstMod: "👑 {{ t_imp_table_inst_mod|escapejs }}",
+  tableInstConsensusAdmin: "👉 {{ t_imp_table_inst_consensus_admin|escapejs }}",
+  tableInstConsensusPointing: "👉 {{ t_imp_table_inst_consensus_pointing|escapejs }}",
+  tableInstConsensusTap: "👉 {{ t_imp_table_inst_consensus_tap|escapejs }}",
+  tableInstIndividualVoted: "🎯 {{ t_imp_table_inst_individual_voted|escapejs }}",
+  tableInstIndividualTap: "🗳️ {{ t_imp_table_inst_individual_tap|escapejs }}",
+  tableInstSpectating: "👀 {{ t_imp_table_inst_spectating|escapejs }}",
+  noTimeLimit: "♾️ {{ t_imp_no_time_limit|escapejs }}",
+  tableProgress: "{{ t_imp_table_progress|escapejs }}",
+  spoke: "🎙️ {{ t_imp_spoke|escapejs }}",
+  noClueLogged: "{{ t_imp_no_clue_logged|escapejs }}",
+  pointedBy: "{{ t_imp_pointed_by|escapejs }}",
+  eliminatedOut: "{{ t_imp_eliminated_out|escapejs }}",
+  pointingTo: "{{ t_imp_pointing_to|escapejs }}",
+  yourSeat: "{{ t_imp_your_seat|escapejs }}",
+  youPointedHere: "{{ t_imp_you_pointed_here|escapejs }}",
+  tapToPoint: "{{ t_imp_tap_to_point|escapejs }}",
+  revealPlayersWord: "🔍 {{ t_imp_reveal_players_word|escapejs }}",
+  noWordBlank: "⬜ {{ t_imp_no_word_blank|escapejs }}",
+  suspectRevealedWrong: "🚨 {{ t_imp_suspect_revealed_wrong|escapejs }}",
+  playerHad: "{{ t_imp_player_had|escapejs }}",
+  notCommonWordNote: "{{ t_imp_not_common_word_note|escapejs }}",
+  stealTimed: "{{ t_imp_steal_timed|escapejs }}",
+  stealUntimed: "{{ t_imp_steal_untimed|escapejs }}",
+  stealAdmin: "{{ t_imp_steal_admin|escapejs }}",
+  stealWait: "{{ t_imp_steal_wait|escapejs }}",
+  roundComplete: "{{ t_imp_round_complete|escapejs }}",
+  citizenWordUpper: "🟢 {{ t_imp_citizen_word_upper|escapejs }}",
+  poisonWordUpper: "☠️ {{ t_imp_poison_word_upper|escapejs }}",
+  lethalTabooUpper: "🧨 {{ t_imp_lethal_taboo_upper|escapejs }}",
+  off: "{{ t_imp_off|escapejs }}",
+  impostorUpper: "🕵️ {{ t_imp_impostor_upper|escapejs }}",
+  poisonedCitizen: "{{ t_imp_poisoned_citizen|escapejs }}",
+  aiVerifiedSteal: "🤖 {{ t_imp_ai_verified_steal|escapejs }}",
+  stealGuess: "{{ t_imp_steal_guess|escapejs }}",
+  success: "{{ t_imp_success|escapejs }}",
+  failed: "{{ t_imp_failed|escapejs }}",
+  votes: "{{ t_imp_votes|escapejs }}",
+  newGameBtn: "🎲 {{ t_imp_new_game_btn|escapejs }}",
+  roundLoop: "{{ t_imp_round_loop|escapejs }}",
+  loggedByMod: "{{ t_imp_logged_by_mod|escapejs }}",
+  showReconnectQr: "{{ t_imp_show_reconnect_qr|escapejs }}",
+  makeHost: "{{ t_imp_make_host|escapejs }}",
+  remove: "{{ t_imp_remove|escapejs }}"
+};
+function fmt(tpl, vars) {
+  return String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
+}
 const CODE = "{{ room.code|escapejs }}";
 const MY_NAME = "{{ player_name|escapejs }}";
 const MY_TOKEN = "{{ player_token|escapejs }}";
@@ -528,9 +744,9 @@ async function showPlayerQR(playerId) {
   const imgEl = $('player-qr-img');
   const urlEl = $('player-qr-url');
   const linkEl = $('player-qr-open-link');
-  if (titleEl) titleEl.textContent = p ? `📱 ${p.name}` : '📱 Player QR';
+  if (titleEl) titleEl.textContent = p ? `📱 ${p.name}` : I18N.playerQrTitle;
   if (imgEl) { imgEl.style.display = 'none'; imgEl.src = ''; }
-  if (urlEl) urlEl.textContent = 'Loading...';
+  if (urlEl) urlEl.textContent = I18N.loading;
   if (linkEl) { linkEl.style.display = 'none'; linkEl.href = '#'; }
   openModal('modal-player-qr');
   try {
@@ -547,7 +763,7 @@ async function showPlayerQR(playerId) {
       linkEl.style.display = 'inline-flex';
     }
   } catch (err) {
-    if (urlEl) urlEl.textContent = 'Failed to load QR code.';
+    if (urlEl) urlEl.textContent = I18N.failedLoadQr;
   }
 }
 
@@ -567,20 +783,20 @@ function applyCardVisibility() {
   const btn = $('btn-toggle-peek');
   if (roleEl) roleEl.classList.toggle('blurred', cardBlurred);
   if (wordEl) wordEl.classList.toggle('blurred', cardBlurred);
-  if (btn) btn.textContent = cardBlurred ? '👁️ Show Role & Word' : '🙈 Hide Role & Word';
+  if (btn) btn.textContent = cardBlurred ? I18N.showRoleWord : I18N.hideRoleWord;
   if (!card) return;
   if (cardBlurred) {
-    if (roleEl) roleEl.textContent = '🔒 Role Hidden';
+    if (roleEl) roleEl.textContent = I18N.roleHidden;
     if (wordEl) wordEl.textContent = '••••••••';
     const notes = [];
-    if (card.lethal_active) notes.push('☠️ Lethal Taboo Poison Word is active — avoid obvious giveaways!');
+    if (card.lethal_active) notes.push(I18N.lethalActive);
     if (noteEl) noteEl.textContent = notes.join(' · ');
   } else {
-    if (roleEl) roleEl.textContent = card.role_label || '🔒 Secret Word';
-    if (wordEl) wordEl.textContent = card.word ? card.word : '⬜ NO WORD — BLUFF!';
+    if (roleEl) roleEl.textContent = card.role_label || I18N.secretWord;
+    if (wordEl) wordEl.textContent = card.word ? card.word : I18N.noWordBluff;
     const notes = [];
-    if (card.lethal_active) notes.push('☠️ Lethal Taboo Poison Word is active — avoid obvious giveaways!');
-    if (card.lethal_word_preview) notes.push(`Lethal Word: ${card.lethal_word_preview}`);
+    if (card.lethal_active) notes.push(I18N.lethalActive);
+    if (card.lethal_word_preview) notes.push(`${I18N.lethalWord}: ${card.lethal_word_preview}`);
     if (noteEl) noteEl.textContent = notes.join(' · ');
   }
 }
@@ -605,6 +821,14 @@ function connectWs() {
     const d = JSON.parse(ev.data);
     if (d.type === 'error') {
       showError(d.msg);
+    } else if (d.type === 'game.event' && d.event_type === 'ai_thinking') {
+      const b = $('ai-thinking-banner');
+      const t = $('ai-thinking-text');
+      if (t) t.textContent = d.message || I18N.aiThinking;
+      if (b) b.style.display = 'flex';
+    } else if (d.type === 'game.event' && d.event_type === 'ai_thinking_done') {
+      const b = $('ai-thinking-banner');
+      if (b) b.style.display = 'none';
     } else if (d.type === 'state') {
       if (clientVersionCounter && d.version_counter && d.version_counter !== clientVersionCounter) {
         location.reload();
@@ -666,16 +890,14 @@ function accuseSuspect(targetId) {
   if (!targetId) return;
   const players = (state && state.players) || [];
   const p = players.find(x => x.id === targetId);
-  const name = p ? p.name : 'this player';
-  if (confirm(`Consensus Pick: Accuse ${name} and reveal their secret word?`)) {
+  const name = p ? p.name : I18N.thisPlayer;
+  if (confirm(fmt(I18N.confirmAccuse, { name }))) {
     sendAction('accuse_suspect', {target_id: targetId});
   }
 }
 
 function resolveOralSteal(success) {
-  const msg = success
-    ? 'Confirm that the caught Impostor figured out the Common Word (Impostor steals the win)?'
-    : 'Confirm that the caught Impostor guessed wrong or passed (Citizens win)?';
+  const msg = success ? I18N.confirmStealOk : I18N.confirmStealFail;
   if (confirm(msg)) {
     sendAction('resolve_oral_steal', {success: Boolean(success)});
   }
@@ -697,6 +919,10 @@ function saveSettings() {
       enable_lethal_word: $('set-lethal').checked,
       enable_steal: $('set-enable-steal') ? $('set-enable-steal').checked : true,
       allow_custom_deck: $('set-custom-deck').checked,
+      ai_pairs: $('set-ai-pairs') ? $('set-ai-pairs').checked : false,
+      ai_steal_check: $('set-ai-steal-check') ? $('set-ai-steal-check').checked : true,
+      ai_commentary: $('set-ai-commentary') ? $('set-ai-commentary').checked : true,
+      custom_theme: $('set-custom-theme') ? $('set-custom-theme').value.trim() : '',
     }
   });
 }
@@ -751,15 +977,15 @@ function addTablePlayer() {
 }
 
 function transferHost(playerId, playerName) {
-  const name = playerName || "this player";
-  if (confirm(`👑 Transfer Room Host privileges to ${name}?`)) {
+  const name = playerName || I18N.thisPlayer;
+  if (confirm(fmt(I18N.confirmTransferHost, { name }))) {
     sendAction('transfer_host', {target_id: playerId});
   }
 }
 
 function confirmKickPlayer(playerId, playerName) {
-  const name = playerName || "this player";
-  if (confirm(`Remove ${name} from the room?`)) {
+  const name = playerName || I18N.thisPlayer;
+  if (confirm(fmt(I18N.confirmKick, { name }))) {
     sendAction('kick_player', {player_id: playerId});
   }
 }
@@ -790,7 +1016,7 @@ function submitCustomPair() {
   const l = ($('custom-lethal').value || '').trim();
   const cat = ($('custom-cat').value || 'custom').trim();
   if (!c || !p) {
-    showError('Enter both Citizen Word and Poison Word.');
+    showError(I18N.enterBothWords);
     return;
   }
   sendAction('add_custom_pair', {citizen_word: c, poison_word: p, lethal_word: l, category: cat});
@@ -814,17 +1040,19 @@ function toggleTimerPause() {
 }
 
 function renderState() {
+  const thinkBanner = $('ai-thinking-banner');
+  if (thinkBanner) thinkBanner.style.display = 'none';
   const s = state;
   const phase = s.phase || 'lobby';
   const me = s.me || {};
   const isAdmin = Boolean(me.is_admin);
   const phaseNames = {
-    lobby: '⏳ Lobby',
-    clue: `🕵️ Clues (Pass ${s.current_cycle || 1}/${s.total_cycles || 2})`,
-    voting: `🗳️ Table Vote (Word #${s.round_num})`,
-    last_chance: '⚡ Last-Chance Steal',
-    reveal: `🎭 Reveal (Word #${s.round_num})`,
-    gameover: '🏆 Game Over',
+    lobby: I18N.phaseLobby,
+    clue: fmt(I18N.phaseClue, { cur: s.current_cycle || 1, total: s.total_cycles || 2 }),
+    voting: fmt(I18N.phaseVoting, { num: s.round_num }),
+    last_chance: I18N.phaseLastChance,
+    reveal: fmt(I18N.phaseReveal, { num: s.round_num }),
+    gameover: I18N.phaseGameover,
   };
   $('phase-badge').textContent = phaseNames[phase] || phase;
   $('deck-count').textContent = s.custom_deck_count || 0;
@@ -843,7 +1071,7 @@ function renderState() {
     tb.style.background = '#f1f5f9';
     tb.style.color = '#475569';
     tb.style.borderColor = '#cbd5e1';
-    tb.textContent = '♾️ Untimed';
+    tb.textContent = I18N.untimed;
   } else {
     tb.style.display = 'none';
   }
@@ -862,7 +1090,7 @@ function renderState() {
     if (catPill) {
       if (catVal && catVal !== 'no_theme') {
         catPill.style.display = 'inline-block';
-        catPill.textContent = `Category: ${String(catVal).toUpperCase()}`;
+        catPill.textContent = `${I18N.category}: ${String(catVal).toUpperCase()}`;
       } else {
         catPill.style.display = 'none';
         catPill.textContent = '';
@@ -882,11 +1110,30 @@ function renderState() {
   $('btn-tally-votes').style.display = (isAdmin && phase === 'voting' && (s.settings.voting_mode !== 'consensus' || hasVotes)) ? 'inline-flex' : 'none';
   const hasTimer = Boolean(s.timer && (s.timer.duration > 0 || s.timer.paused));
   $('btn-timer-pause').style.display = (isAdmin && hasTimer && (phase === 'clue' || phase === 'voting' || phase === 'last_chance')) ? 'inline-flex' : 'none';
-  $('btn-timer-pause').textContent = (s.timer && s.timer.paused) ? '▶️ Resume' : '⏸️ Pause';
+  $('btn-timer-pause').textContent = (s.timer && s.timer.paused) ? I18N.resume : I18N.pause;
   $('btn-timer-add').style.display = $('btn-timer-pause').style.display;
   $('btn-end-game').style.display = (isAdmin && phase !== 'lobby' && phase !== 'gameover') ? 'inline-flex' : 'none';
 
-  // Sync lobby settings controls
+  // AI Status Pill & Sync lobby settings controls
+  const aiPill = $('ai-status-pill');
+  if (aiPill) {
+    if (isAdmin && s.ai_status) {
+      aiPill.style.display = 'inline-flex';
+      if (s.ai_status.available) {
+        aiPill.style.background = '#ecfdf5';
+        aiPill.style.color = '#065f46';
+        aiPill.style.borderColor = '#a7f3d0';
+        aiPill.textContent = fmt(I18N.aiOnline, { model: s.ai_status.model || 'local' });
+      } else {
+        aiPill.style.background = '#fffbeb';
+        aiPill.style.color = '#92400e';
+        aiPill.style.borderColor = '#fde68a';
+        aiPill.textContent = I18N.aiOffline;
+      }
+    } else {
+      aiPill.style.display = 'none';
+    }
+  }
   if (s.settings) {
     if ($('set-poison-mode')) $('set-poison-mode').value = s.settings.poison_mode || 'undercover_blind';
     if ($('set-voting-mode')) $('set-voting-mode').value = s.settings.voting_mode || 'consensus';
@@ -907,6 +1154,11 @@ function renderState() {
     if ($('set-lethal')) $('set-lethal').checked = Boolean(s.settings.enable_lethal_word);
     if ($('set-enable-steal')) $('set-enable-steal').checked = Boolean(s.settings.enable_steal ?? true);
     if ($('set-custom-deck')) $('set-custom-deck').checked = Boolean(s.settings.allow_custom_deck);
+    if ($('set-ai-pairs')) $('set-ai-pairs').checked = Boolean(s.settings.ai_pairs);
+    if ($('set-ai-steal-check')) $('set-ai-steal-check').checked = Boolean(s.settings.ai_steal_check ?? true);
+    if ($('set-ai-commentary')) $('set-ai-commentary').checked = Boolean(s.settings.ai_commentary ?? true);
+    const themeEl = $('set-custom-theme');
+    if (themeEl && document.activeElement !== themeEl) themeEl.value = s.settings.custom_theme || '';
   }
 
   // Phase panels visibility
@@ -920,15 +1172,15 @@ function renderState() {
   if (canSeeClueBox) {
     const box = $('clue-input-box');
     if (me.is_turn) {
-      $('clue-input-label').textContent = "🎙️ It's your turn! Type your clue:";
+      $('clue-input-label').textContent = I18N.yourTurnClue;
       box.style.background = '#eff6ff';
       box.style.borderColor = '#60a5fa';
     } else if (isAdmin) {
-      $('clue-input-label').textContent = `👑 Moderator — Type oral clue spoken by ${s.current_player || 'current speaker'} (or pick speaker):`;
+      $('clue-input-label').textContent = fmt(I18N.modOralClue, { player: s.current_player || I18N.currentSpeaker });
       box.style.background = '#f0f9ff';
       box.style.borderColor = '#7dd3fc';
     } else {
-      $('clue-input-label').textContent = `🎙️ Waiting for ${s.current_player || '?'} — or type your oral clue below:`;
+      $('clue-input-label').textContent = fmt(I18N.waitingClueOrOral, { player: s.current_player || '?' });
       box.style.background = '#f8fafc';
       box.style.borderColor = '#cbd5e1';
     }
@@ -942,8 +1194,8 @@ function renderState() {
     const turnSyncKey = `${s.round_num}:${s.clues_count}:${s.current_player_id || ''}`;
     const prevVal = sel.value;
     sel.innerHTML = participants.map(p => {
-      const curMark = (p.id === s.current_player_id) ? ' (Current Turn)' : '';
-      return `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}${curMark}</option>`;
+      const curMark = (p.id === s.current_player_id) ? ` (${I18N.currentTurn})` : '';
+      return `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}${escapeHtml(curMark)}</option>`;
     }).join('');
     if (lastTurnSyncKey !== turnSyncKey) {
       sel.value = s.current_player_id || (participants[0] ? participants[0].id : '');
@@ -965,21 +1217,21 @@ function renderState() {
 
   // Status headline
   if (phase === 'lobby') {
-    $('status-headline').textContent = `⏳ Lobby — ${(s.players || []).length} players ready (need 2+ to start, 3+ recommended)`;
+    $('status-headline').textContent = fmt(I18N.lobbyHeadline, { count: (s.players || []).length });
   } else if (phase === 'clue') {
-    const cyc = `Round ${s.current_cycle || 1}/${s.total_cycles || 2}`;
+    const cyc = fmt(I18N.roundLabel, { cur: s.current_cycle || 1, total: s.total_cycles || 2 });
     $('status-headline').textContent = me.is_turn
-      ? `🎙️ Your turn to drop a clue! (${cyc})`
-      : `⏳ Waiting for ${s.current_player || '?'}'s clue... (${cyc})`;
+      ? fmt(I18N.yourTurnHeadline, { cyc })
+      : fmt(I18N.waitingTurnHeadline, { player: s.current_player || '?', cyc });
   } else if (phase === 'voting') {
     const votedCount = (s.players || []).filter(p => p.has_voted).length;
-    $('status-headline').textContent = `🗳️ Discussion & Suspicion Vote (${votedCount} voted)`;
+    $('status-headline').textContent = fmt(I18N.votingHeadline, { count: votedCount });
   } else if (phase === 'last_chance') {
-    $('status-headline').textContent = '⚡ Caught Impostor attempting Last-Chance Steal!';
+    $('status-headline').textContent = I18N.lastChanceHeadline;
   } else if (phase === 'reveal') {
-    $('status-headline').textContent = `🎭 Word #${s.round_num} Reveal`;
+    $('status-headline').textContent = fmt(I18N.revealHeadline, { num: s.round_num });
   } else {
-    $('status-headline').textContent = '🏆 Final Match Standings';
+    $('status-headline').textContent = I18N.finalStandingsHeadline;
   }
 
   // Render Interactive Table View Voting
@@ -1018,7 +1270,7 @@ function renderState() {
           const vp = playerById[pid] || {name: '?'};
           const targetId = votesMap[pid];
           const targetName = targetId && playerById[targetId] ? playerById[targetId].name : null;
-          const label = targetName ? `${vp.name} (→ ${targetName} ✓)` : `${vp.name} (⏳ Needs vote)`;
+          const label = targetName ? `${vp.name} (→ ${targetName} ✓)` : `${vp.name} (⏳ ${I18N.needsVote})`;
           return `<option value="${escapeHtml(pid)}">${escapeHtml(label)}</option>`;
         }).join('');
         voterSel.value = activeModVoterId;
@@ -1065,25 +1317,25 @@ function renderState() {
     const effectiveVoterName = effectiveVoterId && playerById[effectiveVoterId] ? playerById[effectiveVoterId].name : null;
 
     if (isAdmin && drawerOpen && effectiveVoterName) {
-      $('imp-table-instruction').textContent = `👑 Tap a suspect's seat to log vote for ${effectiveVoterName}`;
+      $('imp-table-instruction').textContent = fmt(I18N.tableInstMod, { name: effectiveVoterName });
     } else if (vMode === 'consensus') {
       const curTarget = effectiveTargetId && playerById[effectiveTargetId] ? playerById[effectiveTargetId].name : null;
       $('imp-table-instruction').textContent = isAdmin
-        ? '👉 Point & discuss, then click "🔍 Reveal Word (Consensus)" on the agreed suspect!'
-        : (curTarget ? `👉 You are pointing at ${curTarget} — discuss & reach table consensus!` : '👉 Tap a seat to point at who you suspect while discussing!');
+        ? I18N.tableInstConsensusAdmin
+        : (curTarget ? fmt(I18N.tableInstConsensusPointing, { target: curTarget }) : I18N.tableInstConsensusTap);
     } else if (s.can_vote) {
       const curTarget = effectiveTargetId && playerById[effectiveTargetId] ? playerById[effectiveTargetId].name : null;
-      $('imp-table-instruction').textContent = curTarget ? `🎯 You voted for ${curTarget} (tap another seat to change)` : '🗳️ Tap any other seat on the table to vote!';
+      $('imp-table-instruction').textContent = curTarget ? fmt(I18N.tableInstIndividualVoted, { target: curTarget }) : I18N.tableInstIndividualTap;
     } else {
-      $('imp-table-instruction').textContent = '👀 Spectating / poisoned out — watching the table vote';
+      $('imp-table-instruction').textContent = I18N.tableInstSpectating;
     }
-    const timerTxt = (s.timer && s.timer.remaining > 0) ? `⏱️ ${s.timer.remaining}s` : '♾️ No Time Limit';
-    $('imp-table-progress').textContent = `${Object.keys(votesMap).length} / ${eligibleIds.length} pointing · ${timerTxt}`;
+    const timerTxt = (s.timer && s.timer.remaining > 0) ? `⏱️ ${s.timer.remaining}s` : I18N.noTimeLimit;
+    $('imp-table-progress').textContent = fmt(I18N.tableProgress, { voted: Object.keys(votesMap).length, total: eligibleIds.length, timer: timerTxt });
 
     const cluesByPlayer = {};
     (s.clues || []).forEach(c => {
       if (!cluesByPlayer[c.player_id]) cluesByPlayer[c.player_id] = [];
-      cluesByPlayer[c.player_id].push(c.spoken ? '🎙️ Spoke' : `"${c.text}"`);
+      cluesByPlayer[c.player_id].push(c.spoken ? I18N.spoke : `"${c.text}"`);
     });
 
     const targetedBy = {};
@@ -1116,17 +1368,17 @@ function renderState() {
       const incomingBadge = incomingVoters.length
         ? `<span style="font-size:0.72rem;font-weight:700;padding:0.12rem 0.42rem;border-radius:999px;background:#ef4444;color:#fff;">👉 ${incomingVoters.length}</span>`
         : '';
-      const cluesStr = (cluesByPlayer[c.id] || []).slice(-2).join(' · ') || 'No clue logged';
+      const cluesStr = (cluesByPlayer[c.id] || []).slice(-2).join(' · ') || I18N.noClueLogged;
       const votedForName = votesMap[c.id] && playerById[votesMap[c.id]] ? playerById[votesMap[c.id]].name : null;
-      const incomingListStr = incomingVoters.length ? `Pointed by: ${incomingVoters.map(escapeHtml).join(', ')}` : '';
+      const incomingListStr = incomingVoters.length ? fmt(I18N.pointedBy, { voters: incomingVoters.map(escapeHtml).join(', ') }) : '';
       const subFooter = isOut
-        ? 'Eliminated / Out'
+        ? I18N.eliminatedOut
         : (isSelfOfActiveVoter
-          ? (votedForName ? `Pointing → ${votedForName}` : 'Your Seat')
-          : (votedForName ? `Pointing → ${votedForName}` : (isChosen ? 'You Pointed Here ✓' : 'Tap to point 👉')));
+          ? (votedForName ? fmt(I18N.pointingTo, { target: votedForName }) : I18N.yourSeat)
+          : (votedForName ? fmt(I18N.pointingTo, { target: votedForName }) : (isChosen ? I18N.youPointedHere : I18N.tapToPoint)));
 
       const consensusBtn = (isAdmin && !isOut)
-        ? `<div style="margin-top:0.35rem; width:100%;"><button type="button" class="imp-btn imp-btn-danger" style="width:100%; justify-content:center; padding:0.32rem 0.45rem; font-size:0.75rem; box-sizing:border-box;" onclick="event.stopPropagation(); accuseSuspect('${escapeHtml(c.id)}')">🔍 Reveal ${escapeHtml(c.name)}'s Word</button></div>`
+        ? `<div style="margin-top:0.35rem; width:100%;"><button type="button" class="imp-btn imp-btn-danger" style="width:100%; justify-content:center; padding:0.32rem 0.45rem; font-size:0.75rem; box-sizing:border-box;" onclick="event.stopPropagation(); accuseSuspect('${escapeHtml(c.id)}')">${escapeHtml(fmt(I18N.revealPlayersWord, { name: c.name }))}</button></div>`
         : '';
 
       return `
@@ -1159,15 +1411,15 @@ function renderState() {
     const arBox = $('accused-word-reveal-box');
     if (arBox) {
       if (ar) {
-        const wordBadge = ar.revealed_word ? `"${escapeHtml(ar.revealed_word)}"` : '⬜ NO WORD (Blank Card)';
+        const wordBadge = ar.revealed_word ? `"${escapeHtml(ar.revealed_word)}"` : escapeHtml(I18N.noWordBlank);
         arBox.style.display = 'block';
         arBox.innerHTML = `
-          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:#dc2626; letter-spacing:0.04em;">🚨 SUSPECT CARD REVEALED — WRONG WORD!</div>
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:#dc2626; letter-spacing:0.04em;">${escapeHtml(I18N.suspectRevealedWrong)}</div>
           <div style="font-size:1.05rem; font-weight:800; color:#0f172a; margin:0.2rem 0;">
-            ${escapeHtml(ar.player_name)} had: <span style="color:#dc2626;">${wordBadge}</span>
+            ${escapeHtml(fmt(I18N.playerHad, { name: ar.player_name }))} <span style="color:#dc2626;">${wordBadge}</span>
           </div>
           <div style="font-size:0.8rem; color:#475569;">
-            That is <strong>NOT</strong> the Common Word — <strong>${escapeHtml(ar.player_name)}</strong> is the Impostor! However, they still have one chance to figure out the Common Word below:
+            ${escapeHtml(fmt(I18N.notCommonWordNote, { name: ar.player_name }))}
           </div>
         `;
       } else {
@@ -1177,49 +1429,56 @@ function renderState() {
 
     const hasTimer = Boolean(s.timer && s.timer.duration > 0);
     $('steal-subtext').textContent = s.can_steal
-      ? (hasTimer
-        ? 'Your word was not the Common Word! Type the Common Word before time runs out to steal +3 points!'
-        : 'Your word was not the Common Word! Figure out the Common Word to steal +3 points!')
-      : (isAdmin
-        ? 'Have the caught Impostor guess the Common Word out loud (use the buttons below) or type their guess:'
-        : 'Waiting to see if the caught Impostor can figure out the Common Word...');
+      ? (hasTimer ? I18N.stealTimed : I18N.stealUntimed)
+      : (isAdmin ? I18N.stealAdmin : I18N.stealWait);
   }
 
   // Render Reveal
   if ((phase === 'reveal' || phase === 'gameover') && s.reveal) {
     const r = s.reveal;
-    $('reveal-outcome').textContent = r.summary || 'Round Complete';
+    $('reveal-outcome').textContent = r.summary || I18N.roundComplete;
+    const commBox = $('reveal-ai-commentary');
+    const commText = $('reveal-ai-commentary-text');
+    if (commBox && commText) {
+      if (r.ai_commentary) {
+        commText.textContent = r.ai_commentary;
+        commBox.style.display = 'block';
+      } else {
+        commBox.style.display = 'none';
+      }
+    }
     $('reveal-words-grid').innerHTML = `
       <div style="background:#fff;padding:0.55rem;border-radius:8px;border:1px solid #bbf7d0;">
-        <div style="font-size:0.72rem;color:#64748b;font-weight:700;">🟢 CITIZEN WORD</div>
+        <div style="font-size:0.72rem;color:#64748b;font-weight:700;">${escapeHtml(I18N.citizenWordUpper)}</div>
         <div style="font-size:1rem;font-weight:800;">${escapeHtml(r.citizen_word || '')}</div>
       </div>
       <div style="background:#fff;padding:0.55rem;border-radius:8px;border:1px solid #fde68a;">
-        <div style="font-size:0.72rem;color:#64748b;font-weight:700;">☠️ POISON WORD</div>
+        <div style="font-size:0.72rem;color:#64748b;font-weight:700;">${escapeHtml(I18N.poisonWordUpper)}</div>
         <div style="font-size:1rem;font-weight:800;">${escapeHtml(r.poison_word || '—')}</div>
       </div>
       <div style="background:#fff;padding:0.55rem;border-radius:8px;border:1px solid #fca5a5;">
-        <div style="font-size:0.72rem;color:#64748b;font-weight:700;">🧨 LETHAL TABOO</div>
-        <div style="font-size:1rem;font-weight:800;">${escapeHtml(r.lethal_word || 'Off')}</div>
+        <div style="font-size:0.72rem;color:#64748b;font-weight:700;">${escapeHtml(I18N.lethalTabooUpper)}</div>
+        <div style="font-size:1rem;font-weight:800;">${escapeHtml(r.lethal_word || I18N.off)}</div>
       </div>
       <div style="background:#fff;padding:0.55rem;border-radius:8px;border:1px solid #c7d2fe;">
-        <div style="font-size:0.72rem;color:#64748b;font-weight:700;">🕵️ IMPOSTOR</div>
+        <div style="font-size:0.72rem;color:#64748b;font-weight:700;">${escapeHtml(I18N.impostorUpper)}</div>
         <div style="font-size:1rem;font-weight:800;">${escapeHtml(r.impostor_name || '?')}</div>
       </div>
     `;
     const voteStr = (r.votes || []).map(v => `${escapeHtml(v.voter)} → ${escapeHtml(v.target)}`).join(' · ');
-    const drunkStr = r.poisoned_citizen_name ? `<div>🍷 <strong>Poisoned Citizen ("The Drunk"):</strong> ${escapeHtml(r.poisoned_citizen_name)}</div>` : '';
-    const stealStr = r.steal_guess ? `<div>⚡ <strong>Steal Guess:</strong> "${escapeHtml(r.steal_guess)}" (${r.steal_success ? 'SUCCESS!' : 'FAILED'})</div>` : '';
-    $('reveal-votes-list').innerHTML = `${drunkStr}${stealStr}${voteStr ? `<div>🗳️ <strong>Votes:</strong> ${voteStr}</div>` : ''}`;
+    const drunkStr = r.poisoned_citizen_name ? `<div>🍷 <strong>${escapeHtml(I18N.poisonedCitizen)}</strong> ${escapeHtml(r.poisoned_citizen_name)}</div>` : '';
+    const stealAiBadge = r.steal_ai_reason ? ` <span class="imp-pill" style="background:#ede9fe;color:#5b21b6;border-color:#c4b5fd;" title="${escapeHtml(r.steal_ai_reason)}">${escapeHtml(I18N.aiVerifiedSteal)}</span>` : '';
+    const stealStr = r.steal_guess ? `<div>⚡ <strong>${escapeHtml(I18N.stealGuess)}</strong> "${escapeHtml(r.steal_guess)}" (${escapeHtml(r.steal_success ? I18N.success : I18N.failed)})${stealAiBadge}</div>` : '';
+    $('reveal-votes-list').innerHTML = `${drunkStr}${stealStr}${voteStr ? `<div>🗳️ <strong>${escapeHtml(I18N.votes)}</strong> ${voteStr}</div>` : ''}`;
     $('btn-next-round').style.display = (isAdmin && phase === 'reveal') ? 'inline-flex' : 'none';
-    $('btn-next-round').textContent = '🎲 New Game (Deal Word & Redraw Impostor)';
+    $('btn-next-round').textContent = I18N.newGameBtn;
     $('btn-play-again').style.display = (isAdmin && (phase === 'reveal' || phase === 'gameover')) ? 'inline-flex' : 'none';
   }
 
   // Clues Feed
   $('clues-feed').innerHTML = (s.clues || []).map(c => `
     <div class="imp-clue-row ${c.is_lethal ? 'lethal' : ''}">
-      <span><strong>${escapeHtml(c.player_name)}</strong> <span style="font-size:0.72rem;color:#64748b;">(Round ${c.loop})${c.by_mod ? ' · logged by Mod' : ''}</span></span>
+      <span><strong>${escapeHtml(c.player_name)}</strong> <span style="font-size:0.72rem;color:#64748b;">(${escapeHtml(fmt(I18N.roundLoop, { loop: c.loop }))})${c.by_mod ? ` · ${escapeHtml(I18N.loggedByMod)}` : ''}</span></span>
       <span>${escapeHtml(c.text)}</span>
     </div>
   `).join('');
@@ -1233,12 +1492,12 @@ function renderState() {
     if (p.is_spectator) badges.push('👀');
     if (p.is_poisoned) badges.push('☠️');
     if (p.has_voted && phase === 'voting') badges.push('✓');
-    const qrBtn = `<button type="button" onclick="showPlayerQR('${escapeHtml(p.id)}')" title="Show Reconnect QR" style="border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:5px;padding:0.1rem 0.35rem;cursor:pointer;font-size:0.7rem;">📱 QR</button>`;
+    const qrBtn = `<button type="button" onclick="showPlayerQR('${escapeHtml(p.id)}')" title="${escapeHtml(I18N.showReconnectQr)}" style="border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:5px;padding:0.1rem 0.35rem;cursor:pointer;font-size:0.7rem;">📱 QR</button>`;
     const transferBtn = (isAdmin && p.id !== me.id)
-      ? `<button type="button" onclick="transferHost('${p.id}','${escapeHtml(p.name)}')" title="Make Host" style="border:none;background:none;cursor:pointer;font-size:0.75rem;">👑</button>`
+      ? `<button type="button" onclick="transferHost('${p.id}','${escapeHtml(p.name)}')" title="${escapeHtml(I18N.makeHost)}" style="border:none;background:none;cursor:pointer;font-size:0.75rem;">👑</button>`
       : '';
     const kickBtn = (isAdmin && p.id !== me.id)
-      ? `<button type="button" onclick="confirmKickPlayer('${p.id}','${escapeHtml(p.name)}')" title="Remove" style="border:none;background:none;color:#ef4444;cursor:pointer;font-size:0.75rem;">✕</button>`
+      ? `<button type="button" onclick="confirmKickPlayer('${p.id}','${escapeHtml(p.name)}')" title="${escapeHtml(I18N.remove)}" style="border:none;background:none;color:#ef4444;cursor:pointer;font-size:0.75rem;">✕</button>`
       : '';
     const avatar = renderPlayerAvatarHtml(p, 'player-avatar-xs');
     return `

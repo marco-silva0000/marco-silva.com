@@ -42,8 +42,10 @@ In `get_sanitized_player_view`:
 
 ### 2. Universal Shuffling on Card Deal
 In `_deal_next_card(state)`:
-- Items on **all** question types (`order`, `number`, `match`, `true_false`) MUST be shuffled via `random.shuffle(items)` and re-indexed `item["slot"] = idx` ($1 \dots N$).
+- Items on **all** question types (`order`, `number`, `match`, `true_false`)—including AI-generated cards from `generate_smartn_ai_card()`—MUST be shuffled via `random.shuffle(items)` and re-indexed `item["slot"] = idx` ($1 \dots N$).
 - Never deal cards in authored order, or chronological year and rank sequence will leak across physical slots 1..10!
+- AI round commentary (`ai_commentary`) MUST remain masked (`""`) in `get_sanitized_player_view()` outside `round_summary` / `gameover`.
+- `match_smartn_chat_with_ai()` receives only unrevealed `{slot, label}` dictionaries (never secret values or explanations).
 
 ### 3. Click Locking & Idempotent Actions
 - Frontend must maintain `isPickingSlot = true` during capsule reveal requests with a 3-second failsafe timeout.
@@ -75,6 +77,9 @@ In `host_arbitrate`:
 // Direct outcome override (Host / Couch mode)
 {"action": "host_arbitrate", "slot": 1, "mark_correct": false, "target_player_id": "p1"}
 
+// Fact-check / explain an already-revealed capsule (strictly rejects unrevealed slots)
+{"action": "ai_clarify_capsule", "slot": 1, "question": "Why is this ranked here?"}
+
 // Add offline couch player
 {"action": "add_offline_player", "name": "Bob"}
 
@@ -84,9 +89,14 @@ In `host_arbitrate`:
 // Advance round
 {"action": "next_round"}
 
+// Draw a fresh card (AI-preferred when AI enabled or triggered via GM drawer)
+{"action": "reroll_card"}
+
 // Reset to lobby
 {"action": "reset_game"}
 ```
+
+AI settings: `ai_cards`, `ai_chat_matching`, `ai_commentary`, and `custom_theme` (max 80 chars). Consumers emit `ai_thinking` / `ai_thinking_done` `game_event` frames during AI card generation.
 
 ---
 

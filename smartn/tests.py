@@ -20,12 +20,29 @@ from smartn.game_state import (
     pass_turn,
     pick_capsule,
     process_chat_answer,
+    reroll_card,
     save_game,
     start_game,
     update_settings,
 )
 from smartn.questions import SMARTN_QUESTIONS, get_deck
 from website.asgi import application
+
+
+@pytest.fixture(autouse=True)
+def mock_smartn_ai_helpers(monkeypatch):
+    monkeypatch.setattr(
+        "gamerooms.prompt_engine.evaluator.get_ai_status",
+        lambda force=False: {"available": False, "model": "qwen4:35b", "endpoint": ""},
+    )
+    monkeypatch.setattr(
+        "smartn.game_state.get_ai_status",
+        lambda force=False: {"available": False, "model": "qwen4:35b", "endpoint": ""},
+    )
+    monkeypatch.setattr("smartn.game_state.generate_smartn_ai_card", lambda **kwargs: None)
+    monkeypatch.setattr("smartn.game_state.match_smartn_chat_with_ai", lambda **kwargs: None)
+    monkeypatch.setattr("smartn.game_state.generate_smartn_round_commentary", lambda **kwargs: "")
+    monkeypatch.setattr("smartn.game_state.clarify_smartn_capsule_with_ai", lambda **kwargs: None)
 
 
 @pytest.mark.django_db
@@ -799,3 +816,204 @@ def test_websocket_join_and_chat(db):
         delete_game(code)
 
     async_to_sync(_run)()
+
+
+@pytest.mark.django_db
+class TestSmartNAIIntegration:
+    def _sample_ai_card(self, suffix="1"):
+        return {
+            "id": f"ai_card_{suffix}",
+            "pack": "science",
+            "prompt": f"Which space missions launched before 2000? ({suffix})",
+            "type": "true_false",
+            "n": 10,
+            "is_ai_generated": True,
+            "custom_theme": "Space Exploration",
+            "items": [
+                {
+                    "slot": idx,
+                    "label": f"Mission {suffix}-{idx}",
+                    "value": "Yes" if idx <= 6 else "No",
+                    "is_correct": idx <= 6,
+                    "aliases": [f"mission {idx}"],
+                    "explanation": f"Launched in {'1970s' if idx <= 6 else '2010s'}.",
+                }
+                for idx in range(1, 11)
+            ],
+        }
+
+    def test_ai_card_shuffling_zero_spoiler_reroll_and_commentary(self, monkeypatch):
+        code = "SMAI01"
+        state = create_game(code)
+        state, host, _ = add_player(state, "Alice", is_admin=True)
+        state, bob, _ = add_player(state, "Bob")
+        update_settings(code, {"ai_cards": True, "custom_theme": "Space Exploration", "yes_no_scoring": "prediction"})
+
+        monkeypatch.setattr("smartn.game_state.generate_smartn_ai_card", lambda **kwargs: self._sample_ai_card("A"))
+        monkeypatch.setattr(
+            "smartn.game_state.generate_smartn_round_commentary", lambda **kwargs: "Alice crushed the orbital trivia!"
+        )
+
+        ok, _ = start_game(code)[:2]
+        assert ok is True
+        cur = get_game(code)
+        assert cur["card"]["is_ai_generated"] is True
+        slots = [it["slot"] for it in cur["card"]["items"]]
+        assert slots == list(range(1, 11))
+
+        # Unrevealed items stay masked; ai_commentary stays masked while playing
+        view = get_sanitized_player_view(cur, viewer_id=bob["id"])
+        assert view["card"]["is_ai_generated"] is True
+        assert view["ai_commentary"] == ""
+        assert all(
+            c["value"] is None and c["is_correct"] is None and c["explanation"] is None for c in view["capsules"]
+        )
+
+        # Reroll card replaces board cleanly
+        monkeypatch.setattr("smartn.game_state.generate_smartn_ai_card", lambda **kwargs: self._sample_ai_card("B"))
+        ok_rr, _, rr_state = reroll_card(code, prefer_ai=True)
+        assert ok_rr is True
+        assert "(B)" in rr_state["card"]["prompt"]
+        assert rr_state["revealed_capsules"] == {}
+
+        # AI chat semantic matching preserves inferred 'no' prediction
+        active_pid = rr_state["current_player_id"]
+        target_false_item = next(it for it in rr_state["card"]["items"] if not it["is_correct"])
+        monkeypatch.setattr(
+            "smartn.game_state.match_smartn_chat_with_ai",
+            lambda **kwargs: {"slot": target_false_item["slot"], "prediction": "no"},
+        )
+        ok_chat, _, after_chat = process_chat_answer(code, active_pid, "that newest probe definitely wasn't pre-2000")
+        assert ok_chat is True
+        assert after_chat["revealed_capsules"][str(target_false_item["slot"])]["revealed_result"] == "correct"
+
+        # Finish round by passing all players -> commentary appears in round_summary
+        while get_game(code)["phase"] == "playing":
+            s = get_game(code)
+            pass_turn(code, s["current_player_id"])
+        fin = get_game(code)
+        assert fin["phase"] in ("round_summary", "gameover")
+        fin_view = get_sanitized_player_view(fin, viewer_id=host["id"])
+        assert "orbital trivia" in fin_view["ai_commentary"]
+        delete_game(code)
+
+    def test_smartn_ws_reroll_and_js_syntax(self, db, client, monkeypatch):
+        import re
+        import shutil
+        import subprocess
+        import tempfile
+
+        room = Room.objects.create(title="SmartN AI WS", game_type="smartn", language="en")
+        monkeypatch.setattr("smartn.game_state.generate_smartn_ai_card", lambda **kwargs: self._sample_ai_card("WS"))
+
+        async def _run():
+            comm = WebsocketCommunicator(application, f"/ws/smartn/{room.code}/")
+            assert (await comm.connect())[0]
+            await comm.send_json_to({"action": "join", "name": "Host", "is_admin": True})
+            await comm.receive_json_from(timeout=3)
+
+            await comm.send_json_to({"action": "start_game"})
+            s = await comm.receive_json_from(timeout=3)
+            while s.get("type") != "state":
+                s = await comm.receive_json_from(timeout=3)
+            assert s["state"]["phase"] == "playing"
+
+            await comm.send_json_to({"action": "reroll_card"})
+            state_msg = None
+            for _ in range(10):
+                msg = await comm.receive_json_from(timeout=3)
+                if msg.get("type") == "state":
+                    state_msg = msg
+                    break
+            assert state_msg is not None
+            assert state_msg["state"]["card"]["is_ai_generated"] is True
+            await comm.disconnect()
+            delete_game(room.code)
+
+        async_to_sync(_run)()
+
+        if shutil.which("node"):
+            resp = client.get(reverse("gamerooms:smartn:play", kwargs={"code": room.code}) + "?name=Host")
+            assert resp.status_code == 200
+            for s in re.findall(r"<script[^>]*>(.*?)</script>", resp.content.decode("utf-8"), flags=re.S):
+                if not s.strip():
+                    continue
+                with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as tf:
+                    tf.write(s)
+                    tf_path = tf.name
+                proc = subprocess.run(["node", "--check", tf_path], capture_output=True, text=True)
+                assert proc.returncode == 0, f"JS syntax error in smartn/game.html: {proc.stderr}"
+
+    def test_smartn_ai_clarify_capsule_zero_spoiler_and_ws(self, db, client, monkeypatch):
+        from smartn.game_state import ai_clarify_capsule
+
+        code = "SMCLAR1"
+        state = create_game(code)
+        state, host, _ = add_player(state, "Alice", is_admin=True)
+        state, bob, _ = add_player(state, "Bob")
+        update_settings(code, {"ai_cards": True})
+        monkeypatch.setattr("smartn.game_state.generate_smartn_ai_card", lambda **kwargs: self._sample_ai_card("C"))
+        start_game(code)
+
+        # Unrevealed capsule MUST be rejected during playing (Zero-Spoiler!)
+        ok_unrev, msg_unrev, _ = ai_clarify_capsule(code, 2, "Spoiler attempt?")
+        assert ok_unrev is False
+        assert "revealed" in msg_unrev.lower()
+
+        # Reveal slot 1 via active player
+        cur = get_game(code)
+        active_pid = cur["current_player_id"]
+        pick_capsule(code, active_pid, 1, prediction="yes")
+
+        monkeypatch.setattr(
+            "smartn.game_state.clarify_smartn_capsule_with_ai",
+            lambda **kwargs: {
+                "headline": "Confirmed launched in the 1970s.",
+                "explanation": "This mission lifted off before 2000, matching the prompt.",
+                "verdict_note": "Keep the +1 point outcome.",
+                "confidence": "high",
+                "model": "qwen4:35b",
+            },
+        )
+        ok_rev, headline, _ = ai_clarify_capsule(code, 1, "Exact launch decade?")
+        assert ok_rev is True
+        assert "1970s" in headline
+        view = get_sanitized_player_view(get_game(code), viewer_id=bob["id"])
+        assert len(view["ai_clarifications"]) == 1
+        assert view["ai_clarifications"][0]["slot"] == 1
+
+        # WebSocket round-trip for ai_clarify_capsule + template HTML assertions
+        room = Room.objects.create(title="SmartN Clarify WS", game_type="smartn", language="en")
+
+        async def _run():
+            comm = WebsocketCommunicator(application, f"/ws/smartn/{room.code}/")
+            assert (await comm.connect())[0]
+            await comm.send_json_to({"action": "join", "name": "Host", "is_admin": True})
+            await comm.receive_json_from(timeout=3)
+
+            await comm.send_json_to({"action": "start_game"})
+            s = await comm.receive_json_from(timeout=3)
+            while s.get("type") != "state":
+                s = await comm.receive_json_from(timeout=3)
+
+            await comm.send_json_to({"action": "pick_capsule", "slot": 1, "prediction": "yes"})
+            p_res = await comm.receive_json_from(timeout=3)
+            while p_res.get("type") != "state":
+                p_res = await comm.receive_json_from(timeout=3)
+
+            await comm.send_json_to({"action": "ai_clarify_capsule", "slot": 1, "question": "Explain why?"})
+            c_res = await comm.receive_json_from(timeout=3)
+            while c_res.get("type") != "state":
+                c_res = await comm.receive_json_from(timeout=3)
+            assert len(c_res["state"]["ai_clarifications"]) == 1
+            assert c_res["state"]["ai_clarifications"][0]["host_question"] == "Explain why?"
+            await comm.disconnect()
+
+        async_to_sync(_run)()
+        resp = client.get(reverse("gamerooms:smartn:play", kwargs={"code": room.code}) + "?name=Host")
+        assert resp.status_code == 200
+        html = resp.content.decode("utf-8")
+        assert "submitOverrideClarify(" in html
+        assert 'id="smartn-clarifications-box"' in html
+        delete_game(code)
+        delete_game(room.code)

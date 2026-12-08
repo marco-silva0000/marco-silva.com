@@ -19,12 +19,14 @@ from typing import Any, Optional
 
 import redis
 
+from gamerooms.ai_helpers import generate_rankit_ai_prompt, generate_rankit_reveal_commentary
 from gamerooms.language_support import normalize_language_code
 from gamerooms.player_colors import (
     assign_distinct_player_color,
     get_player_initials,
     is_valid_color_hex,
 )
+from gamerooms.prompt_engine.evaluator import get_ai_status
 from website.version import VERSION_COUNTER
 
 from .prompts import get_random_prompt
@@ -39,6 +41,9 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "pack": "mix",  # "mix", "classic", "everyday", "superpowers", "food", "scary", "deep", "nsfw"
     "allow_nsfw": False,  # Opt-in toggle for adult / spicy 18+ cards
     "round_timer": 0,  # 0 = untimed discussion, or 60, 90, 120s
+    "ai_prompts": False,
+    "custom_theme": "",
+    "ai_commentary": True,
 }
 
 
@@ -111,6 +116,8 @@ def create_game(code: str, title: str = "", password: str = "", language: str = 
         "next_player_seq": 1,
         "current_prompt": None,
         "used_prompt_ids": [],
+        "used_prompt_titles": [],
+        "ai_commentary": "",
         "timeline": [],  # Chronological order of played cards
         "timeline_revealed": False,
         "pending_swap": None,
@@ -261,9 +268,13 @@ def update_settings(state: dict[str, Any], new_settings: dict[str, Any]) -> None
         "pack",
         "allow_nsfw",
         "round_timer",
+        "ai_prompts",
+        "ai_commentary",
     ):
         if k in new_settings:
             settings[k] = new_settings[k]
+    if "custom_theme" in new_settings:
+        settings["custom_theme"] = str(new_settings["custom_theme"] or "").strip()[:80]
 
     # If starting lives changed in lobby, sync state lives
     if state.get("phase") == "lobby":
@@ -351,6 +362,43 @@ def deal_cards_to_player(state: dict[str, Any], player: dict[str, Any]) -> bool:
     return True
 
 
+def _select_level_prompt(state: dict[str, Any], prefer_ai: bool = False) -> dict[str, Any]:
+    """Select next spectrum prompt, using AI when enabled or themed, with curated fallback."""
+    settings = state.get("settings", {})
+    pack = settings.get("pack", "mix")
+    allow_nsfw = bool(settings.get("allow_nsfw", False))
+    language = state.get("language", "en")
+    custom_theme = str(settings.get("custom_theme") or "").strip()
+    used_ids = state.get("used_prompt_ids", [])
+    used_titles = list(state.get("used_prompt_titles", []))
+
+    prompt: Optional[dict[str, Any]] = None
+    if prefer_ai or settings.get("ai_prompts") or custom_theme:
+        prompt = generate_rankit_ai_prompt(
+            pack=pack,
+            language=language,
+            allow_nsfw=allow_nsfw,
+            used_titles=used_titles,
+            custom_theme=custom_theme,
+        )
+
+    if prompt is None:
+        prompt = get_random_prompt(
+            pack=pack,
+            allow_nsfw=allow_nsfw,
+            used_ids=used_ids,
+            language=language,
+        )
+
+    title = str(prompt.get("title") or "").strip()
+    if title:
+        titles = state.setdefault("used_prompt_titles", [])
+        titles.append(title)
+        if len(titles) > 25:
+            state["used_prompt_titles"] = titles[-25:]
+    return prompt
+
+
 def start_level(state: dict[str, Any], from_level: Optional[int] = None) -> bool:
     """Deal drafted cards and schedule a synchronized 4-second round countdown."""
     now = time.time()
@@ -407,17 +455,9 @@ def start_level(state: dict[str, Any], from_level: Optional[int] = None) -> bool
         ]
 
     # Pick prompt for this level
-    settings = state.get("settings", {})
-    pack = settings.get("pack", "mix")
-    allow_nsfw = settings.get("allow_nsfw", False)
-    used_ids = state.get("used_prompt_ids", [])
-    prompt = get_random_prompt(
-        pack=pack,
-        allow_nsfw=allow_nsfw,
-        used_ids=used_ids,
-        language=state.get("language", "en"),
-    )
+    prompt = _select_level_prompt(state)
     state["current_prompt"] = prompt
+    state["ai_commentary"] = ""
     state.setdefault("used_prompt_ids", []).append(prompt["id"])
 
     # Scheduled Synchronized Countdown: 4 seconds staging
@@ -432,6 +472,30 @@ def start_level(state: dict[str, Any], from_level: Optional[int] = None) -> bool
     )
     save_game(state["code"], state)
     return True
+
+
+def reroll_prompt(state: dict[str, Any], prefer_ai: bool = True) -> tuple[bool, str]:
+    """Draw a fresh spectrum theme mid-level and return unrevealed timeline cards to players' hands."""
+    if state.get("phase") != "playing" or state.get("timeline_revealed", False):
+        return False, "Theme can only be changed before the timeline is revealed."
+
+    for item in state.get("timeline", []):
+        p = state.get("players", {}).get(item.get("player_id", ""))
+        if p:
+            for c in p.get("hand", []):
+                if c.get("card_id") == item.get("card_id"):
+                    c["played"] = False
+
+    state["timeline"] = []
+    state["pending_swap"] = None
+    state["ai_commentary"] = ""
+    prompt = _select_level_prompt(state, prefer_ai=prefer_ai)
+    state["current_prompt"] = prompt
+    state.setdefault("used_prompt_ids", []).append(prompt["id"])
+
+    append_event(state, "Host", f"🎲 Host drew a new theme: '{prompt['title']}'.")
+    save_game(state["code"], state)
+    return True, "Theme updated!"
 
 
 def set_card_clue(state: dict[str, Any], player_id: str, card_id: str, clue_text: str) -> bool:
@@ -753,6 +817,18 @@ def reveal_timeline(state: dict[str, Any], player_id: str) -> tuple[bool, str]:
             f"💥 Reveal complete: {clashes} clash(es) detected! Lost {clashes} life/lives (❤️ {remaining_lives} left).",
         )
 
+    if state.get("settings", {}).get("ai_commentary", True):
+        prompt_title = str((state.get("current_prompt") or {}).get("title") or "")
+        state["ai_commentary"] = generate_rankit_reveal_commentary(
+            prompt_title=prompt_title,
+            timeline_entries=timeline,
+            clashes=clashes,
+            lives_left=state.get("lives", 0),
+            language=state.get("language", "en"),
+        )
+    else:
+        state["ai_commentary"] = ""
+
     # Check game over vs level cleared
     if state.get("lives", 0) <= 0:
         state["phase"] = "gameover"
@@ -805,6 +881,8 @@ def play_again(state: dict[str, Any]) -> None:
     state["pending_swap"] = None
     state["level_history"] = []
     state["current_prompt"] = None
+    state["used_prompt_titles"] = []
+    state["ai_commentary"] = ""
     state["round_countdown_until"] = None
     state["round_started_at"] = None
     state["last_advanced_from_level"] = None
@@ -882,6 +960,8 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: Optional[str] = 
 
     view["timeline"] = sanitized_timeline
     view["timeline_revealed"] = timeline_revealed
+    view["ai_commentary"] = state.get("ai_commentary", "") if timeline_revealed else ""
+    view["ai_status"] = get_ai_status()
     view["cleared_level"] = state.get("cleared_level")
     view["pending_swap"] = view.get("pending_swap")
     view["players"] = sanitized_players

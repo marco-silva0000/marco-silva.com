@@ -1,9 +1,12 @@
 """WebSocket consumer for real-time Advanced Word Impostor."""
 
+import asyncio
 import time
 from typing import Optional
 
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
+
+from gamerooms.ai_helpers import get_room_lock
 
 from .game_state import (
     accuse_suspect,
@@ -78,6 +81,21 @@ class ImpostorConsumer(AsyncJsonWebsocketConsumer):
     async def send_error(self, msg: str):
         await self.send_json({"type": "error", "msg": msg})
 
+    async def game_event(self, event):
+        await self.send_json(event)
+
+    async def send_ai_thinking(self, message: str):
+        await self.channel_layer.group_send(
+            self.group_name,
+            {"type": "game.event", "event_type": "ai_thinking", "message": message},
+        )
+
+    async def send_ai_thinking_done(self):
+        await self.channel_layer.group_send(
+            self.group_name,
+            {"type": "game.event", "event_type": "ai_thinking_done"},
+        )
+
     async def impostor_state_sync(self, event):
         state = get_game(self.code)
         if not state:
@@ -149,19 +167,31 @@ class ImpostorConsumer(AsyncJsonWebsocketConsumer):
             if target_id and transfer_host(state, target_id):
                 await self.broadcast_sync()
         elif action in ("start_game", "next_round"):
-            if not self._is_admin(state):
-                return await self.send_error("Only the Host can start or advance rounds.")
-            ok, msg = start_round(state, is_redraw=False)
-            if not ok:
-                return await self.send_error(msg)
-            await self.broadcast_sync()
+            async with get_room_lock("impostor", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return await self.send_error("Only the Host can start or advance rounds.")
+                s = state.get("settings", {})
+                if not state.get("custom_deck") and (s.get("ai_pairs") or str(s.get("custom_theme") or "").strip()):
+                    await self.send_ai_thinking("✨ Generating AI secret word pair...")
+                ok, msg = await asyncio.to_thread(start_round, state, is_redraw=False)
+                if not ok:
+                    await self.send_ai_thinking_done()
+                    return await self.send_error(msg)
+                await self.broadcast_sync()
         elif action == "blind_redraw":
-            if not self._is_admin(state):
-                return await self.send_error("Only the Host can trigger a New Game / Redraw.")
-            ok, msg = start_round(state, is_redraw=True)
-            if not ok:
-                return await self.send_error(msg)
-            await self.broadcast_sync()
+            async with get_room_lock("impostor", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return await self.send_error("Only the Host can trigger a New Game / Redraw.")
+                s = state.get("settings", {})
+                if s.get("ai_pairs") or str(s.get("custom_theme") or "").strip():
+                    await self.send_ai_thinking("🎲 Generating fresh AI secret word pair...")
+                ok, msg = await asyncio.to_thread(start_round, state, is_redraw=True)
+                if not ok:
+                    await self.send_ai_thinking_done()
+                    return await self.send_error(msg)
+                await self.broadcast_sync()
         elif action == "submit_clue":
             ok, msg = submit_clue(
                 state,
@@ -194,54 +224,79 @@ class ImpostorConsumer(AsyncJsonWebsocketConsumer):
             start_voting_phase(state)
             await self.broadcast_sync()
         elif action == "cast_vote":
-            ok, msg = cast_vote(
-                state,
-                self.player_id,
-                str(content.get("target_id", "")),
-                on_behalf_of=content.get("voter_id"),
-                auto_tally=bool(content.get("auto_tally", True)),
-            )
-            if not ok:
-                return await self.send_error(msg)
-            await self.broadcast_sync()
+            async with get_room_lock("impostor", self.code):
+                state = get_game(self.code)
+                ok, msg = await asyncio.to_thread(
+                    cast_vote,
+                    state,
+                    self.player_id,
+                    str(content.get("target_id", "")),
+                    on_behalf_of=content.get("voter_id"),
+                    auto_tally=bool(content.get("auto_tally", True)),
+                )
+                if not ok:
+                    return await self.send_error(msg)
+                await self.broadcast_sync()
         elif action == "tally_votes":
-            if not self._is_admin(state):
-                return await self.send_error("Only the Host can force-tally votes early.")
-            resolve_voting(state)
-            await self.broadcast_sync()
+            async with get_room_lock("impostor", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return await self.send_error("Only the Host can force-tally votes early.")
+                await asyncio.to_thread(resolve_voting, state)
+                await self.broadcast_sync()
         elif action == "accuse_suspect":
-            ok, msg = accuse_suspect(
-                state,
-                self.player_id,
-                str(content.get("target_id", "")),
-            )
-            if not ok:
-                return await self.send_error(msg)
-            await self.broadcast_sync()
+            async with get_room_lock("impostor", self.code):
+                state = get_game(self.code)
+                ok, msg = await asyncio.to_thread(
+                    accuse_suspect,
+                    state,
+                    self.player_id,
+                    str(content.get("target_id", "")),
+                )
+                if not ok:
+                    return await self.send_error(msg)
+                await self.broadcast_sync()
         elif action == "resolve_oral_steal":
-            ok, msg = resolve_oral_steal(
-                state,
-                self.player_id,
-                bool(content.get("success", False)),
-            )
-            if not ok:
-                return await self.send_error(msg)
-            await self.broadcast_sync()
+            async with get_room_lock("impostor", self.code):
+                state = get_game(self.code)
+                if state.get("settings", {}).get("ai_commentary", True):
+                    await self.send_ai_thinking("🤖 AI Narrator is writing round recap...")
+                ok, msg = await asyncio.to_thread(
+                    resolve_oral_steal,
+                    state,
+                    self.player_id,
+                    bool(content.get("success", False)),
+                )
+                if not ok:
+                    await self.send_ai_thinking_done()
+                    return await self.send_error(msg)
+                await self.broadcast_sync()
         elif action == "submit_steal_guess":
-            ok, msg = submit_steal_guess(
-                state,
-                self.player_id,
-                content.get("guess", ""),
-                by_mod=bool(content.get("by_mod", False)),
-            )
-            if not ok:
-                return await self.send_error(msg)
-            await self.broadcast_sync()
+            async with get_room_lock("impostor", self.code):
+                state = get_game(self.code)
+                if state.get("phase") == "last_chance" and (
+                    state.get("settings", {}).get("ai_steal_check", True)
+                    or state.get("settings", {}).get("ai_commentary", True)
+                ):
+                    await self.send_ai_thinking("🤖 AI Referee is checking the steal guess...")
+                ok, msg = await asyncio.to_thread(
+                    submit_steal_guess,
+                    state,
+                    self.player_id,
+                    content.get("guess", ""),
+                    by_mod=bool(content.get("by_mod", False)),
+                )
+                if not ok:
+                    await self.send_ai_thinking_done()
+                    return await self.send_error(msg)
+                await self.broadcast_sync()
         elif action == "steal_timeout":
-            if not self._is_admin(state) and self.player_id != state.get("impostor_id"):
-                return await self.send_error("Not authorized to expire Last-Chance Steal.")
-            expire_last_chance(state)
-            await self.broadcast_sync()
+            async with get_room_lock("impostor", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state) and self.player_id != state.get("impostor_id"):
+                    return await self.send_error("Not authorized to expire Last-Chance Steal.")
+                await asyncio.to_thread(expire_last_chance, state)
+                await self.broadcast_sync()
         elif action == "timer_control":
             if not self._is_admin(state):
                 return await self.send_error("Only the Host can control the timer.")
@@ -285,6 +340,8 @@ class ImpostorConsumer(AsyncJsonWebsocketConsumer):
             state["current_pair"] = None
             state["clues"] = []
             state["votes"] = {}
+            state["ai_commentary"] = ""
+            state["steal_ai_reason"] = ""
             state["rounds_history"] = []
             append_event(state, "System", "🔄 Match reset back to Lobby!")
             save_game(self.code, state)

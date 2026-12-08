@@ -40,10 +40,18 @@ In `get_sanitized_player_view`:
 - In `the_me` game mode, eliminated players must receive `"eliminated": True` in `view["viewer"]`.
 - The frontend uses this to lock input and display the elimination banner instead of hanging on the answer form.
 
-### 3. Fuzzy Clustering & Similarity Evaluation
-- Use `cluster_answer_keys` and `are_similar_answers` from `gamerooms.prompt_engine.evaluator`.
-- Normalizes accents, casing, punctuation, and handles plurals (e.g., "apple" vs "apples", "Paris" vs "paris!").
-- Host retains manual override authority: `toggle_validity` and `toggle_clash`.
+### 3. Fuzzy Clustering & AI Semantic Evaluation
+- Use `cluster_answer_keys` and `are_similar_answers` from `gamerooms.prompt_engine.evaluator` for deterministic typo/plural clustering.
+- When `ai_validation` is enabled, `evaluate_and_reveal_round` runs a single batched `evaluate_round_with_ai` call against CT 104 (`qwen4:35b` via `/v1/chat/completions` with `reasoning_effort="none"`, falling back to `/api/generate` and optional `GEMINI_API_KEY`) to validate answers, calibrate obscurity, detect semantic collisions (synonyms/abbreviations/cross-language equivalents when `ai_semantic_clash` is enabled), and produce a 1-line `ai_commentary`.
+- `ai_rejudge_round` rolls back `pre_round_scores` / `pre_round_eliminated` (stripped from `get_sanitized_player_view`) before recomputing, and returns `False` untouched if AI is offline.
+- `generate_ai_prompt` powers `ai_prompts` and `custom_theme` with automatic fallback to `get_next_prompt`.
+- All AI calls in `DontSayConsumer` run via `asyncio.to_thread()` inside a per-loop, per-room `asyncio.Lock`, broadcasting `ai_thinking` / `ai_thinking_done` game events.
+- Host retains manual override authority: `toggle_validity`, `toggle_clash`, `toggle_obscure` (+50/-50 rarity bonus), `ai_arbitrate`, `ai_rejudge_round`, `ai_check_duplicates` (conceptual/multilingual same-idea merge), and `ai_clarify` (deep Host clarification notes without silent score mutation).
+
+### 4. Synchronized Clock, Auto-Timeout & Exclusive Host Transfer
+- `round_timer_ends_at` (plus `server_time`) drives synced countdowns across clients; `submit_answer` validates `client_game_time` and `round_num` with a `1.2s` in-flight lag grace window and returns an explicit `answer_ack`.
+- `DontSayConsumer` schedules a per-loop/per-room async timeout (`_schedule_round_timeout`) and handles client `round_timeout` via `expire_round_if_timed_out()` so timed rounds always end automatically.
+- `transfer_host()` revokes `is_admin` from every other player and rotates `state["admin_token"]`; `add_player()` and `game_play()` never re-promote a demoted creator.
 
 ---
 
@@ -52,20 +60,44 @@ In `get_sanitized_player_view`:
 ### Inbound Actions (`DontSayConsumer`)
 
 ```json
-// Submit answer
-{"action": "submit_answer", "answer": "Lisbon"}
+// Submit or update answer with synced client game timestamp and sequence number
+{"action": "submit_answer", "answer": "Lisbon", "client_game_time": 1733600000.5, "round_num": 1, "seq": 1}
 
 // "The ME" submits initial trap answer
 {"action": "submit_the_me_answer", "answer": "London"}
 
+// Signal synchronized timer expiry to lock & reveal round
+{"action": "round_timeout", "round_num": 1}
+
 // Host triggers reveal phase
 {"action": "reveal_round"}
+
+// Host draws a fresh prompt mid-round
+{"action": "reroll_prompt", "prefer_ai": true}
 
 // Host toggles clash status on answer
 {"action": "toggle_clash", "player_id": "p1"}
 
 // Host toggles validity on answer
-{"action": "toggle_validity", "player_id": "p1"}
+{"action": "toggle_validity", "player_id": "p1", "is_valid": true}
+
+// Host awards or cancels +50 uniqueness / rarity bonus on valid unique answer
+{"action": "toggle_obscure", "player_id": "p1"}
+
+// Host requests AI verification on a single player's answer
+{"action": "ai_arbitrate", "player_id": "p1"}
+
+// Host requests full-round AI re-judging (validity, semantic clashes, commentary)
+{"action": "ai_rejudge_round"}
+
+// Host scans revealed answers for conceptual / multilingual same-idea duplicates
+{"action": "ai_check_duplicates", "apply_merges": true}
+
+// Host asks AI for detailed multi-sentence clarification & edge-case analysis
+{"action": "ai_clarify", "player_id": "p1", "question": "Does this count in Portuguese?"}
+
+// Host requests AI suggestions for Oral Table spoken answers
+{"action": "ai_check_oral", "answers": {"p1": "France", "p2": "França"}}
 
 // Advance to next round
 {"action": "next_round"}

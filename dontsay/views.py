@@ -3,6 +3,7 @@
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
 from gamerooms.language_support import get_game_language_support
@@ -56,7 +57,7 @@ def game_play(request, code):
             or state.get("phase") in ("lobby", "waiting", None)
         ):
             player = by_name
-            if session_admin:
+            if session_admin and (not state.get("creator_id") or by_name.get("id") == state.get("creator_id")):
                 player["is_admin"] = True
             player["connected"] = True
             save_game(code, state)
@@ -79,6 +80,8 @@ def game_play(request, code):
     request.session[f"dontsay_player_{code}"] = player["token"]
     if player.get("is_admin") and (not query_token or player.get("id") == state.get("creator_id")):
         request.session[f"dontsay_admin_{code}"] = True
+    elif not player.get("is_admin"):
+        request.session.pop(f"dontsay_admin_{code}", None)
 
     share_urls = get_room_share_urls(request, room, "dontsay", player["token"])
 
@@ -123,7 +126,7 @@ def reconnect(request, code, token):
     state = get_game(code)
     player = find_player_by_token(state, token)
     if not player:
-        raise Http404("Player token not found for this room")
+        raise Http404(_("Player token not found for this room"))
 
     request.session[f"dontsay_player_{code}"] = player["token"]
     if player.get("is_admin"):
@@ -141,7 +144,7 @@ def player_qr(request, code, token):
     state = get_game(code)
     matched = state.get("players", {}).get(token) or find_player_by_token(state, token)
     if not matched:
-        raise Http404("Player not found in this room.")
+        raise Http404(_("Player not found in this room."))
 
     reconnect_path = reverse(
         "gamerooms:dontsay:reconnect",

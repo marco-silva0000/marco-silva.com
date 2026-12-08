@@ -1,13 +1,20 @@
 """WebSocket consumer for real-time Stop! (Categories & Letter Speed Race)."""
 
+import asyncio
 import time
 from typing import Optional
 
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 
+from gamerooms.ai_helpers import get_room_lock
+
 from .game_state import (
+    active_players,
     add_custom_category,
     add_player,
+    ai_check_duplicates,
+    ai_clarify_ruling,
+    ai_rejudge_round,
     append_event,
     call_stop,
     change_player_color,
@@ -74,6 +81,21 @@ class StopConsumer(AsyncJsonWebsocketConsumer):
 
     async def send_error(self, msg: str):
         await self.send_json({"type": "error", "msg": msg})
+
+    async def game_event(self, event):
+        await self.send_json(event)
+
+    async def send_ai_thinking(self, message: str):
+        await self.channel_layer.group_send(
+            self.group_name,
+            {"type": "game.event", "event_type": "ai_thinking", "message": message},
+        )
+
+    async def send_ai_thinking_done(self):
+        await self.channel_layer.group_send(
+            self.group_name,
+            {"type": "game.event", "event_type": "ai_thinking_done"},
+        )
 
     async def stop_state_sync(self, event):
         state = get_game(self.code)
@@ -192,60 +214,150 @@ class StopConsumer(AsyncJsonWebsocketConsumer):
             if target_id and transfer_host(state, target_id):
                 await self.broadcast_sync()
         elif action in ("start_game", "next_round"):
-            if not self._is_admin(state):
-                return await self.send_error("Only the Host can start or advance rounds.")
-            from_round = content.get("from_round") or content.get("current_round")
-            cur_round = int(state.get("round_num", 0))
-            if from_round is not None and int(from_round) != cur_round:
-                return  # Drop duplicate clicks from stale round
-            max_rounds = int(state.get("settings", {}).get("max_rounds", 8))
-            if action == "next_round" and max_rounds > 0 and cur_round >= max_rounds:
-                end_match(state, by_name=self.player_name or "Host")
-                await self.broadcast_sync()
-                return
-            ok, msg = start_round(
-                state,
-                is_redraw=False,
-                forced_category=str(content.get("forced_category", "")),
-                forced_letter=str(content.get("forced_letter", "")),
-                from_round=from_round,
-            )
-            if not ok:
-                return await self.send_error(msg)
-            await self.broadcast_sync()
-        elif action == "redraw_round":
-            if not self._is_admin(state):
-                return await self.send_error("Only the Host can redraw the Category & Letter.")
-            ok, msg = start_round(
-                state,
-                is_redraw=True,
-                forced_category=str(content.get("forced_category", "")),
-                forced_letter=str(content.get("forced_letter", "")),
-            )
-            if not ok:
-                return await self.send_error(msg)
-            await self.broadcast_sync()
-        elif action == "submit_answer":
-            ok, msg = submit_answer(
-                state,
-                self.player_id,
-                answer_text=content.get("answer", ""),
-                call_stop_now=bool(content.get("call_stop", False)),
-            )
-            if not ok:
-                return await self.send_error(msg)
-            await self.broadcast_sync()
-        elif action == "call_stop":
-            ok, msg = call_stop(state, self.player_id, reason=str(content.get("reason", "")))
-            if not ok:
-                return await self.send_error(msg)
-            await self.broadcast_sync()
-        elif action == "round_timeout":
-            if state.get("phase") == "playing":
-                ends_at = state.get("timer_ends_at")
-                if self._is_admin(state) or (ends_at and time.time() >= ends_at - 1.0):
-                    finish_round(state, stopped_by="Timer", reason="⏰ Time's up!")
+            async with get_room_lock("stop", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return await self.send_error("Only the Host can start or advance rounds.")
+                from_round = content.get("from_round") or content.get("current_round")
+                cur_round = int(state.get("round_num", 0))
+                if from_round is not None and int(from_round) != cur_round:
+                    return  # Drop duplicate clicks from stale round
+                max_rounds = int(state.get("settings", {}).get("max_rounds", 8))
+                if action == "next_round" and max_rounds > 0 and cur_round >= max_rounds:
+                    end_match(state, by_name=self.player_name or "Host")
                     await self.broadcast_sync()
+                    return
+                settings = state.get("settings", {})
+                forced_cat = str(content.get("forced_category", ""))
+                if not forced_cat and (
+                    settings.get("ai_categories") or str(settings.get("custom_theme") or "").strip()
+                ):
+                    await self.send_ai_thinking("✨ Generating AI category...")
+                ok, msg = await asyncio.to_thread(
+                    start_round,
+                    state,
+                    is_redraw=False,
+                    forced_category=forced_cat,
+                    forced_letter=str(content.get("forced_letter", "")),
+                    from_round=from_round,
+                )
+                if not ok:
+                    await self.send_ai_thinking_done()
+                    return await self.send_error(msg)
+                await self.broadcast_sync()
+        elif action == "redraw_round":
+            async with get_room_lock("stop", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return await self.send_error("Only the Host can redraw the Category & Letter.")
+                settings = state.get("settings", {})
+                forced_cat = str(content.get("forced_category", ""))
+                if not forced_cat and (
+                    settings.get("ai_categories") or str(settings.get("custom_theme") or "").strip()
+                ):
+                    await self.send_ai_thinking("✨ Generating fresh AI category...")
+                ok, msg = await asyncio.to_thread(
+                    start_round,
+                    state,
+                    is_redraw=True,
+                    forced_category=forced_cat,
+                    forced_letter=str(content.get("forced_letter", "")),
+                )
+                if not ok:
+                    await self.send_ai_thinking_done()
+                    return await self.send_error(msg)
+                await self.broadcast_sync()
+        elif action == "submit_answer":
+            async with get_room_lock("stop", self.code):
+                state = get_game(self.code)
+                settings = state.get("settings", {})
+                ans_text = content.get("answer", "")
+                call_stop_now = bool(content.get("call_stop", False))
+                participants = state.get("round_participants") or [p["id"] for p in active_players(state)]
+                subs = state.get("submissions", {})
+                all_submitted = bool(
+                    state.get("phase") == "playing"
+                    and str(ans_text or "").strip()
+                    and all(pid in (set(subs.keys()) | {self.player_id}) for pid in participants)
+                )
+                will_finish = all_submitted or (call_stop_now and settings.get("stop_mode") == "instant_stop")
+                if will_finish and settings.get("ai_validation", True):
+                    await self.send_ai_thinking("🤖 AI Judge is reviewing answers...")
+                ok, msg = await asyncio.to_thread(
+                    submit_answer,
+                    state,
+                    self.player_id,
+                    answer_text=ans_text,
+                    call_stop_now=call_stop_now,
+                )
+                if not ok:
+                    await self.send_ai_thinking_done()
+                    return await self.send_error(msg)
+                await self.broadcast_sync()
+        elif action == "call_stop":
+            async with get_room_lock("stop", self.code):
+                state = get_game(self.code)
+                settings = state.get("settings", {})
+                if (
+                    state.get("phase") == "playing"
+                    and settings.get("ai_validation", True)
+                    and (self._is_admin(state) or settings.get("stop_mode") == "instant_stop")
+                ):
+                    await self.send_ai_thinking("🤖 AI Judge is reviewing answers...")
+                ok, msg = await asyncio.to_thread(
+                    call_stop, state, self.player_id, reason=str(content.get("reason", ""))
+                )
+                if not ok:
+                    await self.send_ai_thinking_done()
+                    return await self.send_error(msg)
+                await self.broadcast_sync()
+        elif action == "round_timeout":
+            async with get_room_lock("stop", self.code):
+                state = get_game(self.code)
+                if state.get("phase") == "playing":
+                    ends_at = state.get("timer_ends_at")
+                    if self._is_admin(state) or (ends_at and time.time() >= ends_at - 1.0):
+                        if state.get("settings", {}).get("ai_validation", True):
+                            await self.send_ai_thinking("🤖 AI Judge is reviewing answers...")
+                        await asyncio.to_thread(finish_round, state, stopped_by="Timer", reason="⏰ Time's up!")
+                        await self.broadcast_sync()
+        elif action == "ai_rejudge_round":
+            async with get_room_lock("stop", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return await self.send_error("Only the Host can request AI re-judging.")
+                await self.send_ai_thinking("🤖 AI Judge is re-evaluating the round...")
+                ok, msg = await asyncio.to_thread(ai_rejudge_round, state)
+                if not ok:
+                    await self.send_error(msg)
+                await self.broadcast_sync()
+        elif action == "ai_check_duplicates":
+            async with get_room_lock("stop", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return await self.send_error("Only the Host can run AI Duplicate Check.")
+                host_note = str(content.get("host_note") or "")
+                await self.send_ai_thinking("🧠 AI is scanning all answers for same-idea duplicates...")
+                ok, msg = await asyncio.to_thread(ai_check_duplicates, state, host_note)
+                if ok:
+                    await self.broadcast_sync()
+                else:
+                    await self.send_ai_thinking_done()
+                    await self.send_error(msg)
+        elif action == "ai_clarify":
+            async with get_room_lock("stop", self.code):
+                state = get_game(self.code)
+                if not self._is_admin(state):
+                    return await self.send_error("Only the Host can ask AI for clarification.")
+                target_pid = content.get("player_id") or None
+                question = str(content.get("question") or "")
+                await self.send_ai_thinking("🔍 AI Judge is preparing a detailed clarification...")
+                ok, msg = await asyncio.to_thread(ai_clarify_ruling, state, target_pid, question)
+                if ok:
+                    await self.broadcast_sync()
+                else:
+                    await self.send_ai_thinking_done()
+                    await self.send_error(msg)
         elif action == "toggle_validity":
             ok, msg = toggle_answer_validity(
                 state,

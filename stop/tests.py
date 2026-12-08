@@ -25,6 +25,7 @@ from .categories import (
 from .game_state import (
     add_custom_category,
     add_player,
+    ai_rejudge_round,
     call_stop,
     create_initial_state,
     delete_game,
@@ -34,6 +35,21 @@ from .game_state import (
     toggle_answer_validity,
     update_settings,
 )
+
+
+@pytest.fixture(autouse=True)
+def mock_stop_ai_helpers(monkeypatch):
+    monkeypatch.setattr(
+        "gamerooms.prompt_engine.evaluator.get_ai_status",
+        lambda force=False: {"available": False, "model": "qwen4:35b", "endpoint": ""},
+    )
+    monkeypatch.setattr(
+        "stop.game_state.get_ai_status", lambda force=False: {"available": False, "model": "qwen4:35b", "endpoint": ""}
+    )
+    monkeypatch.setattr("stop.game_state.evaluate_stop_round_with_ai", lambda **kwargs: None)
+    monkeypatch.setattr("stop.game_state.generate_stop_ai_category", lambda **kwargs: None)
+    monkeypatch.setattr("stop.game_state.check_semantic_duplicates_with_ai", lambda **kwargs: None)
+    monkeypatch.setattr("stop.game_state.clarify_ruling_with_ai", lambda **kwargs: None)
 
 
 class TestStopCategoriesAndWordDatabase:
@@ -330,3 +346,252 @@ class TestStopViewsAndRoomIntegration:
                     tf_path = tf.name
                 proc = subprocess.run(["node", "--check", tf_path], capture_output=True, text=True)
                 assert proc.returncode == 0, f"JS syntax error in stop/game.html: {proc.stderr}"
+
+
+class TestStopAIIntegration:
+    def test_stop_ai_batched_judge_semantic_clash_and_override(self, monkeypatch):
+        code = "STOPAI1"
+        state = create_initial_state(code)
+        update_settings(
+            state,
+            {"clash_rule": "shared", "stop_mode": "instant_stop", "ai_validation": True, "ai_semantic_clash": True},
+        )
+        state, p1, _ = add_player(state, "Alice", is_admin=True)
+        state, p2, _ = add_player(state, "Bob")
+        state, p3, _ = add_player(state, "Charlie")
+
+        start_round(state, forced_category="Countries", forced_letter="U")
+        submit_answer(state, p1["id"], "UK")
+        submit_answer(state, p2["id"], "United Kingdom")
+        submit_answer(state, p3["id"], "UglyShoe")
+
+        nk_uk = state["submissions"][p1["id"]]["norm_key"]
+        nk_full = state["submissions"][p2["id"]]["norm_key"]
+        nk_bogus = state["submissions"][p3["id"]]["norm_key"]
+
+        monkeypatch.setattr(
+            "stop.game_state.evaluate_stop_round_with_ai",
+            lambda **kwargs: {
+                "evaluations": {
+                    nk_uk: {"valid": True, "reason": "Valid country", "source": "ai_evaluation"},
+                    nk_full: {"valid": True, "reason": "Valid country", "source": "ai_evaluation"},
+                    nk_bogus: {"valid": False, "reason": "Not a country", "source": "ai_evaluation"},
+                },
+                "semantic_merges": [
+                    {"keys": [nk_uk, nk_full], "reason": "Abbreviation and full name"},
+                ],
+                "commentary": "Both players named the same nation with different words!",
+            },
+        )
+
+        # Trigger round finish cleanly (all 3 submitted -> auto-finish? Actually all_submitted finished on p3!)
+        # Wait: submit_answer above already ran finish_round when p3 submitted while mock returned None!
+        # Test ai_rejudge_round re-running AI judge on the reveal state:
+        ok, msg = ai_rejudge_round(state)
+        assert ok is True
+        assert state["phase"] == "reveal"
+        assert state["ai_commentary"] == "Both players named the same nation with different words!"
+
+        # Semantic clash under clash_rule='shared' awards 5 pts each to Alice & Bob; Charlie rejected (0 pts)
+        assert state["players"][p1["id"]]["score"] == 5
+        assert state["players"][p2["id"]]["score"] == 5
+        assert state["players"][p3["id"]]["score"] == 0
+
+        res_map = {r["player_id"]: r for r in state["round_results"]}
+        assert "Abbreviation" in res_map[p1["id"]]["semantic_reason"]
+        assert res_map[p3["id"]]["effective_valid"] is False
+        assert res_map[p3["id"]]["ai_valid"] is False
+
+        # Host override beats AI rejection
+        ok_ov, _ = toggle_answer_validity(state, p1["id"], p3["id"])
+        assert ok_ov is True
+        assert state["players"][p3["id"]]["score"] >= 10
+        delete_game(code)
+
+    def test_stop_ai_category_generation_and_fallback(self, monkeypatch):
+        code = "STOPAI2"
+        state = create_initial_state(code)
+        state, _, _ = add_player(state, "Host", is_admin=True)
+        update_settings(state, {"ai_categories": True, "custom_theme": "Space Sci-Fi"})
+
+        monkeypatch.setattr(
+            "stop.game_state.generate_stop_ai_category",
+            lambda **kwargs: {
+                "id": "ai_cat_1",
+                "title": "✨ Spacecraft & Probes",
+                "raw_title": "Spacecraft & Probes",
+                "source": "ai_generated",
+                "pack": "mix",
+            },
+        )
+        ok, _ = start_round(state)
+        assert ok is True
+        assert state["current_category"]["raw_title"] == "Spacecraft & Probes"
+
+        # Offline / None fallback still deals a valid curated category
+        monkeypatch.setattr("stop.game_state.generate_stop_ai_category", lambda **kwargs: None)
+        state["last_round_advance_at"] = 0
+        ok2, _ = start_round(state, is_redraw=True)
+        assert ok2 is True
+        assert state["current_category"]["title"]
+
+        # ai_rejudge_round returns False cleanly when AI returns None
+        state["phase"] = "reveal"
+        ok_re, _ = ai_rejudge_round(state)
+        assert ok_re is False
+        delete_game(code)
+
+    def test_stop_ai_check_duplicates_clarify_and_ws(self, db, client, monkeypatch):
+        from asgiref.sync import async_to_sync
+        from channels.testing import WebsocketCommunicator
+
+        from website.asgi import application
+
+        from .game_state import ai_check_duplicates, ai_clarify_ruling, save_game
+
+        code = "STOPAI3"
+        state = create_initial_state(code)
+        update_settings(state, {"clash_rule": "shared", "stop_mode": "instant_stop", "ai_validation": False})
+        state, p1, _ = add_player(state, "Alice", is_admin=True)
+        state, p2, _ = add_player(state, "Bob")
+        state, p3, _ = add_player(state, "Charlie")
+        start_round(state, forced_category="Countries", forced_letter="U")
+        submit_answer(state, p1["id"], "UK")
+        submit_answer(state, p2["id"], "United Kingdom")
+        submit_answer(state, p3["id"], "Uruguay")
+        assert state["phase"] == "reveal"
+        assert state["players"][p1["id"]]["score"] > 5
+
+        monkeypatch.setattr(
+            "stop.game_state.check_semantic_duplicates_with_ai",
+            lambda **kwargs: {
+                "duplicate_groups": [
+                    {
+                        "player_ids": [p1["id"], p2["id"]],
+                        "canonical": "United Kingdom",
+                        "confidence": "high",
+                        "reason": "UK is an abbreviation for United Kingdom",
+                    }
+                ],
+                "summary": "Merged UK and United Kingdom as the same country.",
+                "model": "qwen4:35b",
+            },
+        )
+        ok_d, summary = ai_check_duplicates(state)
+        assert ok_d is True
+        assert "United Kingdom" in summary
+        assert state["players"][p1["id"]]["score"] == 5
+        assert state["players"][p2["id"]]["score"] == 5
+        assert state["players"][p3["id"]]["score"] >= 10
+
+        monkeypatch.setattr(
+            "stop.game_state.clarify_ruling_with_ai",
+            lambda **kwargs: {
+                "headline": "Both answers refer to the United Kingdom and count as a clash.",
+                "explanation": "In Stop!, abbreviations for the identical sovereign state share the same concept.",
+                "spirit_note": "Keep both marked as a collision under shared clash scoring.",
+                "recommended_valid": True,
+                "recommended_clash_with": [p2["id"]],
+                "duplicate_notes": ["UK == United Kingdom"],
+                "model": "qwen4:35b",
+            },
+        )
+        ok_c, headline = ai_clarify_ruling(
+            state, player_id=p1["id"], host_question="Does UK clash with United Kingdom?"
+        )
+        assert ok_c is True
+        assert "United Kingdom" in headline
+        view = get_sanitized_player_view(state, p1["id"])
+        assert view["ai_duplicate_report"]["groups"][0]["canonical"] == "United Kingdom"
+        assert len(view["ai_clarifications"]) == 1
+        assert state["players"][p1["id"]]["score"] == 5
+        delete_game(code)
+
+        # WebSocket round-trip & HTML check
+        room = Room.objects.create(code="STOPWS3", title="Stop AI WS", game_type="stop")
+        ws_state = create_initial_state(room.code)
+        save_game(room.code, ws_state)
+
+        async def _run():
+            c1 = WebsocketCommunicator(application, f"/ws/stop/{room.code}/")
+            c2 = WebsocketCommunicator(application, f"/ws/stop/{room.code}/")
+            assert (await c1.connect())[0]
+            assert (await c2.connect())[0]
+
+            async def _recv_until(comm, predicate):
+                for _ in range(25):
+                    m = await comm.receive_json_from(timeout=2)
+                    if predicate(m):
+                        return m
+                raise AssertionError("Timed out waiting for WS state")
+
+            await c1.send_json_to({"action": "join", "name": "Host"})
+            await _recv_until(c1, lambda m: m.get("me", {}).get("name") == "Host")
+            await c2.send_json_to({"action": "join", "name": "Bob"})
+            await _recv_until(c2, lambda m: m.get("me", {}).get("name") == "Bob")
+
+            await c1.send_json_to({"action": "update_settings", "settings": {"ai_validation": False}})
+            await c1.send_json_to({"action": "next_round", "forced_category": "Countries", "forced_letter": "U"})
+            await _recv_until(c1, lambda m: m.get("phase") == "playing")
+
+            await c1.send_json_to({"action": "submit_answer", "answer": "UK"})
+            await c2.send_json_to({"action": "submit_answer", "answer": "United Kingdom"})
+            rev = await _recv_until(c1, lambda m: m.get("phase") == "reveal")
+            pids = [p["id"] for p in rev["players"]]
+
+            monkeypatch.setattr(
+                "stop.game_state.check_semantic_duplicates_with_ai",
+                lambda **kwargs: {
+                    "duplicate_groups": [
+                        {
+                            "player_ids": pids[:2],
+                            "canonical": "United Kingdom",
+                            "confidence": "high",
+                            "reason": "Abbreviation and full name",
+                        }
+                    ],
+                    "summary": "UK & United Kingdom collided!",
+                    "model": "qwen4:35b",
+                },
+            )
+            await c1.send_json_to({"action": "ai_check_duplicates"})
+            d_state = await _recv_until(c1, lambda m: bool(m.get("ai_duplicate_report")))
+            assert "collided" in d_state["ai_duplicate_report"]["summary"]
+
+            monkeypatch.setattr(
+                "stop.game_state.clarify_ruling_with_ai",
+                lambda **kwargs: {
+                    "headline": "Abbreviation collision verified.",
+                    "explanation": "UK stands for United Kingdom.",
+                    "spirit_note": "Keep merged.",
+                    "recommended_valid": True,
+                    "recommended_clash_with": [],
+                    "duplicate_notes": [],
+                    "model": "qwen4:35b",
+                },
+            )
+            await c1.send_json_to({"action": "ai_clarify", "question": "Confirm?"})
+            clar_state = await _recv_until(c1, lambda m: bool(m.get("ai_clarifications")))
+            assert clar_state["ai_clarifications"][0]["headline"] == "Abbreviation collision verified."
+
+            await c1.disconnect()
+            await c2.disconnect()
+
+        async_to_sync(_run)()
+
+        resp = client.get(reverse("gamerooms:stop:play", kwargs={"code": room.code}) + "?name=Host")
+        assert resp.status_code == 200
+        html = resp.content.decode("utf-8")
+        assert "aiCheckStopDuplicates(" in html
+        assert "openStopClarifyModal(" in html
+        assert 'id="modal-ai-clarify"' in html
+        if shutil.which("node"):
+            for s in re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S):
+                if not s.strip():
+                    continue
+                with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as tf:
+                    tf.write(s)
+                    tf_path = tf.name
+                proc = subprocess.run(["node", "--check", tf_path], capture_output=True, text=True)
+                assert proc.returncode == 0, f"JS syntax error in stop/game.html: {proc.stderr}"
+        delete_game(room.code)

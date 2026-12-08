@@ -9,13 +9,15 @@ from typing import Any, Optional
 
 import redis
 
+from gamerooms.ai_helpers import evaluate_stop_round_with_ai, generate_stop_ai_category
 from gamerooms.language_support import get_game_language_support, normalize_language_code
 from gamerooms.player_colors import (
     assign_distinct_player_color,
     get_player_initials,
     is_valid_color_hex,
 )
-from gamerooms.prompt_engine.evaluator import cluster_answer_keys
+from gamerooms.prompt_engine import check_semantic_duplicates_with_ai, clarify_ruling_with_ai
+from gamerooms.prompt_engine.evaluator import cluster_answer_keys, get_ai_status
 from impostor.word_pairs import normalize_text
 from website.version import VERSION_COUNTER
 
@@ -54,6 +56,10 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "fuzzy_clash": True,
     "easy_letters_only": True,
     "allow_custom_categories": True,
+    "ai_validation": True,
+    "ai_semantic_clash": True,
+    "ai_categories": False,
+    "custom_theme": "",
 }
 
 
@@ -101,6 +107,7 @@ def create_initial_state(
         "current_category": None,  # {id, title, source, pack, author_name?}
         "current_letter": "",
         "used_categories": [],
+        "used_category_titles": [],
         "custom_categories": [],  # [{id, title, source: 'custom', pack: 'custom', author_id, author_name}]
         "round_participants": [],
         "round_started_at": None,
@@ -115,6 +122,10 @@ def create_initial_state(
         "applied_round_deltas": {},
         "sample_db_words": [],
         "round_summary": "",
+        "ai_commentary": "",
+        "ai_semantic_merges": [],
+        "ai_duplicate_report": None,
+        "ai_clarifications": [],
         "rounds_history": [],
         "chat_log": [],
         "next_chat_id": 1,
@@ -401,6 +412,14 @@ def update_settings(state: dict[str, Any], raw: dict[str, Any]) -> dict[str, Any
         s["easy_letters_only"] = bool(raw["easy_letters_only"])
     if "allow_custom_categories" in raw:
         s["allow_custom_categories"] = bool(raw["allow_custom_categories"])
+    if "ai_validation" in raw:
+        s["ai_validation"] = bool(raw["ai_validation"])
+    if "ai_semantic_clash" in raw:
+        s["ai_semantic_clash"] = bool(raw["ai_semantic_clash"])
+    if "ai_categories" in raw:
+        s["ai_categories"] = bool(raw["ai_categories"])
+    if "custom_theme" in raw:
+        s["custom_theme"] = str(raw["custom_theme"] or "").strip()[:80]
 
     save_game(state["code"], state)
     return s
@@ -473,9 +492,10 @@ def start_round(
         state["round_num"] = cur_round + 1
 
     s = state.get("settings", DEFAULT_SETTINGS)
+    lang = state.get("language", "en")
     cat, letter = pick_category_and_letter(
         pack=s.get("category_pack", "mix"),
-        lang_code=state.get("language", "en"),
+        lang_code=lang,
         used_categories=state.get("used_categories", []),
         custom_categories=state.get("custom_categories", []),
         easy_letters_only=bool(s.get("easy_letters_only", True)),
@@ -484,6 +504,17 @@ def start_round(
         forced_letter=forced_letter,
     )
 
+    custom_theme = str(s.get("custom_theme") or "").strip()
+    if not forced_category and (s.get("ai_categories") or custom_theme):
+        ai_cat = generate_stop_ai_category(
+            pack=s.get("category_pack", "mix"),
+            language=lang,
+            used_titles=list(state.get("used_category_titles", [])),
+            custom_theme=custom_theme,
+        )
+        if ai_cat:
+            cat = ai_cat
+
     state["started"] = True
     state["status"] = "running"
     state["phase"] = "playing"
@@ -491,6 +522,12 @@ def start_round(
     state["current_letter"] = letter
     if cat.get("id") and cat["id"] not in state.get("used_categories", []):
         state.setdefault("used_categories", []).append(cat["id"])
+    cat_title_raw = str(cat.get("raw_title") or cat.get("title") or "").strip()
+    if cat_title_raw:
+        used_titles = state.setdefault("used_category_titles", [])
+        used_titles.append(cat_title_raw)
+        if len(used_titles) > 25:
+            state["used_category_titles"] = used_titles[-25:]
 
     state["round_participants"] = participants
     countdown_sec = 4.0
@@ -505,6 +542,10 @@ def start_round(
     state["applied_round_deltas"] = {}
     state["sample_db_words"] = []
     state["round_summary"] = ""
+    state["ai_commentary"] = ""
+    state["ai_semantic_merges"] = []
+    state["ai_duplicate_report"] = None
+    state["ai_clarifications"] = []
 
     timer_sec = int(s.get("round_timer", 30) or 0)
     if timer_sec > 0:
@@ -661,7 +702,7 @@ def call_stop(state: dict[str, Any], player_id: str, reason: str = "") -> tuple[
 
 
 def _is_submission_effective_valid(state: dict[str, Any], sub: dict[str, Any]) -> bool:
-    """Determine if a submission is currently valid (respecting starting letter, host override, and player vetoes)."""
+    """Determine if a submission is currently valid (respecting starting letter, host override, AI check, and vetoes)."""
     override = sub.get("host_override")
     if override is True:
         return True
@@ -669,11 +710,60 @@ def _is_submission_effective_valid(state: dict[str, Any], sub: dict[str, Any]) -
         return False
     if not sub.get("valid_letter"):
         return False
+    if sub.get("ai_valid") is False and not sub.get("in_db"):
+        return False
     vetoes = sub.get("vetoed_by") or []
     active_count = max(1, len(active_players(state)))
     # Majority veto threshold (at least 2 vetoes if 3+ players, or 1 if 1-2 players)
     threshold = max(1, (active_count // 2) + 1) if active_count >= 3 else 1
     return len(vetoes) < threshold
+
+
+def _run_stop_ai_judging(state: dict[str, Any], force_ai: bool = False) -> bool:
+    """Run single-call batched AI Judge on Stop! submissions for validity, semantic clashes & commentary."""
+    subs = state.get("submissions", {})
+    settings = state.get("settings", DEFAULT_SETTINGS)
+    ai_semantic_clash = bool(settings.get("ai_semantic_clash", True))
+    cat = state.get("current_category") or {}
+    cat_title = str(cat.get("raw_title") or cat.get("title") or "Category").lstrip("✨ ").strip()
+    letter = state.get("current_letter", "A")
+    lang = state.get("language", "en")
+
+    answers_for_ai: dict[str, str] = {}
+    for sub in subs.values():
+        if not sub.get("valid_letter"):
+            continue
+        if not force_ai and sub.get("in_db") and not ai_semantic_clash:
+            continue
+        nk = sub.get("norm_key")
+        if nk and nk not in answers_for_ai and sub.get("raw_text"):
+            answers_for_ai[nk] = sub["raw_text"]
+
+    if not answers_for_ai:
+        return False
+
+    batch_res = evaluate_stop_round_with_ai(
+        category_title=cat_title,
+        letter=letter,
+        answers_by_key=answers_for_ai,
+        language=lang,
+        detect_semantic_clashes=ai_semantic_clash,
+    )
+    if batch_res is None:
+        return False
+
+    evals = batch_res.get("evaluations") or {}
+    for sub in subs.values():
+        nk = sub.get("norm_key")
+        if nk and nk in evals:
+            ev = evals[nk]
+            sub["ai_valid"] = True if sub.get("in_db") else bool(ev.get("valid", True))
+            sub["ai_reason"] = str(ev.get("reason") or "").strip()
+            sub["ai_source"] = ev.get("source", "ai_evaluation")
+
+    state["ai_semantic_merges"] = batch_res.get("semantic_merges") or []
+    state["ai_commentary"] = str(batch_res.get("commentary") or "").strip()
+    return True
 
 
 def _compute_round_scores(state: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, int]]:
@@ -722,6 +812,30 @@ def _compute_round_scores(state: dict[str, Any]) -> tuple[list[dict[str, Any]], 
             cluster_inputs.append((sub["norm_key"], sub))
 
     clustered = cluster_answer_keys(cluster_inputs, fuzzy=fuzzy_clash) if cluster_inputs else {}
+
+    # Apply AI semantic collision merges (when enabled)
+    semantic_reasons_by_pid: dict[str, str] = {}
+    if bool(s_settings.get("ai_semantic_clash", True)) and state.get("ai_semantic_merges"):
+        for merge in state.get("ai_semantic_merges") or []:
+            merge_keys = set(merge.get("keys") or [])
+            if len(merge_keys) < 2:
+                continue
+            matched_canon_keys = [
+                ck
+                for ck, grp in clustered.items()
+                if ck in merge_keys or any(s.get("norm_key") in merge_keys for s in grp)
+            ]
+            if len(matched_canon_keys) < 2:
+                continue
+            target_ck = matched_canon_keys[0]
+            target_grp = clustered[target_ck]
+            for other_ck in matched_canon_keys[1:]:
+                for s in clustered.pop(other_ck, []):
+                    if all(existing["player_id"] != s["player_id"] for existing in target_grp):
+                        target_grp.append(s)
+            sem_reason = str(merge.get("reason") or "Same meaning").strip()
+            for s in target_grp:
+                semantic_reasons_by_pid[s["player_id"]] = sem_reason
 
     sub_to_group: dict[str, list[dict[str, Any]]] = {}
     for _canon_key, grp in clustered.items():
@@ -777,6 +891,10 @@ def _compute_round_scores(state: dict[str, Any]) -> tuple[list[dict[str, Any]], 
                     "vetoed_by": [],
                     "host_override": None,
                     "host_clash_override": None,
+                    "ai_valid": None,
+                    "ai_reason": "",
+                    "ai_source": "",
+                    "semantic_reason": "",
                 }
             )
             continue
@@ -792,6 +910,9 @@ def _compute_round_scores(state: dict[str, Any]) -> tuple[list[dict[str, Any]], 
             if sub.get("host_override") is False or (sub.get("vetoed_by") and sub.get("valid_letter")):
                 status = "vetoed"
                 badge = "👎 Vetoed (0 pts)"
+            elif sub.get("ai_valid") is False and sub.get("valid_letter"):
+                status = "ai_rejected"
+                badge = "🤖❌ AI Rejected (0 pts)"
             else:
                 status = "wrong_letter"
                 badge = f"❌ Doesn't start with “{state.get('current_letter', '')}” (0 pts)"
@@ -859,6 +980,10 @@ def _compute_round_scores(state: dict[str, Any]) -> tuple[list[dict[str, Any]], 
                 "vetoed_by": list(sub.get("vetoed_by") or []),
                 "host_override": sub.get("host_override"),
                 "host_clash_override": sub.get("host_clash_override"),
+                "ai_valid": sub.get("ai_valid"),
+                "ai_reason": sub.get("ai_reason", ""),
+                "ai_source": sub.get("ai_source", ""),
+                "semantic_reason": semantic_reasons_by_pid.get(pid, "") if "clash" in status else "",
             }
         )
 
@@ -896,6 +1021,9 @@ def finish_round(
     cat = state.get("current_category") or {}
     letter = state.get("current_letter", "A")
     lang = state.get("language", "en")
+
+    if state.get("settings", DEFAULT_SETTINGS).get("ai_validation", True):
+        _run_stop_ai_judging(state, force_ai=False)
 
     results, deltas = _compute_round_scores(state)
     state["round_results"] = results
@@ -1021,6 +1149,190 @@ def toggle_submission_clash(
     return True, f"Submission marked as {verdict}!"
 
 
+def ai_rejudge_round(state: dict[str, Any]) -> tuple[bool, str]:
+    """Re-run batched AI Judge across all revealed Stop! submissions and recompute scores."""
+    if state.get("phase") != "reveal":
+        return False, "AI Re-Judge is only available during the Reveal phase."
+    if not state.get("submissions"):
+        return False, "No submissions to judge."
+
+    ok = _run_stop_ai_judging(state, force_ai=True)
+    if not ok:
+        return False, "AI Judge is currently unavailable."
+
+    results, deltas = _compute_round_scores(state)
+    state["round_results"] = results
+    _apply_score_deltas(state, deltas)
+
+    if state.get("rounds_history"):
+        state["rounds_history"][-1]["results"] = copy.deepcopy(results)
+
+    append_event(state, "Host", f"🤖 Host ran AI Re-Judge on Round {state.get('round_num', 1)}.")
+    save_game(state["code"], state)
+    return True, "AI Judge updated round results!"
+
+
+def ai_check_duplicates(state: dict[str, Any], host_note: str = "") -> tuple[bool, str]:
+    """Scan revealed Stop! submissions with AI for multilingual, synonymous, and same-idea collisions."""
+    if state.get("phase") != "reveal":
+        return False, "AI Duplicate Checker is only available during the Reveal phase."
+    subs = state.get("submissions", {})
+    if not subs:
+        return False, "No submissions to check."
+
+    answers_by_pid: dict[str, dict[str, str]] = {}
+    for pid, sub in subs.items():
+        if not sub.get("valid_letter") or not _is_submission_effective_valid(state, sub):
+            continue
+        raw = str(sub.get("raw_text") or "").strip()
+        if raw:
+            answers_by_pid[pid] = {
+                "player_name": sub.get("player_name") or state.get("players", {}).get(pid, {}).get("name", pid),
+                "raw": raw,
+            }
+
+    if len(answers_by_pid) < 2:
+        return False, "Need at least 2 valid answers to check for duplicates."
+
+    cat = state.get("current_category") or {}
+    cat_title = str(cat.get("raw_title") or cat.get("title") or "Category").lstrip("✨ ").strip()
+    letter = state.get("current_letter", "A")
+    lang = state.get("language", "en")
+
+    ai_res = check_semantic_duplicates_with_ai(
+        prompt_text=f"Stop! Category: '{cat_title}' (Required letter: '{letter}')",
+        answers_by_pid=answers_by_pid,
+        language=lang,
+        host_note=host_note,
+    )
+    if ai_res is None:
+        return False, "AI Duplicate Checker is currently unavailable."
+
+    merges = state.setdefault("ai_semantic_merges", [])
+    report_groups: list[dict[str, Any]] = []
+
+    for grp in ai_res.get("duplicate_groups") or []:
+        pids = [pid for pid in grp.get("player_ids", []) if pid in subs and pid in answers_by_pid]
+        if len(pids) < 2:
+            continue
+        merge_keys = list(dict.fromkeys(subs[pid]["norm_key"] for pid in pids if subs[pid].get("norm_key")))
+        pnames = [answers_by_pid[pid]["player_name"] for pid in pids]
+        ans_texts = list(dict.fromkeys(answers_by_pid[pid]["raw"] for pid in pids))
+        canonical = grp.get("canonical") or ans_texts[0]
+        sem_reason = grp.get("reason") or "Same core idea"
+        confidence = grp.get("confidence", "high")
+
+        report_groups.append(
+            {
+                "player_ids": pids,
+                "player_names": pnames,
+                "answer_texts": ans_texts,
+                "canonical": canonical,
+                "confidence": confidence,
+                "reason": sem_reason,
+            }
+        )
+
+        if len(merge_keys) >= 2:
+            existing_merge = next((m for m in merges if set(m.get("keys") or []) & set(merge_keys)), None)
+            if existing_merge is not None:
+                existing_merge["keys"] = list(dict.fromkeys(list(existing_merge.get("keys") or []) + merge_keys))
+                existing_merge["canonical"] = canonical
+                existing_merge["reason"] = sem_reason
+            else:
+                merges.append(
+                    {
+                        "keys": merge_keys,
+                        "canonical": canonical,
+                        "reason": sem_reason,
+                    }
+                )
+
+    summary = ai_res.get("summary") or "AI duplicate check complete."
+    state["ai_duplicate_report"] = {
+        "groups": report_groups,
+        "summary": summary,
+        "model": ai_res.get("model", ""),
+        "timestamp": time.time(),
+    }
+
+    results, deltas = _compute_round_scores(state)
+    state["round_results"] = results
+    _apply_score_deltas(state, deltas)
+    if state.get("rounds_history"):
+        state["rounds_history"][-1]["results"] = copy.deepcopy(results)
+
+    append_event(state, "Host", f"🧠 AI Duplicate Check: {summary}")
+    save_game(state["code"], state)
+    return True, summary
+
+
+def ai_clarify_ruling(
+    state: dict[str, Any],
+    player_id: Optional[str] = None,
+    host_question: str = "",
+) -> tuple[bool, str]:
+    """Request a detailed multi-angle AI clarification on the Stop! round or a specific player's word."""
+    if state.get("phase") != "reveal":
+        return False, "AI Clarification is only available during the Reveal phase."
+    subs = state.get("submissions", {})
+    if not subs:
+        return False, "No submissions to clarify."
+
+    answers_by_pid: dict[str, dict[str, str]] = {}
+    for pid, sub in subs.items():
+        raw = str(sub.get("raw_text") or "").strip()
+        if raw:
+            answers_by_pid[pid] = {
+                "player_name": sub.get("player_name") or state.get("players", {}).get(pid, {}).get("name", pid),
+                "raw": raw,
+            }
+
+    target_pid = player_id if (player_id and player_id in subs) else None
+    clean_question = " ".join((host_question or "").split())[:240]
+    cat = state.get("current_category") or {}
+    cat_title = str(cat.get("raw_title") or cat.get("title") or "Category").lstrip("✨ ").strip()
+    letter = state.get("current_letter", "A")
+    lang = state.get("language", "en")
+
+    clar = clarify_ruling_with_ai(
+        prompt_text=f"Stop! Category: '{cat_title}' | Required starting letter: '{letter}'",
+        answers_by_pid=answers_by_pid,
+        language=lang,
+        target_pid=target_pid,
+        host_question=clean_question,
+    )
+    if clar is None:
+        return False, "AI Clarification is currently unavailable."
+
+    target_sub = subs.get(target_pid) if target_pid else None
+    entry = {
+        "id": uuid.uuid4().hex[:8],
+        "target_player_id": target_pid,
+        "target_player_name": target_sub.get("player_name") if target_sub else "Full Round",
+        "target_answer": target_sub.get("raw_text", "") if target_sub else "",
+        "host_question": clean_question,
+        "headline": clar["headline"],
+        "explanation": clar["explanation"],
+        "spirit_note": clar["spirit_note"],
+        "recommended_valid": clar["recommended_valid"],
+        "recommended_clash_with": clar["recommended_clash_with"],
+        "duplicate_notes": clar["duplicate_notes"],
+        "model": clar.get("model", ""),
+        "timestamp": time.time(),
+    }
+
+    clar_list = state.setdefault("ai_clarifications", [])
+    clar_list.insert(0, entry)
+    if len(clar_list) > 5:
+        del clar_list[5:]
+
+    label = f'{entry["target_player_name"]} ("{entry["target_answer"]}")' if target_pid else "Full Round"
+    append_event(state, "Host", f"🔍 AI Clarified [{label}]: {entry['headline']}")
+    save_game(state["code"], state)
+    return True, entry["headline"]
+
+
 def end_match(state: dict[str, Any], by_name: str = "Host") -> dict[str, Any]:
     if state.get("phase") == "playing":
         finish_round(state, stopped_by=by_name, reason=f"Match ended by {by_name}")
@@ -1048,6 +1360,11 @@ def play_again(state: dict[str, Any]) -> dict[str, Any]:
     state["applied_round_deltas"] = {}
     state["sample_db_words"] = []
     state["round_summary"] = ""
+    state["ai_commentary"] = ""
+    state["ai_semantic_merges"] = []
+    state["ai_duplicate_report"] = None
+    state["ai_clarifications"] = []
+    state["used_category_titles"] = []
     state["rounds_history"] = []
     set_phase_timer(state, 0)
     sync_room_db_status(state["code"], "open")
@@ -1150,6 +1467,10 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: Optional[str]) -
         "score_deltas": state.get("score_deltas", {}) if phase in ("reveal", "gameover") else {},
         "sample_db_words": state.get("sample_db_words", []) if phase in ("reveal", "gameover") else [],
         "round_summary": state.get("round_summary", ""),
+        "ai_commentary": state.get("ai_commentary", "") if phase in ("reveal", "gameover") else "",
+        "ai_duplicate_report": state.get("ai_duplicate_report") if phase in ("reveal", "gameover") else None,
+        "ai_clarifications": state.get("ai_clarifications", []) if phase in ("reveal", "gameover") else [],
+        "ai_status": get_ai_status(),
         "rounds_history": state.get("rounds_history", []),
         "chat_log": state.get("chat_log", [])[-60:],
         "timer": {

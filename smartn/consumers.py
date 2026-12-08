@@ -1,15 +1,18 @@
 """WebSocket consumer for real-time SmartN gameplay."""
 
+import asyncio
 import logging
 from typing import Any
 
 from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 
+from gamerooms.ai_helpers import get_room_lock
 from gamerooms.models import create_user_prompt_suggestion
 from smartn.game_state import (
     add_offline_player,
     add_player,
+    ai_clarify_capsule,
     append_event,
     change_player_color,
     find_player_by_id,
@@ -23,6 +26,7 @@ from smartn.game_state import (
     pass_turn,
     pick_capsule,
     process_chat_answer,
+    reroll_card,
     reset_game,
     save_game,
     set_player_connection,
@@ -91,7 +95,10 @@ class SmartNConsumer(AsyncJsonWebsocketConsumer):
         if action == "pick_capsule":
             slot = int(content.get("slot") or 0)
             prediction = content.get("prediction")
-            ok, msg, new_state = pick_capsule(self.code, self.player_id or "", slot, prediction=prediction)
+            async with get_room_lock("smartn", self.code):
+                ok, msg, new_state = await asyncio.to_thread(
+                    pick_capsule, self.code, self.player_id or "", slot, prediction
+                )
             if ok:
                 await self.broadcast_sync()
             elif "already revealed" in (msg or "").lower():
@@ -101,7 +108,8 @@ class SmartNConsumer(AsyncJsonWebsocketConsumer):
                 await self.send_json({"type": "error", "message": msg})
 
         elif action == "pass_turn":
-            ok, msg, new_state = pass_turn(self.code, self.player_id or "")
+            async with get_room_lock("smartn", self.code):
+                ok, msg, new_state = await asyncio.to_thread(pass_turn, self.code, self.player_id or "")
             if ok:
                 await self.broadcast_sync()
             elif "already passed" in (msg or "").lower():
@@ -113,25 +121,29 @@ class SmartNConsumer(AsyncJsonWebsocketConsumer):
         elif action == "chat":
             msg = " ".join(str(content.get("msg") or "").strip().split())[:200]
             if msg and self.player_name:
-                p = find_player_by_id(state, self.player_id)
-                p_color = p.get("color") if p else None
-                p_initials = p.get("initials") if p else None
-                append_event(
-                    state,
-                    self.player_name,
-                    msg,
-                    kind="chat",
-                    player_id=self.player_id,
-                    color=p_color,
-                    initials=p_initials,
-                )
-                save_game(self.code, state)
+                async with get_room_lock("smartn", self.code):
+                    latest = get_game(self.code) or state
+                    p = find_player_by_id(latest, self.player_id)
+                    p_color = p.get("color") if p else None
+                    p_initials = p.get("initials") if p else None
+                    append_event(
+                        latest,
+                        self.player_name,
+                        msg,
+                        kind="chat",
+                        player_id=self.player_id,
+                        color=p_color,
+                        initials=p_initials,
+                    )
+                    save_game(self.code, latest)
 
-                # Try auto-answering from chat text
-                if state.get("phase") == "playing":
-                    matched_ok, _, _ = process_chat_answer(self.code, self.player_id or "", msg)
-                    if matched_ok:
-                        logger.info("Chat auto-matched answer from %s: '%s'", self.player_name, msg)
+                    # Try auto-answering from chat text (with optional AI semantic fallback)
+                    if latest.get("phase") == "playing":
+                        matched_ok, _, _ = await asyncio.to_thread(
+                            process_chat_answer, self.code, self.player_id or "", msg
+                        )
+                        if matched_ok:
+                            logger.info("Chat auto-matched answer from %s: '%s'", self.player_name, msg)
 
                 await self.broadcast_sync()
 
@@ -146,14 +158,58 @@ class SmartNConsumer(AsyncJsonWebsocketConsumer):
                 await self.send_json({"type": "error", "message": msg})
 
         elif action == "start_game" and is_admin:
-            ok, msg, new_state = start_game(self.code)
+            cfg = state.get("settings", {})
+            uses_ai = bool(cfg.get("ai_cards") or cfg.get("custom_theme"))
+            async with get_room_lock("smartn", self.code):
+                if uses_ai:
+                    await self.send_ai_thinking("🤖 AI is crafting your SmartN trivia card...")
+                try:
+                    ok, msg, new_state = await asyncio.to_thread(start_game, self.code)
+                finally:
+                    if uses_ai:
+                        await self.send_ai_thinking_done()
             if ok:
                 await self.broadcast_sync()
             else:
                 await self.send_json({"type": "error", "message": msg})
 
         elif action == "next_round" and (is_admin or is_single_device):
-            ok, msg, new_state = next_round(self.code)
+            cfg = state.get("settings", {})
+            uses_ai = bool(cfg.get("ai_cards") or cfg.get("custom_theme"))
+            async with get_room_lock("smartn", self.code):
+                if uses_ai:
+                    await self.send_ai_thinking("🤖 AI is generating the next trivia card...")
+                try:
+                    ok, msg, new_state = await asyncio.to_thread(next_round, self.code)
+                finally:
+                    if uses_ai:
+                        await self.send_ai_thinking_done()
+            if ok:
+                await self.broadcast_sync()
+            else:
+                await self.send_json({"type": "error", "message": msg})
+
+        elif action == "reroll_card" and (is_admin or is_single_device):
+            async with get_room_lock("smartn", self.code):
+                await self.send_ai_thinking("🎲 Generating fresh AI trivia card...")
+                try:
+                    ok, msg, new_state = await asyncio.to_thread(reroll_card, self.code, True)
+                finally:
+                    await self.send_ai_thinking_done()
+            if ok:
+                await self.broadcast_sync()
+            else:
+                await self.send_json({"type": "error", "message": msg})
+
+        elif action == "ai_clarify_capsule" and (is_admin or is_single_device):
+            slot = int(content.get("slot") or 0)
+            question = str(content.get("question") or "")
+            async with get_room_lock("smartn", self.code):
+                await self.send_ai_thinking(f"🔍 AI is fact-checking Capsule #{slot}...")
+                try:
+                    ok, msg, new_state = await asyncio.to_thread(ai_clarify_capsule, self.code, slot, question)
+                finally:
+                    await self.send_ai_thinking_done()
             if ok:
                 await self.broadcast_sync()
             else:
@@ -276,6 +332,28 @@ class SmartNConsumer(AsyncJsonWebsocketConsumer):
                 "type": "sync_state",
             },
         )
+
+    async def send_ai_thinking(self, message: str = "🤖 AI thinking..."):
+        await self.channel_layer.group_send(
+            self.group_name,
+            {
+                "type": "game_event",
+                "event": "ai_thinking",
+                "message": message,
+            },
+        )
+
+    async def send_ai_thinking_done(self):
+        await self.channel_layer.group_send(
+            self.group_name,
+            {
+                "type": "game_event",
+                "event": "ai_thinking_done",
+            },
+        )
+
+    async def game_event(self, event: dict[str, Any]):
+        await self.send_json(event)
 
     async def sync_state(self, event: dict[str, Any]):
         state = get_game(self.code)

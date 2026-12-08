@@ -4,6 +4,61 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v182] - 2026-12-08
+
+### Added & Improved
+- **Stop! (`stop/`) & SmartN (`smartn/`) Explicit Host AI Actions (`gamerooms/ai_helpers.py`)**:
+  - **Stop! (`stop/`)**: Added Host Reveal-phase `ai_check_duplicates` (`🧠 AI Check Duplicates`) for scanning valid answers for multilingual, abbreviated, and same-idea collisions (recomputing clash scores live via `ai_semantic_merges` + `#ai-duplicate-report-box`), and `ai_clarify` (`🔍 Ask AI to Clarify` + per-answer `🔍 Clarify` modal `#modal-ai-clarify`) for deeper rule/edge-case explanations (`#ai-clarifications-container`).
+  - **SmartN (`smartn/`)**: Added `clarify_smartn_capsule_with_ai()` (`gamerooms/ai_helpers.py`), `ai_clarify_capsule()` (`smartn/game_state.py`), WebSocket action `ai_clarify_capsule` (`smartn/consumers.py`), and `🔍 AI Fact-Check / Explain` inside `#modal-override-outcome` + `#smartn-clarifications-box` (`templates/smartn/game.html`), strictly guarded to already-revealed capsules so unrevealed items can never be spoiled.
+  - **Tests & Docs**: Added unit, WebSocket, zero-spoiler, and `node --check` JS syntax tests in `stop/tests.py` and `smartn/tests.py`, and updated `stop/AGENTS.md`, `smartn/AGENTS.md`, `docs/reference/reference-websocket-actions-and-url-routes.md`, and the homelab Action Log.
+
+## [v181] - 2026-12-08
+
+### Added & Improved
+- **Don't Say (`dontsay/`) Deep AI Clarification & Multilingual Same-Idea Duplicate Checker**:
+  - **Multilingual & Conceptual AI Duplicate Checker (`check_semantic_duplicates_with_ai`, `ai_check_duplicates`)**: Added a dedicated semantic duplicate scanner that detects when two players express the same core idea across different languages (e.g., `"French fries"` ↔ `"Batatas fritas"`, `"Water"` ↔ `"Água"`), phrasings, slang, or slight variations (e.g., `"Dead phone"` ↔ `"Out of battery"`), automatically merging clash groups and recalculating scores (with `the_me` mode support) via the `🧠 AI Check Duplicates` Reveal control.
+  - **Host Deep AI Clarification (`clarify_ruling_with_ai`, `ai_clarify_ruling`)**: Added `🔍 Clarify` buttons on both individual player result cards and the full-round Reveal bar, backed by `#modal-ai-clarify` with optional Host question/context input. Returns structured multi-sentence reasoning, spirit-of-the-game edge-case analysis, rarity/validity/clash recommendations, and cross-round duplicate notes (`#ai-clarifications-container`) without silently overriding Host score authority.
+  - **Upgraded Automatic Batch Judge (`evaluate_round_with_ai`)**: Strengthened semantic clustering prompt instructions toward the spirit of the game ("same core idea across any language or slight phrasing variation = collision").
+  - **Tests & Docs**: Added mocked unit/WS/template tests (`dontsay/tests.py`), live CT 104 (`qwen4:35b`) verification, and updated `dontsay/AGENTS.md`, `docs/reference/reference-websocket-actions-and-url-routes.md`, and the homelab Action Log.
+
+## [v180] - 2026-12-08
+
+### Fixed & Improved
+- **Don't Say the Same Thing as Me (`dontsay/`) Gameplay, Timer Sync, Host Transfer & UI Polish**:
+  - **Synchronized Round Timer, Auto-End & Input Locking (`dontsay/game_state.py`, `dontsay/consumers.py`, `templates/dontsay/game.html`)**:
+    - Added authoritative `round_timer_ends_at` deadline tracking (`get_round_deadline()`, `expire_round_if_timed_out()`), server-side per-room async timeout scheduling (`_schedule_round_timeout`), and idempotent client `round_timeout` fallback synced against `server_time` (`serverClockOffset`) so timed rounds always end and reveal automatically without waiting on the Host.
+    - Extended `submit_answer` with `client_game_time` and `round_num` validation, permitting a `1.2s` in-flight lag grace window when `client_game_time` precedes the deadline while rejecting late edits, and immediately locking `#input-answer` / `#btn-submit-answer` at `0s`.
+  - **Explicit Answer Save/Update Feedback & Lag Resilience (`dontsay/consumers.py`, `templates/dontsay/game.html`)**:
+    - Added direct `answer_ack` WebSocket packets (`ok`, `seq`, `answer`, `round_num`, `phase`, `server_time`), dirty-edit protection so background state syncs never clobber in-progress typing, 3-state feedback banners (saved vs. unsaved edit vs. in-flight/slow-connection warning), and automatic reconnect retry within the active round.
+  - **Exclusive Single-Host Transfer (`dontsay/game_state.py`, `dontsay/views.py`)**:
+    - Updated `transfer_host()` to revoke `is_admin` from all non-target players and rotate `state["admin_token"]`, and hardened `add_player()` and `game_play()` so a demoted host cannot regain host powers via reconnect or stale session flags.
+  - **Host Uniqueness Bonus Toggle (`dontsay/game_state.py`, `dontsay/consumers.py`, `templates/dontsay/game.html`)**:
+    - Added `toggle_answer_obscure()` and WebSocket action `toggle_obscure`, letting Hosts award or cancel `+50` rarity bonus points directly on valid unique reveal cards (`🌟 +50` / `🌟 -50`), and preserved `is_obscure` across `toggle_answer_clash`.
+  - **UI Focus Stability & Compact Multi-Line Answer Cards (`templates/dontsay/game.html`)**:
+    - Prevented background WS state syncs from resetting untouched `<select>` controls or collapsing stages while unchanged, tightened card padding, and replaced the cramped single-line answer `<input>` (plus `#the-me-host-input`) with a full-width auto-growing multi-line `<textarea>` (120-char limit) so medium-length answers remain easy to read and edit.
+
+## [v179] - 2026-12-07
+
+### Added & Improved
+- **Multi-Game AI Integration Across `stop/`, `rankit/`, `impostor/`, and `smartn/` (`gamerooms/ai_helpers.py`)**:
+  - **Shared AI Orchestration Layer (`gamerooms/ai_helpers.py`)**: Created unified per-event-loop/per-room `asyncio.Lock` synchronization (`get_room_lock()`) and structured LLM helpers built on CT 104 `qwen4:35b` (`query_llm_json` + deterministic offline fallbacks):
+  - **Stop! (`stop/`)**: Single-call batched AI Judge (`evaluate_stop_round_with_ai`), cross-language/abbreviation semantic clash merging (`ai_semantic_clash`), round commentary (`ai_commentary`), AI category generation (`ai_categories`, `custom_theme`), Host `ai_rejudge_round` action, non-blocking `StopConsumer` (`ai_thinking` / `ai_thinking_done`), and lobby/reveal UI updates.
+  - **Rank It! (`rankit/`)**: AI spectrum theme generation (`generate_rankit_ai_prompt`, enforcing `allow_nsfw` guard), mid-level `reroll_prompt` (returning unrevealed cards to hand), strictly post-reveal AI commentary (`generate_rankit_reveal_commentary`), non-blocking `RankitConsumer`, and UI controls (`🎲 New AI Theme`, `#ai-status-pill`, `#ai-commentary-box`).
+  - **Word Impostor (`impostor/`)**: AI secret word triplet generation (`generate_impostor_ai_pair`, preserving `custom_deck` priority), AI semantic Last-Chance Steal verification (`verify_impostor_steal_with_ai`), strictly post-reveal detective commentary (`generate_impostor_round_commentary`), non-blocking `ImpostorConsumer`, and UI updates (`🤖 AI Verified Steal`, `#reveal-ai-commentary`).
+  - **SmartN (`smartn/`)**: AI 10-capsule card generation (`generate_smartn_ai_card`) with universal slot shuffling (`1..N`) and zero-spoiler masking, AI semantic chat answer matching (`match_smartn_chat_with_ai`), mid-round `reroll_card`, post-round AI commentary (`generate_smartn_round_commentary`), non-blocking `SmartNConsumer`, and Smartbox/GM UI controls.
+  - **Tests & Documentation**: Added isolated AI mocks and comprehensive unit/WebSocket/JS tests across all four games, updated per-game `AGENTS.md`, `docs/reference/reference-websocket-actions-and-url-routes.md`, and the homelab Action Log.
+
+## [v178] - 2026-12-07
+
+### Added & Improved
+- **Don't Say the Same Thing as Me (`dontsay/`) & Prompt Engine AI Integration Upgrade**:
+  - **CT 104 `qwen4:35b` OpenAI-Compatible Primary Path (`gamerooms/prompt_engine/evaluator.py`)**: Upgraded inference from legacy Ollama `qwen3:30b` to CT 104's Gufo/llama-swap `/v1/chat/completions` endpoint (`qwen4:35b`, `reasoning_effort="none"`, `response_format={"type": "json_object"}`), stripping `<think>` blocks and code fences, with fallback to Ollama `/api/generate` (`think: false`) and optional Gemini (`GEMINI_API_KEY`). Added cached `get_ai_status()` (30s TTL) and in-memory verdict caching (`_ANSWER_VERDICT_CACHE`).
+  - **Single-Call Batched Round Adjudication (`evaluate_round_with_ai`)**: Replaced per-answer `ThreadPoolExecutor` bursts with a single batched AI Judge call that evaluates validity and obscurity across all submitted answers in the room's language, detects **semantic collisions** (synonyms, abbreviations, full vs. short names, cross-language equivalents such as `"France"` ↔ `"França"` and `"UK"` ↔ `"United Kingdom"`), and generates a 1-sentence witty AI Judge round commentary.
+  - **AI Prompt Generation & Mid-Round Reroll (`generate_ai_prompt`, `reroll_prompt`)**: Added optional AI-generated fresh prompts (`ai_prompts`) and custom themes (`custom_theme`), Goldilocks cardinality targeting, non-repeating history tracking, graceful fallback to curated decks, and Host `🎲 New Prompt` mid-round reroll.
+  - **Host AI Re-Judge & Oral Table AI Check (`ai_rejudge_round`, `ai_check_oral_answers`)**: Added full-round AI re-evaluation with clean `pre_round_scores` / `pre_round_eliminated` rollback (and no-op safety when AI is offline), Oral Table `🤖 AI Check Spoken Words` suggestions, and fixed `ai_arbitrate_answer` to force live AI verification, respect `obscurity_bonus`, and accurately report `unverified_fallback` when offline.
+  - **Non-Blocking Async Consumer & Live UI (`dontsay/consumers.py`, `templates/dontsay/game.html`)**: Offloaded all AI calls via `asyncio.to_thread()` behind per-event-loop/per-room `asyncio.Lock` synchronization, added `ai_thinking` / `ai_thinking_done` WebSocket events and loading banners, live lobby AI status pill, semantic clash reason pills, AI Judge commentary card, and click-locked Host AI controls.
+  - **K8s Config & Test Coverage**: Added `OLLAMA_URL` and `OLLAMA_MODEL` defaults to `k8s/base/django/configmap.yaml`, added comprehensive unit and WebSocket integration tests in `dontsay/tests.py`, and updated `dontsay/AGENTS.md` and `docs/reference/reference-websocket-actions-and-url-routes.md`.
+
 ## [v177] - 2026-12-04
 
 ### Fixed & Improved

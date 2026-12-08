@@ -49,12 +49,19 @@ def mock_redis_and_channels(monkeypatch, settings):
         return {
             "valid": True,
             "is_obscure": is_obs,
-            "source": "fast_test_eval",
+            "source": "ai_evaluation" if use_ai else "fast_test_eval",
             "reason": "Test verified",
             "pending_host_review": False,
         }
 
     monkeypatch.setattr("dontsay.game_state.validate_player_answer", _fast_eval)
+    monkeypatch.setattr("dontsay.game_state.evaluate_round_with_ai", lambda *a, **kw: None)
+    monkeypatch.setattr("dontsay.game_state.check_semantic_duplicates_with_ai", lambda *a, **kw: None)
+    monkeypatch.setattr("dontsay.game_state.clarify_ruling_with_ai", lambda *a, **kw: None)
+    monkeypatch.setattr(
+        "dontsay.game_state.get_ai_status",
+        lambda force=False: {"available": True, "provider": "local", "model": "qwen4:35b", "models": ["qwen4:35b"]},
+    )
 
 
 @pytest.mark.django_db
@@ -472,10 +479,19 @@ class TestTheMeAndOralModesAndHostTransfer:
 
         from dontsay.game_state import transfer_host
 
+        state["admin_token"] = "orig_tok"
+        old_admin_token = state["admin_token"]
         assert transfer_host(state, p2["id"]) is True
         assert state["creator_id"] == p2["id"]
         assert state["creator"] == "NewHostCandidate"
         assert is_player_admin(state, p2) is True
+        assert is_player_admin(state, p1) is False
+        assert p1["is_admin"] is False
+        assert state["admin_token"] != old_admin_token
+
+        # Reconnecting the demoted host with stale is_admin=True must NOT restore host powers
+        _, p1_re, _ = add_player(state, "OriginalHost", token=p1["token"], is_admin=True)
+        assert is_player_admin(state, p1_re) is False
 
     def test_the_me_elimination_mode_regular_players_no_clash(self):
         from dontsay.game_state import submit_the_me_answer
@@ -708,3 +724,758 @@ class TestTheMeAndOralModesAndHostTransfer:
         view = get_sanitized_player_view(state, p1["token"])
         assert "server_time" in view
         assert "round_countdown_until" in view
+
+
+@pytest.mark.django_db
+class TestDontSayAIIntegration:
+    """Tests for batched AI round judging, semantic collisions, AI prompts, and WS events."""
+
+    def test_openai_primary_think_stripping_and_ollama_fallback(self, monkeypatch):
+        from gamerooms.prompt_engine import evaluator
+
+        calls = []
+
+        def _fake_openai(system_prompt, user_prompt, model=None, timeout=8.0, max_tokens=700, temperature=0.1):
+            calls.append(("openai", model))
+            return '<think>reasoning trace</think>```json\n{"valid": true, "is_obscure": true, "reason": "Rare island"}\n```'
+
+        monkeypatch.setattr(evaluator, "_query_openai_chat", _fake_openai)
+        monkeypatch.setattr(
+            evaluator, "query_ollama", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("unexpected"))
+        )
+
+        parsed = evaluator.query_llm_json("sys", "usr")
+        assert parsed == {"valid": True, "is_obscure": True, "reason": "Rare island"}
+        assert calls[0][0] == "openai"
+
+        # Fallback to Ollama when OpenAI endpoint returns None
+        monkeypatch.setattr(evaluator, "_query_openai_chat", lambda *a, **kw: None)
+        monkeypatch.setattr(
+            evaluator,
+            "query_ollama",
+            lambda prompt, model=None, timeout=5.5: '{"valid": false, "is_obscure": false, "reason": "Fictional"}',
+        )
+        parsed_fb = evaluator.query_llm_json("sys", "usr")
+        assert parsed_fb["valid"] is False
+        assert parsed_fb["reason"] == "Fictional"
+
+    def test_batched_round_eval_semantic_clash_obscure_invalid_commentary(self, monkeypatch):
+        import json
+
+        from gamerooms.prompt_engine import evaluator
+
+        evaluator._ANSWER_VERDICT_CACHE.clear()
+        llm_calls = []
+
+        def _fake_batch_llm(system_prompt, user_prompt, **kwargs):
+            llm_calls.append(user_prompt)
+            payload = json.loads(user_prompt)
+            text_to_id = {item["text"]: item["id"] for item in payload["answers"]}
+            return {
+                "evaluations": {
+                    text_to_id["Germany"]: {"valid": True, "is_obscure": False, "reason": "European country."},
+                    text_to_id["Alemanha"]: {"valid": True, "is_obscure": False, "reason": "Portuguese for Germany."},
+                    text_to_id["UK"]: {"valid": True, "is_obscure": False, "reason": "Abbreviation for UK."},
+                    text_to_id["United Kingdom"]: {"valid": True, "is_obscure": False, "reason": "European country."},
+                    text_to_id["San Marino"]: {"valid": True, "is_obscure": True, "reason": "Rare microstate."},
+                    text_to_id["Narnia"]: {"valid": False, "is_obscure": False, "reason": "Fictional world."},
+                },
+                "semantic_clusters": [
+                    {
+                        "ids": [text_to_id["Germany"], text_to_id["Alemanha"]],
+                        "canonical": "Germany",
+                        "reason": "Cross-language translation of Germany.",
+                    },
+                    {
+                        "ids": [text_to_id["UK"], text_to_id["United Kingdom"]],
+                        "canonical": "United Kingdom",
+                        "reason": "Abbreviation and full country name.",
+                    },
+                ],
+                "commentary": "Narnia is not in the Schengen Area!",
+            }
+
+        monkeypatch.setattr(evaluator, "query_llm_json", _fake_batch_llm)
+        monkeypatch.setattr("dontsay.game_state.evaluate_round_with_ai", evaluator.evaluate_round_with_ai)
+        monkeypatch.setattr("dontsay.game_state.validate_player_answer", evaluator.validate_player_answer)
+
+        state = create_game("AIBATCH1")
+        players = []
+        for idx, name in enumerate(["Alice", "Bob", "Carol", "Dave", "Eve", "Frank"]):
+            _, p, _ = add_player(state, name, is_admin=(idx == 0))
+            players.append(p)
+
+        start_game(state)
+        state["current_prompt"] = {
+            "id": "geo_eu",
+            "text": "Name a country in Europe",
+            "sample_answers": ["France", "Spain"],
+            "obscurity_examples": [],
+        }
+        submitted_words = ["Germany", "Alemanha", "UK", "United Kingdom", "San Marino", "Narnia"]
+        for p, word in zip(players, submitted_words):
+            submit_answer(state, p["id"], word)
+
+        assert len(llm_calls) == 1
+        assert state["phase"] == "reveal"
+        rr = state["round_results"]
+        assert rr["ai_commentary"] == "Narnia is not in the Schengen Area!"
+        assert rr["total_clashes"] == 2
+        assert rr["semantic_clash_count"] == 2
+
+        res = rr["player_results"]
+        assert res[players[0]["id"]]["status"] == "clash"
+        assert res[players[1]["id"]]["status"] == "clash"
+        assert res[players[2]["id"]]["status"] == "clash"
+        assert res[players[3]["id"]]["status"] == "clash"
+        assert res[players[4]["id"]]["status"] == "unique"
+        assert res[players[4]["id"]]["is_obscure"] is True
+        assert res[players[4]["id"]]["points_awarded"] == 150
+        assert res[players[5]["id"]]["status"] == "invalid"
+        assert res[players[5]["id"]]["points_awarded"] == 0
+
+    def test_the_me_semantic_collision_eliminates_guesser(self, monkeypatch):
+        import json
+
+        from dontsay.game_state import submit_the_me_answer
+        from gamerooms.prompt_engine import evaluator
+
+        def _fake_me_llm(system_prompt, user_prompt, **kwargs):
+            payload = json.loads(user_prompt)
+            text_to_id = {item["text"]: item["id"] for item in payload["answers"]}
+            return {
+                "evaluations": {
+                    text_to_id["United States"]: {"valid": True, "is_obscure": False, "reason": "Valid country."},
+                    text_to_id["USA"]: {"valid": True, "is_obscure": False, "reason": "Abbreviation for US."},
+                    text_to_id["Canada"]: {"valid": True, "is_obscure": False, "reason": "Valid country."},
+                },
+                "semantic_clusters": [
+                    {
+                        "ids": [text_to_id["United States"], text_to_id["USA"]],
+                        "canonical": "United States",
+                        "reason": "Abbreviation and full name.",
+                    }
+                ],
+                "commentary": "USA and United States are the same trap!",
+            }
+
+        monkeypatch.setattr(evaluator, "query_llm_json", _fake_me_llm)
+        monkeypatch.setattr("dontsay.game_state.evaluate_round_with_ai", evaluator.evaluate_round_with_ai)
+        monkeypatch.setattr("dontsay.game_state.validate_player_answer", evaluator.validate_player_answer)
+
+        state = create_game("AIMEME1")
+        _, p_me, _ = add_player(state, "HostME", is_admin=True)
+        _, p_trap, _ = add_player(state, "Bob")
+        _, p_safe, _ = add_player(state, "Carol")
+
+        update_settings(state, {"game_mode": "the_me", "the_me_rotation": "host_fixed", "ai_semantic_clash": True})
+        start_game(state)
+        state["current_prompt"] = {"id": "c1", "text": "Name a country", "sample_answers": []}
+
+        submit_the_me_answer(state, p_me["id"], "United States")
+        submit_answer(state, p_trap["id"], "USA")
+        submit_answer(state, p_safe["id"], "Canada")
+
+        assert state["phase"] == "reveal"
+        rr = state["round_results"]
+        assert rr["player_results"][p_trap["id"]]["status"] == "caught_by_me"
+        assert p_trap["eliminated"] is True
+        assert rr["player_results"][p_safe["id"]]["status"] == "escaped_me"
+        assert p_safe["eliminated"] is False
+
+    def test_ai_arbitrate_forces_ai_respects_obscurity_and_honest_offline(self, monkeypatch):
+        from dontsay.game_state import ai_arbitrate_answer
+        from gamerooms.prompt_engine import evaluator
+
+        evaluator._ANSWER_VERDICT_CACHE.clear()
+        monkeypatch.setattr("dontsay.game_state.validate_player_answer", evaluator.validate_player_answer)
+
+        state = create_game("AIARB2")
+        _, p1, _ = add_player(state, "Host", is_admin=True)
+        _, p2, _ = add_player(state, "Guest")
+        update_settings(state, {"obscurity_bonus": False, "ai_validation": False})
+        start_game(state)
+        state["current_prompt"] = {"id": "p1", "text": "Name a European country", "sample_answers": ["France"]}
+
+        submit_answer(state, p1["id"], "France")
+        submit_answer(state, p2["id"], "Portugal")
+        assert state["phase"] == "reveal"
+
+        # 1. Offline AI should honestly set source='unverified_fallback', not 'ai_evaluation'
+        monkeypatch.setattr(evaluator, "query_llm_json", lambda *a, **kw: None)
+        assert ai_arbitrate_answer(state, p2["id"]) is True
+        assert state["round_results"]["player_results"][p2["id"]]["source"] == "unverified_fallback"
+
+        # 2. Online AI overrides even curated sample when force_ai=True, and honors obscurity_bonus=False
+        monkeypatch.setattr(
+            evaluator,
+            "query_llm_json",
+            lambda *a, **kw: {"valid": True, "is_obscure": True, "reason": "Nice pick"},
+        )
+        assert ai_arbitrate_answer(state, p1["id"]) is True
+        p1_res = state["round_results"]["player_results"][p1["id"]]
+        assert p1_res["source"] == "ai_evaluation"
+        assert p1_res["is_obscure"] is False
+        assert p1_res["points_awarded"] == 100
+
+    def test_ai_rejudge_round_rollback_and_offline_noop(self, monkeypatch):
+        from dontsay.game_state import ai_rejudge_round
+
+        state = create_game("REJUDGE1")
+        _, p1, _ = add_player(state, "Alice", is_admin=True)
+        _, p2, _ = add_player(state, "Bob")
+        update_settings(state, {"ai_validation": False})
+        start_game(state)
+        state["current_prompt"] = {"id": "p1", "text": "Name a European country", "sample_answers": ["Germany"]}
+
+        submit_answer(state, p1["id"], "Germany")
+        submit_answer(state, p2["id"], "Alemanha")
+        assert state["phase"] == "reveal"
+        assert p1["score"] == 100
+        assert p2["score"] == 100
+
+        # Offline returns False without mutating scores
+        monkeypatch.setattr("dontsay.game_state.evaluate_round_with_ai", lambda *a, **kw: None)
+        assert ai_rejudge_round(state) is False
+        assert p1["score"] == 100
+        assert p2["score"] == 100
+
+        # Online AI detects semantic clash & rolls back pre-round scores cleanly
+        monkeypatch.setattr(
+            "dontsay.game_state.evaluate_round_with_ai",
+            lambda *a, **kw: {
+                "evaluations": {
+                    "germany": {"valid": True, "is_obscure": False, "reason": "Valid"},
+                    "alemanha": {"valid": True, "is_obscure": False, "reason": "Valid"},
+                },
+                "semantic_merges": [
+                    {"keys": ["germany", "alemanha"], "canonical": "Germany", "reason": "Same country"}
+                ],
+                "commentary": "Same country in two languages!",
+                "model": "qwen4:35b",
+            },
+        )
+        assert ai_rejudge_round(state) is True
+        assert p1["score"] == 0
+        assert p2["score"] == 0
+        assert state["round_results"]["total_clashes"] == 1
+        assert state["round_results"]["ai_commentary"] == "Same country in two languages!"
+
+    def test_ai_prompt_generation_fallback_and_reroll(self, monkeypatch):
+        from dontsay.game_state import reroll_prompt
+        from gamerooms.prompt_engine import evaluator
+
+        monkeypatch.setattr(
+            evaluator,
+            "query_llm_json",
+            lambda *a, **kw: {
+                "text": "Name a classic 90s sci-fi movie",
+                "sample_answers": ["The Matrix", "Jurassic Park", "Terminator 2", "Men in Black"],
+                "obscurity_examples": ["Dark City", "Gattaca"],
+                "cardinality": 25,
+            },
+        )
+
+        state = create_game("AIPROMPT1", language="en")
+        _, p1, _ = add_player(state, "Host", is_admin=True)
+        _, p2, _ = add_player(state, "Guest")
+        update_settings(state, {"ai_prompts": True, "custom_theme": "90s Movies"})
+        start_game(state)
+
+        assert state["current_prompt"]["is_ai_generated"] is True
+        assert state["current_prompt"]["text"] == "Name a classic 90s sci-fi movie"
+        assert state["current_prompt"]["custom_theme"] == "90s Movies"
+
+        # Submit one answer, then host rerolls prompt -> resets round_answers & draws new prompt
+        submit_answer(state, p1["id"], "The Matrix")
+        assert p1["id"] in state["round_answers"]
+
+        monkeypatch.setattr(
+            evaluator,
+            "query_llm_json",
+            lambda *a, **kw: {
+                "text": "Name a famous animated Pixar film",
+                "sample_answers": ["Toy Story", "Finding Nemo", "Up", "Coco"],
+                "obscurity_examples": ["Luca"],
+                "cardinality": 20,
+            },
+        )
+        assert reroll_prompt(state, prefer_ai=True) is True
+        assert state["round_answers"] == {}
+        assert state["current_prompt"]["text"] == "Name a famous animated Pixar film"
+
+        # Fallback cleanly to curated deck if AI returns None
+        monkeypatch.setattr(evaluator, "query_llm_json", lambda *a, **kw: None)
+        assert reroll_prompt(state, prefer_ai=True) is True
+        assert bool(state["current_prompt"]["text"])
+
+    def test_websocket_ai_actions_and_thinking_events(self, db, monkeypatch):
+        code = "WSAI001"
+        create_game(code, title="WS AI Match")
+
+        monkeypatch.setattr(
+            "dontsay.game_state.evaluate_round_with_ai",
+            lambda *a, **kw: {
+                "evaluations": {
+                    "germany": {"valid": True, "is_obscure": False, "reason": "Valid"},
+                    "alemanha": {"valid": True, "is_obscure": False, "reason": "Valid"},
+                },
+                "semantic_merges": [
+                    {"keys": ["germany", "alemanha"], "canonical": "Germany", "reason": "Same country"}
+                ],
+                "commentary": "Double Germany trouble!",
+                "model": "qwen4:35b",
+            },
+        )
+        monkeypatch.setattr(
+            "gamerooms.prompt_engine.evaluator.query_llm_json",
+            lambda *a, **kw: {
+                "text": "Name a European capital city",
+                "sample_answers": ["Paris", "Lisbon", "Madrid", "Rome"],
+                "obscurity_examples": ["Vaduz"],
+                "cardinality": 40,
+            },
+        )
+
+        async def _run():
+            comm_h = WebsocketCommunicator(application, f"/ws/dontsay/{code}/")
+            ok_h, _ = await comm_h.connect()
+            assert ok_h
+            comm_g = WebsocketCommunicator(application, f"/ws/dontsay/{code}/")
+            ok_g, _ = await comm_g.connect()
+            assert ok_g
+
+            async def _recv_until(comm, predicate):
+                for _ in range(25):
+                    msg = await comm.receive_json_from(timeout=2)
+                    if predicate(msg):
+                        return msg
+                raise AssertionError("Timed out waiting for expected WebSocket message")
+
+            await comm_h.send_json_to({"action": "join", "name": "Host"})
+            await _recv_until(comm_h, lambda m: m.get("viewer", {}).get("name") == "Host")
+            await comm_g.send_json_to({"action": "join", "name": "Guest"})
+            await _recv_until(comm_g, lambda m: m.get("viewer", {}).get("name") == "Guest")
+
+            await comm_h.send_json_to({"action": "start_game"})
+            await _recv_until(comm_h, lambda m: m.get("phase") == "answering")
+
+            # Host rerolls prompt via WS -> emits ai_thinking then updated prompt
+            await comm_h.send_json_to({"action": "reroll_prompt", "prefer_ai": True})
+            ev = await _recv_until(
+                comm_h, lambda m: m.get("type") == "game.event" and m.get("event_type") == "ai_thinking"
+            )
+            assert "prompt" in ev["message"].lower()
+            rerolled = await _recv_until(
+                comm_h, lambda m: m.get("current_prompt", {}).get("text") == "Name a European capital city"
+            )
+            assert rerolled["current_prompt"]["is_ai_generated"] is True
+
+            # Players submit -> reveals with AI commentary
+            await comm_h.send_json_to({"action": "submit_answer", "answer": "Germany"})
+            await comm_g.send_json_to({"action": "submit_answer", "answer": "Alemanha"})
+            rev = await _recv_until(comm_h, lambda m: m.get("phase") == "reveal")
+            assert rev["round_results"]["ai_commentary"] == "Double Germany trouble!"
+
+            # Host invokes ai_rejudge_round via WS
+            await comm_h.send_json_to({"action": "ai_rejudge_round"})
+            rejudged = await _recv_until(
+                comm_h,
+                lambda m: any("AI Re-Judge" in e.get("text", "") for e in m.get("activity_log", [])),
+            )
+            assert rejudged["round_results"]["total_clashes"] == 1
+
+            # Host switches to oral_table and checks spoken words via WS
+            await comm_h.send_json_to({"action": "update_settings", "settings": {"game_mode": "oral_table"}})
+            await comm_h.send_json_to({"action": "start_game"})
+            oral_state = await _recv_until(comm_h, lambda m: m.get("phase") == "oral_speaking")
+            pids = [p["id"] for p in oral_state["players"]]
+            await comm_h.send_json_to({"action": "ai_check_oral", "answers": {pids[0]: "Germany", pids[1]: "Alemanha"}})
+            sugg = await _recv_until(comm_h, lambda m: m.get("type") == "oral_ai_suggestions")
+            assert sugg["ai_used"] is True
+            assert sugg["verdicts"][pids[0]]["status"] == "clash"
+            assert sugg["verdicts"][pids[1]]["status"] == "clash"
+
+            await comm_h.disconnect()
+            await comm_g.disconnect()
+
+        async_to_sync(_run)()
+
+
+@pytest.mark.django_db
+class TestDontSayGameplayFixes:
+    """Tests for timer auto-end, answer_ack/lag grace, single-host transfer, bonus toggle, and UI controls."""
+
+    def test_round_timeout_expiry_and_client_game_time_grace(self):
+        import time
+
+        from dontsay.game_state import expire_round_if_timed_out, get_round_deadline
+
+        state = create_game("TIME01")
+        update_settings(state, {"ai_validation": False, "round_timer": 30})
+        _, p1, _ = add_player(state, "Alice", is_admin=True)
+        _, p2, _ = add_player(state, "Bob")
+        start_game(state)
+
+        deadline = get_round_deadline(state)
+        assert deadline is not None
+        # Cannot expire prematurely
+        assert expire_round_if_timed_out(state, expected_round=1) is False
+
+        # Backdate deadline to 0.5s ago -> late submission rejected, in-flight client_game_time accepted
+        now = time.time()
+        expired_deadline = now - 0.5
+        state["round_timer_ends_at"] = expired_deadline
+        state["round_timer_started_at"] = expired_deadline - 30
+
+        assert submit_answer(state, p1["id"], "LateNoTimestamp") is False
+        assert submit_answer(state, p2["id"], "LateTimestamp", client_game_time=now) is False
+        assert (
+            submit_answer(
+                state,
+                p1["id"],
+                "ValidInFlight",
+                client_game_time=expired_deadline - 0.1,
+                round_num=1,
+            )
+            is True
+        )
+        assert state["round_answers"][p1["id"]]["raw"] == "ValidInFlight"
+
+        # Wrong round_num rejected even while active
+        assert submit_answer(state, p2["id"], "WrongRound", round_num=99) is False
+
+        # Timeout expiry reveals round cleanly
+        assert expire_round_if_timed_out(state, expected_round=1) is True
+        assert state["phase"] == "reveal"
+        assert state["round_results"]["player_results"][p1["id"]]["raw_answer"] == "ValidInFlight"
+
+    def test_obscurity_bonus_toggle_and_ws_actions(self, monkeypatch):
+        import time
+
+        from dontsay.game_state import get_game, toggle_answer_obscure
+
+        state = create_game("OBSTOG1")
+        update_settings(state, {"ai_validation": False, "obscurity_bonus": True})
+        _, host, _ = add_player(state, "Host", is_admin=True)
+        _, bob, _ = add_player(state, "Bob")
+        start_game(state)
+
+        prompt_samples = state["current_prompt"].get("sample_answers") or ["common"]
+        obs_examples = state["current_prompt"].get("obscurity_examples") or []
+        submit_answer(state, host["id"], prompt_samples[0])
+        submit_answer(state, bob["id"], obs_examples[0] if obs_examples else "RareUniqueAnswer99")
+        assert state["phase"] == "reveal"
+
+        # Add +50 bonus to a non-obscure unique answer
+        host_res = state["round_results"]["player_results"][host["id"]]
+        was_obs = host_res["is_obscure"]
+        base_pts = host_res["points_awarded"]
+        assert toggle_answer_obscure(state, host["id"]) is True
+        host_res = state["round_results"]["player_results"][host["id"]]
+        assert host_res["is_obscure"] is (not was_obs)
+        assert host_res["points_awarded"] == (base_pts - 50 if was_obs else base_pts + 50)
+        assert host["score"] == host_res["points_awarded"]
+
+        # Flip back
+        assert toggle_answer_obscure(state, host["id"]) is True
+        assert state["round_results"]["player_results"][host["id"]]["points_awarded"] == base_pts
+
+        # Reject invalid answer bonus toggle
+        toggle_answer_validity(state, bob["id"], False)
+        assert toggle_answer_obscure(state, bob["id"]) is False
+
+        # WebSocket test: single-host transfer revokes old host, answer_ack arrives, round_timeout auto-reveals, toggle_obscure updates score
+        room = Room.objects.create(code="DSFIXWS", title="DS Fixes WS", game_type="dontsay")
+        ws_state = create_game(room.code)
+        ws_state["admin_token"] = "tok_admin_init"
+        save_game(room.code, ws_state)
+
+        async def _run():
+            h = WebsocketCommunicator(application, f"/ws/dontsay/{room.code}/")
+            g = WebsocketCommunicator(application, f"/ws/dontsay/{room.code}/")
+            assert (await h.connect())[0]
+            assert (await g.connect())[0]
+
+            async def _recv_until(comm, predicate):
+                for _ in range(25):
+                    msg = await comm.receive_json_from(timeout=2)
+                    if predicate(msg):
+                        return msg
+                raise AssertionError("Timed out waiting for WS message")
+
+            await h.send_json_to({"action": "join", "name": "HostOne", "admin_token": "tok_admin_init"})
+            await _recv_until(h, lambda m: m.get("viewer", {}).get("name") == "HostOne")
+            await g.send_json_to({"action": "join", "name": "HostTwo"})
+            g_join = await _recv_until(g, lambda m: m.get("viewer", {}).get("name") == "HostTwo")
+            g_id = g_join["viewer"]["id"]
+
+            # Transfer host -> HostOne loses is_admin immediately
+            await h.send_json_to({"action": "transfer_host", "target_id": g_id})
+            h_after = await _recv_until(h, lambda m: m.get("creator_id") == g_id)
+            assert h_after["viewer"]["is_admin"] is False
+            g_after = await _recv_until(g, lambda m: m.get("creator_id") == g_id)
+            assert g_after["viewer"]["is_admin"] is True
+
+            # Old host cannot start_game; new host can
+            await h.send_json_to({"action": "start_game"})
+            err = await _recv_until(h, lambda m: m.get("type") == "error")
+            assert "only the host" in err["msg"].lower()
+
+            await g.send_json_to({"action": "start_game"})
+            started = await _recv_until(h, lambda m: m.get("phase") == "answering")
+            rnum = started["round_num"]
+
+            # Player submits answer -> receives explicit answer_ack
+            await h.send_json_to(
+                {
+                    "action": "submit_answer",
+                    "answer": "Switzerland",
+                    "client_game_time": time.time(),
+                    "round_num": rnum,
+                    "seq": 7,
+                }
+            )
+            ack = await _recv_until(h, lambda m: m.get("type") == "answer_ack")
+            assert ack["ok"] is True
+            assert ack["seq"] == 7
+            assert ack["answer"] == "Switzerland"
+
+            # Expire deadline on server state and trigger round_timeout from non-host client
+            cur = get_game(room.code)
+            cur["round_timer_ends_at"] = time.time() - 1.0
+            cur["round_timer_started_at"] = cur["round_timer_ends_at"] - 45
+            save_game(room.code, cur)
+
+            await h.send_json_to({"action": "round_timeout", "round_num": rnum})
+            rev = await _recv_until(g, lambda m: m.get("phase") == "reveal")
+            h_pid = h_after["viewer"]["id"]
+            assert rev["round_results"]["player_results"][h_pid]["raw_answer"] == "Switzerland"
+
+            # New host marks Switzerland valid if invalid, then toggles +50 bonus
+            await g.send_json_to({"action": "toggle_validity", "player_id": h_pid, "is_valid": True})
+            v_state = await _recv_until(g, lambda m: m["round_results"]["player_results"][h_pid]["is_valid"] is True)
+            pts_before = v_state["round_results"]["player_results"][h_pid]["points_awarded"]
+            await g.send_json_to({"action": "toggle_obscure", "player_id": h_pid})
+            obs_state = await _recv_until(
+                g,
+                lambda m: m["round_results"]["player_results"][h_pid]["points_awarded"] != pts_before,
+            )
+            assert abs(obs_state["round_results"]["player_results"][h_pid]["points_awarded"] - pts_before) == 50
+
+            await h.disconnect()
+            await g.disconnect()
+
+        async_to_sync(_run)()
+
+    def test_dontsay_template_js_syntax_and_textarea_controls(self, client, db):
+        import re
+        import shutil
+        import subprocess
+        import tempfile
+
+        room = Room.objects.create(code="DSJS01", title="Don't Say JS", game_type="dontsay")
+        resp = client.get(reverse("gamerooms:dontsay:play", kwargs={"code": room.code}) + "?name=Marco")
+        assert resp.status_code == 200
+        html = resp.content.decode("utf-8")
+        assert '<textarea id="input-answer"' in html
+        assert "toggleObscure(" in html
+        assert "handleAnswerAck(" in html
+        assert "round_timeout" in html
+        assert "aiCheckDuplicates(" in html
+        assert "openClarifyModal(" in html
+        assert 'id="modal-ai-clarify"' in html
+
+        if shutil.which("node"):
+            for s in re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S):
+                if not s.strip():
+                    continue
+                with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as tf:
+                    tf.write(s)
+                    tf_path = tf.name
+                proc = subprocess.run(["node", "--check", tf_path], capture_output=True, text=True)
+                assert proc.returncode == 0, f"JS syntax error in dontsay/game.html: {proc.stderr}"
+
+    def test_ai_check_duplicates_and_clarify_ruling(self, monkeypatch):
+        from dontsay.game_state import ai_check_duplicates, ai_clarify_ruling, evaluate_and_reveal_round
+
+        state = create_game("AIDUPE1")
+        update_settings(state, {"ai_validation": False, "collision_mode": "classic", "obscurity_bonus": False})
+        _, alice, _ = add_player(state, "Alice", is_admin=True)
+        _, bob, _ = add_player(state, "Bob")
+        _, carol, _ = add_player(state, "Carol")
+        start_game(state)
+
+        submit_answer(state, alice["id"], "French fries")
+        submit_answer(state, bob["id"], "Batatas fritas")
+        submit_answer(state, carol["id"], "Pizza")
+        assert state["phase"] == "reveal"
+        assert state["players"][alice["id"]]["score"] == 100
+        assert state["players"][bob["id"]]["score"] == 100
+        assert state["players"][carol["id"]]["score"] == 100
+
+        # Offline fallback returns (False, ...) cleanly
+        ok_off, _ = ai_check_duplicates(state)
+        assert ok_off is False
+        ok_clar_off, _ = ai_clarify_ruling(state, alice["id"], "Does translation count?")
+        assert ok_clar_off is False
+
+        # Mock multilingual / conceptual duplicate detection
+        monkeypatch.setattr(
+            "dontsay.game_state.check_semantic_duplicates_with_ai",
+            lambda **kwargs: {
+                "duplicate_groups": [
+                    {
+                        "player_ids": [alice["id"], bob["id"]],
+                        "canonical": "French fries",
+                        "confidence": "high",
+                        "reason": "Same fried potato dish in English and Portuguese",
+                    }
+                ],
+                "summary": "Alice and Bob gave the same answer in English and Portuguese.",
+                "model": "qwen4:35b",
+            },
+        )
+        ok_dup, summary = ai_check_duplicates(state, apply_merges=True)
+        assert ok_dup is True
+        assert "English and Portuguese" in summary
+        rr = state["round_results"]
+        assert rr["total_clashes"] == 1
+        assert rr["semantic_clash_count"] == 1
+        assert state["players"][alice["id"]]["score"] == 0
+        assert state["players"][bob["id"]]["score"] == 0
+        assert state["players"][carol["id"]]["score"] == 100
+        assert rr["ai_duplicate_report"]["applied"] is True
+
+        # Re-running duplicate check updates clash group cleanly without duplicating clash_groups
+        ok_dup2, _ = ai_check_duplicates(state, apply_merges=True)
+        assert ok_dup2 is True
+        assert len(rr["clash_groups"]) == 1
+
+        # Clarification adds rich explanation without altering scores
+        monkeypatch.setattr(
+            "dontsay.game_state.clarify_ruling_with_ai",
+            lambda **kwargs: {
+                "headline": "Both translations refer to French fries and collide.",
+                "explanation": "In the spirit of the game, answering the exact same dish in another language expresses the same idea and triggers a clash.",
+                "spirit_note": "Keep both players clashed cleanly.",
+                "recommended_valid": True,
+                "recommended_obscure": False,
+                "recommended_clash_with": [bob["id"]],
+                "duplicate_notes": ["Alice & Bob both wrote fried potatoes."],
+                "model": "qwen4:35b",
+            },
+        )
+        ok_clar, headline = ai_clarify_ruling(state, alice["id"], "Portuguese translation fair clash?")
+        assert ok_clar is True
+        assert "French fries" in headline
+        assert len(rr["ai_clarifications"]) == 1
+        assert (
+            rr["player_results"][alice["id"]]["ai_clarification"]["spirit_note"] == "Keep both players clashed cleanly."
+        )
+        assert state["players"][alice["id"]]["score"] == 0
+        assert state["players"][carol["id"]]["score"] == 100
+
+        # The ME mode respects only groups containing The ME
+        me_state = create_game("AIDUPEME")
+        update_settings(me_state, {"game_mode": "the_me", "the_me_rotation": "host_fixed", "ai_validation": False})
+        _, me_h, _ = add_player(me_state, "HostME", is_admin=True)
+        _, p2, _ = add_player(me_state, "P2")
+        _, p3, _ = add_player(me_state, "P3")
+        start_game(me_state)
+        from dontsay.game_state import submit_the_me_answer
+
+        submit_the_me_answer(me_state, me_h["id"], "Dead phone")
+        submit_answer(me_state, p2["id"], "Out of battery")
+        submit_answer(me_state, p3["id"], "Broken screen")
+        if me_state["phase"] != "reveal":
+            evaluate_and_reveal_round(me_state)
+        assert me_state["players"][p2["id"]]["eliminated"] is False
+
+        monkeypatch.setattr(
+            "dontsay.game_state.check_semantic_duplicates_with_ai",
+            lambda **kwargs: {
+                "duplicate_groups": [
+                    {
+                        "player_ids": [me_h["id"], p2["id"]],
+                        "canonical": "Dead phone",
+                        "confidence": "high",
+                        "reason": "Both mean phone has zero battery power",
+                    }
+                ],
+                "summary": "P2 expressed the exact same idea as The ME.",
+                "model": "qwen4:35b",
+            },
+        )
+        assert ai_check_duplicates(me_state, apply_merges=True)[0] is True
+        assert me_state["players"][p2["id"]]["eliminated"] is True
+        assert me_state["players"][p2["id"]]["score"] == 0
+        assert me_state["players"][me_h["id"]]["score"] == 100
+
+    def test_ws_ai_check_duplicates_and_clarify(self, db, monkeypatch):
+        room = Room.objects.create(code="DSDUPEWS", title="DS Dupe WS", game_type="dontsay")
+        monkeypatch.setattr(
+            "dontsay.game_state.check_semantic_duplicates_with_ai",
+            lambda **kwargs: {
+                "duplicate_groups": [
+                    {
+                        "player_ids": list(kwargs["answers_by_pid"].keys())[:2],
+                        "canonical": "Water",
+                        "confidence": "high",
+                        "reason": "Same beverage in English and Portuguese",
+                    }
+                ],
+                "summary": "Caught Água vs Water!",
+                "model": "qwen4:35b",
+            },
+        )
+        monkeypatch.setattr(
+            "dontsay.game_state.clarify_ruling_with_ai",
+            lambda **kwargs: {
+                "headline": "Translated synonyms count as the same idea.",
+                "explanation": "Água is Portuguese for Water, so the two players thought of the exact same concept.",
+                "spirit_note": "Treat translations as a collision.",
+                "recommended_valid": True,
+                "recommended_obscure": False,
+                "recommended_clash_with": [],
+                "duplicate_notes": [],
+                "model": "qwen4:35b",
+            },
+        )
+
+        async def _run():
+            h = WebsocketCommunicator(application, f"/ws/dontsay/{room.code}/")
+            g = WebsocketCommunicator(application, f"/ws/dontsay/{room.code}/")
+            assert (await h.connect())[0]
+            assert (await g.connect())[0]
+
+            async def _recv_until(comm, predicate):
+                for _ in range(25):
+                    msg = await comm.receive_json_from(timeout=2)
+                    if predicate(msg):
+                        return msg
+                raise AssertionError("Timed out waiting for WS message")
+
+            await h.send_json_to({"action": "join", "name": "Host"})
+            await _recv_until(h, lambda m: m.get("viewer", {}).get("name") == "Host")
+            await g.send_json_to({"action": "join", "name": "Guest"})
+            await _recv_until(g, lambda m: m.get("viewer", {}).get("name") == "Guest")
+
+            await h.send_json_to({"action": "start_game"})
+            await _recv_until(h, lambda m: m.get("phase") == "answering")
+            await h.send_json_to({"action": "submit_answer", "answer": "Water"})
+            await g.send_json_to({"action": "submit_answer", "answer": "Água"})
+            await _recv_until(h, lambda m: m.get("phase") == "reveal")
+
+            await h.send_json_to({"action": "ai_check_duplicates"})
+            s_dup = await _recv_until(h, lambda m: bool((m.get("round_results") or {}).get("ai_duplicate_report")))
+            assert s_dup["round_results"]["total_clashes"] == 1
+
+            await h.send_json_to({"action": "ai_clarify", "question": "Does PT match EN?"})
+            s_clar = await _recv_until(h, lambda m: bool((m.get("round_results") or {}).get("ai_clarifications")))
+            assert "Water" in s_clar["round_results"]["ai_clarifications"][0]["explanation"]
+
+            await h.disconnect()
+            await g.disconnect()
+
+        async_to_sync(_run)()

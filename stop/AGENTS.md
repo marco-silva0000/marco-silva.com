@@ -22,9 +22,9 @@ This document contains operational instructions, architecture invariants, and re
 
 | File | Purpose |
 | :--- | :--- |
-| `stop/game_state.py` | State lifecycle, Redis persistence, letter selection, answer normalization, scoring, rush timers. |
+| `stop/game_state.py` | State lifecycle, Redis persistence, letter selection, answer normalization, batched AI judging, scoring, rush timers. |
 | `stop/categories.py` | Category packs (`mix`, `classic`, `kids`, `geography`, `pop_culture`, `geek`), letter validation dictionary. |
-| `stop/consumers.py` | Async WebSocket consumer handling real-time inputs, STOP triggers, validation toggles, and scoring. |
+| `stop/consumers.py` | Async WebSocket consumer handling real-time inputs, non-blocking `asyncio.to_thread` AI judging, STOP triggers, validation toggles, and scoring. |
 | `templates/stop/game.html` | Fast-typing mobile input layout, interactive STOP button, synchronized rush timer, validation grid. |
 | `stop/tests.py` | Unit tests for letter validation, word normalization, clash detection, rush countdown, and scoring. |
 
@@ -64,7 +64,18 @@ In `call_stop`:
 
 // Advance to next round with new letter
 {"action": "next_round"}
+
+// Host re-runs batched AI Judge & semantic clash detection during Reveal
+{"action": "ai_rejudge_round"}
+
+// Host scans revealed answers for multilingual/conceptual same-idea duplicates
+{"action": "ai_check_duplicates"}
+
+// Host asks AI for a detailed rule/edge-case explanation on the round or one answer
+{"action": "ai_clarify", "player_id": "p1", "question": "Does Avocado count?"}
 ```
+
+Settings include `ai_validation`, `ai_semantic_clash`, `ai_categories`, and `custom_theme` (max 80 chars). Host `host_override` (`toggle_validity`) and `in_db=True` words remain authoritative over AI verdicts.
 
 ---
 

@@ -54,6 +54,17 @@ def mock_redis_and_channels(monkeypatch, settings):
     _fallback_store.clear()
     r = MockRedis()
     monkeypatch.setattr("impostor.game_state._get_redis", lambda: r)
+    monkeypatch.setattr(
+        "gamerooms.prompt_engine.evaluator.get_ai_status",
+        lambda force=False: {"available": False, "model": "qwen4:35b", "endpoint": ""},
+    )
+    monkeypatch.setattr(
+        "impostor.game_state.get_ai_status",
+        lambda force=False: {"available": False, "model": "qwen4:35b", "endpoint": ""},
+    )
+    monkeypatch.setattr("impostor.game_state.generate_impostor_ai_pair", lambda **kwargs: None)
+    monkeypatch.setattr("impostor.game_state.verify_impostor_steal_with_ai", lambda **kwargs: None)
+    monkeypatch.setattr("impostor.game_state.generate_impostor_round_commentary", lambda **kwargs: "")
     settings.CHANNEL_LAYERS = {
         "default": {
             "BACKEND": "channels.layers.InMemoryChannelLayer",
@@ -736,3 +747,114 @@ class TestConsensusVotingAndNoThemePairs:
             await c1.disconnect()
 
         async_to_sync(_run)()
+
+
+class TestImpostorAIIntegration:
+    def test_ai_pair_generation_custom_deck_priority_and_zero_spoiler(self, monkeypatch):
+        state, players = _build_4p_room(poison_mode="undercover_blind")
+        monkeypatch.setattr(
+            "impostor.game_state.generate_impostor_ai_pair",
+            lambda **kwargs: {
+                "pair_key": "ai_espresso_latte",
+                "category": "drinks",
+                "category_label": "Drinks",
+                "citizen_word": "Espresso",
+                "citizen_display": "Espresso",
+                "citizen_matches": ["espresso"],
+                "poison_word": "Cappuccino",
+                "poison_display": "Cappuccino",
+                "poison_matches": ["cappuccino"],
+                "lethal_word": "Milk",
+                "lethal_display": "Milk",
+                "lethal_matches": ["milk"],
+                "is_ai_generated": True,
+                "custom_theme": kwargs.get("custom_theme", ""),
+            },
+        )
+        # Custom deck takes priority on initial non-redraw round
+        add_custom_pair(state, players[0], "Pizza", "Calzone", "Oven")
+        update_settings(state, {"ai_pairs": True, "custom_theme": "Italian Cafe"})
+        ok, _ = start_round(state)
+        assert ok is True
+        assert state["current_pair"]["citizen_display"] == "Pizza"
+
+        # Redraw uses AI pair cleanly and masks secret citizen word from impostor
+        ok_rd, _ = start_round(state, is_redraw=True)
+        assert ok_rd is True
+        assert state["current_pair"]["citizen_display"] == "Espresso"
+        imp_id = state["impostor_id"]
+        imp_view = get_sanitized_player_view(state, viewer_id=imp_id)
+        assert imp_view["my_card"]["word"] != "Espresso"
+        assert imp_view["reveal"] is None
+
+    def test_ai_semantic_steal_verification_and_post_reveal_commentary(self, monkeypatch):
+        state, players = _build_4p_room(poison_mode="undercover_blind")
+        update_settings(state, {"ai_steal_check": True, "ai_commentary": True})
+        start_round(state)
+
+        imp_id = state["impostor_id"]
+        cit_word = state["current_pair"]["citizen_display"]
+        poison_word = state["current_pair"]["poison_display"]
+
+        monkeypatch.setattr(
+            "impostor.game_state.generate_impostor_round_commentary",
+            lambda **kwargs: f"Impostor pulled a sneaky twist on {kwargs['citizen_word']}!",
+        )
+
+        # Citizens catch the impostor -> enter last_chance phase
+        start_voting_phase(state)
+        non_imp = next(p for p in players if p["id"] != imp_id)
+        for p in players:
+            cast_vote(state, p["id"], non_imp["id"] if p["id"] == imp_id else imp_id)
+        assert state["phase"] == "last_chance"
+        assert get_sanitized_player_view(state, viewer_id=imp_id)["reveal"] is None
+
+        # Reject poison / unrelated guess first via AI verify returning False
+        monkeypatch.setattr(
+            "impostor.game_state.verify_impostor_steal_with_ai",
+            lambda **kwargs: {"matched": False, "reason": "Named the decoy word"},
+        )
+        ok_fail, _ = submit_steal_guess(state, imp_id, poison_word + " wrong")
+        assert ok_fail is True
+        assert state["phase"] == "reveal"
+        assert state["round_outcome"] == "citizens_win"
+        assert cit_word in get_sanitized_player_view(state, viewer_id=imp_id)["reveal"]["ai_commentary"]
+
+        # Start round 2 and accept semantic synonym guess via AI verify
+        start_round(state)
+        imp_id2 = state["impostor_id"]
+        non_imp2 = next(p for p in players if p["id"] != imp_id2)
+        start_voting_phase(state)
+        for p in players:
+            cast_vote(state, p["id"], non_imp2["id"] if p["id"] == imp_id2 else imp_id2)
+        assert state["phase"] == "last_chance"
+
+        monkeypatch.setattr(
+            "impostor.game_state.verify_impostor_steal_with_ai",
+            lambda **kwargs: {"matched": True, "reason": "Exact semantic equivalent"},
+        )
+        ok_steal, _ = submit_steal_guess(state, imp_id2, "clever semantic synonym")
+        assert ok_steal is True
+        assert state["phase"] == "reveal"
+        assert state["round_outcome"] == "impostor_steal"
+        assert state["steal_ai_reason"] == "Exact semantic equivalent"
+
+    def test_impostor_template_js_syntax(self, client, db):
+        import re
+        import shutil
+        import subprocess
+        import tempfile
+
+        if not shutil.which("node"):
+            return
+        room = Room.objects.create(code="IMPJS1", title="Impostor JS", game_type="impostor")
+        resp = client.get(reverse("gamerooms:impostor:play", kwargs={"code": room.code}) + "?name=Host")
+        assert resp.status_code == 200
+        for s in re.findall(r"<script[^>]*>(.*?)</script>", resp.content.decode("utf-8"), flags=re.S):
+            if not s.strip():
+                continue
+            with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as tf:
+                tf.write(s)
+                tf_path = tf.name
+            proc = subprocess.run(["node", "--check", tf_path], capture_output=True, text=True)
+            assert proc.returncode == 0, f"JS syntax error in impostor/game.html: {proc.stderr}"

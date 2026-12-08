@@ -40,9 +40,11 @@ In `get_sanitized_player_view`:
 ### 2. Poison Word Verbatim Guard
 - In `poisoned_citizen` mode, players must be guarded from submitting their secret word verbatim as their clue (`normalize_text(clue) == normalize_text(assigned_word)`).
 
-### 3. Blind Redraw Support
-- If players find the current word pair uninspiring, the Host can trigger `blind_redraw`.
-- The engine picks a new pair and redistributes roles without revealing either word to the host.
+### 3. Blind Redraw & AI Word Pairs / Steal Verification
+- If players find the current word pair uninspiring, the Host can trigger `blind_redraw`. The engine picks a new pair and redistributes roles without revealing either word to the host.
+- When `ai_pairs` or `custom_theme` is set, AI triplet generation (`generate_impostor_ai_pair`) runs only if `custom_deck` does not take initial non-redraw priority.
+- `verify_impostor_steal_with_ai` provides semantic matching for Last-Chance Steal guesses when `ai_steal_check` is enabled.
+- `ai_commentary` MUST remain masked (`""`) in `get_sanitized_player_view()` until `phase in ("reveal", "gameover")`.
 
 ---
 
@@ -69,6 +71,8 @@ In `get_sanitized_player_view`:
 // Host blind redraws word pair
 {"action": "blind_redraw"}
 ```
+
+AI settings: `ai_pairs`, `ai_steal_check`, `ai_commentary`, and `custom_theme` (max 80 chars). Consumers emit `ai_thinking` / `ai_thinking_done` `game_event` frames during LLM calls.
 
 ---
 

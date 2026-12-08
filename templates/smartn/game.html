@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n static %}
 
-{% block title %}SmartN — {{ room.code }}{% endblock %}
+{% block title %}{% trans "SmartN" %} — {{ room.code }}{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'gamerooms/player_badges.css' %}?v={{ version_counter }}">
@@ -725,12 +725,12 @@
       <a href="{% url 'gamerooms:room-list' %}" class="sn-btn sn-btn-secondary" style="padding:0.35rem 0.75rem; font-size:0.8rem;" title="{% trans 'Exit to Room List' %}">
         ⬅️ {% trans "Lobby" %}
       </a>
-      <span style="font-weight:800; font-size:1.1rem; letter-spacing:0.04em;">💡 SmartN</span>
+      <span style="font-weight:800; font-size:1.1rem; letter-spacing:0.04em;">💡 {% trans "SmartN" %}</span>
       <span class="sn-badge" style="background:#334155; color:#f8fafc; font-family:monospace; font-size:0.9rem;" title="{% trans 'Room Code' %}">
         {{ room.code }}
       </span>
-      <span id="badge-phase" class="sn-badge sn-badge-phase">⏳ Lobby</span>
-      <span id="badge-mode" class="sn-badge sn-badge-mode">📱 Multi-Device</span>
+      <span id="badge-phase" class="sn-badge sn-badge-phase">⏳ {% trans "Lobby" %}</span>
+      <span id="badge-mode" class="sn-badge sn-badge-mode">📱 {% trans "Multi-Device" %}</span>
     </div>
 
     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
@@ -777,10 +777,18 @@
   </div>
 
   <!-- LOBBY VIEW -->
+  <div id="ai-thinking-banner" style="display:none; background:linear-gradient(135deg,#0284c722,#6366f122); border:1px solid #38bdf866; color:#bae6fd; padding:0.65rem 1rem; border-radius:12px; margin-bottom:1rem; font-weight:700; font-size:0.9rem; align-items:center; gap:0.5rem;">
+    <span>🤖</span>
+    <span id="ai-thinking-text">{% trans "AI is thinking..." %}</span>
+  </div>
+
   <div id="view-lobby" class="sn-card" style="display:block;">
-    <h2 style="font-size:1.35rem; font-weight:800; margin:0 0 1rem 0; display:flex; align-items:center; gap:0.5rem;">
-      <span>💡</span> {% trans "SmartN Game Lobby" %}
-    </h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+      <h2 style="font-size:1.35rem; font-weight:800; margin:0; display:flex; align-items:center; gap:0.5rem;">
+        <span>💡</span> {% trans "SmartN Game Lobby" %}
+      </h2>
+      <span id="ai-status-pill" class="sn-badge" style="background:#334155; color:#cbd5e1; font-size:0.75rem;">🤖 {% trans "AI: checking..." %}</span>
+    </div>
 
     <!-- Play Mode Selector (Multi-Device vs Single Device Couch Pass & Play) -->
     <div style="margin-bottom:1.25rem;">
@@ -845,9 +853,9 @@
         </form>
         <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
           <span style="font-size:0.75rem; color:var(--sn-muted); font-weight:600;">{% trans "Quick Add:" %}</span>
-          <button type="button" class="sn-badge" style="background:#334155; color:#cbd5e1; border:1px solid #475569; cursor:pointer;" onclick="quickAddPlayer('Player 2')">+ Player 2</button>
-          <button type="button" class="sn-badge" style="background:#334155; color:#cbd5e1; border:1px solid #475569; cursor:pointer;" onclick="quickAddPlayer('Player 3')">+ Player 3</button>
-          <button type="button" class="sn-badge" style="background:#334155; color:#cbd5e1; border:1px solid #475569; cursor:pointer;" onclick="quickAddPlayer('Player 4')">+ Player 4</button>
+          <button type="button" class="sn-badge" style="background:#334155; color:#cbd5e1; border:1px solid #475569; cursor:pointer;" onclick="quickAddPlayer('Player 2')">+ {% trans "Player 2" %}</button>
+          <button type="button" class="sn-badge" style="background:#334155; color:#cbd5e1; border:1px solid #475569; cursor:pointer;" onclick="quickAddPlayer('Player 3')">+ {% trans "Player 3" %}</button>
+          <button type="button" class="sn-badge" style="background:#334155; color:#cbd5e1; border:1px solid #475569; cursor:pointer;" onclick="quickAddPlayer('Player 4')">+ {% trans "Player 4" %}</button>
         </div>
       </div>
 
@@ -919,6 +927,29 @@
           </label>
           <input type="number" id="cfg-target-score" min="5" max="100" value="20" class="sn-btn sn-btn-secondary" style="width:100%; text-align:left; background:#1e293b;" onchange="onSettingsFieldChange()">
         </div>
+
+        <!-- AI Settings -->
+        <div>
+          <label for="cfg-custom-theme" style="display:block; font-size:0.82rem; font-weight:700; color:#38bdf8; margin-bottom:0.35rem;">
+            ✨ {% trans "AI Custom Theme (Optional)" %}
+          </label>
+          <input type="text" id="cfg-custom-theme" maxlength="80" placeholder="{% trans 'e.g. 90s video games, Portuguese cities...' %}" class="sn-btn sn-btn-secondary" style="width:100%; text-align:left; background:#1e293b;" onchange="onSettingsFieldChange()">
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.45rem; justify-content:center;">
+          <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.82rem; cursor:pointer; color:#e2e8f0;">
+            <input type="checkbox" id="cfg-ai-cards" onchange="onSettingsFieldChange()">
+            <span>🤖 {% trans "AI-Generated Trivia Cards" %}</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.82rem; cursor:pointer; color:#e2e8f0;">
+            <input type="checkbox" id="cfg-ai-chat" checked onchange="onSettingsFieldChange()">
+            <span>💬 {% trans "AI Chat Answer Matching" %}</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.82rem; cursor:pointer; color:#e2e8f0;">
+            <input type="checkbox" id="cfg-ai-commentary" checked onchange="onSettingsFieldChange()">
+            <span>🎙️ {% trans "AI Round Commentary" %}</span>
+          </label>
+        </div>
       </div>
     </div>
 
@@ -943,20 +974,20 @@
     <div class="smartbox-outer">
       <!-- Card Prompt Header -->
       <div class="smartbox-header">
-        <div id="smartbox-pack-badge" class="smartbox-prompt-pack">🌍 GEOGRAPHY</div>
+        <div id="smartbox-pack-badge" class="smartbox-prompt-pack">🌍 {% trans "GEOGRAPHY" %}</div>
         <div id="smartbox-round-num" style="font-size:0.8rem; font-weight:700; color:var(--sn-muted); margin-bottom:0.25rem;">
-          CARD #1
+          {% trans "CARD" %} #1
         </div>
         <h1 id="smartbox-prompt-title" class="smartbox-prompt-title">
-          Loading Question...
+          {% trans "Loading Question..." %}
         </h1>
         <div id="smartbox-prompt-hint" class="smartbox-prompt-hint">
-          Pick a covered capsule to test your answer!
+          {% trans "Pick a covered capsule to test your answer!" %}
         </div>
       </div>
 
       <!-- 10 Capsules Container -->
-      <div id="smartbox-capsules" class="capsules-grid" role="region" aria-label="Smartbox Capsules">
+      <div id="smartbox-capsules" class="capsules-grid" role="region" aria-label="{% trans 'Smartbox Capsules' %}">
         <!-- Injected via JS -->
       </div>
     </div>
@@ -970,7 +1001,7 @@
             {% trans "Active Turn" %}
           </div>
           <div id="turn-active-name" style="font-weight:800; font-size:1.05rem;">
-            Player's Turn
+            {% trans "Player's Turn" %}
           </div>
         </div>
         <div id="turn-basket-pill" class="basket-pill">
@@ -1005,7 +1036,12 @@
           </button>
         </div>
       </div>
+      <div id="ai-commentary-box" style="display:none; margin-top:0.85rem; padding:0.75rem 0.9rem; background:#0f172a; border:1px solid #38bdf844; border-radius:10px; font-size:0.88rem; color:#e0f2fe; line-height:1.45;">
+      </div>
     </div>
+
+    <!-- AI CAPSULE FACT-CHECKS / CLARIFICATIONS -->
+    <div id="smartn-clarifications-box" style="display:none; margin-top:1rem;"></div>
 
     <!-- LIVE SCOREBOARD -->
     <div class="sn-card" style="margin-top:1.5rem;">
@@ -1022,11 +1058,14 @@
   <div id="view-gameover" class="sn-card" style="display:none; text-align:center; padding:2.5rem 1.5rem;">
     <div style="font-size:3.5rem; margin-bottom:0.5rem;">🏆</div>
     <h2 id="gameover-winner-title" style="font-size:1.8rem; font-weight:800; color:#38bdf8; margin:0 0 0.5rem 0;">
-      Match Complete!
+      {% trans "Match Complete!" %}
     </h2>
-    <p id="gameover-winner-desc" style="color:var(--sn-muted); font-size:1.05rem; margin:0 0 1.5rem 0;">
-      Winner reached target points!
+    <p id="gameover-winner-desc" style="color:var(--sn-muted); font-size:1.05rem; margin:0 0 1.25rem 0;">
+      {% trans "Winner reached target points!" %}
     </p>
+
+    <div id="gameover-ai-commentary" style="display:none; max-width:500px; margin:0 auto 1.25rem auto; padding:0.8rem 1rem; background:#0f172a; border:1px solid #38bdf844; border-radius:12px; font-size:0.9rem; color:#e0f2fe; text-align:left; line-height:1.45;">
+    </div>
 
     <!-- Final Standings -->
     <div id="gameover-standings" style="max-width:500px; margin:0 auto 2rem auto; text-align:left;">
@@ -1046,7 +1085,7 @@
 </div>
 
 <!-- SLIDE-OUT CHAT DRAWER -->
-<div id="chat-drawer" class="chat-drawer" role="complementary" aria-label="Game Chat">
+<div id="chat-drawer" class="chat-drawer" role="complementary" aria-label="{% trans 'Game Chat' %}">
   <div class="chat-header">
     <div style="display:flex; align-items:center; gap:0.45rem; font-weight:700;">
       <span>💬</span> {% trans "Chat & Guess Room" %}
@@ -1069,7 +1108,7 @@
 </div>
 
 <!-- SLIDE-OUT GM / SETTINGS DRAWER (Discreet for couch play) -->
-<div id="gm-drawer" class="gm-drawer" role="complementary" aria-label="GM Controls">
+<div id="gm-drawer" class="gm-drawer" role="complementary" aria-label="{% trans 'GM Controls' %}">
   <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; border-bottom:1px solid var(--sn-border); padding-bottom:0.75rem;">
     <h3 style="margin:0; font-size:1.1rem; font-weight:700; color:#38bdf8;">
       ⚙️ {% trans "GM Controls" %}
@@ -1086,6 +1125,10 @@
   <div style="display:flex; flex-direction:column; gap:0.75rem;">
     <button type="button" class="sn-btn sn-btn-secondary" onclick="toggleSingleDeviceMode()" style="justify-content:flex-start;">
       📱 {% trans "Toggle Single Device Mode" %}
+    </button>
+
+    <button type="button" id="btn-reroll-card" class="sn-btn sn-btn-secondary" onclick="rerollCardClick()" style="justify-content:flex-start;">
+      🎲 {% trans "AI New Card (Reroll)" %}
     </button>
 
     <button type="button" class="sn-btn sn-btn-secondary" onclick="nextRoundClick()" style="justify-content:flex-start;">
@@ -1118,10 +1161,10 @@
 <div id="modal-prediction" class="ds-modal" role="dialog" aria-modal="true" aria-labelledby="pred-modal-title" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:9999; align-items:center; justify-content:center; padding:1rem;">
   <div style="background:#1e293b; border:1px solid var(--sn-border); border-radius:18px; max-width:400px; width:100%; padding:1.5rem; text-align:center; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);">
     <h3 id="pred-modal-title" style="margin:0 0 0.5rem 0; font-size:1.2rem; font-weight:800; color:#f8fafc;">
-      Make Your Prediction
+      {% trans "Make Your Prediction" %}
     </h3>
     <p id="pred-modal-label" style="font-size:1.05rem; font-weight:700; color:#38bdf8; margin:0 0 1.25rem 0;">
-      Label
+      {% trans "Label" %}
     </p>
     <p style="font-size:0.85rem; color:var(--sn-muted); margin:0 0 1.25rem 0;">
       {% trans "Do you think this statement / item is True or False for the prompt?" %}
@@ -1149,7 +1192,7 @@
       {% trans "Select Rank / Position" %}
     </h3>
     <p id="order-modal-label" style="font-size:1.15rem; font-weight:800; color:#38bdf8; margin:0 0 0.4rem 0;">
-      Label
+      {% trans "Label" %}
     </p>
     <p id="order-modal-prompt-hint" style="font-size:0.84rem; color:var(--sn-muted); margin:0 0 1.25rem 0;">
       {% trans "Pick where you think this item ranks in sequence (1 to N)." %}
@@ -1172,15 +1215,15 @@
       <h3 id="override-modal-title" style="margin:0; font-size:1.1rem; font-weight:800; color:#38bdf8;">
         ⚖️ {% trans "Override Capsule Outcome" %}
       </h3>
-      <button type="button" onclick="closeOverrideModal()" style="background:none; border:none; color:#94a3b8; font-size:1.25rem; cursor:pointer; padding:0.2rem 0.5rem;">✕</button>
+      <button type="button" onclick="closeOverrideModal()" style="background:none; border:none; color:#94a3b8; font-size:1.25rem; cursor:pointer; padding:0.2rem 0.5rem;" aria-label="{% trans 'Close' %}">✕</button>
     </div>
 
     <div style="background:#0f172a; border-radius:10px; padding:0.75rem; margin-bottom:0.9rem; border:1px solid #334155;">
-      <div style="font-size:0.75rem; color:#94a3b8; font-weight:700; text-transform:uppercase;" id="override-slot-header">Capsule #1</div>
-      <div style="font-size:1.05rem; font-weight:800; color:#f8fafc; margin:0.2rem 0 0.4rem 0;" id="override-slot-label">Item Label</div>
+      <div style="font-size:0.75rem; color:#94a3b8; font-weight:700; text-transform:uppercase;" id="override-slot-header">{% trans "Capsule" %} #1</div>
+      <div style="font-size:1.05rem; font-weight:800; color:#f8fafc; margin:0.2rem 0 0.4rem 0;" id="override-slot-label">{% trans "Item Label" %}</div>
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem;">
         <span style="color:#94a3b8;">{% trans "Revealed Value:" %} <strong style="color:#ffffff;" id="override-slot-value">—</strong></span>
-        <span id="override-current-badge" class="basket-pill" style="font-size:0.75rem;">✅ Correct</span>
+        <span id="override-current-badge" class="basket-pill" style="font-size:0.75rem;">✅ {% trans "Correct" %}</span>
       </div>
       <div id="override-revealed-by" style="font-size:0.78rem; color:#94a3b8; margin-top:0.4rem;"></div>
     </div>
@@ -1200,6 +1243,16 @@
       </button>
       <button type="button" class="sn-btn sn-btn-danger" style="flex:1; justify-content:center; padding:0.65rem 0.5rem; font-size:0.88rem;" onclick="submitOverride(false)">
         💥 {% trans "Mark WRONG (Bust)" %}
+      </button>
+    </div>
+
+    <div style="margin-bottom:0.75rem; padding-top:0.7rem; border-top:1px solid #334155;">
+      <label for="override-clarify-question" style="display:block; font-size:0.76rem; font-weight:700; color:#7dd3fc; margin-bottom:0.3rem;">
+        🔍 {% trans "Ask AI to Fact-Check / Explain This Capsule (Optional Note):" %}
+      </label>
+      <input type="text" id="override-clarify-question" maxlength="240" placeholder="{% trans 'e.g., Does a verbal answer count or why is this ranked here?' %}" class="sn-btn sn-btn-secondary" style="width:100%; text-align:left; background:#0f172a; font-size:0.8rem; padding:0.45rem 0.6rem; margin-bottom:0.45rem;" autocomplete="off">
+      <button type="button" id="btn-override-clarify" class="sn-btn sn-btn-primary" style="width:100%; justify-content:center; font-size:0.84rem;" onclick="submitOverrideClarify()">
+        🔍 {% trans "AI Fact-Check / Explain" %}
       </button>
     </div>
 
@@ -1277,7 +1330,7 @@
       <label for="suggest-question-text" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.25rem;">
         {% trans "Question Prompt" %}
       </label>
-      <textarea id="suggest-question-text" rows="3" class="sn-btn sn-btn-secondary" style="width:100%; text-align:left; resize:vertical; padding:0.5rem;" placeholder="e.g. Which of these animals are marsupials?"></textarea>
+      <textarea id="suggest-question-text" rows="3" class="sn-btn sn-btn-secondary" style="width:100%; text-align:left; resize:vertical; padding:0.5rem;" placeholder="{% trans 'e.g. Which of these animals are marsupials?' %}"></textarea>
     </div>
 
     <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
@@ -1302,7 +1355,7 @@
     </p>
 
     <div id="qr-container" style="display:flex; justify-content:center; margin-bottom:1rem;">
-      <img id="qr-img" src="" alt="Room QR Code" style="width:200px; height:200px; border-radius:12px; border:1px solid #e2e8f0;">
+      <img id="qr-img" src="" alt="{% trans 'Room QR Code' %}" style="width:200px; height:200px; border-radius:12px; border:1px solid #e2e8f0;">
     </div>
 
     <div style="margin-bottom:1rem;">
@@ -1321,8 +1374,122 @@
 <!-- Toast Notifications Container -->
 <div id="sn-toast-container" class="sn-toast-container" aria-live="polite"></div>
 
+{% trans "joined the room!" as sn_t_joined_room %}
+{% trans "Error" as sn_t_error %}
+{% trans "Suggestion received! Thank you!" as sn_t_suggestion_received %}
+{% trans "AI is thinking..." as sn_t_ai_thinking %}
+{% trans "Lobby" as sn_t_lobby %}
+{% trans "Card" as sn_t_card %}
+{% trans "Card Review" as sn_t_card_review %}
+{% trans "Finished" as sn_t_finished %}
+{% trans "Single Device (Couch)" as sn_t_single_device %}
+{% trans "Couch: ON" as sn_t_couch_on %}
+{% trans "Couch Pass & Play is ON. Click to switch to Multi-Device." as sn_t_couch_on_title %}
+{% trans "Multi-Device" as sn_t_multi_device %}
+{% trans "Couch: OFF" as sn_t_couch_off %}
+{% trans "Multi-Device is ON. Click to switch to Single Device Couch Mode." as sn_t_couch_off_title %}
+{% trans "AI Online" as sn_t_ai_online %}
+{% trans "AI Offline (Curated Deck)" as sn_t_ai_offline %}
+{% trans "AI" as sn_t_ai %}
+{% trans "CARD" as sn_t_card_upper %}
+{% trans "Question Prompt" as sn_t_question_prompt %}
+{% trans "Pick a covered capsule to test your answer!" as sn_t_hint_default %}
+{% trans "Order sequence 1 to 10: Pick ANY capsule and select its predicted rank position!" as sn_t_hint_order %}
+{% trans "Guess the numeric value, year, or metric for each item!" as sn_t_hint_number %}
+{% trans "Match each item to its respective category or count!" as sn_t_hint_match %}
+{% trans "Prediction scoring active: guess whether each item is True or False!" as sn_t_hint_prediction %}
+{% trans "Click to Open" as sn_t_click_to_open %}
+{% trans "Covered" as sn_t_covered %}
+{% trans "Yes" as sn_t_yes %}
+{% trans "No" as sn_t_no %}
+{% trans "guessed" as sn_t_guessed %}
+{% trans "Tap to override outcome" as sn_t_tap_override %}
+{% trans "override" as sn_t_override %}
+{% trans "Tap to override answer outcome" as sn_t_tap_override_outcome %}
+{% trans "AI Fact-Check" as sn_t_ai_fact_check %}
+{% trans "Capsule" as sn_t_capsule %}
+{% trans "Q:" as sn_t_q_prefix %}
+{% trans "Pass & Bank" as sn_t_pass_and_bank %}
+{% trans "pts" as sn_t_pts %}
+{% trans "BUST" as sn_t_bust %}
+{% trans "PASS" as sn_t_pass %}
+{% trans "PICK" as sn_t_pick %}
+{% trans "Couch" as sn_t_couch %}
+{% trans "Remove player" as sn_t_remove_player %}
+{% trans "Host" as sn_t_host %}
+{% trans "Winner" as sn_t_winner %}
+{% trans "Wins the SmartN Match!" as sn_t_wins_match %}
+{% trans "Validate Answer" as sn_t_validate_answer %}
+{% trans "Opening..." as sn_t_opening %}
+{% trans "It is not your turn!" as sn_t_not_your_turn %}
+{% trans "Pick where you think this item ranks in sequence (1 to N)." as sn_t_order_hint %}
+{% trans "Position already revealed" as sn_t_pos_revealed %}
+{% trans "Switched to Couch Pass & Play Mode" as sn_t_switched_couch %}
+{% trans "Switched to Multi-Device Mode" as sn_t_switched_multi %}
+{% trans "Removed player" as sn_t_removed_player %}
+{% trans "Correct" as sn_t_correct %}
+{% trans "Bust" as sn_t_bust_title %}
+{% trans "Revealed by:" as sn_t_revealed_by %}
 <script src="{% static 'gamerooms/player_badges.js' %}?v={{ version_counter }}"></script>
 <script>
+  const I18N = {
+    joinedRoom: "{{ sn_t_joined_room|escapejs }}",
+    error: "{{ sn_t_error|escapejs }}",
+    suggestionReceived: "{{ sn_t_suggestion_received|escapejs }}",
+    aiThinking: "{{ sn_t_ai_thinking|escapejs }}",
+    lobby: "{{ sn_t_lobby|escapejs }}",
+    card: "{{ sn_t_card|escapejs }}",
+    cardReview: "{{ sn_t_card_review|escapejs }}",
+    finished: "{{ sn_t_finished|escapejs }}",
+    singleDevice: "{{ sn_t_single_device|escapejs }}",
+    couchOn: "{{ sn_t_couch_on|escapejs }}",
+    couchOnTitle: "{{ sn_t_couch_on_title|escapejs }}",
+    multiDevice: "{{ sn_t_multi_device|escapejs }}",
+    couchOff: "{{ sn_t_couch_off|escapejs }}",
+    couchOffTitle: "{{ sn_t_couch_off_title|escapejs }}",
+    aiOnline: "{{ sn_t_ai_online|escapejs }}",
+    aiOffline: "{{ sn_t_ai_offline|escapejs }}",
+    ai: "{{ sn_t_ai|escapejs }}",
+    cardUpper: "{{ sn_t_card_upper|escapejs }}",
+    questionPrompt: "{{ sn_t_question_prompt|escapejs }}",
+    hintDefault: "{{ sn_t_hint_default|escapejs }}",
+    hintOrder: "{{ sn_t_hint_order|escapejs }}",
+    hintNumber: "{{ sn_t_hint_number|escapejs }}",
+    hintMatch: "{{ sn_t_hint_match|escapejs }}",
+    hintPrediction: "{{ sn_t_hint_prediction|escapejs }}",
+    clickToOpen: "{{ sn_t_click_to_open|escapejs }}",
+    covered: "{{ sn_t_covered|escapejs }}",
+    yes: "{{ sn_t_yes|escapejs }}",
+    no: "{{ sn_t_no|escapejs }}",
+    guessed: "{{ sn_t_guessed|escapejs }}",
+    tapOverride: "{{ sn_t_tap_override|escapejs }}",
+    override: "{{ sn_t_override|escapejs }}",
+    tapOverrideOutcome: "{{ sn_t_tap_override_outcome|escapejs }}",
+    aiFactCheck: "{{ sn_t_ai_fact_check|escapejs }}",
+    capsule: "{{ sn_t_capsule|escapejs }}",
+    qPrefix: "{{ sn_t_q_prefix|escapejs }}",
+    passAndBank: "{{ sn_t_pass_and_bank|escapejs }}",
+    pts: "{{ sn_t_pts|escapejs }}",
+    bust: "{{ sn_t_bust|escapejs }}",
+    pass: "{{ sn_t_pass|escapejs }}",
+    pick: "{{ sn_t_pick|escapejs }}",
+    couch: "{{ sn_t_couch|escapejs }}",
+    removePlayer: "{{ sn_t_remove_player|escapejs }}",
+    host: "{{ sn_t_host|escapejs }}",
+    winner: "{{ sn_t_winner|escapejs }}",
+    winsMatch: "{{ sn_t_wins_match|escapejs }}",
+    validateAnswer: "{{ sn_t_validate_answer|escapejs }}",
+    opening: "{{ sn_t_opening|escapejs }}",
+    notYourTurn: "{{ sn_t_not_your_turn|escapejs }}",
+    orderHint: "{{ sn_t_order_hint|escapejs }}",
+    posRevealed: "{{ sn_t_pos_revealed|escapejs }}",
+    switchedCouch: "{{ sn_t_switched_couch|escapejs }}",
+    switchedMulti: "{{ sn_t_switched_multi|escapejs }}",
+    removedPlayer: "{{ sn_t_removed_player|escapejs }}",
+    correct: "{{ sn_t_correct|escapejs }}",
+    bustTitle: "{{ sn_t_bust_title|escapejs }}",
+    revealedBy: "{{ sn_t_revealed_by|escapejs }}"
+  };
   const ROOM_CODE = "{{ room.code }}";
   const PLAYER_NAME = "{{ player.name|escapejs }}";
   const PLAYER_ID = "{{ player.id|escapejs }}";
@@ -1364,8 +1531,11 @@
 
     ws.onmessage = (event) => {
       isPickingSlot = false;
+      isRerollingCard = false;
       const passBtn = document.getElementById("btn-pass-turn");
       if (passBtn) passBtn.disabled = false;
+      const rerollBtn = document.getElementById("btn-reroll-card");
+      if (rerollBtn) rerollBtn.disabled = false;
       try {
         const data = JSON.parse(event.data);
         if (data.type === "state") {
@@ -1377,14 +1547,23 @@
           const currPlayers = (gameState.players) ? gameState.players.length : 0;
           if (currPlayers > prevPlayers && prevPlayers > 0) {
             const newest = gameState.players[gameState.players.length - 1];
-            if (newest) showToast(`🛋️ ${newest.name} joined the room!`, "success");
+            if (newest) showToast(`🛋️ ${newest.name} ${I18N.joinedRoom}`, "success");
           }
           renderAll();
         } else if (data.type === "error") {
-          showToast(data.message || "{% trans 'Error' %}", "error");
+          showToast(data.message || I18N.error, "error");
         } else if (data.type === "prompt_suggestion_ack") {
-          showToast(data.message || "{% trans 'Suggestion received! Thank you!' %}", "success");
+          showToast(data.message || I18N.suggestionReceived, "success");
           closeSuggestPromptModal();
+        } else if (data.type === "game_event") {
+          const banner = document.getElementById("ai-thinking-banner");
+          const txtEl = document.getElementById("ai-thinking-text");
+          if (data.event === "ai_thinking" && banner) {
+            if (txtEl) txtEl.textContent = data.message || I18N.aiThinking;
+            banner.style.display = "flex";
+          } else if (data.event === "ai_thinking_done" && banner) {
+            banner.style.display = "none";
+          }
         }
       } catch (err) {
         console.error("WS message parse error:", err);
@@ -1426,35 +1605,35 @@
     const modeBtn = document.getElementById("btn-topbar-mode");
 
     const phase = gameState.phase || "lobby";
-    if (phase === "lobby") phaseBadge.textContent = "⏳ {% trans 'Lobby' %}";
-    else if (phase === "playing") phaseBadge.textContent = `💡 {% trans 'Card' %} #${gameState.round_num || 1}`;
-    else if (phase === "round_summary") phaseBadge.textContent = "🏁 {% trans 'Card Review' %}";
-    else if (phase === "gameover") phaseBadge.textContent = "🏆 {% trans 'Finished' %}";
+    if (phase === "lobby") phaseBadge.textContent = `⏳ ${I18N.lobby}`;
+    else if (phase === "playing") phaseBadge.textContent = `💡 ${I18N.card} #${gameState.round_num || 1}`;
+    else if (phase === "round_summary") phaseBadge.textContent = `🏁 ${I18N.cardReview}`;
+    else if (phase === "gameover") phaseBadge.textContent = `🏆 ${I18N.finished}`;
 
     const isSingle = gameState.settings && gameState.settings.mode === "single_device";
     if (isSingle) {
-      modeBadge.textContent = "🛋️ {% trans 'Single Device (Couch)' %}";
+      modeBadge.textContent = `🛋️ ${I18N.singleDevice}`;
       modeBadge.className = "sn-badge";
       modeBadge.style.background = "#f59e0b33";
       modeBadge.style.color = "#fef08a";
       modeBadge.style.border = "1px solid #f59e0b66";
 
-      if (modeToggleLabel) modeToggleLabel.innerHTML = "🛋️ <b>{% trans 'Couch: ON' %}</b>";
+      if (modeToggleLabel) modeToggleLabel.innerHTML = `🛋️ <b>${escapeHtml(I18N.couchOn)}</b>`;
       if (modeBtn) {
         modeBtn.className = "sn-btn sn-btn-accent";
-        modeBtn.title = "{% trans 'Couch Pass & Play is ON. Click to switch to Multi-Device.' %}";
+        modeBtn.title = I18N.couchOnTitle;
       }
     } else {
-      modeBadge.textContent = "📱 {% trans 'Multi-Device' %}";
+      modeBadge.textContent = `📱 ${I18N.multiDevice}`;
       modeBadge.className = "sn-badge sn-badge-mode";
       modeBadge.style.background = "";
       modeBadge.style.color = "";
       modeBadge.style.border = "";
 
-      if (modeToggleLabel) modeToggleLabel.innerHTML = "📱 {% trans 'Couch: OFF' %}";
+      if (modeToggleLabel) modeToggleLabel.innerHTML = `📱 ${escapeHtml(I18N.couchOff)}`;
       if (modeBtn) {
         modeBtn.className = "sn-btn sn-btn-secondary";
-        modeBtn.title = "{% trans 'Multi-Device is ON. Click to switch to Single Device Couch Mode.' %}";
+        modeBtn.title = I18N.couchOffTitle;
       }
     }
   }
@@ -1534,12 +1713,34 @@
     const countEl = document.getElementById("cfg-count-filter");
     const typeEl = document.getElementById("cfg-type-filter");
     const targetEl = document.getElementById("cfg-target-score");
+    const customThemeEl = document.getElementById("cfg-custom-theme");
+    const aiCardsEl = document.getElementById("cfg-ai-cards");
+    const aiChatEl = document.getElementById("cfg-ai-chat");
+    const aiCommentaryEl = document.getElementById("cfg-ai-commentary");
 
     if (packEl) packEl.value = cfg.pack || "mix";
     if (scoringEl) scoringEl.value = cfg.yes_no_scoring || "standard";
     if (countEl) countEl.value = cfg.count_filter || "all";
     if (typeEl) typeEl.value = cfg.type_filter || "all";
     if (targetEl) targetEl.value = cfg.target_score || 20;
+    if (customThemeEl && document.activeElement !== customThemeEl) customThemeEl.value = cfg.custom_theme || "";
+    if (aiCardsEl) aiCardsEl.checked = Boolean(cfg.ai_cards);
+    if (aiChatEl) aiChatEl.checked = cfg.ai_chat_matching !== false;
+    if (aiCommentaryEl) aiCommentaryEl.checked = cfg.ai_commentary !== false;
+
+    const aiPill = document.getElementById("ai-status-pill");
+    if (aiPill) {
+      const aiStat = gameState.ai_status || {};
+      if (aiStat.available) {
+        aiPill.textContent = `🤖 ${I18N.aiOnline} (${aiStat.model || "LLM"})`;
+        aiPill.style.background = "#064e3b";
+        aiPill.style.color = "#6ee7b7";
+      } else {
+        aiPill.textContent = `🤖 ${I18N.aiOffline}`;
+        aiPill.style.background = "#334155";
+        aiPill.style.color = "#cbd5e1";
+      }
+    }
 
     const hostActions = document.getElementById("lobby-host-actions");
     const guestWait = document.getElementById("lobby-guest-wait");
@@ -1551,6 +1752,10 @@
       if (countEl) countEl.disabled = false;
       if (typeEl) typeEl.disabled = false;
       if (targetEl) targetEl.disabled = false;
+      if (customThemeEl) customThemeEl.disabled = false;
+      if (aiCardsEl) aiCardsEl.disabled = false;
+      if (aiChatEl) aiChatEl.disabled = false;
+      if (aiCommentaryEl) aiCommentaryEl.disabled = false;
     } else {
       hostActions.style.display = "none";
       guestWait.style.display = "block";
@@ -1559,6 +1764,10 @@
       if (countEl) countEl.disabled = true;
       if (typeEl) typeEl.disabled = true;
       if (targetEl) targetEl.disabled = true;
+      if (customThemeEl) customThemeEl.disabled = true;
+      if (aiCardsEl) aiCardsEl.disabled = true;
+      if (aiChatEl) aiChatEl.disabled = true;
+      if (aiCommentaryEl) aiCommentaryEl.disabled = true;
     }
   }
 
@@ -1567,16 +1776,17 @@
     const capsules = gameState.capsules || [];
     const phase = gameState.phase;
 
-    document.getElementById("smartbox-pack-badge").textContent = (card.pack || "mix").toUpperCase();
-    document.getElementById("smartbox-round-num").textContent = `CARD #${gameState.round_num || 1}`;
-    document.getElementById("smartbox-prompt-title").textContent = card.prompt || "Question Prompt";
+    const packText = (card.pack || "mix").toUpperCase();
+    document.getElementById("smartbox-pack-badge").textContent = card.is_ai_generated ? `✨ ${I18N.ai} · ${packText}` : packText;
+    document.getElementById("smartbox-round-num").textContent = `${I18N.cardUpper} #${gameState.round_num || 1}`;
+    document.getElementById("smartbox-prompt-title").textContent = card.prompt || I18N.questionPrompt;
 
-    let hint = "{% trans 'Pick a covered capsule to test your answer!' %}";
-    if (card.type === "order") hint = "{% trans 'Order sequence 1 to 10: Pick ANY capsule and select its predicted rank position!' %}";
-    else if (card.type === "number") hint = "{% trans 'Guess the numeric value, year, or metric for each item!' %}";
-    else if (card.type === "match") hint = "{% trans 'Match each item to its respective category or count!' %}";
+    let hint = I18N.hintDefault;
+    if (card.type === "order") hint = I18N.hintOrder;
+    else if (card.type === "number") hint = I18N.hintNumber;
+    else if (card.type === "match") hint = I18N.hintMatch;
     else if (card.type === "true_false" && gameState.settings.yes_no_scoring === "prediction") {
-      hint = "{% trans 'Prediction scoring active: guess whether each item is True or False!' %}";
+      hint = I18N.hintPrediction;
     }
     document.getElementById("smartbox-prompt-hint").textContent = hint;
 
@@ -1599,24 +1809,24 @@
         secretHtml = `
           <div class="capsule-secret-cover">
             <span>🔒</span>
-            <span>${isMyTurn && phase === 'playing' ? '{% trans "Click to Open" %}' : '{% trans "Covered" %}'}</span>
+            <span>${escapeHtml(isMyTurn && phase === 'playing' ? I18N.clickToOpen : I18N.covered)}</span>
           </div>
         `;
       } else {
         const isCorrect = c.is_correct;
         const icon = isCorrect ? "✅" : "💥";
-        let valText = c.value !== null && c.value !== undefined ? String(c.value) : (isCorrect ? "Yes" : "No");
+        let valText = c.value !== null && c.value !== undefined ? String(c.value) : (isCorrect ? I18N.yes : I18N.no);
         if (card.type === "order" && !valText.startsWith("#")) {
           valText = "#" + valText;
         }
         let guessDetail = "";
         if (!isCorrect && c.guessed_value) {
           const gv = String(c.guessed_value).startsWith("#") ? c.guessed_value : "#" + c.guessed_value;
-          guessDetail = ` <span style="font-size:0.75rem; color:#fca5a5; font-weight:normal;">(guessed ${escapeHtml(gv)})</span>`;
+          guessDetail = ` <span style="font-size:0.75rem; color:#fca5a5; font-weight:normal;">(${escapeHtml(I18N.guessed)} ${escapeHtml(gv)})</span>`;
         }
         const canOverride = (IS_ADMIN || isSingle);
         const overrideBadge = (canOverride && c.revealed)
-          ? `<span style="font-size:0.7rem; color:#38bdf8; margin-left:auto; text-decoration:underline; cursor:pointer;" title="{% trans 'Tap to override outcome' %}">{% trans 'override' %} ⚖️</span>`
+          ? `<span style="font-size:0.7rem; color:#38bdf8; margin-left:auto; text-decoration:underline; cursor:pointer;" title="${escapeHtml(I18N.tapOverride)}">${escapeHtml(I18N.override)} ⚖️</span>`
           : "";
         secretHtml = `
           <div class="capsule-revealed-val" style="color:${isCorrect ? '#10b981' : '#ef4444'};">
@@ -1634,7 +1844,7 @@
         : "";
 
       const canOverride = (IS_ADMIN || isSingle);
-      const cursorStyle = (c.revealed && canOverride) ? "style=\"cursor:pointer;\" title=\"{% trans 'Tap to override answer outcome' %}\"" : "";
+      const cursorStyle = (c.revealed && canOverride) ? `style="cursor:pointer;" title="${escapeHtml(I18N.tapOverrideOutcome)}"` : "";
 
       return `
         <div class="capsule-item ${stateClass}" data-slot="${c.slot}" onclick="onCapsuleClick(${c.slot}, ${c.revealed})" ${cursorStyle}>
@@ -1651,6 +1861,7 @@
     // Round Summary Bar
     const summaryBar = document.getElementById("round-summary-bar");
     const nextBtn = document.getElementById("btn-next-card");
+    const commentaryBox = document.getElementById("ai-commentary-box");
     if (phase === "round_summary") {
       summaryBar.style.display = "block";
       if (IS_ADMIN || isSingle) {
@@ -1658,8 +1869,41 @@
       } else {
         nextBtn.style.display = "none";
       }
+      if (commentaryBox) {
+        const comm = gameState.ai_commentary || "";
+        if (comm) {
+          commentaryBox.textContent = `🎙️ ${comm}`;
+          commentaryBox.style.display = "block";
+        } else {
+          commentaryBox.style.display = "none";
+        }
+      }
     } else {
       summaryBar.style.display = "none";
+      if (commentaryBox) commentaryBox.style.display = "none";
+    }
+
+    const clarBox = document.getElementById("smartn-clarifications-box");
+    if (clarBox) {
+      const clars = gameState.ai_clarifications || [];
+      if (clars.length > 0) {
+        clarBox.innerHTML = clars.map(c => `
+          <div class="sn-card" style="background:#0f172a; border-color:#38bdf866; margin-bottom:0.65rem; padding:0.85rem 1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.35rem;">
+              <span style="font-weight:800; color:#38bdf8; font-size:0.9rem;">🔍 ${escapeHtml(I18N.aiFactCheck)} · ${escapeHtml(I18N.capsule)} #${c.slot}: ${escapeHtml(c.label || "")}</span>
+              <span class="sn-badge" style="background:#1e293b; color:#94a3b8; font-size:0.72rem;">${escapeHtml(c.confidence || "")} ${c.model ? `· ${escapeHtml(c.model)}` : ""}</span>
+            </div>
+            ${c.host_question ? `<div style="font-size:0.78rem; font-style:italic; color:#7dd3fc; margin-bottom:0.25rem;">${escapeHtml(I18N.qPrefix)} "${escapeHtml(c.host_question)}"</div>` : ""}
+            <div style="font-weight:700; color:#f8fafc; font-size:0.9rem; margin-bottom:0.25rem;">${escapeHtml(c.headline || "")}</div>
+            ${c.explanation ? `<div style="color:#cbd5e1; font-size:0.84rem; line-height:1.45;">${escapeHtml(c.explanation)}</div>` : ""}
+            ${c.verdict_note ? `<div style="margin-top:0.35rem; font-size:0.8rem; color:#34d399;">⚖️ ${escapeHtml(c.verdict_note)}</div>` : ""}
+          </div>
+        `).join("");
+        clarBox.style.display = "block";
+      } else {
+        clarBox.innerHTML = "";
+        clarBox.style.display = "none";
+      }
     }
   }
 
@@ -1684,10 +1928,10 @@
 
     if (isMyTurn && isPlaying) {
       passBtn.disabled = false;
-      passBtn.textContent = `🔒 {% trans "Pass & Bank" %} (+${curBasketPts} pts)`;
+      passBtn.textContent = `🔒 ${I18N.passAndBank} (+${curBasketPts} ${I18N.pts})`;
     } else {
       passBtn.disabled = true;
-      passBtn.textContent = "🔒 {% trans 'Pass & Bank' %}";
+      passBtn.textContent = `🔒 ${I18N.passAndBank}`;
     }
   }
 
@@ -1709,18 +1953,18 @@
 
       let statusBadge = "";
       if (gameState.phase === "playing") {
-        if (status === "busted") statusBadge = `<span class="sn-badge" style="background:#ef444433; color:#fca5a5;">💥 BUST</span>`;
-        else if (status === "passed") statusBadge = `<span class="sn-badge" style="background:#10b98133; color:#6ee7b7;">🔒 PASS</span>`;
-        else if (isCur) statusBadge = `<span class="sn-badge" style="background:#0284c733; color:#38bdf8;">👉 PICK</span>`;
+        if (status === "busted") statusBadge = `<span class="sn-badge" style="background:#ef444433; color:#fca5a5;">💥 ${escapeHtml(I18N.bust)}</span>`;
+        else if (status === "passed") statusBadge = `<span class="sn-badge" style="background:#10b98133; color:#6ee7b7;">🔒 ${escapeHtml(I18N.pass)}</span>`;
+        else if (isCur) statusBadge = `<span class="sn-badge" style="background:#0284c733; color:#38bdf8;">👉 ${escapeHtml(I18N.pick)}</span>`;
       }
 
       const couchBadge = isOffline
-        ? `<span class="sn-badge" style="background:#6366f133; color:#a5b4fc; border:1px solid #6366f166; font-size:0.7rem; padding:0.1rem 0.4rem;">🛋️ Couch</span>`
+        ? `<span class="sn-badge" style="background:#6366f133; color:#a5b4fc; border:1px solid #6366f166; font-size:0.7rem; padding:0.1rem 0.4rem;">🛋️ ${escapeHtml(I18N.couch)}</span>`
         : "";
 
       const canRemove = !p.is_admin && (IS_ADMIN || isSingle || isOffline || gameState.phase === "lobby");
       const removeBtn = canRemove
-        ? `<button type="button" class="sn-remove-btn" onclick="removePlayer('${p.id}', '${escapeHtml(p.name)}')" title="{% trans 'Remove player' %}">&times;</button>`
+        ? `<button type="button" class="sn-remove-btn" onclick="removePlayer('${p.id}', '${escapeHtml(p.name)}')" title="${escapeHtml(I18N.removePlayer)}">&times;</button>`
         : "";
 
       const avatarHtml = renderPlayerAvatarHtml(p, "player-avatar-sm");
@@ -1734,11 +1978,11 @@
             <div style="min-width:0; overflow:hidden;">
               <div style="font-weight:700; font-size:0.9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:flex; align-items:center; gap:0.35rem;">
                 <span>${escapeHtml(p.name)}</span>
-                ${p.is_admin ? '<span title="Host">👑</span>' : ''}
+                ${p.is_admin ? `<span title="${escapeHtml(I18N.host)}">👑</span>` : ''}
                 ${couchBadge}
               </div>
               <div style="font-size:0.75rem; color:var(--sn-muted);">
-                ${p.score || 0} pts ${basketPts > 0 ? `(+${basketPts})` : ''}
+                ${p.score || 0} ${escapeHtml(I18N.pts)} ${basketPts > 0 ? `(+${basketPts})` : ''}
               </div>
             </div>
           </div>
@@ -1757,10 +2001,20 @@
   }
 
   function renderGameover() {
-    const winnerName = gameState.winner_name || "Winner";
+    const winnerName = gameState.winner_name || I18N.winner;
     const winnerReason = gameState.winner_reason || "";
-    document.getElementById("gameover-winner-title").textContent = `🏆 ${winnerName} Wins the SmartN Match!`;
+    document.getElementById("gameover-winner-title").textContent = `🏆 ${winnerName} ${I18N.winsMatch}`;
     document.getElementById("gameover-winner-desc").textContent = winnerReason;
+    const goCommBox = document.getElementById("gameover-ai-commentary");
+    if (goCommBox) {
+      const comm = gameState.ai_commentary || "";
+      if (comm) {
+        goCommBox.textContent = `🎙️ ${comm}`;
+        goCommBox.style.display = "block";
+      } else {
+        goCommBox.style.display = "none";
+      }
+    }
 
     const players = (gameState.players || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
     const standingsHtml = players.map((p, idx) => {
@@ -1772,7 +2026,7 @@
             ${avatarHtml}
             <span style="font-weight:700;">${escapeHtml(p.name)}</span>
           </div>
-          <span style="font-weight:800; font-size:1.1rem; color:#38bdf8;">${p.score || 0} pts</span>
+          <span style="font-weight:800; font-size:1.1rem; color:#38bdf8;">${p.score || 0} ${escapeHtml(I18N.pts)}</span>
         </div>
       `;
     }).join("");
@@ -1793,7 +2047,7 @@
         : renderPlayerAvatarHtml({ name: entry.sender, color: entry.color, initials: entry.initials }, "player-avatar-xs");
 
       const hostValidateBtn = (IS_ADMIN && !isSystem && entry.player_id && gameState.phase === "playing")
-        ? `<button type="button" class="sn-btn sn-btn-secondary" style="padding:0.15rem 0.4rem; font-size:0.7rem; margin-top:0.25rem;" onclick="openArbitrationForMessage('${entry.player_id}')">👑 {% trans 'Validate Answer' %}</button>`
+        ? `<button type="button" class="sn-btn sn-btn-secondary" style="padding:0.15rem 0.4rem; font-size:0.7rem; margin-top:0.25rem;" onclick="openArbitrationForMessage('${entry.player_id}')">👑 ${escapeHtml(I18N.validateAnswer)}</button>`
         : "";
 
       return `
@@ -1825,7 +2079,7 @@
       capEl.classList.add("capsule-opening");
       const coverText = capEl.querySelector(".capsule-secret-cover span:last-child");
       if (coverText) {
-        coverText.textContent = "{% trans '⏳ Opening...' %}";
+        coverText.textContent = `⏳ ${I18N.opening}`;
       }
     }
 
@@ -1861,7 +2115,7 @@
     const curPid = gameState.current_player_id;
     const isMyTurn = isSingle || (curPid === PLAYER_ID) || IS_ADMIN;
     if (!isMyTurn) {
-      showToast("{% trans 'It is not your turn!' %}", "error");
+      showToast(I18N.notYourTurn, "error");
       return;
     }
 
@@ -1873,7 +2127,7 @@
       openOrderRankModal(slot, cap);
     } else if (card.type === "true_false" && scoring === "prediction") {
       activePendingSlot = slot;
-      document.getElementById("pred-modal-label").textContent = cap ? cap.label : `Capsule #${slot}`;
+      document.getElementById("pred-modal-label").textContent = cap ? cap.label : `${I18N.capsule} #${slot}`;
       document.getElementById("modal-prediction").style.display = "flex";
     } else {
       triggerDirectCapsulePick(slot);
@@ -1885,10 +2139,10 @@
     const card = gameState.card || {};
     const totalItems = card.n || (gameState.capsules || []).length || 10;
 
-    document.getElementById("order-modal-label").textContent = cap ? cap.label : `Capsule #${slot}`;
+    document.getElementById("order-modal-label").textContent = cap ? cap.label : `${I18N.capsule} #${slot}`;
     const promptHint = document.getElementById("order-modal-prompt-hint");
     if (promptHint) {
-      promptHint.textContent = card.prompt || "{% trans 'Pick where you think this item ranks in sequence (1 to N).' %}";
+      promptHint.textContent = card.prompt || I18N.orderHint;
     }
 
     // Determine which ranks are already claimed/revealed on the board
@@ -1913,7 +2167,7 @@
       btn.className = isClaimed ? "rank-btn rank-btn-claimed" : "rank-btn rank-btn-available";
       if (isClaimed) {
         btn.disabled = true;
-        btn.title = "{% trans 'Position already revealed' %}";
+        btn.title = I18N.posRevealed;
       } else {
         btn.onclick = () => submitOrderRankChoice(r);
       }
@@ -1958,6 +2212,19 @@
     wsSend({ action: "next_round" });
   }
 
+  let isRerollingCard = false;
+  function rerollCardClick() {
+    if (isRerollingCard) return;
+    isRerollingCard = true;
+    const btn = document.getElementById("btn-reroll-card");
+    if (btn) btn.disabled = true;
+    wsSend({ action: "reroll_card" });
+    setTimeout(() => {
+      isRerollingCard = false;
+      if (btn) btn.disabled = false;
+    }, 3000);
+  }
+
   function startGameClick() {
     wsSend({ action: "start_game" });
   }
@@ -1971,7 +2238,7 @@
       action: "toggle_mode",
       mode: mode
     });
-    showToast(mode === "single_device" ? "{% trans '🛋️ Switched to Couch Pass & Play Mode' %}" : "{% trans '🌐 Switched to Multi-Device Mode' %}", "info");
+    showToast(mode === "single_device" ? `🛋️ ${I18N.switchedCouch}` : `🌐 ${I18N.switchedMulti}`, "info");
   }
 
   function toggleSingleDeviceMode() {
@@ -2017,12 +2284,12 @@
   }
 
   function removePlayer(playerId, playerName) {
-    if (!confirm(`{% trans 'Remove player' %} "${playerName}"?`)) return;
+    if (!confirm(`${I18N.removePlayer} "${playerName}"?`)) return;
     wsSend({
       action: "kick_player",
       player_id: playerId
     });
-    showToast(`{% trans 'Removed player' %} "${playerName}"`, "info");
+    showToast(`${I18N.removedPlayer} "${playerName}"`, "info");
   }
 
   function showToast(msg, type = "info") {
@@ -2050,6 +2317,10 @@
     const count = document.getElementById("cfg-count-filter").value;
     const typeFilter = document.getElementById("cfg-type-filter") ? document.getElementById("cfg-type-filter").value : "all";
     const target = parseInt(document.getElementById("cfg-target-score").value, 10) || 20;
+    const customTheme = document.getElementById("cfg-custom-theme") ? document.getElementById("cfg-custom-theme").value.trim() : "";
+    const aiCards = document.getElementById("cfg-ai-cards") ? document.getElementById("cfg-ai-cards").checked : false;
+    const aiChat = document.getElementById("cfg-ai-chat") ? document.getElementById("cfg-ai-chat").checked : true;
+    const aiCommentary = document.getElementById("cfg-ai-commentary") ? document.getElementById("cfg-ai-commentary").checked : true;
 
     wsSend({
       action: "update_settings",
@@ -2058,7 +2329,11 @@
         yes_no_scoring: scoring,
         count_filter: count,
         type_filter: typeFilter,
-        target_score: target
+        target_score: target,
+        custom_theme: customTheme,
+        ai_cards: aiCards,
+        ai_chat_matching: aiChat,
+        ai_commentary: aiCommentary
       }
     });
   }
@@ -2136,10 +2411,10 @@
     if (!c) return;
 
     activeOverrideSlot = slot;
-    document.getElementById("override-slot-header").textContent = `Capsule #${slot}`;
+    document.getElementById("override-slot-header").textContent = `${I18N.capsule} #${slot}`;
     document.getElementById("override-slot-label").textContent = c.label;
 
-    let dispVal = c.value !== null && c.value !== undefined ? String(c.value) : (c.is_correct ? "Yes" : "No");
+    let dispVal = c.value !== null && c.value !== undefined ? String(c.value) : (c.is_correct ? I18N.yes : I18N.no);
     if (gameState.card && gameState.card.type === "order" && !dispVal.startsWith("#")) {
       dispVal = "#" + dispVal;
     }
@@ -2147,13 +2422,13 @@
 
     const isCorrect = Boolean(c.is_correct);
     const badge = document.getElementById("override-current-badge");
-    badge.textContent = isCorrect ? "✅ Correct" : "💥 Bust";
+    badge.textContent = isCorrect ? `✅ ${I18N.correct}` : `💥 ${I18N.bustTitle}`;
     badge.style.background = isCorrect ? "#064e3b" : "#7f1d1d";
     badge.style.color = isCorrect ? "#6ee7b7" : "#fca5a5";
     badge.style.borderColor = isCorrect ? "#10b981" : "#ef4444";
 
     const revealer = c.revealed_by || "";
-    document.getElementById("override-revealed-by").textContent = revealer ? `Revealed by: ${revealer}` : "";
+    document.getElementById("override-revealed-by").textContent = revealer ? `${I18N.revealedBy} ${revealer}` : "";
 
     const playerSelect = document.getElementById("override-player-select");
     const players = gameState.players || [];
@@ -2170,6 +2445,10 @@
       <option value="${p.id}" ${p.id === defaultPid ? 'selected' : ''}>${escapeHtml(p.name)}</option>
     `).join("");
 
+    const qClar = document.getElementById("override-clarify-question");
+    if (qClar) qClar.value = "";
+    const clarBtn = document.getElementById("btn-override-clarify");
+    if (clarBtn) clarBtn.disabled = false;
     document.getElementById("modal-override-outcome").style.display = "flex";
   }
 
@@ -2182,6 +2461,20 @@
       slot: activeOverrideSlot,
       mark_correct: markCorrect,
       target_player_id: targetPid
+    });
+    closeOverrideModal();
+  }
+
+  function submitOverrideClarify() {
+    if (activeOverrideSlot === null) return;
+    const qEl = document.getElementById("override-clarify-question");
+    const question = (qEl ? qEl.value : "").trim();
+    const btn = document.getElementById("btn-override-clarify");
+    if (btn) btn.disabled = true;
+    wsSend({
+      action: "ai_clarify_capsule",
+      slot: activeOverrideSlot,
+      question: question
     });
     closeOverrideModal();
   }
@@ -2210,7 +2503,7 @@
 
     const allCaps = gameState.capsules || [];
     slotSelect.innerHTML = allCaps.map(c => {
-      const status = c.revealed ? (c.is_correct ? ' [✅ Correct]' : ' [💥 Bust]') : ' [Covered]';
+      const status = c.revealed ? (c.is_correct ? ` [✅ ${escapeHtml(I18N.correct)}]` : ` [💥 ${escapeHtml(I18N.bustTitle)}]`) : ` [${escapeHtml(I18N.covered)}]`;
       return `<option value="${c.slot}">#${c.slot} - ${escapeHtml(c.label)}${status}</option>`;
     }).join("");
 

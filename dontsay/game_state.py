@@ -26,7 +26,12 @@ from gamerooms.player_colors import (
 )
 from gamerooms.prompt_engine import (
     PACK_CHOICES,
+    check_semantic_duplicates_with_ai,
+    clarify_ruling_with_ai,
     clean_answer_key,
+    evaluate_round_with_ai,
+    generate_ai_prompt,
+    get_ai_status,
     get_next_prompt,
     validate_player_answer,
 )
@@ -68,6 +73,9 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "pacing_mode": "funnel",
     "fuzzy_clash": True,
     "ai_validation": True,
+    "ai_semantic_clash": True,
+    "ai_prompts": False,
+    "custom_theme": "",
     "obscurity_bonus": True,
     "allow_generative_prompts": True,
 }
@@ -140,6 +148,7 @@ def create_game(code: str, title: str = "", password: str = "", language: str = 
         "next_player_seq": 1,
         "current_prompt": None,
         "used_prompt_ids": [],
+        "used_prompt_texts": [],
         "round_answers": {},  # {pid: {"raw": str, "submitted_at": float}}
         "round_results": None,  # Computed collision results and scores for current round
         "the_me_player_id": None,  # Player ID of "The ME" in genius host mode
@@ -213,7 +222,7 @@ def add_player(
         existing["connected"] = True
         if channel_name:
             existing["channel_name"] = channel_name
-        if is_admin:
+        if is_admin and (not state.get("creator_id") or existing.get("id") == state.get("creator_id")):
             existing["is_admin"] = True
         save_game(state["code"], state)
         return state, existing, False
@@ -225,7 +234,7 @@ def add_player(
             by_name["connected"] = True
             if channel_name:
                 by_name["channel_name"] = channel_name
-            if is_admin:
+            if is_admin and (not state.get("creator_id") or by_name.get("id") == state.get("creator_id")):
                 by_name["is_admin"] = True
             save_game(state["code"], state)
             return state, by_name, False
@@ -314,13 +323,16 @@ def kick_player(state: dict[str, Any], target_id: str, by_name: str = "Host") ->
 
 
 def transfer_host(state: dict[str, Any], target_id: str) -> bool:
-    """Transfer room creator / host role to another player."""
-    target = state.get("players", {}).get(target_id)
+    """Transfer room creator / host role exclusively to another player."""
+    players = state.get("players", {})
+    target = players.get(target_id)
     if not target:
         return False
-    target["is_admin"] = True
+    for pid, player in players.items():
+        player["is_admin"] = pid == target_id
     state["creator_id"] = target_id
     state["creator"] = target["name"]
+    state["admin_token"] = uuid.uuid4().hex[:16]
     append_event(state, "System", f"👑 Room Host privileges transferred to {target['name']}.")
     save_game(state["code"], state)
     return True
@@ -352,6 +364,14 @@ def update_settings(state: dict[str, Any], new_settings: dict[str, Any]) -> None
         cur["fuzzy_clash"] = bool(new_settings["fuzzy_clash"])
     if "ai_validation" in new_settings:
         cur["ai_validation"] = bool(new_settings["ai_validation"])
+    if "ai_semantic_clash" in new_settings:
+        cur["ai_semantic_clash"] = bool(new_settings["ai_semantic_clash"])
+    if "ai_prompts" in new_settings:
+        cur["ai_prompts"] = bool(new_settings["ai_prompts"])
+    if "custom_theme" in new_settings:
+        cur["custom_theme"] = str(new_settings["custom_theme"] or "").strip()[:80]
+    if "allow_generative_prompts" in new_settings:
+        cur["allow_generative_prompts"] = bool(new_settings["allow_generative_prompts"])
     if "obscurity_bonus" in new_settings:
         cur["obscurity_bonus"] = bool(new_settings["obscurity_bonus"])
     save_game(state["code"], state)
@@ -362,6 +382,7 @@ def start_game(state: dict[str, Any]) -> bool:
     state["round_num"] = 1
     state["round_history"] = []
     state["used_prompt_ids"] = []
+    state["used_prompt_texts"] = []
     state["the_me_gameover"] = False
     state["the_me_winner"] = None
     state["winner_reason"] = None
@@ -374,38 +395,70 @@ def start_game(state: dict[str, Any]) -> bool:
     return setup_round(state)
 
 
-def setup_round(state: dict[str, Any]) -> bool:
-    """Prepare a fresh round: choose prompt and configure mode phase."""
+def _select_round_prompt(state: dict[str, Any], prefer_ai: bool = False) -> dict[str, Any]:
+    """Select next round prompt, generating via AI when enabled or themed, with curated fallback."""
     settings = state.get("settings", DEFAULT_SETTINGS)
     pack = settings.get("pack", "mix")
-    game_mode = settings.get("game_mode", "classic")
+    language = state.get("language", "en")
     allow_gen = settings.get("allow_generative_prompts", True)
+    pacing_mode = settings.get("pacing_mode", "funnel")
+    round_num = int(state.get("round_num", 1))
+    custom_theme = str(settings.get("custom_theme") or "").strip()
     used_ids = set(state.get("used_prompt_ids", []))
+    used_texts = list(state.get("used_prompt_texts", []))
 
-    prompt = get_next_prompt(
-        pack=pack,
-        language=state.get("language", "en"),
-        used_ids=used_ids,
-        allow_generative=allow_gen,
-        round_num=state.get("round_num", 1),
-        pacing_mode=settings.get("pacing_mode", "funnel"),
-    )
-    state["current_prompt"] = prompt
-    state.setdefault("used_prompt_ids", []).append(prompt.get("id"))
-    state["round_answers"] = {}
-    state["round_results"] = None
-    state["the_me_answer"] = None
+    prompt: Optional[dict[str, Any]] = None
+    if prefer_ai or settings.get("ai_prompts") or custom_theme:
+        prompt = generate_ai_prompt(
+            pack=pack,
+            language=language,
+            pacing_mode=pacing_mode,
+            round_num=round_num,
+            used_texts=used_texts,
+            custom_theme=custom_theme,
+        )
 
-    prompt_display = prompt.get("display_text") or prompt.get("text")
-    append_event(state, "System", f'🎯 Round {state["round_num"]}: "{prompt_display}"')
+    if prompt is None:
+        prompt = get_next_prompt(
+            pack=pack,
+            language=language,
+            used_ids=used_ids,
+            allow_generative=allow_gen,
+            round_num=round_num,
+            pacing_mode=pacing_mode,
+        )
 
+    prompt_display = str(prompt.get("display_text") or prompt.get("text") or "").strip()
+    if prompt_display:
+        texts = state.setdefault("used_prompt_texts", [])
+        texts.append(prompt_display)
+        if len(texts) > 25:
+            state["used_prompt_texts"] = texts[-25:]
+    return prompt
+
+
+def get_round_deadline(state: dict[str, Any]) -> Optional[float]:
+    """Return the UTC epoch timestamp when the current answering timer expires, or None if untimed."""
+    ends_at = state.get("round_timer_ends_at")
+    if isinstance(ends_at, (int, float)):
+        return float(ends_at)
+    started_at = state.get("round_timer_started_at")
+    duration = state.get("round_timer_duration") or 0
+    if isinstance(started_at, (int, float)) and duration > 0:
+        return float(started_at) + float(duration)
+    return None
+
+
+def _configure_round_phase_timers(state: dict[str, Any], prompt: dict[str, Any]) -> None:
+    """Configure phase, countdown, and timer for the current round prompt."""
+    settings = state.get("settings", DEFAULT_SETTINGS)
+    game_mode = settings.get("game_mode", "classic")
     now = time.time()
     countdown_sec = 4.0
     state["round_countdown_until"] = now + countdown_sec
     state["scheduled_start_time"] = now + countdown_sec
 
     if game_mode == "the_me":
-        # Select "The ME" player from alive, non-eliminated players
         actives = [p["id"] for p in active_players(state) if p.get("connected") and not p.get("eliminated")]
         if not actives:
             actives = [p["id"] for p in active_players(state) if not p.get("eliminated")] or list(
@@ -425,19 +478,60 @@ def setup_round(state: dict[str, Any]) -> bool:
         append_event(state, "System", f"👑 {the_me_name} is 'The ME'! Setting secret forbidden word...")
         state["round_timer_duration"] = 0
         state["round_timer_started_at"] = None
+        state["round_timer_ends_at"] = None
 
     elif game_mode == "oral_table":
         state["phase"] = "oral_speaking"
         state["round_timer_duration"] = 0
         state["round_timer_started_at"] = None
+        state["round_timer_ends_at"] = None
         append_event(state, "System", "🗣️ Living Room Oral Round! Read the prompt aloud.")
 
     else:  # "classic"
         timer_dur = int(settings.get("round_timer", 45))
         state["round_timer_duration"] = timer_dur
-        state["round_timer_started_at"] = (now + countdown_sec) if timer_dur > 0 else None
+        if timer_dur > 0:
+            started_at = now + countdown_sec
+            state["round_timer_started_at"] = started_at
+            state["round_timer_ends_at"] = started_at + timer_dur
+        else:
+            state["round_timer_started_at"] = None
+            state["round_timer_ends_at"] = None
         state["phase"] = "answering"
 
+
+def setup_round(state: dict[str, Any]) -> bool:
+    """Prepare a fresh round: choose prompt and configure mode phase."""
+    prompt = _select_round_prompt(state)
+    state["current_prompt"] = prompt
+    state.setdefault("used_prompt_ids", []).append(prompt.get("id"))
+    state["round_answers"] = {}
+    state["round_results"] = None
+    state["the_me_answer"] = None
+
+    prompt_display = prompt.get("display_text") or prompt.get("text")
+    append_event(state, "System", f'🎯 Round {state["round_num"]}: "{prompt_display}"')
+    _configure_round_phase_timers(state, prompt)
+
+    save_game(state["code"], state)
+    return True
+
+
+def reroll_prompt(state: dict[str, Any], prefer_ai: bool = True) -> bool:
+    """Draw a fresh prompt mid-round and reset current round submissions."""
+    if state.get("phase") not in ("answering", "the_me_answering", "oral_speaking"):
+        return False
+
+    prompt = _select_round_prompt(state, prefer_ai=prefer_ai)
+    state["current_prompt"] = prompt
+    state.setdefault("used_prompt_ids", []).append(prompt.get("id"))
+    state["round_answers"] = {}
+    state["round_results"] = None
+    state["the_me_answer"] = None
+
+    prompt_display = prompt.get("display_text") or prompt.get("text")
+    append_event(state, "Host", f'🎲 Host drew a fresh prompt: "{prompt_display}"')
+    _configure_round_phase_timers(state, prompt)
     save_game(state["code"], state)
     return True
 
@@ -448,25 +542,31 @@ def submit_the_me_answer(state: dict[str, Any], player_id: str, answer_text: str
         return False
     if player_id != state.get("the_me_player_id"):
         return False
-    cleaned = (answer_text or "").strip()[:80]
+    cleaned = " ".join((answer_text or "").split())[:120]
     if not cleaned:
         return False
 
+    now = time.time()
     state["the_me_answer"] = {
         "raw": cleaned,
         "clean_key": clean_answer_key(cleaned),
-        "submitted_at": time.time(),
+        "submitted_at": now,
     }
     state.setdefault("round_answers", {})[player_id] = {
         "raw": cleaned,
-        "submitted_at": time.time(),
+        "submitted_at": now,
     }
 
     # Transition to answering phase for all other players
     state["phase"] = "answering"
     timer_dur = int(state.get("settings", {}).get("round_timer", 45))
     state["round_timer_duration"] = timer_dur
-    state["round_timer_started_at"] = time.time() if timer_dur > 0 else None
+    if timer_dur > 0:
+        state["round_timer_started_at"] = now
+        state["round_timer_ends_at"] = now + timer_dur
+    else:
+        state["round_timer_started_at"] = None
+        state["round_timer_ends_at"] = None
 
     the_me_p = state.get("players", {}).get(player_id)
     the_me_name = the_me_p["name"] if the_me_p else "The ME"
@@ -475,9 +575,17 @@ def submit_the_me_answer(state: dict[str, Any], player_id: str, answer_text: str
     return True
 
 
-def submit_answer(state: dict[str, Any], player_id: str, answer_text: str) -> bool:
-    """Record secret answer from a player during answering phase."""
+def submit_answer(
+    state: dict[str, Any],
+    player_id: str,
+    answer_text: str,
+    client_game_time: Optional[float] = None,
+    round_num: Optional[int] = None,
+) -> bool:
+    """Record or update secret answer from a player during answering phase."""
     if state.get("phase") != "answering":
+        return False
+    if round_num is not None and int(round_num) != int(state.get("round_num", 0)):
         return False
     player = state.get("players", {}).get(player_id)
     if not player or player.get("is_spectator") or player.get("eliminated"):
@@ -488,10 +596,21 @@ def submit_answer(state: dict[str, Any], player_id: str, answer_text: str) -> bo
     if game_mode == "the_me" and player_id == the_me_id:
         return False
 
-    cleaned = (answer_text or "").strip()[:80]
+    now = time.time()
+    deadline = get_round_deadline(state)
+    if deadline is not None:
+        in_flight_valid = (
+            client_game_time is not None and float(client_game_time) <= deadline + 0.05 and now <= deadline + 1.2
+        )
+        if not in_flight_valid and now > deadline + 0.15:
+            return False
+
+    cleaned = " ".join((answer_text or "").split())[:120]
     state.setdefault("round_answers", {})[player_id] = {
         "raw": cleaned,
-        "submitted_at": time.time(),
+        "submitted_at": now,
+        "updated_at": now,
+        "client_game_time": client_game_time,
     }
     save_game(state["code"], state)
 
@@ -509,86 +628,185 @@ def submit_answer(state: dict[str, Any], player_id: str, answer_text: str) -> bo
     return True
 
 
-def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
-    """
-    Reveal all submitted answers, detect clashes, evaluate validity, and compute scores.
-    """
-    if state.get("phase") in ("reveal", "recap") and state.get("round_results"):
-        return state["round_results"]
+def expire_round_if_timed_out(state: dict[str, Any], expected_round: Optional[int] = None) -> bool:
+    """Reveal the current round if its synchronized timer deadline has elapsed."""
+    if state.get("phase") != "answering":
+        return False
+    if expected_round is not None and int(expected_round) != int(state.get("round_num", 0)):
+        return False
+    deadline = get_round_deadline(state)
+    if deadline is None or time.time() < deadline - 0.2:
+        return False
 
+    append_event(state, "System", "⏰ Time's up! Locking in answers and revealing round...")
+    evaluate_and_reveal_round(state)
+    return True
+
+
+def _compute_round_results(
+    state: dict[str, Any],
+    use_ai: bool,
+    force_ai: bool = False,
+    precomputed_batch: Optional[dict[str, Any]] = None,
+) -> dict[str, Any]:
+    """Core round evaluation: clustering, AI/curated validation, semantic clashes, and scoring."""
     state["phase"] = "reveal"
     prompt = state.get("current_prompt") or {}
     prompt_text = prompt.get("display_text") or prompt.get("text", "")
     sample_answers = prompt.get("sample_answers", [])
     obscurity_examples = prompt.get("obscurity_examples", [])
     settings = state.get("settings", DEFAULT_SETTINGS)
-    use_ai = bool(settings.get("ai_validation", True))
+    language = state.get("language", "en")
     allow_obs = bool(settings.get("obscurity_bonus", True))
     collision_mode = settings.get("collision_mode", "classic")
+    ai_semantic_clash = bool(settings.get("ai_semantic_clash", True))
 
     answers = state.get("round_answers", {})
     players = state.get("players", {})
 
+    # Snapshot pre-round scores & elimination state for safe AI Re-Judge rollback
+    pre_round_scores = {pid: p.get("score", 0) for pid, p in players.items()}
+    pre_round_eliminated = {
+        pid: {"eliminated": bool(p.get("eliminated", False)), "eliminated_round": p.get("eliminated_round")}
+        for pid, p in players.items()
+    }
+    pre_round_me_meta = {
+        "the_me_gameover": bool(state.get("the_me_gameover", False)),
+        "the_me_winner": state.get("the_me_winner"),
+        "winner_id": state.get("winner_id"),
+        "winner_reason": state.get("winner_reason"),
+    }
+
+    game_mode = settings.get("game_mode", "classic")
+    the_me_id = state.get("the_me_player_id") if game_mode == "the_me" else None
+    the_me_raw = (state.get("the_me_answer") or {}).get("raw", "") if the_me_id else ""
+    the_me_key = clean_answer_key(the_me_raw) if the_me_raw else ""
+
     # 1. Group by clean_answer_key with optional fuzzy clustering
     entries: list[tuple[str, str]] = []
-    player_keys: dict[str, str] = {}
-
     for pid in players.keys():
         ans_info = answers.get(pid)
         raw_ans = ans_info.get("raw", "") if ans_info else ""
         ckey = clean_answer_key(raw_ans)
-        player_keys[pid] = ckey
         if ckey:
             entries.append((ckey, pid))
 
     fuzzy_clash = bool(settings.get("fuzzy_clash", True))
     grouped_by_key: dict[str, list[str]] = cluster_answer_keys(entries, fuzzy=fuzzy_clash)
 
-    # 2. Evaluate validity for each distinct non-empty key (fast deck match first, concurrent AI fallback)
-    evaluated_keys: dict[str, dict[str, Any]] = {}
+    # 2. Fast deterministic pass against curated samples (instant <1ms)
+    fast_evaluated: dict[str, dict[str, Any]] = {}
     keys_to_ai: list[tuple[str, str]] = []
 
     for ckey, pids in grouped_by_key.items():
-        sample_rep = answers[pids[0]]["raw"]
+        sample_rep = (answers.get(pids[0]) or {}).get("raw", "")
         fast_val = validate_player_answer(
             prompt_text=prompt_text,
             answer=sample_rep,
             sample_answers=sample_answers,
             obscurity_examples=obscurity_examples,
             use_ai=False,
+            language=language,
         )
-        if fast_val.get("source") in ("empty", "curated_match") or not use_ai:
-            evaluated_keys[ckey] = fast_val
-        else:
+        fast_evaluated[ckey] = fast_val
+        if force_ai or (use_ai and fast_val.get("source") not in ("empty", "curated_match")):
             keys_to_ai.append((ckey, sample_rep))
 
-    if keys_to_ai:
-        from concurrent.futures import ThreadPoolExecutor, as_completed
+    # 3. Single-call batched AI Judge (evaluations + semantic collisions + witty commentary)
+    evaluated_keys: dict[str, dict[str, Any]] = {}
+    semantic_clash_meta: dict[str, dict[str, str]] = {}
+    ai_commentary = ""
+    ai_model = ""
 
-        def _eval_one(ck, rep):
-            return ck, validate_player_answer(
+    need_batch_ai = use_ai and (bool(keys_to_ai) or force_ai or (ai_semantic_clash and len(grouped_by_key) >= 2))
+    batch_res: Optional[dict[str, Any]] = precomputed_batch
+    if batch_res is None and need_batch_ai:
+        answers_for_ai = {
+            ckey: (answers.get(pids[0]) or {}).get("raw", "") for ckey, pids in grouped_by_key.items() if pids
+        }
+        if the_me_key and the_me_raw and the_me_key not in answers_for_ai:
+            answers_for_ai[the_me_key] = the_me_raw
+
+        if answers_for_ai:
+            batch_res = evaluate_round_with_ai(
                 prompt_text=prompt_text,
-                answer=rep,
+                answers_by_key=answers_for_ai,
+                language=language,
                 sample_answers=sample_answers,
                 obscurity_examples=obscurity_examples,
-                use_ai=True,
-                timeout=5.5,
+                detect_semantic_clashes=ai_semantic_clash,
+                the_me_key=the_me_key or None,
+                the_me_raw=the_me_raw or None,
             )
 
-        with ThreadPoolExecutor(max_workers=min(4, len(keys_to_ai))) as executor:
-            futures = [executor.submit(_eval_one, ck, rep) for ck, rep in keys_to_ai]
-            for f in as_completed(futures):
-                ck, res = f.result()
-                evaluated_keys[ck] = res
+    if batch_res is not None:
+        ai_commentary = str(batch_res.get("commentary") or "").strip()
+        ai_model = str(batch_res.get("model") or "").strip()
 
-    # 3. Compute per-player scores and clash details
+        # Apply semantic collision merges before scoring
+        if ai_semantic_clash:
+            for merge in batch_res.get("semantic_merges") or []:
+                merge_keys = [k for k in (merge.get("keys") or []) if k]
+                if len(merge_keys) < 2:
+                    continue
+
+                if the_me_key and the_me_key in merge_keys:
+                    target_key = the_me_key
+                else:
+                    target_key = next((k for k in merge_keys if k in grouped_by_key), None)
+                    if not target_key:
+                        continue
+
+                target_pids = grouped_by_key.setdefault(target_key, [])
+                for mk in merge_keys:
+                    if mk == target_key or mk not in grouped_by_key:
+                        continue
+                    for pid in grouped_by_key.pop(mk):
+                        if pid not in target_pids:
+                            target_pids.append(pid)
+
+                semantic_clash_meta[target_key] = {
+                    "canonical": str(merge.get("canonical") or "").strip(),
+                    "reason": str(merge.get("reason") or "Same meaning").strip(),
+                }
+
+        batch_evals = batch_res.get("evaluations") or {}
+        for ckey in grouped_by_key:
+            fast_val = fast_evaluated.get(ckey)
+            if not force_ai and fast_val and fast_val.get("source") == "curated_match":
+                evaluated_keys[ckey] = fast_val
+            elif ckey in batch_evals:
+                evaluated_keys[ckey] = batch_evals[ckey]
+            elif fast_val is not None:
+                evaluated_keys[ckey] = fast_val
+    else:
+        for ckey, fast_val in fast_evaluated.items():
+            evaluated_keys[ckey] = fast_val
+
+        if keys_to_ai and use_ai:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+
+            def _eval_one(ck, rep):
+                return ck, validate_player_answer(
+                    prompt_text=prompt_text,
+                    answer=rep,
+                    sample_answers=sample_answers,
+                    obscurity_examples=obscurity_examples,
+                    use_ai=True,
+                    timeout=3.0,
+                    language=language,
+                    force_ai=force_ai,
+                )
+
+            with ThreadPoolExecutor(max_workers=min(4, len(keys_to_ai))) as executor:
+                futures = [executor.submit(_eval_one, ck, rep) for ck, rep in keys_to_ai]
+                for f in as_completed(futures):
+                    ck, res = f.result()
+                    evaluated_keys[ck] = res
+
+    # 4. Compute per-player scores and clash details
     player_results: dict[str, Any] = {}
     clash_groups: list[dict[str, Any]] = []
-
-    game_mode = settings.get("game_mode", "classic")
-    the_me_id = state.get("the_me_player_id") if game_mode == "the_me" else None
-    the_me_raw = state.get("the_me_answer", {}).get("raw", "") if the_me_id else ""
-    the_me_key = clean_answer_key(the_me_raw) if the_me_raw else ""
     me_victims = []
 
     if game_mode == "the_me" and the_me_id:
@@ -601,22 +819,29 @@ def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
             is_obs = val_info.get("is_obscure", False) and allow_obs
             other_pids = [p for p in pids if p != the_me_id]
 
-            is_caught_by_me = (ckey == the_me_key) or (
-                fuzzy_clash and bool(the_me_key) and are_similar_answers(ckey, the_me_key)
+            is_caught_by_me = (
+                (ckey == the_me_key)
+                or (the_me_id in pids)
+                or (fuzzy_clash and bool(the_me_key) and are_similar_answers(ckey, the_me_key))
             )
 
             if is_caught_by_me:
-                # Players trapped by The ME get eliminated!
+                sem_info = semantic_clash_meta.get(ckey) or {}
+                sem_reason = sem_info.get("reason", "")
                 for pid in other_pids:
                     me_victims.append(pid)
                     players[pid]["eliminated"] = True
                     players[pid]["eliminated_round"] = state.get("round_num", 1)
                     pts = -50 if collision_mode == "harsh" else 0
                     players[pid]["score"] = max(0, players[pid].get("score", 0) + pts)
+                    if sem_reason:
+                        elim_reason = f"💀 ELIMINATED! Semantically matched The ME ({the_me_raw}) — {sem_reason}"
+                    else:
+                        elim_reason = f"💀 ELIMINATED! Said the same word as The ME ({the_me_raw})!"
                     player_results[pid] = {
                         "player_id": pid,
                         "player_name": players[pid]["name"],
-                        "raw_answer": answers[pid]["raw"],
+                        "raw_answer": (answers.get(pid) or {}).get("raw", ""),
                         "clean_key": ckey,
                         "status": "caught_by_me",
                         "is_valid": is_valid,
@@ -625,9 +850,13 @@ def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
                         "points_awarded": pts,
                         "total_score": players[pid]["score"],
                         "eliminated": True,
-                        "reason": f"💀 ELIMINATED! Said the same word as The ME ({the_me_raw})!",
+                        "reason": elim_reason,
                     }
                 if other_pids:
+                    raw_variants = [
+                        (answers.get(p) or {}).get("raw", "") for p in other_pids if (answers.get(p) or {}).get("raw")
+                    ]
+                    answer_texts = list(dict.fromkeys(([the_me_raw] if the_me_raw else []) + raw_variants))
                     clash_groups.append(
                         {
                             "clean_key": ckey,
@@ -635,6 +864,8 @@ def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
                             "player_names": [players[the_me_id]["name"]]
                             + [players[p]["name"] for p in other_pids if p in players],
                             "answer_text": the_me_raw,
+                            "answer_texts": answer_texts,
+                            "semantic_reason": sem_reason,
                             "is_valid": is_valid,
                         }
                     )
@@ -654,7 +885,7 @@ def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
                     player_results[pid] = {
                         "player_id": pid,
                         "player_name": players[pid]["name"],
-                        "raw_answer": answers[pid]["raw"],
+                        "raw_answer": (answers.get(pid) or {}).get("raw", ""),
                         "clean_key": ckey,
                         "status": status,
                         "is_valid": is_valid,
@@ -733,15 +964,24 @@ def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
             is_valid = val_info.get("valid", True)
             is_obs = val_info.get("is_obscure", False) and allow_obs
             is_clash = len(pids) > 1
+            sem_info = semantic_clash_meta.get(ckey) or {}
+            sem_reason = sem_info.get("reason", "")
 
             if is_clash:
                 clash_names = [players[p]["name"] for p in pids if p in players]
+                answer_texts = list(
+                    dict.fromkeys(
+                        (answers.get(p) or {}).get("raw", "") for p in pids if (answers.get(p) or {}).get("raw")
+                    )
+                )
                 clash_groups.append(
                     {
                         "clean_key": ckey,
                         "player_ids": pids,
                         "player_names": clash_names,
-                        "answer_text": answers[pids[0]]["raw"],
+                        "answer_text": answer_texts[0] if answer_texts else ckey,
+                        "answer_texts": answer_texts,
+                        "semantic_reason": sem_reason,
                         "is_valid": is_valid,
                     }
                 )
@@ -750,18 +990,21 @@ def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
                 if not is_valid:
                     pts = 0
                     status = "invalid"
+                    p_reason = val_info.get("reason", "")
                 elif is_clash:
                     pts = -50 if collision_mode == "harsh" else 0
                     status = "clash"
+                    p_reason = f"Semantic clash: {sem_reason}" if sem_reason else val_info.get("reason", "")
                 else:
                     pts = 150 if is_obs else 100
                     status = "unique"
+                    p_reason = val_info.get("reason", "")
 
                 players[pid]["score"] = max(0, players[pid].get("score", 0) + pts)
                 player_results[pid] = {
                     "player_id": pid,
                     "player_name": players[pid]["name"],
-                    "raw_answer": answers[pid]["raw"],
+                    "raw_answer": (answers.get(pid) or {}).get("raw", ""),
                     "clean_key": ckey,
                     "status": status,
                     "is_valid": is_valid,
@@ -769,7 +1012,7 @@ def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
                     "source": val_info.get("source", "unverified_fallback"),
                     "points_awarded": pts,
                     "total_score": players[pid]["score"],
-                    "reason": val_info.get("reason", ""),
+                    "reason": p_reason,
                 }
 
     # Handle players who did not submit an answer
@@ -802,6 +1045,9 @@ def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
         "clash_groups": clash_groups,
         "total_submissions": len(answers),
         "total_clashes": len(clash_groups),
+        "semantic_clash_count": len(semantic_clash_meta),
+        "ai_commentary": ai_commentary,
+        "ai_model": ai_model,
         "the_me_gameover": state.get("the_me_gameover", False),
         "the_me_winner": state.get("the_me_winner"),
         "winner_reason": state.get("winner_reason"),
@@ -812,12 +1058,30 @@ def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
                 if pid != the_me_id and not p.get("is_spectator") and not p.get("eliminated")
             ]
         ),
+        "pre_round_scores": pre_round_scores,
+        "pre_round_eliminated": pre_round_eliminated,
+        "pre_round_me_meta": pre_round_me_meta,
         "timestamp": time.time(),
     }
+    return round_summary
+
+
+def evaluate_and_reveal_round(state: dict[str, Any]) -> dict[str, Any]:
+    """
+    Reveal all submitted answers, detect clashes, evaluate validity, and compute scores.
+    """
+    if state.get("phase") in ("reveal", "recap") and state.get("round_results"):
+        return state["round_results"]
+
+    settings = state.get("settings", DEFAULT_SETTINGS)
+    use_ai = bool(settings.get("ai_validation", True))
+    round_summary = _compute_round_results(state, use_ai=use_ai, force_ai=False)
+
     state["round_results"] = round_summary
     state.setdefault("round_history", []).append(round_summary)
 
     # Log summary
+    clash_groups = round_summary.get("clash_groups", [])
     if clash_groups:
         clash_msg = f"💥 {len(clash_groups)} collision(s) detected!"
     else:
@@ -975,13 +1239,14 @@ def toggle_answer_clash(state: dict[str, Any], player_id: str) -> bool:
     if old_status in ("clash", "caught_by_me"):
         # Un-clash: make unique
         new_status = "unique"
-        new_pts = 100
+        new_pts = 150 if p_res.get("is_obscure") else 100
         p_res["eliminated"] = False
         p_res["reason"] = "Host marked as unique answer."
     else:
         # Force clash
         new_status = "clash"
         new_pts = -50 if collision_mode == "harsh" else 0
+        p_res["is_obscure"] = False
         p_res["reason"] = "Host marked as duplicate / collision."
 
     diff = new_pts - old_pts
@@ -1001,8 +1266,41 @@ def toggle_answer_clash(state: dict[str, Any], player_id: str) -> bool:
     return True
 
 
+def toggle_answer_obscure(state: dict[str, Any], player_id: str) -> bool:
+    """Host arbitration: award or cancel the +50 uniqueness / rarity bonus for a valid unique answer."""
+    if state.get("phase") not in ("reveal", "recap"):
+        return False
+    rr = state.get("round_results")
+    if not rr:
+        return False
+    p_res = rr.get("player_results", {}).get(player_id)
+    if not p_res:
+        return False
+    if not p_res.get("is_valid") or p_res.get("status") not in ("unique", "obscure", "escaped_me"):
+        return False
+
+    new_obs = not bool(p_res.get("is_obscure", False))
+    old_pts = int(p_res.get("points_awarded", 0))
+    new_pts = (old_pts + 50) if new_obs else max(0, old_pts - 50)
+    diff = new_pts - old_pts
+
+    p_res["is_obscure"] = new_obs
+    p_res["points_awarded"] = new_pts
+    p_res["source"] = "host_override"
+
+    player = state.get("players", {}).get(player_id)
+    if player:
+        player["score"] = max(0, int(player.get("score", 0)) + diff)
+        p_res["total_score"] = player["score"]
+
+    action_desc = "awarded +50 rarity bonus to" if new_obs else "removed +50 rarity bonus from"
+    append_event(state, "Host", f"🌟 Host {action_desc} {p_res['player_name']}'s answer.")
+    save_game(state["code"], state)
+    return True
+
+
 def ai_arbitrate_answer(state: dict[str, Any], player_id: str) -> bool:
-    """Manually invoke local AI (Qwen 30B) arbitration for a specific player's answer."""
+    """Manually invoke AI Judge arbitration for a specific player's answer."""
     if state.get("phase") not in ("reveal", "recap"):
         return False
     rr = state.get("round_results")
@@ -1017,6 +1315,7 @@ def ai_arbitrate_answer(state: dict[str, Any], player_id: str) -> bool:
     sample_answers = prompt.get("sample_answers", [])
     obscurity_examples = prompt.get("obscurity_examples", [])
     raw_answer = p_res.get("raw_answer", "")
+    language = state.get("language", "en")
 
     val_res = validate_player_answer(
         prompt_text=prompt_text,
@@ -1024,7 +1323,9 @@ def ai_arbitrate_answer(state: dict[str, Any], player_id: str) -> bool:
         sample_answers=sample_answers,
         obscurity_examples=obscurity_examples,
         use_ai=True,
-        timeout=6.0,
+        timeout=8.0,
+        language=language,
+        force_ai=True,
     )
 
     old_pts = p_res.get("points_awarded", 0)
@@ -1032,24 +1333,33 @@ def ai_arbitrate_answer(state: dict[str, Any], player_id: str) -> bool:
     if p:
         p["score"] = max(0, p.get("score", 0) - old_pts)
 
-    new_valid = val_res.get("valid", True)
-    is_obs = val_res.get("is_obscure", False)
+    settings = state.get("settings", DEFAULT_SETTINGS)
+    allow_obs = bool(settings.get("obscurity_bonus", True))
+    collision_mode = settings.get("collision_mode", "classic")
+
+    new_valid = bool(val_res.get("valid", True))
+    is_obs = bool(val_res.get("is_obscure", False)) and allow_obs and new_valid
+    source = val_res.get("source", "unverified_fallback")
+
     p_res["is_valid"] = new_valid
     p_res["is_obscure"] = is_obs
-    p_res["source"] = "ai_evaluation"
-    p_res["reason"] = val_res.get("reason", "Evaluated by Qwen 30B")
+    p_res["source"] = source
+    p_res["reason"] = val_res.get("reason", "Evaluated by AI")
 
-    settings = state.get("settings", DEFAULT_SETTINGS)
-    collision_mode = settings.get("collision_mode", "classic")
-    is_clash = p_res.get("status") == "clash"
+    old_status = p_res.get("status")
+    is_clash = old_status == "clash"
+    is_caught_by_me = old_status == "caught_by_me"
 
     if not new_valid:
         new_pts = 0
         p_res["status"] = "invalid"
+    elif is_caught_by_me:
+        new_pts = -50 if collision_mode == "harsh" else 0
+        p_res["status"] = "caught_by_me"
     elif is_clash:
         new_pts = -50 if collision_mode == "harsh" else 0
         p_res["status"] = "clash"
-    elif p_res.get("status") == "escaped_me":
+    elif old_status == "escaped_me":
         new_pts = 150 if is_obs else 100
         p_res["status"] = "escaped_me"
     else:
@@ -1061,9 +1371,440 @@ def ai_arbitrate_answer(state: dict[str, Any], player_id: str) -> bool:
         p["score"] = max(0, p.get("score", 0) + new_pts)
         p_res["total_score"] = p["score"]
 
-    append_event(state, "Host", f"🤖 AI arbitrated {p_res['player_name']}'s answer “{raw_answer}”: {p_res['reason']}")
+    if source == "ai_evaluation":
+        append_event(
+            state, "Host", f"🤖 AI arbitrated {p_res['player_name']}'s answer “{raw_answer}”: {p_res['reason']}"
+        )
+    else:
+        append_event(state, "Host", f"⚠️ AI unavailable while checking {p_res['player_name']}'s answer “{raw_answer}”.")
     save_game(state["code"], state)
     return True
+
+
+def ai_rejudge_round(state: dict[str, Any]) -> bool:
+    """Re-evaluate the entire revealed round with AI (validity, obscurity, semantic clashes, commentary)."""
+    if state.get("phase") not in ("reveal", "recap"):
+        return False
+    rr = state.get("round_results")
+    if not rr:
+        return False
+
+    answers = state.get("round_answers", {})
+    players = state.get("players", {})
+    if not answers:
+        return False
+
+    settings = state.get("settings", DEFAULT_SETTINGS)
+    fuzzy_clash = bool(settings.get("fuzzy_clash", True))
+    ai_semantic_clash = bool(settings.get("ai_semantic_clash", True))
+    game_mode = settings.get("game_mode", "classic")
+    the_me_id = state.get("the_me_player_id") if game_mode == "the_me" else None
+    the_me_raw = (state.get("the_me_answer") or {}).get("raw", "") if the_me_id else ""
+    the_me_key = clean_answer_key(the_me_raw) if the_me_raw else ""
+
+    entries: list[tuple[str, str]] = []
+    for pid in players.keys():
+        raw_ans = (answers.get(pid) or {}).get("raw", "")
+        ckey = clean_answer_key(raw_ans)
+        if ckey:
+            entries.append((ckey, pid))
+
+    grouped_by_key = cluster_answer_keys(entries, fuzzy=fuzzy_clash)
+    answers_for_ai = {
+        ckey: (answers.get(pids[0]) or {}).get("raw", "") for ckey, pids in grouped_by_key.items() if pids
+    }
+    if the_me_key and the_me_raw and the_me_key not in answers_for_ai:
+        answers_for_ai[the_me_key] = the_me_raw
+
+    if not answers_for_ai:
+        return False
+
+    prompt = rr.get("prompt") or state.get("current_prompt") or {}
+    prompt_text = prompt.get("display_text") or prompt.get("text", "")
+    batch_res = evaluate_round_with_ai(
+        prompt_text=prompt_text,
+        answers_by_key=answers_for_ai,
+        language=state.get("language", "en"),
+        sample_answers=prompt.get("sample_answers", []),
+        obscurity_examples=prompt.get("obscurity_examples", []),
+        detect_semantic_clashes=ai_semantic_clash,
+        the_me_key=the_me_key or None,
+        the_me_raw=the_me_raw or None,
+        timeout=10.0,
+    )
+    if batch_res is None:
+        return False
+
+    # Roll back scores & elimination status cleanly before recomputing
+    pre_scores = rr.get("pre_round_scores")
+    if isinstance(pre_scores, dict):
+        for pid, p in players.items():
+            if pid in pre_scores:
+                p["score"] = pre_scores[pid]
+    else:
+        for pid, p_res in (rr.get("player_results") or {}).items():
+            if pid in players:
+                players[pid]["score"] = max(0, players[pid].get("score", 0) - p_res.get("points_awarded", 0))
+
+    pre_elim = rr.get("pre_round_eliminated")
+    if isinstance(pre_elim, dict):
+        for pid, p in players.items():
+            if pid in pre_elim:
+                p["eliminated"] = bool(pre_elim[pid].get("eliminated", False))
+                if pre_elim[pid].get("eliminated_round") is not None:
+                    p["eliminated_round"] = pre_elim[pid]["eliminated_round"]
+                else:
+                    p.pop("eliminated_round", None)
+
+    pre_me_meta = rr.get("pre_round_me_meta")
+    if isinstance(pre_me_meta, dict):
+        state["the_me_gameover"] = bool(pre_me_meta.get("the_me_gameover", False))
+        state["the_me_winner"] = pre_me_meta.get("the_me_winner")
+        state["winner_id"] = pre_me_meta.get("winner_id")
+        state["winner_reason"] = pre_me_meta.get("winner_reason")
+
+    new_summary = _compute_round_results(
+        state,
+        use_ai=True,
+        force_ai=True,
+        precomputed_batch=batch_res,
+    )
+    state["round_results"] = new_summary
+    history = state.setdefault("round_history", [])
+    if history and history[-1].get("round_num") == new_summary.get("round_num"):
+        history[-1] = new_summary
+    else:
+        history.append(new_summary)
+
+    append_event(state, "Host", f"🤖 Host ran AI Re-Judge on Round {state.get('round_num', 1)}.")
+    save_game(state["code"], state)
+    return True
+
+
+def ai_check_duplicates(
+    state: dict[str, Any],
+    apply_merges: bool = True,
+    host_note: str = "",
+) -> tuple[bool, str]:
+    """Scan revealed answers with AI to catch multilingual, synonymous, and same-idea collisions."""
+    if state.get("phase") not in ("reveal", "recap"):
+        return False, "AI Duplicate Checker is only available during the Reveal phase."
+    rr = state.get("round_results")
+    if not rr:
+        return False, "No round results available to check."
+
+    player_results = rr.get("player_results") or {}
+    players = state.get("players", {})
+    settings = state.get("settings", DEFAULT_SETTINGS)
+    collision_mode = settings.get("collision_mode", "classic")
+    game_mode = settings.get("game_mode", "classic")
+    the_me_id = state.get("the_me_player_id") if game_mode == "the_me" else None
+
+    answers_by_pid: dict[str, dict[str, str]] = {}
+    for pid, p_res in player_results.items():
+        raw = str(p_res.get("raw_answer") or "").strip()
+        if not raw:
+            continue
+        status = p_res.get("status")
+        if status in ("invalid", "eliminated", "no_answer") and pid != the_me_id:
+            continue
+        answers_by_pid[pid] = {
+            "player_name": p_res.get("player_name") or players.get(pid, {}).get("name", pid),
+            "raw": raw,
+        }
+
+    if len(answers_by_pid) < 2:
+        return False, "Need at least 2 valid answers to check for duplicates."
+
+    prompt = rr.get("prompt") or state.get("current_prompt") or {}
+    prompt_text = prompt.get("display_text") or prompt.get("text", "")
+    ai_res = check_semantic_duplicates_with_ai(
+        prompt_text=prompt_text,
+        answers_by_pid=answers_by_pid,
+        language=state.get("language", "en"),
+        host_note=host_note,
+    )
+    if ai_res is None:
+        return False, "AI Duplicate Checker is currently unavailable."
+
+    clash_groups = rr.setdefault("clash_groups", [])
+    report_groups: list[dict[str, Any]] = []
+    merged_count = 0
+
+    for grp in ai_res.get("duplicate_groups") or []:
+        pids = [pid for pid in grp.get("player_ids", []) if pid in answers_by_pid]
+        if len(pids) < 2:
+            continue
+        pnames = [answers_by_pid[pid]["player_name"] for pid in pids]
+        ans_texts = list(dict.fromkeys(answers_by_pid[pid]["raw"] for pid in pids))
+        canonical = grp.get("canonical") or ans_texts[0]
+        sem_reason = grp.get("reason") or "Same core idea"
+        confidence = grp.get("confidence", "high")
+
+        report_groups.append(
+            {
+                "player_ids": pids,
+                "player_names": pnames,
+                "answer_texts": ans_texts,
+                "canonical": canonical,
+                "confidence": confidence,
+                "reason": sem_reason,
+            }
+        )
+
+        if not apply_merges:
+            continue
+
+        if game_mode == "the_me" and the_me_id:
+            if the_me_id not in pids:
+                continue
+            newly_caught = 0
+            for pid in pids:
+                if pid == the_me_id:
+                    continue
+                p_res = player_results.get(pid)
+                if not p_res or p_res.get("status") == "caught_by_me":
+                    continue
+                old_pts = int(p_res.get("points_awarded", 0))
+                new_pts = -50 if collision_mode == "harsh" else 0
+                if pid in players:
+                    players[pid]["eliminated"] = True
+                    players[pid]["eliminated_round"] = state.get("round_num", 1)
+                    players[pid]["score"] = max(0, int(players[pid].get("score", 0)) + (new_pts - old_pts))
+                    p_res["total_score"] = players[pid]["score"]
+                p_res["status"] = "caught_by_me"
+                p_res["is_obscure"] = False
+                p_res["eliminated"] = True
+                p_res["points_awarded"] = new_pts
+                p_res["source"] = "ai_evaluation"
+                p_res["reason"] = f"Semantic clash with The ME: {sem_reason}"
+                newly_caught += 1
+            if newly_caught > 0 and the_me_id in player_results:
+                me_res = player_results[the_me_id]
+                old_me_pts = int(me_res.get("points_awarded", 0))
+                prev_victims = (old_me_pts // 100) if me_res.get("status") == "the_me_mastermind" else 0
+                new_me_pts = (prev_victims + newly_caught) * 100
+                if the_me_id in players:
+                    players[the_me_id]["score"] = max(
+                        0, int(players[the_me_id].get("score", 0)) + (new_me_pts - old_me_pts)
+                    )
+                    me_res["total_score"] = players[the_me_id]["score"]
+                me_res["status"] = "the_me_mastermind"
+                me_res["points_awarded"] = new_me_pts
+        else:
+            for pid in pids:
+                p_res = player_results.get(pid)
+                if not p_res:
+                    continue
+                old_pts = int(p_res.get("points_awarded", 0))
+                new_pts = -50 if collision_mode == "harsh" else 0
+                if pid in players:
+                    players[pid]["score"] = max(0, int(players[pid].get("score", 0)) + (new_pts - old_pts))
+                    p_res["total_score"] = players[pid]["score"]
+                p_res["status"] = "clash"
+                p_res["is_obscure"] = False
+                p_res["points_awarded"] = new_pts
+                p_res["source"] = "ai_evaluation"
+                p_res["reason"] = f"Semantic clash: {sem_reason}"
+
+        existing_cg = next((cg for cg in clash_groups if set(cg.get("player_ids") or []) & set(pids)), None)
+        if existing_cg is not None:
+            merged_pids = list(dict.fromkeys(list(existing_cg.get("player_ids") or []) + pids))
+            merged_names = [
+                answers_by_pid.get(pid, {}).get("player_name") or players.get(pid, {}).get("name", pid)
+                for pid in merged_pids
+            ]
+            merged_texts = list(dict.fromkeys(list(existing_cg.get("answer_texts") or []) + ans_texts))
+            existing_cg["player_ids"] = merged_pids
+            existing_cg["player_names"] = merged_names
+            existing_cg["answer_texts"] = merged_texts
+            existing_cg["semantic_reason"] = sem_reason
+        else:
+            clash_groups.append(
+                {
+                    "clean_key": clean_answer_key(canonical),
+                    "player_ids": pids,
+                    "player_names": pnames,
+                    "answer_text": ans_texts[0],
+                    "answer_texts": ans_texts,
+                    "semantic_reason": sem_reason,
+                    "is_valid": True,
+                }
+            )
+        merged_count += 1
+
+    rr["total_clashes"] = len(clash_groups)
+    rr["semantic_clash_count"] = sum(1 for cg in clash_groups if cg.get("semantic_reason"))
+    summary = ai_res.get("summary") or "AI duplicate scan complete."
+    rr["ai_duplicate_report"] = {
+        "groups": report_groups,
+        "summary": summary,
+        "model": ai_res.get("model", ""),
+        "applied": bool(apply_merges and merged_count > 0),
+        "timestamp": time.time(),
+    }
+
+    append_event(state, "Host", f"🧠 AI Duplicate Check: {summary}")
+    save_game(state["code"], state)
+    return True, summary
+
+
+def ai_clarify_ruling(
+    state: dict[str, Any],
+    player_id: Optional[str] = None,
+    host_question: str = "",
+) -> tuple[bool, str]:
+    """Request a detailed multi-angle AI clarification on the round or a specific player's answer."""
+    if state.get("phase") not in ("reveal", "recap"):
+        return False, "AI Clarification is only available during the Reveal phase."
+    rr = state.get("round_results")
+    if not rr:
+        return False, "No round results available to clarify."
+
+    player_results = rr.get("player_results") or {}
+    players = state.get("players", {})
+    answers_by_pid: dict[str, dict[str, str]] = {}
+    for pid, p_res in player_results.items():
+        raw = str(p_res.get("raw_answer") or "").strip()
+        if raw:
+            answers_by_pid[pid] = {
+                "player_name": p_res.get("player_name") or players.get(pid, {}).get("name", pid),
+                "raw": raw,
+            }
+
+    target_pid = player_id if (player_id and player_id in player_results) else None
+    clean_question = " ".join((host_question or "").split())[:240]
+    prompt = rr.get("prompt") or state.get("current_prompt") or {}
+    prompt_text = prompt.get("display_text") or prompt.get("text", "")
+
+    clar = clarify_ruling_with_ai(
+        prompt_text=prompt_text,
+        answers_by_pid=answers_by_pid,
+        language=state.get("language", "en"),
+        target_pid=target_pid,
+        host_question=clean_question,
+        sample_answers=prompt.get("sample_answers", []),
+    )
+    if clar is None:
+        return False, "AI Clarification is currently unavailable."
+
+    target_res = player_results.get(target_pid) if target_pid else None
+    entry = {
+        "id": uuid.uuid4().hex[:8],
+        "target_player_id": target_pid,
+        "target_player_name": target_res.get("player_name") if target_res else "Full Round",
+        "target_answer": target_res.get("raw_answer", "") if target_res else "",
+        "host_question": clean_question,
+        "headline": clar["headline"],
+        "explanation": clar["explanation"],
+        "spirit_note": clar["spirit_note"],
+        "recommended_valid": clar["recommended_valid"],
+        "recommended_obscure": clar["recommended_obscure"],
+        "recommended_clash_with": clar["recommended_clash_with"],
+        "duplicate_notes": clar["duplicate_notes"],
+        "model": clar.get("model", ""),
+        "timestamp": time.time(),
+    }
+
+    clar_list = rr.setdefault("ai_clarifications", [])
+    clar_list.insert(0, entry)
+    if len(clar_list) > 5:
+        del clar_list[5:]
+    if target_res is not None:
+        target_res["ai_clarification"] = entry
+
+    label = f'{entry["target_player_name"]} ("{entry["target_answer"]}")' if target_pid else "Full Round"
+    append_event(state, "Host", f"🔍 AI Clarified [{label}]: {entry['headline']}")
+    save_game(state["code"], state)
+    return True, entry["headline"]
+
+
+def ai_check_oral_answers(state: dict[str, Any], spoken_answers: dict[str, str]) -> dict[str, Any]:
+    """Use AI Judge (with deterministic fallback) to suggest oral-table verdicts for spoken words."""
+    prompt = state.get("current_prompt") or {}
+    prompt_text = prompt.get("display_text") or prompt.get("text", "")
+    sample_answers = prompt.get("sample_answers", [])
+    obscurity_examples = prompt.get("obscurity_examples", [])
+    settings = state.get("settings", DEFAULT_SETTINGS)
+    fuzzy_clash = bool(settings.get("fuzzy_clash", True))
+    ai_semantic_clash = bool(settings.get("ai_semantic_clash", True))
+    language = state.get("language", "en")
+
+    entries: list[tuple[str, str]] = []
+    raw_by_pid: dict[str, str] = {}
+    for pid, raw in (spoken_answers or {}).items():
+        cleaned = str(raw or "").strip()
+        if not cleaned:
+            continue
+        ckey = clean_answer_key(cleaned)
+        if ckey:
+            entries.append((ckey, str(pid)))
+            raw_by_pid[str(pid)] = cleaned
+
+    if not entries:
+        return {"verdicts": {}, "commentary": "", "model": "", "ai_used": False}
+
+    grouped_by_key = cluster_answer_keys(entries, fuzzy=fuzzy_clash)
+    answers_for_ai = {ckey: raw_by_pid[pids[0]] for ckey, pids in grouped_by_key.items() if pids}
+
+    batch_res = evaluate_round_with_ai(
+        prompt_text=prompt_text,
+        answers_by_key=answers_for_ai,
+        language=language,
+        sample_answers=sample_answers,
+        obscurity_examples=obscurity_examples,
+        detect_semantic_clashes=ai_semantic_clash,
+        timeout=8.0,
+    )
+
+    ai_used = batch_res is not None
+    commentary = ""
+    model = ""
+    evaluations: dict[str, dict[str, Any]] = {}
+
+    if batch_res is not None:
+        commentary = str(batch_res.get("commentary") or "").strip()
+        model = str(batch_res.get("model") or "").strip()
+        if ai_semantic_clash:
+            for merge in batch_res.get("semantic_merges") or []:
+                merge_keys = [k for k in (merge.get("keys") or []) if k in grouped_by_key]
+                if len(merge_keys) < 2:
+                    continue
+                target_key = merge_keys[0]
+                for mk in merge_keys[1:]:
+                    for pid in grouped_by_key.pop(mk, []):
+                        if pid not in grouped_by_key[target_key]:
+                            grouped_by_key[target_key].append(pid)
+        evaluations = batch_res.get("evaluations") or {}
+
+    verdicts: dict[str, dict[str, str]] = {}
+    for ckey, pids in grouped_by_key.items():
+        val_info = evaluations.get(ckey) or validate_player_answer(
+            prompt_text=prompt_text,
+            answer=raw_by_pid[pids[0]],
+            sample_answers=sample_answers,
+            obscurity_examples=obscurity_examples,
+            use_ai=False,
+            language=language,
+        )
+        is_valid = bool(val_info.get("valid", True))
+        is_obs = bool(val_info.get("is_obscure", False))
+        is_clash = len(pids) > 1
+        reason = str(val_info.get("reason") or "").strip()
+
+        if not is_valid:
+            status = "invalid"
+        elif is_clash:
+            status = "clash"
+        elif is_obs:
+            status = "obscure"
+        else:
+            status = "valid"
+
+        for pid in pids:
+            verdicts[pid] = {"status": status, "reason": reason}
+
+    return {"verdicts": verdicts, "commentary": commentary, "model": model, "ai_used": ai_used}
 
 
 def end_game(state: dict[str, Any], by_name: str = "Host") -> bool:
@@ -1112,6 +1853,7 @@ def reset_game(state: dict[str, Any]) -> None:
     state["round_results"] = None
     state["round_history"] = []
     state["used_prompt_ids"] = []
+    state["used_prompt_texts"] = []
     state["the_me_gameover"] = False
     state["the_me_winner"] = None
     state["winner_reason"] = None
@@ -1202,8 +1944,19 @@ def get_sanitized_player_view(state: dict[str, Any], viewer: Optional[str] = Non
     view["collision_modes"] = list(COLLISION_MODES)
     view["pacing_modes"] = list(PACING_MODES)
 
+    # Strip internal score rollback snapshots from round_results & round_history
+    for summary in [view.get("round_results"), *(view.get("round_history") or [])]:
+        if isinstance(summary, dict):
+            summary.pop("pre_round_scores", None)
+            summary.pop("pre_round_eliminated", None)
+            summary.pop("pre_round_me_meta", None)
+
+    # Expose AI availability status for lobby indicator
+    view["ai_status"] = get_ai_status()
+
     # Synchronized game clock & scheduled round start countdown
     view["server_time"] = time.time()
+    view["round_timer_ends_at"] = get_round_deadline(state)
     view["round_countdown_until"] = state.get("round_countdown_until")
     view["scheduled_start_time"] = state.get("scheduled_start_time")
 

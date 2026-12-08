@@ -168,7 +168,7 @@ body { max-width: 1080px !important; }
       <a href="{% url 'gamerooms:room-list' %}" style="text-decoration:none;font-size:0.85rem;color:var(--stp-muted);font-weight:600;">&larr; {% trans "Rooms" %}</a>
       <h1 class="stp-title">🛑 {{ room.title }}</h1>
       <span class="stp-pill stp-pill-mono">{{ room.code }}</span>
-      <span class="stp-pill" id="phase-badge">Lobby</span>
+      <span class="stp-pill" id="phase-badge">{% trans "Lobby" %}</span>
       {% if language_support %}
       <span class="stp-pill" title="{{ language_support.detail }}" style="background:{% if language_support.content_supported %}#dcfce7;color:#166534;border-color:#86efac{% else %}#fef3c7;color:#92400e;border-color:#fde68a{% endif %};">
         {{ language_support.language_display }} · {% if language_support.content_supported %}{% trans "Content + UI" %}{% else %}{% trans "UI Only" %}{% endif %}
@@ -186,6 +186,12 @@ body { max-width: 1080px !important; }
   <!-- Error / Notice Toast Banner -->
   <div id="error-banner" style="display:none; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; padding:0.6rem 0.85rem; border-radius:8px; font-size:0.84rem; font-weight:600; margin-bottom:0.85rem;"></div>
 
+  <!-- Live AI Thinking Banner -->
+  <div id="ai-thinking-banner" style="display:none; align-items:center; justify-content:center; gap:0.5rem; background:linear-gradient(90deg, #ede9fe 0%, #e0e7ff 100%); border:1px solid #c4b5fd; color:#4c1d95; font-weight:700; font-size:0.86rem; padding:0.6rem 1rem; border-radius:999px; margin-bottom:0.85rem;">
+    <span>🤖</span>
+    <span id="ai-thinking-text">{% trans "AI Judge is thinking..." %}</span>
+  </div>
+
   <div class="stp-grid">
     <!-- Main Column -->
     <div>
@@ -194,8 +200,8 @@ body { max-width: 1080px !important; }
         <!-- Top Meta Row: Round, Source Pill & Timers -->
         <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; width:100%;">
           <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-            <span id="hero-round-label" style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#93c5fd;">Round 1</span>
-            <span id="hero-source-pill" style="font-size:0.7rem; font-weight:700; padding:0.12rem 0.5rem; border-radius:999px; background:rgba(255,255,255,0.14); color:#e2e8f0;">📚 Word DB</span>
+            <span id="hero-round-label" style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#93c5fd;">{% trans "Round" %} 1</span>
+            <span id="hero-source-pill" style="font-size:0.7rem; font-weight:700; padding:0.12rem 0.5rem; border-radius:999px; background:rgba(255,255,255,0.14); color:#e2e8f0;">📚 {% trans "Word DB" %}</span>
           </div>
           <div style="display:flex; align-items:center; gap:0.4rem;">
             <div id="timer-pill" style="display:none; font-family:ui-monospace,monospace; font-size:1.05rem; font-weight:800; padding:0.3rem 0.75rem; border-radius:999px; background:#1e293b; border:1.5px solid #475569; color:#f8fafc;">⏱️ 30s</div>
@@ -209,7 +215,7 @@ body { max-width: 1080px !important; }
 
         <!-- Full-Row Category / Question -->
         <div style="width:100%;">
-          <div id="hero-category-title" style="font-size:1.45rem; font-weight:800; line-height:1.28; color:#ffffff; word-break:break-word;">Category</div>
+          <div id="hero-category-title" style="font-size:1.45rem; font-weight:800; line-height:1.28; color:#ffffff; word-break:break-word;">{% trans "Category" %}</div>
           <div id="hero-category-sub" style="font-size:0.8rem; color:#cbd5e1; margin-top:0.25rem;">
             {% trans "Fastest unique answer starting with this letter earns up to 15 pts!" %}
           </div>
@@ -259,17 +265,18 @@ body { max-width: 1080px !important; }
               {% trans "Every player gets the same Category and Starting Letter. Be the fastest to lock in a UNIQUE answer!" %}
             </p>
           </div>
+          <span id="ai-status-pill" class="stp-pill" style="display:none;"></span>
         </div>
 
         <!-- Scoring Quick Guide -->
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0.55rem; margin-bottom:0.95rem;">
           <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:9px; padding:0.55rem 0.7rem;">
             <div style="font-size:0.76rem; font-weight:800; color:#166534;">🏆 {% trans "1st Unique Answer" %}</div>
-            <div style="font-size:0.74rem; color:#15803d;"><strong>15 pts</strong> (10 + 5 speed bonus)</div>
+            <div style="font-size:0.74rem; color:#15803d;">{% blocktrans %}<strong>15 pts</strong> (10 + 5 speed bonus){% endblocktrans %}</div>
           </div>
           <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:0.55rem 0.7rem;">
             <div style="font-size:0.76rem; font-weight:800; color:#1e40af;">🥈 {% trans "2nd / 3rd Unique" %}</div>
-            <div style="font-size:0.74rem; color:#1d4ed8;"><strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)</div>
+            <div style="font-size:0.74rem; color:#1d4ed8;">{% blocktrans %}<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+){% endblocktrans %}</div>
           </div>
           <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:9px; padding:0.55rem 0.7rem;">
             <div style="font-size:0.76rem; font-weight:800; color:#92400e;">💥 {% trans "Duplicate Clash" %}</div>
@@ -332,6 +339,22 @@ body { max-width: 1080px !important; }
               <input type="checkbox" id="set-allow-custom" checked onchange="pushSettings()">
               ✨ {% trans "Allow Players to Add Custom Categories" %}
             </label>
+            <label style="font-size:0.8rem; font-weight:600; color:#334155; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+              <input type="checkbox" id="set-ai-validation" checked onchange="pushSettings()">
+              🤖 {% trans "AI Answer Judge & Commentary" %}
+            </label>
+            <label style="font-size:0.8rem; font-weight:600; color:#334155; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+              <input type="checkbox" id="set-ai-semantic" checked onchange="pushSettings()">
+              🧠 {% trans "AI Semantic Clash Detection" %}
+            </label>
+            <label style="font-size:0.8rem; font-weight:600; color:#334155; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+              <input type="checkbox" id="set-ai-categories" onchange="pushSettings()">
+              ✨ {% trans "AI-Generated Fresh Categories" %}
+            </label>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="set-custom-theme" style="font-size:0.76rem; font-weight:700; color:#334155; display:block; margin-bottom:0.2rem;">🎨 {% trans "Custom AI Theme (Optional)" %}</label>
+            <input type="text" id="set-custom-theme" maxlength="80" placeholder="{% trans 'e.g., 90s Music, Portuguese Culture, Anime...' %}" onchange="pushSettings()" style="width:100%; padding:0.42rem 0.65rem; border-radius:7px; border:1px solid #cbd5e1; font-size:0.82rem; box-sizing:border-box;">
           </div>
         </div>
 
@@ -359,7 +382,7 @@ body { max-width: 1080px !important; }
         <div id="playing-host-bar" style="display:none; border-top:1px solid #e2e8f0; padding-top:0.75rem; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
             <button type="button" class="stp-btn" onclick="wsSend({action:'redraw_round'})">🔄 {% trans "Redraw Category & Letter" %}</button>
-            <button type="button" class="stp-btn stp-btn-amber" onclick="wsSend({action:'call_stop', reason:'Host revealed answers'})">🛑 {% trans "Force STOP & Reveal" %}</button>
+            <button type="button" class="stp-btn stp-btn-amber" onclick="wsSend({action:'call_stop', reason: I18N.hostRevealedAnswers})">🛑 {% trans "Force STOP & Reveal" %}</button>
           </div>
           <button type="button" class="stp-btn stp-btn-danger" onclick="confirmEndMatch()">🏁 {% trans "End Match" %}</button>
         </div>
@@ -368,6 +391,12 @@ body { max-width: 1080px !important; }
       <!-- 3. REVEAL & SCORING PHASE -->
       <div class="stp-card" id="reveal-box" style="display:none;">
         <div id="reveal-summary-banner" style="padding:0.75rem 0.9rem; border-radius:10px; background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; font-weight:700; font-size:0.92rem; margin-bottom:0.85rem;"></div>
+        <div id="ai-commentary-box" style="display:none; padding:0.65rem 0.85rem; border-radius:10px; background:linear-gradient(135deg,#f5f3ff,#eff6ff); border:1px solid #c4b5fd; color:#4c1d95; font-weight:600; font-size:0.86rem; margin-bottom:0.85rem;">
+          <span style="font-weight:800;">🤖 {% trans "AI Judge:" %}</span> <span id="ai-commentary-text"></span>
+        </div>
+
+        <div id="ai-duplicate-report-box" style="display:none; padding:0.7rem 0.9rem; border-radius:10px; background:#eef2ff; border:1px solid #a5b4fc; color:#312e81; font-size:0.84rem; margin-bottom:0.75rem;"></div>
+        <div id="ai-clarifications-container"></div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.45rem;">
           <div class="stp-section-label" style="margin:0;">📊 {% trans "Round Answers (Sorted by Speed)" %}</div>
@@ -391,6 +420,9 @@ body { max-width: 1080px !important; }
             <input type="text" id="reveal-forced-letter" maxlength="1" placeholder="A-Z" style="width:48px; text-align:center; text-transform:uppercase; padding:0.42rem; font-size:0.8rem; border:1px solid #cbd5e1; border-radius:7px;">
           </div>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" id="btn-ai-rejudge" class="stp-btn" style="background:#f5f3ff;color:#5b21b6;border-color:#ddd6fe;" onclick="aiRejudgeStop(this)">🤖 {% trans "AI Re-Judge Round" %}</button>
+            <button type="button" id="btn-ai-check-dupes" class="stp-btn" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="aiCheckStopDuplicates(this)">🧠 {% trans "AI Check Duplicates" %}</button>
+            <button type="button" id="btn-ai-clarify-round" class="stp-btn" style="background:#ecfeff;color:#155e75;border-color:#a5f3fc;" onclick="openStopClarifyModal(null)">🔍 {% trans "Ask AI to Clarify" %}</button>
             <button type="button" id="btn-next-round" class="stp-btn stp-btn-primary" onclick="startNextRound('reveal')">➡️ {% trans "Next Round" %}</button>
             <button type="button" class="stp-btn stp-btn-danger" onclick="confirmEndMatch()">🏁 {% trans "End Match" %}</button>
           </div>
@@ -457,11 +489,11 @@ body { max-width: 1080px !important; }
       <button type="button" class="stp-btn" onclick="closeModal('modal-invite-qr')">&times;</button>
     </div>
     <p style="font-size:0.78rem; color:var(--stp-muted); margin-bottom:0.55rem;">{% trans "Scan with any phone camera or share the link to join:" %}</p>
-    <img src="{{ join_qr }}" alt="Join QR" style="width:210px; height:210px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:0.65rem;">
+    <img src="{{ join_qr }}" alt="{% trans 'Join QR' %}" style="width:210px; height:210px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:0.65rem;">
     <div style="font-size:0.8rem; word-break:break-all; background:#f8fafc; padding:0.5rem; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:0.65rem;">
       <a href="{{ join_url }}" target="_blank">{{ join_url }}</a>
     </div>
-    <button type="button" class="stp-btn stp-btn-primary" onclick="navigator.clipboard.writeText('{{ join_url }}'); this.textContent='✅ Copied!';">📋 {% trans "Copy Room Link" %}</button>
+    <button type="button" class="stp-btn stp-btn-primary" onclick="copyWithFeedback(this, '{{ join_url|escapejs }}')">📋 {% trans "Copy Room Link" %}</button>
   </div>
 </div>
 
@@ -475,10 +507,10 @@ body { max-width: 1080px !important; }
     <div style="background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:0.6rem 0.8rem; border-radius:8px; font-size:0.8rem; margin-bottom:0.75rem; text-align:left; line-height:1.4;">
       <strong>⚠️ {% trans "Personal Secret Seat:" %}</strong> {% trans "Keep this private! Only for you to switch devices or restore your personal seat and scores. Do NOT share this to invite other players." %}
     </div>
-    <img src="{{ player_qr }}" alt="Reconnect QR" style="width:190px; height:190px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:0.65rem;">
+    <img src="{{ player_qr }}" alt="{% trans 'Reconnect QR' %}" style="width:190px; height:190px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:0.65rem;">
     <div style="font-size:0.82rem; font-weight:700; color:var(--stp-muted); margin-bottom:0.35rem;">{{ player_name }}</div>
     <div style="margin-bottom:0.65rem;">
-      <button type="button" class="stp-btn stp-btn-primary" onclick="navigator.clipboard.writeText('{{ reconnect_url }}'); this.textContent='✅ Copied!';">📋 {% trans "Copy My Reconnect Link" %}</button>
+      <button type="button" class="stp-btn stp-btn-primary" onclick="copyWithFeedback(this, '{{ reconnect_url|escapejs }}')">📋 {% trans "Copy My Reconnect Link" %}</button>
     </div>
     <div style="margin-top:0.5rem; border-top:1px solid #e2e8f0; padding-top:0.65rem;">
       <button type="button" class="stp-btn" onclick="wsSend({action:'toggle_spectator'}); closeModal('modal-profile');">
@@ -498,10 +530,10 @@ body { max-width: 1080px !important; }
     <p style="font-size:0.78rem; color:var(--stp-muted); margin-bottom:0.55rem;">
       {% trans "Scan on this player's phone to restore their seat or switch devices:" %}
     </p>
-    <img id="player-qr-img" src="" alt="Player QR" style="width:200px; height:200px; border-radius:12px; border:1px solid #e2e8f0; margin:0 auto 0.65rem; display:block;">
+    <img id="player-qr-img" src="" alt="{% trans 'Player QR' %}" style="width:200px; height:200px; border-radius:12px; border:1px solid #e2e8f0; margin:0 auto 0.65rem; display:block;">
     <input type="text" id="player-qr-url" readonly style="width:100%; box-sizing:border-box; font-size:0.75rem; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:0.65rem;" onclick="this.select()">
     <div style="display:flex; justify-content:center; gap:0.4rem;">
-      <button type="button" class="stp-btn stp-btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('player-qr-url').value); this.textContent='✅ Copied!';">📋 {% trans "Copy Link" %}</button>
+      <button type="button" class="stp-btn stp-btn-primary" onclick="copyWithFeedback(this, document.getElementById('player-qr-url').value)">📋 {% trans "Copy Link" %}</button>
       <a id="player-qr-open-link" href="#" target="_blank" rel="noopener" class="stp-btn" style="text-decoration:none; display:none;">🔗 {% trans "Open Tab" %}</a>
     </div>
   </div>
@@ -544,6 +576,27 @@ body { max-width: 1080px !important; }
   </div>
 </div>
 
+<!-- Modal: Host Deep AI Clarification -->
+<div class="stp-modal-backdrop" id="modal-ai-clarify" onclick="if(event.target===this)closeModal('modal-ai-clarify')">
+  <div class="stp-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+      <h3 style="margin:0; font-size:1.1rem;">🔍 {% trans "Ask AI Judge for Clarification" %}</h3>
+      <button type="button" class="stp-btn" onclick="closeModal('modal-ai-clarify')">&times;</button>
+    </div>
+    <div>
+      <div id="stop-clarify-target-summary" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.55rem 0.75rem; font-size:0.84rem; font-weight:700; color:#334155; margin-bottom:0.75rem;"></div>
+      <div style="margin-bottom:0.75rem;">
+        <label for="stop-clarify-question-input" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.3rem;">{% trans "Question / Table Context (Optional):" %}</label>
+        <textarea id="stop-clarify-question-input" class="stp-input" rows="3" maxlength="240" placeholder="{% trans 'e.g., Does Avocado count here, or is it the same idea as another player?' %}" style="resize:vertical; width:100%; box-sizing:border-box; font-size:0.86rem; padding:0.5rem;"></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button type="button" class="stp-btn" onclick="closeModal('modal-ai-clarify')">{% trans "Cancel" %}</button>
+        <button id="btn-submit-stop-clarify" type="button" class="stp-btn stp-btn-primary" onclick="submitStopClarify()">🔍 {% trans "Ask AI Judge" %}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Modal: Synchronized Round Start Countdown -->
 <div class="stp-modal-backdrop" id="modal-round-countdown" style="background:rgba(15,23,42,0.92); z-index:9998; backdrop-filter:blur(6px); display:none;">
   <div class="stp-modal" style="text-align:center; color:#fff; padding:2.5rem 1.5rem; max-width:440px; background:#0f172a; border:1px solid #334155; border-radius:16px;">
@@ -566,7 +619,183 @@ body { max-width: 1080px !important; }
 {% include "gamerooms/components/color_picker_modal.html" %}
 
 <script src="{% static 'gamerooms/player_badges.js' %}?v={{ version_counter }}"></script>
+{% trans "Copied!" as t_stp_copied %}
+{% trans "Host revealed answers" as t_stp_host_revealed %}
+{% trans "Round" as t_stp_round %}
+{% trans "Starting" as t_stp_starting %}
+{% trans "Round Starting" as t_stp_round_starting %}
+{% trans "GO!" as t_stp_go %}
+{% trans "Action failed" as t_stp_action_failed %}
+{% trans "Category submitted for review!" as t_stp_cat_submitted_review %}
+{% trans "AI Judge is thinking..." as t_stp_ai_thinking %}
+{% trans "Re-Judging..." as t_stp_rejudging %}
+{% trans "AI Re-Judge Round" as t_stp_ai_rejudge_round %}
+{% trans "Checking..." as t_stp_checking %}
+{% trans "AI Check Duplicates" as t_stp_ai_check_dupes %}
+{% trans 'Focusing on {name}: "{answer}"' as t_stp_focusing_on %}
+{% trans "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates" as t_stp_reviewing_full %}
+{% trans "Asking AI..." as t_stp_asking_ai %}
+{% trans "Ask AI Judge" as t_stp_ask_ai_judge %}
+{% trans "Starting Round..." as t_stp_starting_round %}
+{% trans "End the current Stop! match and show final standings?" as t_stp_confirm_end %}
+{% trans "this player" as t_stp_this_player %}
+{% trans "Transfer Room Host privileges to {name}?" as t_stp_confirm_transfer %}
+{% trans "Remove {name} from the room?" as t_stp_confirm_kick %}
+{% trans "Lobby" as t_stp_lobby %}
+{% trans "Reveal" as t_stp_reveal %}
+{% trans "Finished" as t_stp_finished %}
+{% trans "No custom categories added yet." as t_stp_no_custom_cats %}
+{% trans "by {author}" as t_stp_by_author %}
+{% trans "Player" as t_stp_player %}
+{% trans "Round {num} of {max}" as t_stp_round_of %}
+{% trans "Category" as t_stp_category %}
+{% trans "AI Category" as t_stp_ai_category %}
+{% trans "Word DB Category" as t_stp_word_db_cat %}
+{% trans "Custom ({author})" as t_stp_custom_cat_by %}
+{% trans "Room" as t_stp_room %}
+{% trans "Web Party Prompt" as t_stp_web_party_prompt %}
+{% trans "Fastest unique answer starting with this letter earns up to 15 pts!" as t_stp_hero_sub_playing %}
+{% trans "Round complete — review all answers and scores below." as t_stp_hero_sub_reveal %}
+{% trans "AI Online ({model})" as t_stp_ai_online %}
+{% trans "local" as t_stp_local %}
+{% trans "AI Offline (Fallback)" as t_stp_ai_offline %}
+{% trans 'Starts with "{letter}"...' as t_stp_starts_with_ph %}
+{% trans "In Word DB" as t_stp_in_word_db %}
+{% trans "Locked in:" as t_stp_locked_in_prefix %}
+{% trans "You can still update it before STOP!" as t_stp_can_still_update %}
+{% trans "“{answer}” does not start with {letter}! Type a word starting with {letter}." as t_stp_wrong_letter %}
+{% trans "Type an answer starting with {letter} and press Lock In!" as t_stp_type_answer_prompt %}
+{% trans "{done}/{total} locked in" as t_stp_locked_in_count %}
+{% trans "No answers locked in yet — be #1!" as t_stp_no_answers_yet %}
+{% trans "Round complete!" as t_stp_round_complete %}
+{% trans "AI Same-Idea / Multilingual Check:" as t_stp_ai_dupe_check_title %}
+{% trans "AI suggests Valid" as t_stp_ai_valid %}
+{% trans "AI suggests Invalid" as t_stp_ai_invalid %}
+{% trans "Clash w/ {names}" as t_stp_clash_with %}
+{% trans "AI Clarification" as t_stp_ai_clarification %}
+{% trans "Q:" as t_stp_q_short %}
+{% trans "Game Spirit:" as t_stp_game_spirit %}
+{% trans "Word DB" as t_stp_word_db %}
+{% trans "Reject" as t_stp_reject %}
+{% trans "Accept" as t_stp_accept %}
+{% trans "Veto" as t_stp_veto %}
+{% trans "Toggle collision vs unique status" as t_stp_toggle_clash_title %}
+{% trans "Force Unique" as t_stp_force_unique %}
+{% trans "Force Clash" as t_stp_force_clash %}
+{% trans "Ask AI for detailed clarification" as t_stp_clarify_title %}
+{% trans "Clarify" as t_stp_clarify %}
+{% trans "No answer" as t_stp_no_answer %}
+{% trans "Finish Match & Standings" as t_stp_finish_match %}
+{% trans "Next Round" as t_stp_next_round %}
+{% trans "Match finished!" as t_stp_match_finished %}
+{% trans "Tie! {names} win with {score} points!" as t_stp_tie_win %}
+{% trans "{name} wins with {score} points!" as t_stp_single_win %}
+{% trans "Match ended with 0 points scored!" as t_stp_zero_score_end %}
+{% trans "pts" as t_stp_pts %}
+{% trans "Change color" as t_stp_change_color %}
+{% trans "Host" as t_stp_host %}
+{% trans "Spectator" as t_stp_spectator %}
+{% trans "Locked In" as t_stp_locked_in %}
+{% trans "Show Reconnect QR" as t_stp_show_reconnect_qr %}
+{% trans "Make Host" as t_stp_make_host %}
+{% trans "Kick" as t_stp_kick %}
+{% trans "Reconnect QR" as t_stp_reconnect_qr %}
+{% trans "Loading QR code..." as t_stp_loading_qr %}
+{% trans "Failed to load player QR code." as t_stp_failed_qr %}
+{% trans "Please enter at least 5 characters for your category." as t_stp_cat_min_chars %}
+{% trans "Category submitted! It has been queued in the deck curation dashboard." as t_stp_cat_queued %}
 <script>
+const I18N = {
+  copied: "{{ t_stp_copied|escapejs }}",
+  hostRevealedAnswers: "{{ t_stp_host_revealed|escapejs }}",
+  round: "{{ t_stp_round|escapejs }}",
+  starting: "{{ t_stp_starting|escapejs }}",
+  roundStarting: "{{ t_stp_round_starting|escapejs }}",
+  go: "{{ t_stp_go|escapejs }}",
+  actionFailed: "{{ t_stp_action_failed|escapejs }}",
+  catSubmittedReview: "{{ t_stp_cat_submitted_review|escapejs }}",
+  aiThinking: "{{ t_stp_ai_thinking|escapejs }}",
+  rejudging: "{{ t_stp_rejudging|escapejs }}",
+  aiRejudgeRound: "{{ t_stp_ai_rejudge_round|escapejs }}",
+  checking: "{{ t_stp_checking|escapejs }}",
+  aiCheckDupes: "{{ t_stp_ai_check_dupes|escapejs }}",
+  focusingOn: "{{ t_stp_focusing_on|escapejs }}",
+  reviewingFull: "{{ t_stp_reviewing_full|escapejs }}",
+  askingAi: "{{ t_stp_asking_ai|escapejs }}",
+  askAiJudge: "{{ t_stp_ask_ai_judge|escapejs }}",
+  startingRound: "{{ t_stp_starting_round|escapejs }}",
+  confirmEnd: "{{ t_stp_confirm_end|escapejs }}",
+  thisPlayer: "{{ t_stp_this_player|escapejs }}",
+  confirmTransfer: "{{ t_stp_confirm_transfer|escapejs }}",
+  confirmKick: "{{ t_stp_confirm_kick|escapejs }}",
+  lobby: "{{ t_stp_lobby|escapejs }}",
+  reveal: "{{ t_stp_reveal|escapejs }}",
+  finished: "{{ t_stp_finished|escapejs }}",
+  noCustomCats: "{{ t_stp_no_custom_cats|escapejs }}",
+  byAuthor: "{{ t_stp_by_author|escapejs }}",
+  player: "{{ t_stp_player|escapejs }}",
+  roundOf: "{{ t_stp_round_of|escapejs }}",
+  category: "{{ t_stp_category|escapejs }}",
+  aiCategory: "{{ t_stp_ai_category|escapejs }}",
+  wordDbCategory: "{{ t_stp_word_db_cat|escapejs }}",
+  customCatBy: "{{ t_stp_custom_cat_by|escapejs }}",
+  room: "{{ t_stp_room|escapejs }}",
+  webPartyPrompt: "{{ t_stp_web_party_prompt|escapejs }}",
+  heroSubPlaying: "{{ t_stp_hero_sub_playing|escapejs }}",
+  heroSubReveal: "{{ t_stp_hero_sub_reveal|escapejs }}",
+  aiOnline: "{{ t_stp_ai_online|escapejs }}",
+  local: "{{ t_stp_local|escapejs }}",
+  aiOffline: "{{ t_stp_ai_offline|escapejs }}",
+  startsWithPh: "{{ t_stp_starts_with_ph|escapejs }}",
+  inWordDb: "{{ t_stp_in_word_db|escapejs }}",
+  lockedInPrefix: "{{ t_stp_locked_in_prefix|escapejs }}",
+  canStillUpdate: "{{ t_stp_can_still_update|escapejs }}",
+  wrongLetter: "{{ t_stp_wrong_letter|escapejs }}",
+  typeAnswerPrompt: "{{ t_stp_type_answer_prompt|escapejs }}",
+  lockedInCount: "{{ t_stp_locked_in_count|escapejs }}",
+  noAnswersYet: "{{ t_stp_no_answers_yet|escapejs }}",
+  roundComplete: "{{ t_stp_round_complete|escapejs }}",
+  aiDupeCheckTitle: "{{ t_stp_ai_dupe_check_title|escapejs }}",
+  aiValid: "{{ t_stp_ai_valid|escapejs }}",
+  aiInvalid: "{{ t_stp_ai_invalid|escapejs }}",
+  clashWith: "{{ t_stp_clash_with|escapejs }}",
+  aiClarification: "{{ t_stp_ai_clarification|escapejs }}",
+  qShort: "{{ t_stp_q_short|escapejs }}",
+  gameSpirit: "{{ t_stp_game_spirit|escapejs }}",
+  wordDb: "{{ t_stp_word_db|escapejs }}",
+  reject: "{{ t_stp_reject|escapejs }}",
+  accept: "{{ t_stp_accept|escapejs }}",
+  veto: "{{ t_stp_veto|escapejs }}",
+  toggleClashTitle: "{{ t_stp_toggle_clash_title|escapejs }}",
+  forceUnique: "{{ t_stp_force_unique|escapejs }}",
+  forceClash: "{{ t_stp_force_clash|escapejs }}",
+  clarifyTitle: "{{ t_stp_clarify_title|escapejs }}",
+  clarify: "{{ t_stp_clarify|escapejs }}",
+  noAnswer: "{{ t_stp_no_answer|escapejs }}",
+  finishMatch: "{{ t_stp_finish_match|escapejs }}",
+  nextRound: "{{ t_stp_next_round|escapejs }}",
+  matchFinished: "{{ t_stp_match_finished|escapejs }}",
+  tieWin: "{{ t_stp_tie_win|escapejs }}",
+  singleWin: "{{ t_stp_single_win|escapejs }}",
+  zeroScoreEnd: "{{ t_stp_zero_score_end|escapejs }}",
+  pts: "{{ t_stp_pts|escapejs }}",
+  changeColor: "{{ t_stp_change_color|escapejs }}",
+  host: "{{ t_stp_host|escapejs }}",
+  spectator: "{{ t_stp_spectator|escapejs }}",
+  lockedIn: "{{ t_stp_locked_in|escapejs }}",
+  showReconnectQr: "{{ t_stp_show_reconnect_qr|escapejs }}",
+  makeHost: "{{ t_stp_make_host|escapejs }}",
+  kick: "{{ t_stp_kick|escapejs }}",
+  reconnectQr: "{{ t_stp_reconnect_qr|escapejs }}",
+  loadingQr: "{{ t_stp_loading_qr|escapejs }}",
+  failedQr: "{{ t_stp_failed_qr|escapejs }}",
+  catMinChars: "{{ t_stp_cat_min_chars|escapejs }}",
+  catQueued: "{{ t_stp_cat_queued|escapejs }}",
+};
+function copyWithFeedback(btn, text) {
+  navigator.clipboard.writeText(text);
+  if (btn) btn.textContent = "✅ " + I18N.copied;
+}
 const ROOM_CODE = "{{ room.code|escapejs }}";
 const PLAYER_NAME = "{{ player_name|escapejs }}";
 const PLAYER_ID = "{{ player_id|escapejs }}";
@@ -609,7 +838,7 @@ function checkAndRunRoundCountdown(targetSec, roundNum) {
 
   const numEl = document.getElementById("countdown-big-number");
   const lblEl = document.getElementById("countdown-round-label");
-  if (lblEl) lblEl.textContent = `🚦 Round ${roundNum || ""} Starting`;
+  if (lblEl) lblEl.textContent = roundNum ? `🚦 ${I18N.round} ${roundNum} ${I18N.starting}` : `🚦 ${I18N.roundStarting}`;
 
   openModal("modal-round-countdown");
 
@@ -624,7 +853,7 @@ function checkAndRunRoundCountdown(targetSec, roundNum) {
       if (inp && !inp.disabled) inp.focus();
     } else {
       const sec = Math.ceil(rem / 1000);
-      if (numEl) numEl.textContent = sec > 0 ? sec : "GO!";
+      if (numEl) numEl.textContent = sec > 0 ? sec : I18N.go;
     }
   }, 100);
   return true;
@@ -657,7 +886,7 @@ function connectWS() {
     try {
       const data = JSON.parse(e.data);
       if (data.type === "error") {
-        showError(data.msg || "Action failed");
+        showError(data.msg || I18N.actionFailed);
         return;
       }
       if (data.type === "prompt_suggestion_ack") {
@@ -666,10 +895,22 @@ function connectWS() {
           fb.style.display = "block";
           fb.style.background = "#f0fdf4";
           fb.style.color = "#16a34a";
-          fb.textContent = data.message || "💡 Category submitted for review!";
+          fb.textContent = data.message || `💡 ${I18N.catSubmittedReview}`;
         } else {
-          showError(data.message || "💡 Category submitted for review!");
+          showError(data.message || `💡 ${I18N.catSubmittedReview}`);
         }
+        return;
+      }
+      if (data.type === "game.event" && data.event_type === "ai_thinking") {
+        const b = document.getElementById("ai-thinking-banner");
+        const t = document.getElementById("ai-thinking-text");
+        if (t) t.textContent = data.message || I18N.aiThinking;
+        if (b) b.style.display = "flex";
+        return;
+      }
+      if (data.type === "game.event" && data.event_type === "ai_thinking_done") {
+        const b = document.getElementById("ai-thinking-banner");
+        if (b) b.style.display = "none";
         return;
       }
       if (data.type === "state_sync") {
@@ -708,8 +949,81 @@ function pushSettings() {
       fuzzy_clash: document.getElementById("set-fuzzy-clash") ? document.getElementById("set-fuzzy-clash").checked : true,
       easy_letters_only: document.getElementById("set-easy-letters").checked,
       allow_custom_categories: document.getElementById("set-allow-custom").checked,
+      ai_validation: document.getElementById("set-ai-validation") ? document.getElementById("set-ai-validation").checked : true,
+      ai_semantic_clash: document.getElementById("set-ai-semantic") ? document.getElementById("set-ai-semantic").checked : true,
+      ai_categories: document.getElementById("set-ai-categories") ? document.getElementById("set-ai-categories").checked : false,
+      custom_theme: document.getElementById("set-custom-theme") ? document.getElementById("set-custom-theme").value.trim() : "",
     }
   });
+}
+
+function aiRejudgeStop(btnEl) {
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.style.opacity = "0.55";
+    btnEl.textContent = `⏳ ${I18N.rejudging}`;
+    if (btnEl._lockTimer) clearTimeout(btnEl._lockTimer);
+    btnEl._lockTimer = setTimeout(() => {
+      btnEl.disabled = false;
+      btnEl.style.opacity = "1";
+      btnEl.textContent = `🤖 ${I18N.aiRejudgeRound}`;
+    }, 5000);
+  }
+  wsSend({ action: "ai_rejudge_round" });
+}
+
+function aiCheckStopDuplicates(btnEl) {
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.style.opacity = "0.55";
+    btnEl.textContent = `⏳ ${I18N.checking}`;
+    if (btnEl._lockTimer) clearTimeout(btnEl._lockTimer);
+    btnEl._lockTimer = setTimeout(() => {
+      btnEl.disabled = false;
+      btnEl.style.opacity = "1";
+      btnEl.textContent = `🧠 ${I18N.aiCheckDupes}`;
+    }, 6000);
+  }
+  wsSend({ action: "ai_check_duplicates" });
+}
+
+let stopClarifyTargetPid = null;
+function openStopClarifyModal(pid) {
+  stopClarifyTargetPid = pid || null;
+  const sumEl = document.getElementById("stop-clarify-target-summary");
+  const qEl = document.getElementById("stop-clarify-question-input");
+  if (qEl) qEl.value = "";
+  if (sumEl) {
+    const rec = stopClarifyTargetPid
+      ? (gameState?.round_results || []).find(it => it.player_id === stopClarifyTargetPid)
+      : null;
+    if (rec) {
+      sumEl.textContent = `🎯 ${I18N.focusingOn.replace("{name}", rec.player_name).replace("{answer}", rec.raw_text || "—")}`;
+    } else {
+      sumEl.textContent = `📋 ${I18N.reviewingFull}`;
+    }
+  }
+  openModal("modal-ai-clarify");
+  if (qEl) qEl.focus();
+}
+
+function submitStopClarify() {
+  const qEl = document.getElementById("stop-clarify-question-input");
+  const question = (qEl ? qEl.value : "").trim();
+  const btn = document.getElementById("btn-submit-stop-clarify");
+  if (btn) {
+    btn.disabled = true;
+    btn.style.opacity = "0.55";
+    btn.textContent = `⏳ ${I18N.askingAi}`;
+    if (btn._lockTimer) clearTimeout(btn._lockTimer);
+    btn._lockTimer = setTimeout(() => {
+      btn.disabled = false;
+      btn.style.opacity = "1";
+      btn.textContent = `🔍 ${I18N.askAiJudge}`;
+    }, 6000);
+  }
+  wsSend({ action: "ai_clarify", player_id: stopClarifyTargetPid, question: question });
+  closeModal("modal-ai-clarify");
 }
 
 function startNextRound(fromPhase) {
@@ -724,7 +1038,7 @@ function startNextRound(fromPhase) {
   btns.forEach(b => {
     b.disabled = true;
     b.style.opacity = "0.5";
-    b.textContent = "⏳ Starting Round...";
+    b.textContent = `⏳ ${I18N.startingRound}`;
   });
 
   wsSend({
@@ -759,21 +1073,21 @@ function sendChat(e) {
 }
 
 function confirmEndMatch() {
-  if (confirm("End the current Stop! match and show final standings?")) {
+  if (confirm(I18N.confirmEnd)) {
     wsSend({ action: "end_game" });
   }
 }
 
 function transferHost(playerId, playerName) {
-  const name = playerName || "this player";
-  if (confirm(`👑 Transfer Room Host privileges to ${name}?`)) {
+  const name = playerName || I18N.thisPlayer;
+  if (confirm(`👑 ${I18N.confirmTransfer.replace("{name}", name)}`)) {
     wsSend({ action: "transfer_host", target_id: playerId });
   }
 }
 
 function confirmKickPlayer(playerId, playerName) {
-  const name = playerName || "this player";
-  if (confirm(`Remove ${name} from the room?`)) {
+  const name = playerName || I18N.thisPlayer;
+  if (confirm(I18N.confirmKick.replace("{name}", name))) {
     wsSend({ action: "kick_player", player_id: playerId });
   }
 }
@@ -802,6 +1116,8 @@ function renderTimer() {
 }
 
 function renderState() {
+  const thinkBanner = document.getElementById("ai-thinking-banner");
+  if (thinkBanner) thinkBanner.style.display = "none";
   const s = gameState;
   const isAdmin = !!(s.me && s.me.is_admin);
   const phase = s.phase || "lobby";
@@ -812,10 +1128,10 @@ function renderState() {
   // Phase badge
   const badgeEl = document.getElementById("phase-badge");
   if (badgeEl) {
-    if (phase === "lobby") badgeEl.textContent = "⏳ Lobby";
-    else if (phase === "playing") badgeEl.textContent = `🚦 Round ${s.round_num}/${maxRoundsStr}`;
-    else if (phase === "reveal") badgeEl.textContent = `🛑 Reveal ${s.round_num}/${maxRoundsStr}`;
-    else badgeEl.textContent = "🏆 Finished";
+    if (phase === "lobby") badgeEl.textContent = `⏳ ${I18N.lobby}`;
+    else if (phase === "playing") badgeEl.textContent = `🚦 ${I18N.round} ${s.round_num}/${maxRoundsStr}`;
+    else if (phase === "reveal") badgeEl.textContent = `🛑 ${I18N.reveal} ${s.round_num}/${maxRoundsStr}`;
+    else badgeEl.textContent = `🏆 ${I18N.finished}`;
   }
 
   // Custom categories count & modal list
@@ -825,11 +1141,11 @@ function renderState() {
   const ccListEl = document.getElementById("custom-cat-list");
   if (ccListEl) {
     if (!customCats.length) {
-      ccListEl.innerHTML = `<div style="font-size:0.8rem;color:#64748b;text-align:center;padding:0.75rem;">No custom categories added yet.</div>`;
+      ccListEl.innerHTML = `<div style="font-size:0.8rem;color:#64748b;text-align:center;padding:0.75rem;">${esc(I18N.noCustomCats)}</div>`;
     } else {
       ccListEl.innerHTML = customCats.map(c => `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:0.42rem 0.6rem;border:1px solid #e2e8f0;border-radius:7px;margin-bottom:0.35rem;font-size:0.82rem;">
-          <span><strong>${esc(c.title)}</strong> <small style="color:#64748b;">by ${esc(c.author_name || "Player")}</small></span>
+          <span><strong>${esc(c.title)}</strong> <small style="color:#64748b;">${esc(I18N.byAuthor).replace("{author}", esc(c.author_name || I18N.player))}</small></span>
           ${isAdmin ? `<button type="button" class="stp-btn" style="padding:0.15rem 0.45rem;font-size:0.72rem;" onclick="wsSend({action:'remove_custom_category',category_id:'${esc(c.id)}'})">&times;</button>` : ""}
         </div>
       `).join("");
@@ -847,13 +1163,14 @@ function renderState() {
       const revLetEl = document.getElementById("reveal-letter-char");
       if (revLetEl) revLetEl.textContent = curLetter;
 
-      document.getElementById("hero-round-label").textContent = `Round ${s.round_num} of ${maxRoundsStr}`;
+      document.getElementById("hero-round-label").textContent = I18N.roundOf.replace("{num}", s.round_num).replace("{max}", maxRoundsStr);
       const cat = s.current_category || {};
-      document.getElementById("hero-category-title").textContent = cat.title || "Category";
+      document.getElementById("hero-category-title").textContent = cat.title || I18N.category;
       const srcPill = document.getElementById("hero-source-pill");
-      if (cat.source === "database") srcPill.textContent = "📚 Word DB Category";
-      else if (cat.source === "custom") srcPill.textContent = `✨ Custom (${cat.author_name || "Room"})`;
-      else srcPill.textContent = "🎉 Web Party Prompt";
+      if (cat.is_ai_generated || cat.source === "ai_generated") srcPill.textContent = cat.custom_theme ? `✨ AI · ${cat.custom_theme}` : `✨ ${I18N.aiCategory}`;
+      else if (cat.source === "database") srcPill.textContent = `📚 ${I18N.wordDbCategory}`;
+      else if (cat.source === "custom") srcPill.textContent = `✨ ${I18N.customCatBy.replace("{author}", cat.author_name || I18N.room)}`;
+      else srcPill.textContent = `🎉 ${I18N.webPartyPrompt}`;
       document.getElementById("host-timer-controls").style.display = (isAdmin && phase === "playing") ? "flex" : "none";
 
       const ansSec = document.getElementById("hero-answer-section");
@@ -863,8 +1180,8 @@ function renderState() {
       const heroSub = document.getElementById("hero-category-sub");
       if (heroSub) {
         heroSub.textContent = phase === "playing"
-          ? "{% trans 'Fastest unique answer starting with this letter earns up to 15 pts!' %}"
-          : "{% trans 'Round complete — review all answers and scores below.' %}";
+          ? I18N.heroSubPlaying
+          : I18N.heroSubReveal;
       }
     } else {
       hero.style.display = "none";
@@ -877,7 +1194,26 @@ function renderState() {
   document.getElementById("reveal-box").style.display = phase === "reveal" ? "block" : "none";
   document.getElementById("gameover-box").style.display = phase === "gameover" ? "block" : "none";
 
-  // Lobby settings sync
+  // AI Status Pill & Lobby settings sync
+  const aiPill = document.getElementById("ai-status-pill");
+  if (aiPill) {
+    if (isAdmin && s.ai_status) {
+      aiPill.style.display = "inline-flex";
+      if (s.ai_status.available) {
+        aiPill.style.background = "#ecfdf5";
+        aiPill.style.color = "#065f46";
+        aiPill.style.borderColor = "#a7f3d0";
+        aiPill.textContent = `🟢 ${I18N.aiOnline.replace("{model}", s.ai_status.model || I18N.local)}`;
+      } else {
+        aiPill.style.background = "#fffbeb";
+        aiPill.style.color = "#92400e";
+        aiPill.style.borderColor = "#fde68a";
+        aiPill.textContent = `🟡 ${I18N.aiOffline}`;
+      }
+    } else {
+      aiPill.style.display = "none";
+    }
+  }
   if (s.settings) {
     const setVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; };
     setVal("set-category-pack", s.settings.category_pack || "mix");
@@ -886,12 +1222,19 @@ function renderState() {
     setVal("set-max-rounds", s.settings.max_rounds !== undefined ? s.settings.max_rounds : 8);
     setVal("set-round-timer", s.settings.round_timer ?? 30);
     setVal("set-stop-countdown", s.settings.stop_countdown || 10);
+    setVal("set-custom-theme", s.settings.custom_theme || "");
     const fuzzyEl = document.getElementById("set-fuzzy-clash");
     if (fuzzyEl) fuzzyEl.checked = s.settings.fuzzy_clash !== false;
     const easyEl = document.getElementById("set-easy-letters");
     if (easyEl) easyEl.checked = !!s.settings.easy_letters_only;
     const custEl = document.getElementById("set-allow-custom");
     if (custEl) custEl.checked = !!s.settings.allow_custom_categories;
+    const aiValEl = document.getElementById("set-ai-validation");
+    if (aiValEl) aiValEl.checked = s.settings.ai_validation !== false;
+    const aiSemEl = document.getElementById("set-ai-semantic");
+    if (aiSemEl) aiSemEl.checked = s.settings.ai_semantic_clash !== false;
+    const aiCatEl = document.getElementById("set-ai-categories");
+    if (aiCatEl) aiCatEl.checked = !!s.settings.ai_categories;
 
     document.querySelectorAll("#lobby-settings-form select, #lobby-settings-form input").forEach(el => {
       el.disabled = !isAdmin;
@@ -906,7 +1249,7 @@ function renderState() {
     if (lastRenderedRound !== s.round_num || lastPhase !== "playing") {
       if (ansInput) {
         ansInput.value = (s.my_submission && s.my_submission.raw_text) || "";
-        ansInput.placeholder = `Starts with "${s.current_letter || "A"}"...`;
+        ansInput.placeholder = I18N.startsWithPh.replace("{letter}", s.current_letter || "A");
         ansInput.focus();
       }
     }
@@ -918,22 +1261,22 @@ function renderState() {
     if (mySub) {
       const sec = ((mySub.elapsed_ms || 0) / 1000).toFixed(1);
       if (mySub.valid_letter) {
-        const dbBadge = mySub.in_db ? ` <span class="stp-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">📖 In Word DB</span>` : "";
-        statusEl.innerHTML = `✅ <strong>Locked in:</strong> “${esc(mySub.raw_text)}” (${sec}s)${dbBadge} — <small style="color:#cbd5e1;">You can still update it before STOP!</small>`;
+        const dbBadge = mySub.in_db ? ` <span class="stp-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">📖 ${esc(I18N.inWordDb)}</span>` : "";
+        statusEl.innerHTML = `✅ <strong>${esc(I18N.lockedInPrefix)}</strong> “${esc(mySub.raw_text)}” (${sec}s)${dbBadge} — <small style="color:#cbd5e1;">${esc(I18N.canStillUpdate)}</small>`;
       } else {
-        statusEl.innerHTML = `⚠️ <strong>“${esc(mySub.raw_text)}”</strong> does not start with <strong>${esc(s.current_letter)}</strong>! Type a word starting with ${esc(s.current_letter)}.`;
+        statusEl.innerHTML = `⚠️ ${esc(I18N.wrongLetter).replace("{answer}", `<strong>“${esc(mySub.raw_text)}”</strong>`).replaceAll("{letter}", `<strong>${esc(s.current_letter)}</strong>`)}`;
       }
       stopBtn.disabled = !(isAdmin || (mySub.valid_letter && stopMode !== "wait_all_or_timer"));
     } else {
-      statusEl.innerHTML = `⚡ Type an answer starting with <strong>“${esc(s.current_letter)}”</strong> and press Lock In!`;
+      statusEl.innerHTML = `⚡ ${esc(I18N.typeAnswerPrompt).replace("{letter}", `<strong>“${esc(s.current_letter)}”</strong>`)}`;
       stopBtn.disabled = !isAdmin;
     }
 
-    document.getElementById("race-count-label").textContent = `${s.submitted_count || 0}/${s.participant_count || 0} locked in`;
+    document.getElementById("race-count-label").textContent = I18N.lockedInCount.replace("{done}", s.submitted_count || 0).replace("{total}", s.participant_count || 0);
     const raceEl = document.getElementById("live-race-list");
     const race = s.live_race || [];
     if (!race.length) {
-      raceEl.innerHTML = `<div style="font-size:0.8rem;color:#64748b;">No answers locked in yet — be #1!</div>`;
+      raceEl.innerHTML = `<div style="font-size:0.8rem;color:#64748b;">${esc(I18N.noAnswersYet)}</div>`;
     } else {
       raceEl.innerHTML = race.map(r => {
         const sec = ((r.elapsed_ms || 0) / 1000).toFixed(1);
@@ -945,7 +1288,68 @@ function renderState() {
 
   // Reveal view
   if (phase === "reveal") {
-    document.getElementById("reveal-summary-banner").textContent = s.round_summary || "🛑 Round complete!";
+    document.getElementById("reveal-summary-banner").textContent = s.round_summary || `🛑 ${I18N.roundComplete}`;
+    const commBox = document.getElementById("ai-commentary-box");
+    const commText = document.getElementById("ai-commentary-text");
+    if (commBox && commText) {
+      if (s.ai_commentary) {
+        commText.textContent = s.ai_commentary;
+        commBox.style.display = "block";
+      } else {
+        commBox.style.display = "none";
+      }
+    }
+
+    const dupeBox = document.getElementById("ai-duplicate-report-box");
+    if (dupeBox) {
+      const rep = s.ai_duplicate_report;
+      if (rep && rep.summary) {
+        const groupsHtml = (rep.groups || []).map(g => `
+          <div style="margin-top:0.35rem; padding:0.4rem 0.6rem; background:#fff; border:1px solid #c7d2fe; border-radius:8px;">
+            <div style="font-weight:700; color:#312e81;">
+              🔗 ${esc((g.player_names || []).join(" & "))} — ${(g.answer_texts || []).map(a => `"${esc(a)}"`).join(" ↔ ")}
+              ${g.confidence ? `<span class="stp-pill" style="margin-left:0.3rem; font-size:0.68rem;">${esc(g.confidence)}</span>` : ""}
+            </div>
+            <div style="font-size:0.78rem; color:#4338ca; margin-top:0.15rem;">${esc(g.reason || "")}</div>
+          </div>
+        `).join("");
+        dupeBox.innerHTML = `<div style="font-weight:800;">🧠 ${esc(I18N.aiDupeCheckTitle)} <span style="font-weight:600;">${esc(rep.summary)}</span></div>${groupsHtml}`;
+        dupeBox.style.display = "block";
+      } else {
+        dupeBox.style.display = "none";
+        dupeBox.innerHTML = "";
+      }
+    }
+
+    const clarBox = document.getElementById("ai-clarifications-container");
+    if (clarBox) {
+      const clars = s.ai_clarifications || [];
+      clarBox.innerHTML = clars.map(c => {
+        const recPills = [];
+        if (c.recommended_valid === true) recPills.push(`<span class="stp-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">✅ ${esc(I18N.aiValid)}</span>`);
+        else if (c.recommended_valid === false) recPills.push(`<span class="stp-pill" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">❌ ${esc(I18N.aiInvalid)}</span>`);
+        if (c.recommended_clash_with && c.recommended_clash_with.length > 0) {
+          recPills.push(`<span class="stp-pill" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">💥 ${esc(I18N.clashWith).replace("{names}", esc(c.recommended_clash_with.join(", ")))}</span>`);
+        }
+        const dupNotes = (c.duplicate_notes && c.duplicate_notes.length > 0)
+          ? `<div style="margin-top:0.3rem; font-size:0.78rem; color:#0f766e;">🔁 ${c.duplicate_notes.map(esc).join(" · ")}</div>`
+          : "";
+        return `
+          <div style="background:#ecfeff; border:1px solid #67e8f9; border-radius:10px; padding:0.7rem 0.9rem; margin-bottom:0.7rem; color:#0e7490; font-size:0.84rem;">
+            <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.2rem;">
+              <span style="font-weight:800; color:#155e75;">🔍 ${esc(I18N.aiClarification)} — ${esc(c.target_player_name || I18N.round)}${c.target_answer ? ` ("${esc(c.target_answer)}")` : ""}</span>
+              <span style="font-size:0.72rem; color:#0891b2;">${esc(c.model || "")}</span>
+            </div>
+            ${c.host_question ? `<div style="font-size:0.78rem; font-style:italic; color:#164e63; margin-bottom:0.25rem;">${esc(I18N.qShort)} "${esc(c.host_question)}"</div>` : ""}
+            <div style="font-weight:700; color:#0f172a; margin-bottom:0.2rem;">${esc(c.headline || "")}</div>
+            ${c.explanation ? `<div style="color:#1e293b; line-height:1.45;">${esc(c.explanation)}</div>` : ""}
+            ${c.spirit_note ? `<div style="margin-top:0.25rem; font-size:0.78rem; color:#155e75;">⚖️ <strong>${esc(I18N.gameSpirit)}</strong> ${esc(c.spirit_note)}</div>` : ""}
+            ${dupNotes}
+            ${recPills.length > 0 ? `<div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-top:0.35rem;">${recPills.join("")}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
     const resList = document.getElementById("reveal-results-list");
     const results = s.round_results || [];
     resList.innerHTML = results.map(r => {
@@ -956,16 +1360,21 @@ function renderState() {
 
       const sec = r.elapsed_ms != null ? `${(r.elapsed_ms / 1000).toFixed(1)}s` : "—";
       const rankTag = r.speed_rank ? `<span class="stp-pill stp-pill-mono">#${r.speed_rank} · ${sec}</span>` : `<span class="stp-pill">—</span>`;
-      const dbTag = r.in_db ? `<span class="stp-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">📖 Word DB</span>` : "";
+      const dbTag = r.in_db ? `<span class="stp-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">📖 ${esc(I18N.wordDb)}</span>` : "";
+      const aiTag = r.ai_reason ? `<span class="stp-pill" style="background:#e0e7ff;color:#3730a3;border-color:#c7d2fe;" title="${esc(r.ai_reason)}">🤖 ${esc(r.ai_reason)}</span>` : "";
+      const semTag = r.semantic_reason ? `<span class="stp-pill" style="background:#ede9fe;color:#5b21b6;border-color:#c4b5fd;">🧠 ${esc(r.semantic_reason)}</span>` : "";
       const vetoCount = (r.vetoed_by || []).length;
       const isClash = r.status && r.status.startsWith("clash");
       const actionBtn = r.has_submitted ? (
         isAdmin
-          ? `<button type="button" class="stp-btn" style="padding:0.25rem 0.55rem;font-size:0.74rem;" onclick="wsSend({action:'toggle_validity',player_id:'${esc(r.player_id)}'})">${r.effective_valid ? "❌ Reject" : "✅ Accept"}</button>`
-          : `<button type="button" class="stp-btn" style="padding:0.25rem 0.55rem;font-size:0.74rem;" onclick="wsSend({action:'toggle_validity',player_id:'${esc(r.player_id)}'})">👎 Veto (${vetoCount})</button>`
+          ? `<button type="button" class="stp-btn" style="padding:0.25rem 0.55rem;font-size:0.74rem;" onclick="wsSend({action:'toggle_validity',player_id:'${esc(r.player_id)}'})">${r.effective_valid ? `❌ ${esc(I18N.reject)}` : `✅ ${esc(I18N.accept)}`}</button>`
+          : `<button type="button" class="stp-btn" style="padding:0.25rem 0.55rem;font-size:0.74rem;" onclick="wsSend({action:'toggle_validity',player_id:'${esc(r.player_id)}'})">👎 ${esc(I18N.veto)} (${vetoCount})</button>`
       ) : "";
       const clashBtn = (isAdmin && r.has_submitted && r.effective_valid) ? (
-        `<button type="button" class="stp-btn" style="padding:0.25rem 0.55rem;font-size:0.74rem;" onclick="wsSend({action:'toggle_clash',player_id:'${esc(r.player_id)}'})" title="Toggle collision vs unique status">${isClash ? "✨ Force Unique" : "💥 Force Clash"}</button>`
+        `<button type="button" class="stp-btn" style="padding:0.25rem 0.55rem;font-size:0.74rem;" onclick="wsSend({action:'toggle_clash',player_id:'${esc(r.player_id)}'})" title="${esc(I18N.toggleClashTitle)}">${isClash ? `✨ ${esc(I18N.forceUnique)}` : `💥 ${esc(I18N.forceClash)}`}</button>`
+      ) : "";
+      const clarifyBtn = (isAdmin && r.has_submitted) ? (
+        `<button type="button" class="stp-btn" style="padding:0.25rem 0.55rem;font-size:0.74rem;background:#ecfeff;color:#155e75;border-color:#a5f3fc;" onclick="openStopClarifyModal('${esc(r.player_id)}')" title="${esc(I18N.clarifyTitle)}">🔍 ${esc(I18N.clarify)}</button>`
       ) : "";
 
       const playerObj = (s.players || []).find(p => p.id === r.player_id);
@@ -977,12 +1386,15 @@ function renderState() {
             ${rankTag}
             ${avatarHtml}
             <strong>${esc(r.player_name)}</strong>
-            <span style="font-size:0.98rem;font-weight:800;color:#0f172a;">${r.has_submitted ? "“" + esc(r.raw_text) + "”" : "<em>No answer</em>"}</span>
+            <span style="font-size:0.98rem;font-weight:800;color:#0f172a;">${r.has_submitted ? "“" + esc(r.raw_text) + "”" : `<em>${esc(I18N.noAnswer)}</em>`}</span>
             ${dbTag}
+            ${aiTag}
+            ${semTag}
           </div>
           <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
             <span class="stp-pill" style="font-weight:700;">${esc(r.badge)}</span>
             ${clashBtn}
+            ${clarifyBtn}
             ${actionBtn}
           </div>
         </div>
@@ -1004,7 +1416,28 @@ function renderState() {
     if (nextBtn) {
       nextBtn.disabled = false;
       nextBtn.style.opacity = "1";
-      nextBtn.textContent = (!isInfinite && s.round_num >= rawMaxRounds) ? "🏁 Finish Match & Standings" : "➡️ Next Round";
+      nextBtn.textContent = (!isInfinite && s.round_num >= rawMaxRounds) ? `🏁 ${I18N.finishMatch}` : `➡️ ${I18N.nextRound}`;
+    }
+    const rejudgeBtn = document.getElementById("btn-ai-rejudge");
+    if (rejudgeBtn) {
+      if (rejudgeBtn._lockTimer) clearTimeout(rejudgeBtn._lockTimer);
+      rejudgeBtn.disabled = false;
+      rejudgeBtn.style.opacity = "1";
+      rejudgeBtn.textContent = `🤖 ${I18N.aiRejudgeRound}`;
+    }
+    const dupeBtn = document.getElementById("btn-ai-check-dupes");
+    if (dupeBtn) {
+      if (dupeBtn._lockTimer) clearTimeout(dupeBtn._lockTimer);
+      dupeBtn.disabled = false;
+      dupeBtn.style.opacity = "1";
+      dupeBtn.textContent = `🧠 ${I18N.aiCheckDupes}`;
+    }
+    const clarSubBtn = document.getElementById("btn-submit-stop-clarify");
+    if (clarSubBtn) {
+      if (clarSubBtn._lockTimer) clearTimeout(clarSubBtn._lockTimer);
+      clarSubBtn.disabled = false;
+      clarSubBtn.style.opacity = "1";
+      clarSubBtn.textContent = `🔍 ${I18N.askAiJudge}`;
     }
     document.getElementById("reveal-host-bar").style.display = isAdmin ? "flex" : "none";
   }
@@ -1015,15 +1448,15 @@ function renderState() {
     const top = players[0];
     const topScore = top ? top.score : 0;
     const tiedWinners = players.filter(p => p.score === topScore && topScore > 0);
-    let winMsg = "Match finished!";
+    let winMsg = I18N.matchFinished;
     if (top && topScore > 0) {
       if (tiedWinners.length > 1) {
-        winMsg = `🤝 Tie! ${tiedWinners.map(p => esc(p.name)).join(" & ")} win with ${topScore} points!`;
+        winMsg = `🤝 ${I18N.tieWin.replace("{names}", tiedWinners.map(p => p.name).join(" & ")).replace("{score}", topScore)}`;
       } else {
-        winMsg = `🎉 ${esc(top.name)} wins with ${topScore} points!`;
+        winMsg = `🎉 ${I18N.singleWin.replace("{name}", top.name).replace("{score}", topScore)}`;
       }
     } else if (top) {
-      winMsg = `🏁 Match ended with 0 points scored!`;
+      winMsg = `🏁 ${I18N.zeroScoreEnd}`;
     }
     document.getElementById("gameover-winner-line").textContent = winMsg;
     document.getElementById("gameover-podium").innerHTML = players.map((p, idx) => {
@@ -1034,7 +1467,7 @@ function renderState() {
             ${avatarHtml}
             <strong>#${idx + 1} ${esc(p.name)}</strong>
           </div>
-          <span style="font-weight:800;">${p.score} pts</span>
+          <span style="font-weight:800;">${p.score} ${esc(I18N.pts)}</span>
         </div>
       `;
     }).join("");
@@ -1056,18 +1489,18 @@ function renderState() {
             class="player-color-trigger" 
             style="background-color:${p.color || '#3b82f6'}; width:22px; height:22px; flex-shrink:0; cursor:pointer;" 
             onclick="onRosterColorClick('${p.id}', '${p.color || '#3b82f6'}', ${isMe}, ${isAdmin})" 
-            title="{% trans 'Change color' %}"></button>
+            title="${esc(I18N.changeColor)}"></button>
           <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</span>
-          ${p.is_admin ? '<span title="Host">👑</span>' : ''}
-          ${p.is_spectator ? '<span title="Spectator">👀</span>' : ''}
-          ${phase === 'playing' && p.has_submitted ? '<span title="Locked In">⚡</span>' : ''}
+          ${p.is_admin ? `<span title="${esc(I18N.host)}">👑</span>` : ''}
+          ${p.is_spectator ? `<span title="${esc(I18N.spectator)}">👀</span>` : ''}
+          ${phase === 'playing' && p.has_submitted ? `<span title="${esc(I18N.lockedIn)}">⚡</span>` : ''}
         </div>
         <div style="display:flex;align-items:center;gap:0.5rem;flex-shrink:0;">
-          <button type="button" class="stp-btn" style="padding:0.2rem 0.5rem;font-size:0.75rem;border-radius:6px;" onclick="showPlayerQR('${esc(p.id)}', '${esc(p.name)}')" title="{% trans 'Show Reconnect QR' %}">📱 QR</button>
-          <span style="font-weight:800;color:#0f172a;">${p.score} pts</span>
+          <button type="button" class="stp-btn" style="padding:0.2rem 0.5rem;font-size:0.75rem;border-radius:6px;" onclick="showPlayerQR('${esc(p.id)}', '${esc(p.name)}')" title="${esc(I18N.showReconnectQr)}">📱 QR</button>
+          <span style="font-weight:800;color:#0f172a;">${p.score} ${esc(I18N.pts)}</span>
           ${isAdmin && !isMe ? `
-            <button type="button" class="stp-btn" style="padding:0.15rem 0.4rem;font-size:0.72rem;" onclick="transferHost('${esc(p.id)}', '${esc(p.name)}')" title="Make Host">👑</button>
-            <button type="button" class="stp-btn" style="padding:0.15rem 0.42rem;font-size:0.72rem;color:#ef4444;" onclick="confirmKickPlayer('${esc(p.id)}', '${esc(p.name)}')" title="Kick">&times;</button>
+            <button type="button" class="stp-btn" style="padding:0.15rem 0.4rem;font-size:0.72rem;" onclick="transferHost('${esc(p.id)}', '${esc(p.name)}')" title="${esc(I18N.makeHost)}">👑</button>
+            <button type="button" class="stp-btn" style="padding:0.15rem 0.42rem;font-size:0.72rem;color:#ef4444;" onclick="confirmKickPlayer('${esc(p.id)}', '${esc(p.name)}')" title="${esc(I18N.kick)}">&times;</button>
           ` : ''}
         </div>
       </div>
@@ -1104,12 +1537,12 @@ function onRosterColorClick(targetPid, curHex, isMe, isHost) {
 }
 
 function showPlayerQR(pid, pName) {
-  document.getElementById("player-qr-title").textContent = `📱 ${pName} — Reconnect QR`;
+  document.getElementById("player-qr-title").textContent = `📱 ${pName} — ${I18N.reconnectQr}`;
   const imgEl = document.getElementById("player-qr-img");
   const urlEl = document.getElementById("player-qr-url");
   const linkEl = document.getElementById("player-qr-open-link");
   imgEl.style.display = "none";
-  urlEl.value = "Loading QR code...";
+  urlEl.value = I18N.loadingQr;
   if (linkEl) linkEl.style.display = "none";
   openModal("modal-player-qr");
 
@@ -1128,7 +1561,7 @@ function showPlayerQR(pid, pName) {
       }
     })
     .catch(() => {
-      urlEl.value = "Failed to load player QR code.";
+      urlEl.value = I18N.failedQr;
     });
 }
 
@@ -1145,7 +1578,7 @@ function submitPromptSuggestion() {
       fb.style.display = "block";
       fb.style.background = "#fef2f2";
       fb.style.color = "#dc2626";
-      fb.textContent = "Please enter at least 5 characters for your category.";
+      fb.textContent = I18N.catMinChars;
     }
     return;
   }
@@ -1160,7 +1593,7 @@ function submitPromptSuggestion() {
     fb.style.display = "block";
     fb.style.background = "#f0fdf4";
     fb.style.color = "#16a34a";
-    fb.textContent = "💡 Category submitted! It has been queued in the deck curation dashboard.";
+    fb.textContent = `💡 ${I18N.catQueued}`;
   }
   if (textEl) textEl.value = "";
   setTimeout(() => {

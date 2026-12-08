@@ -19,7 +19,14 @@ from typing import Any
 
 from django.core.cache import cache
 
+from gamerooms.ai_helpers import (
+    clarify_smartn_capsule_with_ai,
+    generate_smartn_ai_card,
+    generate_smartn_round_commentary,
+    match_smartn_chat_with_ai,
+)
 from gamerooms.player_colors import assign_distinct_player_color, get_player_initials
+from gamerooms.prompt_engine.evaluator import get_ai_status
 from smartn.questions import SMARTN_QUESTIONS, get_deck
 
 logger = logging.getLogger(__name__)
@@ -35,6 +42,10 @@ DEFAULT_SETTINGS = {
     "count_filter": "all",  # "all" | "exactly_10"
     "target_score": 20,  # points to win match
     "turn_timer": 0,  # 0 = untimed, or 30/45/60s
+    "ai_cards": False,
+    "custom_theme": "",
+    "ai_chat_matching": True,
+    "ai_commentary": True,
 }
 
 PACK_CHOICES = [
@@ -133,6 +144,7 @@ def create_game(code: str, host_name: str = "Host", settings: dict[str, Any] | N
 
     state: dict[str, Any] = {
         "code": code.upper(),
+        "language": "en",
         "phase": "lobby",  # lobby, playing, round_summary, gameover
         "settings": cfg,
         "round_num": 0,
@@ -144,6 +156,9 @@ def create_game(code: str, host_name: str = "Host", settings: dict[str, Any] | N
         "card": None,
         "revealed_capsules": {},  # slot_str -> revealed dict
         "used_question_ids": [],
+        "used_prompt_texts": [],
+        "ai_commentary": "",
+        "ai_clarifications": [],
         "winner_id": None,
         "winner_name": None,
         "winner_reason": None,
@@ -354,16 +369,25 @@ def update_settings(code: str, new_settings: dict[str, Any]) -> tuple[bool, str,
     if not state:
         return False, "Room not found.", None
     cfg = state.setdefault("settings", {})
-    # Mode (single-device vs multi-device) can be changed at any time during match
+    # Mode (single-device vs multi-device) and AI flags can be changed at any time during match
     if "mode" in new_settings and new_settings["mode"] in ("multi_device", "single_device"):
         if cfg.get("mode") != new_settings["mode"]:
             cfg["mode"] = new_settings["mode"]
             desc = "Single Device Couch Mode (Pass & Play)" if cfg["mode"] == "single_device" else "Multi-Device Mode"
             append_event(state, "System", f"📱 Play mode switched to {desc}.")
 
+    if "ai_cards" in new_settings:
+        cfg["ai_cards"] = bool(new_settings["ai_cards"])
+    if "ai_chat_matching" in new_settings:
+        cfg["ai_chat_matching"] = bool(new_settings["ai_chat_matching"])
+    if "ai_commentary" in new_settings:
+        cfg["ai_commentary"] = bool(new_settings["ai_commentary"])
+    if "custom_theme" in new_settings:
+        cfg["custom_theme"] = str(new_settings["custom_theme"] or "").strip()[:80]
+
     if state["phase"] != "lobby":
         save_game(code, state)
-        return True, "Mode updated.", state
+        return True, "Settings updated.", state
     if "pack" in new_settings:
         cfg["pack"] = str(new_settings["pack"])
     if "yes_no_scoring" in new_settings and new_settings["yes_no_scoring"] in ("standard", "prediction"):
@@ -406,23 +430,41 @@ def change_player_color(code: str, player_id: str, new_hex: str) -> bool:
     return False
 
 
-def _deal_next_card(state: dict[str, Any]) -> dict[str, Any] | None:
-    pack = state.get("settings", {}).get("pack", "mix")
-    count_filter = state.get("settings", {}).get("count_filter", "all")
-    type_filter = state.get("settings", {}).get("type_filter", "all")
-    deck = get_deck(pack_filter=pack, count_filter=count_filter, type_filter=type_filter)
+def _deal_next_card(state: dict[str, Any], prefer_ai: bool = False) -> dict[str, Any] | None:
+    cfg = state.get("settings", {})
+    pack = cfg.get("pack", "mix")
+    count_filter = cfg.get("count_filter", "all")
+    type_filter = cfg.get("type_filter", "all")
+    custom_theme = str(cfg.get("custom_theme", "") or "").strip()
+    use_ai = bool(prefer_ai or cfg.get("ai_cards") or custom_theme)
 
-    used = set(state.get("used_question_ids", []))
-    available = [q for q in deck if q["id"] not in used]
-    if not available:
-        # Reset queue if all questions used
-        available = deck
-        state["used_question_ids"] = []
+    selected: dict[str, Any] | None = None
+    if use_ai:
+        ai_card = generate_smartn_ai_card(
+            pack=pack,
+            type_filter=type_filter,
+            custom_theme=custom_theme,
+            language=state.get("language", "en") or "en",
+            used_prompts=state.get("used_prompt_texts", []),
+        )
+        if ai_card and ai_card.get("items"):
+            selected = copy.deepcopy(ai_card)
 
-    if not available:
-        available = SMARTN_QUESTIONS
+    if selected is None:
+        deck = get_deck(pack_filter=pack, count_filter=count_filter, type_filter=type_filter)
 
-    selected = copy.deepcopy(random.choice(available))
+        used = set(state.get("used_question_ids", []))
+        available = [q for q in deck if q["id"] not in used]
+        if not available:
+            # Reset queue if all questions used
+            available = deck
+            state["used_question_ids"] = []
+
+        if not available:
+            available = SMARTN_QUESTIONS
+
+        selected = copy.deepcopy(random.choice(available))
+
     # Universal item shuffling for ALL cards so slot numbers 1..N never leak sequence or authored order
     items = selected.get("items", [])
     if items:
@@ -431,6 +473,13 @@ def _deal_next_card(state: dict[str, Any]) -> dict[str, Any] | None:
             item["slot"] = idx
 
     state.setdefault("used_question_ids", []).append(selected["id"])
+    prompt_txt = str(selected.get("prompt") or "").strip()
+    if prompt_txt:
+        used_prompts = state.setdefault("used_prompt_texts", [])
+        if prompt_txt not in used_prompts:
+            used_prompts.append(prompt_txt)
+            if len(used_prompts) > 20:
+                del used_prompts[:-20]
     return selected
 
 
@@ -448,6 +497,8 @@ def start_game(code: str) -> tuple[bool, str, dict[str, Any] | None]:
     state["winner_id"] = None
     state["winner_name"] = None
     state["winner_reason"] = None
+    state["ai_commentary"] = ""
+    state["ai_clarifications"] = []
 
     # Reset scores
     for p in state["players"]:
@@ -540,7 +591,18 @@ def _finish_round(state: dict[str, Any]) -> None:
                 "guessed_value": None,
             }
 
-    # 3. Check for victory
+    # 3. Generate post-round AI commentary if enabled
+    if state.get("settings", {}).get("ai_commentary", True):
+        state["ai_commentary"] = generate_smartn_round_commentary(
+            prompt_text=card.get("prompt", "") if card else "",
+            players=players,
+            revealed_capsules=state.get("revealed_capsules", {}),
+            language=state.get("language", "en") or "en",
+        )
+    else:
+        state["ai_commentary"] = ""
+
+    # 4. Check for victory
     target_score = state.get("settings", {}).get("target_score", 20)
     top_player = max(players, key=lambda p: p.get("score", 0), default=None)
     if top_player and top_player.get("score", 0) >= target_score:
@@ -910,6 +972,29 @@ def process_chat_answer(code: str, player_id: str, text: str) -> tuple[bool, str
             matched_item = it
             break
 
+    if not matched_item and state.get("settings", {}).get("ai_chat_matching", True) and len(clean) >= 3:
+        ai_candidates = [{"slot": it["slot"], "label": it["label"]} for it in unrevealed_items]
+        ai_res = match_smartn_chat_with_ai(
+            chat_text=clean,
+            prompt_text=card.get("prompt", ""),
+            unrevealed_items=ai_candidates,
+            card_type=card.get("type", "true_false"),
+            language=state.get("language", "en") or "en",
+        )
+        if ai_res:
+            slot_map = {it["slot"]: it for it in unrevealed_items}
+            matched_item = slot_map.get(ai_res["slot"])
+            if matched_item:
+                if is_order and not prediction and ai_res.get("prediction"):
+                    prediction = str(ai_res["prediction"])
+                elif (
+                    not is_order
+                    and "no" not in clean
+                    and "false" not in clean
+                    and ai_res.get("prediction") in ("yes", "no")
+                ):
+                    prediction = str(ai_res["prediction"])
+
     if not matched_item:
         return False, "No matching unrevealed capsule found.", state
 
@@ -917,9 +1002,10 @@ def process_chat_answer(code: str, player_id: str, text: str) -> tuple[bool, str
         if not prediction:
             return False, "Please specify a rank position (e.g. 'nile 1')", state
     else:
-        prediction = "yes"
         if "no" in clean or "false" in clean:
             prediction = "no"
+        elif prediction not in ("yes", "no"):
+            prediction = "yes"
 
     return pick_capsule(code, player_id, matched_item["slot"], prediction=prediction)
 
@@ -940,6 +1026,8 @@ def next_round(code: str) -> tuple[bool, str, dict[str, Any] | None]:
     state["round_num"] = state.get("round_num", 0) + 1
     state["card"] = card
     state["revealed_capsules"] = {}
+    state["ai_commentary"] = ""
+    state["ai_clarifications"] = []
 
     players = [p for p in state.get("players", []) if not p.get("is_spectator")]
     # Rotate starting player each round
@@ -958,6 +1046,37 @@ def next_round(code: str) -> tuple[bool, str, dict[str, Any] | None]:
     return True, "Advanced to next card.", state
 
 
+def reroll_card(code: str, prefer_ai: bool = True) -> tuple[bool, str, dict[str, Any] | None]:
+    """Replace the current card with a newly dealt (optionally AI-generated) card."""
+    state = get_game(code)
+    if not state:
+        return False, "Room not found.", None
+
+    if state.get("phase") not in ("playing", "round_summary"):
+        return False, "Cannot reroll card from current phase.", state
+
+    card = _deal_next_card(state, prefer_ai=prefer_ai)
+    if not card:
+        return False, "No questions available in deck.", state
+
+    state["phase"] = "playing"
+    state["card"] = card
+    state["revealed_capsules"] = {}
+    state["ai_commentary"] = ""
+    state["ai_clarifications"] = []
+
+    turn_order = state.get("turn_order") or [p["id"] for p in state.get("players", []) if not p.get("is_spectator")]
+    state["turn_order"] = turn_order
+    state["current_player_id"] = turn_order[0] if turn_order else None
+    state["player_statuses"] = {pid: "active" for pid in turn_order}
+    state["round_baskets"] = {pid: 0 for pid in turn_order}
+
+    ai_tag = "✨ " if card.get("is_ai_generated") else ""
+    append_event(state, "System", f"🎲 {ai_tag}New Card #{state.get('round_num', 1)}: {card['prompt']}", kind="start")
+    save_game(code, state)
+    return True, "Rerolled card.", state
+
+
 def reset_game(code: str) -> tuple[bool, str, dict[str, Any] | None]:
     state = get_game(code)
     if not state:
@@ -967,6 +1086,9 @@ def reset_game(code: str) -> tuple[bool, str, dict[str, Any] | None]:
     state["round_num"] = 0
     state["card"] = None
     state["revealed_capsules"] = {}
+    state["used_prompt_texts"] = []
+    state["ai_commentary"] = ""
+    state["ai_clarifications"] = []
     state["current_player_id"] = None
     state["turn_order"] = []
     state["player_statuses"] = {}
@@ -981,6 +1103,79 @@ def reset_game(code: str) -> tuple[bool, str, dict[str, Any] | None]:
     append_event(state, "System", "🔄 Room returned to lobby for a new match.")
     save_game(code, state)
     return True, "Reset to lobby.", state
+
+
+def ai_clarify_capsule(
+    code: str,
+    slot: int,
+    host_question: str = "",
+) -> tuple[bool, str, dict[str, Any] | None]:
+    """Request an AI factual clarification on an already-revealed SmartN capsule (zero-spoiler safe)."""
+    state = get_game(code)
+    if not state:
+        return False, "Room not found.", None
+
+    phase = state.get("phase", "lobby")
+    card = state.get("card")
+    if phase not in ("playing", "round_summary", "gameover") or not card:
+        return False, "No active trivia card to fact-check.", state
+
+    revealed_caps = state.get("revealed_capsules", {})
+    s_str = str(slot)
+    if s_str not in revealed_caps and phase not in ("round_summary", "gameover"):
+        return False, "Only revealed capsules can be fact-checked.", state
+
+    item = next((it for it in card.get("items", []) if int(it["slot"]) == int(slot)), None)
+    if not item:
+        return False, f"Capsule #{slot} not found.", state
+
+    rev = revealed_caps.get(s_str) or {}
+    val = rev.get("value", item.get("value"))
+    if card.get("type") == "order" and val is not None and not str(val).startswith("#"):
+        val = f"#{val}"
+
+    capsule_ctx = {
+        "slot": item["slot"],
+        "label": item["label"],
+        "value": val,
+        "is_correct": rev.get("is_correct", item.get("is_correct")),
+        "explanation": rev.get("explanation", item.get("explanation", "")),
+        "guessed_value": rev.get("guessed_value"),
+    }
+    clean_question = " ".join((host_question or "").split())[:240]
+    ai_res = clarify_smartn_capsule_with_ai(
+        prompt_text=card.get("prompt", ""),
+        card_type=card.get("type", "true_false"),
+        capsule=capsule_ctx,
+        host_question=clean_question,
+        language=state.get("language", "en") or "en",
+    )
+    if ai_res is None:
+        return False, "AI Fact-Checker is currently unavailable.", state
+
+    entry = {
+        "id": uuid.uuid4().hex[:8],
+        "slot": item["slot"],
+        "label": item["label"],
+        "value": val,
+        "is_correct": capsule_ctx["is_correct"],
+        "host_question": clean_question,
+        "headline": ai_res["headline"],
+        "explanation": ai_res["explanation"],
+        "verdict_note": ai_res["verdict_note"],
+        "confidence": ai_res["confidence"],
+        "model": ai_res.get("model", ""),
+        "timestamp": time.time(),
+    }
+
+    clar_list = state.setdefault("ai_clarifications", [])
+    clar_list.insert(0, entry)
+    if len(clar_list) > 5:
+        del clar_list[5:]
+
+    append_event(state, "Host", f"🔍 AI Fact-Check [Capsule #{item['slot']}]: {entry['headline']}")
+    save_game(code, state)
+    return True, entry["headline"], state
 
 
 def get_sanitized_player_view(state: dict[str, Any], viewer_id: str | None = None) -> dict[str, Any]:
@@ -1009,9 +1204,17 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: str | None = Non
     phase = state.get("phase", "lobby")
     revealed_caps = state.get("revealed_capsules", {})
 
+    view["ai_status"] = get_ai_status()
+    view["ai_commentary"] = state.get("ai_commentary", "") if phase in ("round_summary", "gameover") else ""
+    raw_clars = state.get("ai_clarifications") or []
+    view["ai_clarifications"] = [
+        c for c in raw_clars if phase in ("round_summary", "gameover") or str(c.get("slot")) in revealed_caps
+    ]
+
     if not card:
         view["card"] = None
         view["capsules"] = []
+        view["ai_clarifications"] = []
         return view
 
     # In lobby or playing phase, conceal secret answer details of unrevealed items
@@ -1074,6 +1277,8 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: str | None = Non
         "prompt": card.get("prompt"),
         "type": card.get("type"),
         "n": card.get("n", len(sanitized_capsules)),
+        "is_ai_generated": bool(card.get("is_ai_generated")),
+        "custom_theme": card.get("custom_theme", ""),
     }
     view["capsules"] = sanitized_capsules
     return view

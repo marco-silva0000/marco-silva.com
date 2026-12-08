@@ -10,7 +10,13 @@ from typing import Any, Optional
 
 import redis
 
+from gamerooms.ai_helpers import (
+    generate_impostor_ai_pair,
+    generate_impostor_round_commentary,
+    verify_impostor_steal_with_ai,
+)
 from gamerooms.language_support import get_game_language_support, normalize_language_code
+from gamerooms.prompt_engine.evaluator import get_ai_status
 from website.version import VERSION_COUNTER
 
 from .word_pairs import (
@@ -49,6 +55,10 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "category": "no_theme",
     "show_category": False,
     "allow_custom_deck": True,
+    "ai_pairs": False,
+    "custom_theme": "",
+    "ai_steal_check": True,
+    "ai_commentary": True,
 }
 
 
@@ -109,8 +119,10 @@ def create_initial_state(
         "ejected_id": None,
         "steal_guess": None,
         "steal_success": False,
+        "steal_ai_reason": "",
         "round_outcome": None,  # citizens_win, impostor_win, impostor_survived, impostor_steal, impostor_poisoned
         "round_summary": "",
+        "ai_commentary": "",
         "score_deltas": {},
         "rounds_history": [],
         "chat_log": [],
@@ -395,6 +407,14 @@ def update_settings(state: dict[str, Any], patch: dict[str, Any]) -> dict[str, A
         s["show_category"] = bool(patch["show_category"])
     if "allow_custom_deck" in patch:
         s["allow_custom_deck"] = bool(patch["allow_custom_deck"])
+    if "ai_pairs" in patch:
+        s["ai_pairs"] = bool(patch["ai_pairs"])
+    if "ai_steal_check" in patch:
+        s["ai_steal_check"] = bool(patch["ai_steal_check"])
+    if "ai_commentary" in patch:
+        s["ai_commentary"] = bool(patch["ai_commentary"])
+    if "custom_theme" in patch:
+        s["custom_theme"] = str(patch["custom_theme"] or "").strip()[:80]
     save_game(state["code"], state)
     return s
 
@@ -451,12 +471,25 @@ def start_round(state: dict[str, Any], is_redraw: bool = False) -> tuple[bool, s
         if prev_key and prev_key not in state.setdefault("used_pairs", []):
             state["used_pairs"].append(prev_key)
 
-    pair = pick_impostor_pair(
-        category=s.get("category", "all"),
-        lang_code=lang,
-        used_pairs=state.get("used_pairs", []),
-        custom_deck=custom_deck if not is_redraw else None,
-    )
+    pair = None
+    custom_theme = str(s.get("custom_theme") or "").strip()
+    if not (custom_deck and not is_redraw) and (s.get("ai_pairs") or custom_theme):
+        pair = generate_impostor_ai_pair(
+            category=s.get("category", "all"),
+            language=lang,
+            used_pairs=state.get("used_pairs", []),
+            custom_theme=custom_theme,
+        )
+
+    if pair is None:
+        pair = pick_impostor_pair(
+            category=s.get("category", "all"),
+            lang_code=lang,
+            used_pairs=state.get("used_pairs", []),
+            custom_deck=custom_deck if not is_redraw else None,
+        )
+    state["ai_commentary"] = ""
+    state["steal_ai_reason"] = ""
     if pair["pair_key"] not in state.setdefault("used_pairs", []):
         state["used_pairs"].append(pair["pair_key"])
 
@@ -914,6 +947,7 @@ def submit_steal_guess(
 
     cleaned = " ".join(str(guess_text or "").strip().split())[:80]
     state["steal_guess"] = cleaned or "(passed)"
+    state["steal_ai_reason"] = ""
     pair = state.get("current_pair") or {}
 
     if cleaned and text_matches_term(cleaned, pair.get("citizen_matches", []), allow_substring_word=False):
@@ -924,6 +958,23 @@ def submit_steal_guess(
             summary=f"🔥 HEIST! Caught Impostor guessed '{pair.get('citizen_display')}' and STOLE the round!",
         )
         return True, "Last-Chance Steal succeeded!"
+
+    if cleaned and state.get("settings", DEFAULT_SETTINGS).get("ai_steal_check", True):
+        ai_steal = verify_impostor_steal_with_ai(
+            guess_text=cleaned,
+            citizen_word=pair.get("citizen_display") or pair.get("citizen_word", ""),
+            poison_word=pair.get("poison_display") or pair.get("poison_word", ""),
+            language=state.get("language", "en"),
+        )
+        if ai_steal and ai_steal.get("matched") is True:
+            state["steal_ai_reason"] = str(ai_steal.get("reason") or "AI verified match")
+            state["steal_success"] = True
+            _finalize_reveal(
+                state,
+                outcome="impostor_steal",
+                summary=f"🔥 HEIST! Caught Impostor guessed '{cleaned}' (matched '{pair.get('citizen_display')}') and STOLE the round!",
+            )
+            return True, "Last-Chance Steal succeeded!"
 
     state["steal_success"] = False
     _finalize_reveal(
@@ -1009,6 +1060,17 @@ def _finalize_reveal(state: dict[str, Any], outcome: str, summary: str) -> None:
 
     state["score_deltas"] = deltas
     pair = state.get("current_pair") or {}
+    if state.get("settings", DEFAULT_SETTINGS).get("ai_commentary", True):
+        state["ai_commentary"] = generate_impostor_round_commentary(
+            outcome=outcome,
+            citizen_word=str(pair.get("citizen_display") or pair.get("citizen_word") or ""),
+            poison_word=str(pair.get("poison_display") or pair.get("poison_word") or ""),
+            impostor_name=str(state.get("players", {}).get(impostor_id, {}).get("name", "?")),
+            clues=list(state.get("clues", [])),
+            language=state.get("language", "en"),
+        )
+    else:
+        state["ai_commentary"] = ""
     state.setdefault("rounds_history", []).append(
         {
             "round": state.get("round_num", 1),
@@ -1217,8 +1279,10 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: Optional[str] = 
             "ejected_name": players.get(ej_id, {}).get("name") if ej_id else None,
             "steal_guess": state.get("steal_guess"),
             "steal_success": bool(state.get("steal_success")),
+            "steal_ai_reason": state.get("steal_ai_reason", ""),
             "outcome": state.get("round_outcome"),
             "summary": state.get("round_summary"),
+            "ai_commentary": state.get("ai_commentary", ""),
             "votes": vote_breakdown,
             "score_deltas": {
                 players.get(pid, {}).get("name", pid): pts for pid, pts in state.get("score_deltas", {}).items() if pts
@@ -1305,6 +1369,7 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: Optional[str] = 
         "accused_reveal": accused_reveal,
         "my_card": _build_player_card(state, viewer_id),
         "reveal": reveal_truth,
+        "ai_status": get_ai_status(),
         "me": {
             "id": viewer_id,
             "name": viewer.get("name") if viewer else None,

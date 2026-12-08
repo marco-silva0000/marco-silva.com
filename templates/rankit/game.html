@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n static %}
 
-{% block title %}Rank It! (ito) — {{ room.code }}{% endblock %}
+{% block title %}{% trans "Rank It! (ito)" %} — {{ room.code }}{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'gamerooms/player_badges.css' %}?v={{ version_counter }}">
@@ -566,7 +566,7 @@
   <div class="rk-topbar">
     <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
       <h1 style="font-size:1.35rem; font-weight:800; margin:0; display:flex; align-items:center; gap:0.4rem;">
-        <span>🔢</span> Rank It! <span style="font-weight:400; font-size:0.9rem; color:var(--rk-muted);">(ito)</span>
+        <span>🔢</span> {% trans "Rank It!" %} <span style="font-weight:400; font-size:0.9rem; color:var(--rk-muted);">({% trans "ito" %})</span>
       </h1>
       <span class="rk-badge" style="background:#f1f5f9; border:1px solid #cbd5e1; cursor:pointer;" onclick="copyRoomCode()" title="{% trans 'Click to copy room code' %}">
         🔑 <strong>{{ room.code }}</strong>
@@ -611,14 +611,25 @@
   <div class="rk-grid-layout">
     <!-- Main Center Panel -->
     <div>
+      <!-- Live AI Thinking Banner -->
+      <div id="ai-thinking-banner" style="display:none; align-items:center; justify-content:center; gap:0.5rem; background:linear-gradient(90deg,#ede9fe,#e0e7ff); border:1px solid #c4b5fd; color:#4c1d95; font-weight:700; font-size:0.86rem; padding:0.6rem 1rem; border-radius:999px; margin-bottom:0.85rem;">
+        <span>🤖</span>
+        <span id="ai-thinking-text">{% trans "AI Host is thinking..." %}</span>
+      </div>
+
       <!-- 1. Spectrum / Prompt Card -->
       <div id="section-prompt-card" class="rk-spectrum-card" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-          <span id="lbl-prompt-pack" class="rk-badge" style="background:#ede9fe; color:#6d28d9; font-size:0.75rem;">
-            🎲 Classic
-          </span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; gap:0.4rem; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+            <span id="lbl-prompt-pack" class="rk-badge" style="background:#ede9fe; color:#6d28d9; font-size:0.75rem;">
+              🎲 {% trans "Classic" %}
+            </span>
+            <span id="lbl-prompt-ai" class="rk-badge" style="display:none; background:#e0e7ff; color:#3730a3; font-size:0.75rem;">
+              ✨ {% trans "AI" %}
+            </span>
+          </div>
           <span id="lbl-prompt-nsfw" class="rk-badge" style="display:none; background:#fee2e2; color:#b91c1c; font-size:0.75rem;">
-            🌶️ 18+ NSFW
+            🌶️ {% trans "18+ NSFW" %}
           </span>
         </div>
 
@@ -631,11 +642,11 @@
 
         <div class="rk-spectrum-anchors">
           <div class="rk-anchor-box">
-            <span class="rk-anchor-num low">1 (MIN)</span>
+            <span class="rk-anchor-num low">1 ({% trans "MIN" %})</span>
             <div id="lbl-prompt-low" class="rk-anchor-desc">...</div>
           </div>
           <div class="rk-anchor-box right">
-            <span class="rk-anchor-num high">100 (MAX)</span>
+            <span class="rk-anchor-num high">100 ({% trans "MAX" %})</span>
             <div id="lbl-prompt-high" class="rk-anchor-desc">...</div>
           </div>
         </div>
@@ -654,6 +665,11 @@
 
         <!-- Pending Swap Proposal Banner -->
         <div id="swap-proposal-banner" style="display:none;" class="rk-banner-swap"></div>
+
+        <!-- AI Host Reveal Commentary -->
+        <div id="ai-commentary-box" style="display:none; background:linear-gradient(135deg,#f5f3ff,#eff6ff); border:1px solid #c4b5fd; border-radius:10px; padding:0.7rem 0.95rem; margin-bottom:0.75rem; color:#4c1d95; font-size:0.88rem; font-weight:600;">
+          <span style="font-weight:800;">🤖 {% trans "AI Host:" %}</span> <span id="ai-commentary-text"></span>
+        </div>
 
         <div id="timeline-track" class="rk-timeline-track">
           <div id="timeline-empty-msg" style="color:#94a3b8; font-size:0.85rem; font-style:italic; padding:1rem 0;">
@@ -688,9 +704,12 @@
 
       <!-- 4. Pre-Game Lobby / Host Controls -->
       <div id="section-lobby-controls" class="rk-card">
-        <h2 style="font-size:1.1rem; font-weight:700; margin:0 0 0.75rem 0;">
-          {% trans "Game Settings & Preparation" %}
-        </h2>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <h2 style="font-size:1.1rem; font-weight:700; margin:0;">
+            {% trans "Game Settings & Preparation" %}
+          </h2>
+          <span id="ai-status-pill" class="rk-badge" style="display:none; font-size:0.75rem;"></span>
+        </div>
 
         <div style="background:#f1f5f9; border-radius:10px; padding:0.85rem; font-size:0.85rem; color:#334155; margin-bottom:1rem; line-height:1.4;">
           <strong>🎯 {% trans "How to Play ito:" %}</strong> {% trans "Each player secretly receives numbered cards from 1 to 100. Work together to play them into the central timeline in ascending order without ever revealing your exact number! Discuss and share clues based on the round's spectrum." %}
@@ -746,11 +765,25 @@
             </div>
           </div>
 
-          <div style="margin-bottom:1.25rem;">
+          <div style="margin-bottom:0.9rem; display:flex; gap:1rem; flex-wrap:wrap;">
             <label style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.85rem; font-weight:600; cursor:pointer;">
               <input type="checkbox" id="cfg-nsfw" onchange="submitSettings()">
               <span>🌶️ {% trans "Enable 18+ Spicy / NSFW Prompts (Adults Only)" %}</span>
             </label>
+            <label style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.85rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="cfg-ai-prompts" onchange="submitSettings()">
+              <span>✨ {% trans "AI-Generated Spectrum Prompts" %}</span>
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.85rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="cfg-ai-commentary" checked onchange="submitSettings()">
+              <span>🤖 {% trans "AI Reveal Commentary" %}</span>
+            </label>
+          </div>
+          <div style="margin-bottom:1.15rem;">
+            <label for="cfg-custom-theme" style="font-size:0.8rem; font-weight:700; color:#475569; display:block; margin-bottom:0.25rem;">
+              🎨 {% trans "Custom AI Theme (Optional)" %}
+            </label>
+            <input type="text" id="cfg-custom-theme" maxlength="80" class="rk-btn rk-btn-secondary" style="width:100%; text-align:left; cursor:text;" placeholder="{% trans 'e.g., Video Games, Travel Disasters, Italian Food...' %}" onchange="submitSettings()">
           </div>
 
           <div style="text-align:center;">
@@ -883,7 +916,7 @@
       {% trans "Scan with phone camera to join this room:" %}
     </p>
     <div style="display:flex; justify-content:center; margin-bottom:1rem;">
-      <img id="room-qr-img" src="" alt="Room QR" style="max-width:220px; border-radius:12px; border:1px solid #cbd5e1; display:none;">
+      <img id="room-qr-img" src="" alt="{% trans 'Room QR' %}" style="max-width:220px; border-radius:12px; border:1px solid #cbd5e1; display:none;">
     </div>
     <input type="text" id="room-share-url" readonly class="rk-btn rk-btn-secondary" style="width:100%; box-sizing:border-box; margin-bottom:1rem; text-align:center; font-size:0.8rem;" onclick="this.select()">
     <button type="button" class="rk-btn rk-btn-secondary" onclick="closeModal('modal-room-qr')">
@@ -902,7 +935,7 @@
       <strong>⚠️ {% trans "Secret Link:" %}</strong> {% trans "Keep this private! Only for you to switch devices without losing your cards." %}
     </p>
     <div style="display:flex; justify-content:center; margin-bottom:1rem;">
-      <img id="seat-qr-img" src="" alt="Seat QR" style="max-width:220px; border-radius:12px; border:1px solid #cbd5e1; display:none;">
+      <img id="seat-qr-img" src="" alt="{% trans 'Seat QR' %}" style="max-width:220px; border-radius:12px; border:1px solid #cbd5e1; display:none;">
     </div>
     <button type="button" class="rk-btn rk-btn-secondary" onclick="closeModal('modal-seat-qr')">
       {% trans "Close" %}
@@ -917,15 +950,15 @@
       <h3 style="font-size:1.2rem; font-weight:800; margin:0;">
         📖 {% trans "How to Play Rank It! (ito)" %}
       </h3>
-      <button type="button" onclick="closeModal('modal-rules')" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+      <button type="button" onclick="closeModal('modal-rules')" style="background:none; border:none; font-size:1.5rem; cursor:pointer;" aria-label="{% trans 'Close' %}">&times;</button>
     </div>
     <div style="font-size:0.88rem; color:#334155; line-height:1.5;">
-      <p><strong>1. Secret Numbers:</strong> Every player receives numbered cards from 1 to 100 without duplicates.</p>
-      <p><strong>2. Subjective Spectrum:</strong> A random theme defines a scale from 1 (the lowest/weakest) to 100 (the highest/strongest).</p>
-      <p><strong>3. NO Numbers Allowed:</strong> You cannot say your numbers or do math hints! You express your number through hints matching the theme (e.g. for dangerous animals: 12 is 'a grumpy badger', 95 is 'a Godzilla with armor').</p>
-      <p><strong>4. Play in Order:</strong> Anyone can play their card onto the central timeline when they feel their card is the next lowest remaining.</p>
-      <p><strong>5. Clashes:</strong> If a played card is smaller than a previously played card, the group loses 1 Life (💔)!</p>
-      <p><strong>6. Victory:</strong> Play all cards without running out of lives to clear the levels!</p>
+      <p><strong>{% trans "1. Secret Numbers:" %}</strong> {% trans "Every player receives numbered cards from 1 to 100 without duplicates." %}</p>
+      <p><strong>{% trans "2. Subjective Spectrum:" %}</strong> {% trans "A random theme defines a scale from 1 (the lowest/weakest) to 100 (the highest/strongest)." %}</p>
+      <p><strong>{% trans "3. NO Numbers Allowed:" %}</strong> {% trans "You cannot say your numbers or do math hints! You express your number through hints matching the theme (e.g. for dangerous animals: 12 is 'a grumpy badger', 95 is 'a Godzilla with armor')." %}</p>
+      <p><strong>{% trans "4. Play in Order:" %}</strong> {% trans "Anyone can play their card onto the central timeline when they feel their card is the next lowest remaining." %}</p>
+      <p><strong>{% trans "5. Clashes:" %}</strong> {% trans "If a played card is smaller than a previously played card, the group loses 1 Life (💔)!" %}</p>
+      <p><strong>{% trans "6. Victory:" %}</strong> {% trans "Play all cards without running out of lives to clear the levels!" %}</p>
     </div>
     <div style="text-align:right; margin-top:1rem;">
       <button type="button" class="rk-btn rk-btn-primary" onclick="closeModal('modal-rules')">{% trans "Got it!" %}</button>
@@ -940,7 +973,7 @@
       <h3 style="font-size:1.15rem; font-weight:800; margin:0;">
         💡 {% trans "Suggest a Ranking Scale" %}
       </h3>
-      <button type="button" onclick="closeModal('modal-suggest-prompt')" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+      <button type="button" onclick="closeModal('modal-suggest-prompt')" style="background:none; border:none; font-size:1.5rem; cursor:pointer;" aria-label="{% trans 'Close' %}">&times;</button>
     </div>
     <div style="margin-bottom:0.75rem;">
       <label for="suggest-title" style="font-size:0.8rem; font-weight:700; color:#475569; display:block; margin-bottom:0.2rem;">
@@ -965,13 +998,13 @@
         {% trans "Category:" %}
       </label>
       <select id="suggest-pack" class="rk-btn rk-btn-secondary" style="width:100%;">
-        <option value="classic">🏆 Classic Party</option>
-        <option value="everyday">☕ Everyday Life</option>
-        <option value="superpowers">🦸 Superpowers</option>
-        <option value="food">🍕 Food & Culinary</option>
-        <option value="scary">😱 Danger & Spooky</option>
-        <option value="deep">🧠 Deep & Philosophical</option>
-        <option value="nsfw">🌶️ 18+ NSFW</option>
+        <option value="classic">🏆 {% trans "Classic Party" %}</option>
+        <option value="everyday">☕ {% trans "Everyday Life" %}</option>
+        <option value="superpowers">🦸 {% trans "Superpowers" %}</option>
+        <option value="food">🍕 {% trans "Food & Culinary" %}</option>
+        <option value="scary">😱 {% trans "Danger & Spooky" %}</option>
+        <option value="deep">🧠 {% trans "Deep & Philosophical" %}</option>
+        <option value="nsfw">🌶️ {% trans "18+ NSFW" %}</option>
       </select>
     </div>
     <div id="suggest-feedback" style="font-size:0.85rem; margin-bottom:0.75rem; display:none;"></div>
@@ -1008,7 +1041,7 @@
       <h3 style="font-size:1.15rem; font-weight:800; margin:0;" id="swap-modal-title">
         🔄 {% trans "Propose Card Swap" %}
       </h3>
-      <button type="button" onclick="closeModal('modal-propose-swap')" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+      <button type="button" onclick="closeModal('modal-propose-swap')" style="background:none; border:none; font-size:1.5rem; cursor:pointer;" aria-label="{% trans 'Close' %}">&times;</button>
     </div>
     <p style="font-size:0.85rem; color:#475569; margin:0 0 1rem 0;" id="swap-modal-subtitle">
       {% trans "Select which timeline card you would like to swap with:" %}
@@ -1025,8 +1058,196 @@
 <!-- Centralized Color Picker Modal Partial -->
 {% include "gamerooms/components/color_picker_modal.html" %}
 
+{% trans "Show Numbers" as rk_t_show_numbers %}
+{% trans "Hide Numbers" as rk_t_hide_numbers %}
+{% trans "Room code copied to clipboard!" as rk_t_room_code_copied %}
+{% trans "Could not load seat QR." as rk_t_could_not_load_seat_qr %}
+{% trans "AI Host is thinking..." as rk_t_ai_host_thinking %}
+{% trans "Deal Cards & Start Match" as rk_t_deal_cards_start %}
+{% trans "Classic" as rk_t_classic %}
+{% trans "AI" as rk_t_ai %}
+{% trans "Spectating or waiting for cards..." as rk_t_spectating_waiting %}
+{% trans "Show this number" as rk_t_show_this_number %}
+{% trans "Hide this number" as rk_t_hide_this_number %}
+{% trans "On Timeline" as rk_t_on_timeline %}
+{% trans "Secret Card" as rk_t_secret_card %}
+{% trans "Tap to peek" as rk_t_tap_to_peek %}
+{% trans "Optional clue / hint..." as rk_t_optional_clue_ph %}
+{% trans "Optional clue for card" as rk_t_optional_clue_aria %}
+{% trans "Place on Timeline" as rk_t_place_on_timeline %}
+{% trans "No clue given" as rk_t_no_clue_given %}
+{% trans "Take Back to Hand" as rk_t_take_back_to_hand %}
+{% trans "Proposed Swap:" as rk_t_proposed_swap %}
+{% trans "Proposed by" as rk_t_proposed_by %}
+{% trans "Approve Swap" as rk_t_approve_swap %}
+{% trans "Dismiss" as rk_t_dismiss %}
+{% trans "Cancel" as rk_t_cancel %}
+{% trans "Waiting for moderator consensus..." as rk_t_waiting_moderator %}
+{% trans "No cards played yet. When you feel your number is the lowest remaining, click 'Place on Timeline'!" as rk_t_timeline_empty %}
+{% trans "Hidden (your card)" as rk_t_hidden_your_card %}
+{% trans "You" as rk_t_you %}
+{% trans "Your secret card" as rk_t_your_secret_card %}
+{% trans "Hidden until reveal" as rk_t_hidden_until_reveal %}
+{% trans "CLASH! Lower than previous" as rk_t_clash_lower %}
+{% trans "Ascending" as rk_t_ascending %}
+{% trans "Unrevealed" as rk_t_unrevealed %}
+{% trans "Propose swap with another card" as rk_t_propose_swap_title %}
+{% trans "Swap" as rk_t_swap %}
+{% trans "Shift Left" as rk_t_shift_left %}
+{% trans "Shift Right" as rk_t_shift_right %}
+{% trans "Take back into hand" as rk_t_take_back_title %}
+{% trans "Retract" as rk_t_retract %}
+{% trans "cards placed on timeline" as rk_t_cards_placed %}
+{% trans "remaining in hands" as rk_t_remaining_in_hands %}
+{% trans "All cards placed!" as rk_t_all_cards_placed %}
+{% trans "New AI Theme" as rk_t_new_ai_theme %}
+{% trans "Reveal & Verify Timeline" as rk_t_reveal_verify %}
+{% trans "Discuss clues! Moderator will reveal when room agrees." as rk_t_discuss_clues %}
+{% trans "Flawless Ascending Order!" as rk_t_flawless_ascending_order %}
+{% trans "Level Completed with" as rk_t_level_completed_with %}
+{% trans "clash(es)!" as rk_t_clashes_excl %}
+{% trans "Show Summary" as rk_t_show_summary %}
+{% trans "Proceed to Next Level" as rk_t_proceed_next_level %}
+{% trans "Grand Victory!" as rk_t_grand_victory %}
+{% trans "Game Over (Out of Lives)" as rk_t_game_over_lives %}
+{% trans "Play Again" as rk_t_play_again %}
+{% trans "Connected" as rk_t_connected %}
+{% trans "Reconnecting..." as rk_t_reconnecting %}
+{% trans "Click to change color" as rk_t_click_change_color %}
+{% trans "Transfer Host" as rk_t_transfer_host %}
+{% trans "Kick" as rk_t_kick %}
+{% trans "Advance to Next Level" as rk_t_advance_next_level %}
+{% trans "Flawless Ascending!" as rk_t_flawless_ascending %}
+{% trans "All cards were placed in perfect ascending order!" as rk_t_all_cards_perfect %}
+{% trans "Level" as rk_t_level %}
+{% trans "Cleared!" as rk_t_cleared %}
+{% trans "Ready for Level" as rk_t_ready_for_level %}
+{% trans "Remaining Lives:" as rk_t_remaining_lives %}
+{% trans "Level Survived!" as rk_t_level_survived %}
+{% trans "clash(es) detected, but your team survived with lives remaining!" as rk_t_clashes_survived %}
+{% trans "Survived" as rk_t_survived %}
+{% trans "clash(es)" as rk_t_clashes %}
+{% trans "Incredible coordination! Your team cleared all target levels!" as rk_t_victory_desc %}
+{% trans "Game Over!" as rk_t_game_over %}
+{% trans "The group ran out of lives. Better luck next time!" as rk_t_gameover_desc %}
+{% trans "Starting..." as rk_t_starting %}
+{% trans "MIN" as rk_t_min %}
+{% trans "MAX" as rk_t_max %}
+{% trans "Place at #1" as rk_t_place_at_1 %}
+{% trans "Place at #1 (Lowest)" as rk_t_place_at_1_lowest %}
+{% trans "Place at" as rk_t_place_at %}
+{% trans "Highest" as rk_t_highest %}
+{% trans "Between" as rk_t_between %}
+{% trans "Drop Here" as rk_t_drop_here %}
+{% trans "No clue" as rk_t_no_clue %}
+{% trans "Swap card" as rk_t_swap_card %}
+{% trans "with:" as rk_t_with_colon %}
+{% trans "Select" as rk_t_select %}
+{% trans "Reveal all cards and verify the ascending order now?" as rk_t_confirm_reveal %}
+{% trans "Drawing..." as rk_t_drawing %}
+{% trans "AI Online" as rk_t_ai_online %}
+{% trans "local" as rk_t_local %}
+{% trans "AI Offline (Fallback)" as rk_t_ai_offline_fallback %}
+{% trans "Kick this player?" as rk_t_confirm_kick %}
+{% trans "Transfer host role to this player?" as rk_t_confirm_transfer_host %}
+{% trans "Please fill out the scale theme and both 1 & 100 anchors." as rk_t_fill_suggestion %}
 <script src="{% static 'gamerooms/player_badges.js' %}?v={{ version_counter }}"></script>
 <script>
+  const I18N = {
+    showNumbers: "{{ rk_t_show_numbers|escapejs }}",
+    hideNumbers: "{{ rk_t_hide_numbers|escapejs }}",
+    roomCodeCopied: "{{ rk_t_room_code_copied|escapejs }}",
+    couldNotLoadSeatQr: "{{ rk_t_could_not_load_seat_qr|escapejs }}",
+    aiHostThinking: "{{ rk_t_ai_host_thinking|escapejs }}",
+    dealCardsStart: "{{ rk_t_deal_cards_start|escapejs }}",
+    classic: "{{ rk_t_classic|escapejs }}",
+    ai: "{{ rk_t_ai|escapejs }}",
+    spectatingWaiting: "{{ rk_t_spectating_waiting|escapejs }}",
+    showThisNumber: "{{ rk_t_show_this_number|escapejs }}",
+    hideThisNumber: "{{ rk_t_hide_this_number|escapejs }}",
+    onTimeline: "{{ rk_t_on_timeline|escapejs }}",
+    secretCard: "{{ rk_t_secret_card|escapejs }}",
+    tapToPeek: "{{ rk_t_tap_to_peek|escapejs }}",
+    optionalCluePh: "{{ rk_t_optional_clue_ph|escapejs }}",
+    optionalClueAria: "{{ rk_t_optional_clue_aria|escapejs }}",
+    placeOnTimeline: "{{ rk_t_place_on_timeline|escapejs }}",
+    noClueGiven: "{{ rk_t_no_clue_given|escapejs }}",
+    takeBackToHand: "{{ rk_t_take_back_to_hand|escapejs }}",
+    proposedSwap: "{{ rk_t_proposed_swap|escapejs }}",
+    proposedBy: "{{ rk_t_proposed_by|escapejs }}",
+    approveSwap: "{{ rk_t_approve_swap|escapejs }}",
+    dismiss: "{{ rk_t_dismiss|escapejs }}",
+    cancel: "{{ rk_t_cancel|escapejs }}",
+    waitingModerator: "{{ rk_t_waiting_moderator|escapejs }}",
+    timelineEmpty: "{{ rk_t_timeline_empty|escapejs }}",
+    hiddenYourCard: "{{ rk_t_hidden_your_card|escapejs }}",
+    you: "{{ rk_t_you|escapejs }}",
+    yourSecretCard: "{{ rk_t_your_secret_card|escapejs }}",
+    hiddenUntilReveal: "{{ rk_t_hidden_until_reveal|escapejs }}",
+    clashLower: "{{ rk_t_clash_lower|escapejs }}",
+    ascending: "{{ rk_t_ascending|escapejs }}",
+    unrevealed: "{{ rk_t_unrevealed|escapejs }}",
+    proposeSwapTitle: "{{ rk_t_propose_swap_title|escapejs }}",
+    swap: "{{ rk_t_swap|escapejs }}",
+    shiftLeft: "{{ rk_t_shift_left|escapejs }}",
+    shiftRight: "{{ rk_t_shift_right|escapejs }}",
+    takeBackTitle: "{{ rk_t_take_back_title|escapejs }}",
+    retract: "{{ rk_t_retract|escapejs }}",
+    cardsPlaced: "{{ rk_t_cards_placed|escapejs }}",
+    remainingInHands: "{{ rk_t_remaining_in_hands|escapejs }}",
+    allCardsPlaced: "{{ rk_t_all_cards_placed|escapejs }}",
+    newAiTheme: "{{ rk_t_new_ai_theme|escapejs }}",
+    revealVerify: "{{ rk_t_reveal_verify|escapejs }}",
+    discussClues: "{{ rk_t_discuss_clues|escapejs }}",
+    flawlessAscendingOrder: "{{ rk_t_flawless_ascending_order|escapejs }}",
+    levelCompletedWith: "{{ rk_t_level_completed_with|escapejs }}",
+    clashesExcl: "{{ rk_t_clashes_excl|escapejs }}",
+    showSummary: "{{ rk_t_show_summary|escapejs }}",
+    proceedNextLevel: "{{ rk_t_proceed_next_level|escapejs }}",
+    grandVictory: "{{ rk_t_grand_victory|escapejs }}",
+    gameOverLives: "{{ rk_t_game_over_lives|escapejs }}",
+    playAgain: "{{ rk_t_play_again|escapejs }}",
+    connected: "{{ rk_t_connected|escapejs }}",
+    reconnecting: "{{ rk_t_reconnecting|escapejs }}",
+    clickChangeColor: "{{ rk_t_click_change_color|escapejs }}",
+    transferHost: "{{ rk_t_transfer_host|escapejs }}",
+    kick: "{{ rk_t_kick|escapejs }}",
+    advanceNextLevel: "{{ rk_t_advance_next_level|escapejs }}",
+    flawlessAscending: "{{ rk_t_flawless_ascending|escapejs }}",
+    allCardsPerfect: "{{ rk_t_all_cards_perfect|escapejs }}",
+    level: "{{ rk_t_level|escapejs }}",
+    cleared: "{{ rk_t_cleared|escapejs }}",
+    readyForLevel: "{{ rk_t_ready_for_level|escapejs }}",
+    remainingLives: "{{ rk_t_remaining_lives|escapejs }}",
+    levelSurvived: "{{ rk_t_level_survived|escapejs }}",
+    clashesSurvived: "{{ rk_t_clashes_survived|escapejs }}",
+    survived: "{{ rk_t_survived|escapejs }}",
+    clashes: "{{ rk_t_clashes|escapejs }}",
+    victoryDesc: "{{ rk_t_victory_desc|escapejs }}",
+    gameOver: "{{ rk_t_game_over|escapejs }}",
+    gameoverDesc: "{{ rk_t_gameover_desc|escapejs }}",
+    starting: "{{ rk_t_starting|escapejs }}",
+    min: "{{ rk_t_min|escapejs }}",
+    max: "{{ rk_t_max|escapejs }}",
+    placeAt1: "{{ rk_t_place_at_1|escapejs }}",
+    placeAt1Lowest: "{{ rk_t_place_at_1_lowest|escapejs }}",
+    placeAt: "{{ rk_t_place_at|escapejs }}",
+    highest: "{{ rk_t_highest|escapejs }}",
+    between: "{{ rk_t_between|escapejs }}",
+    dropHere: "{{ rk_t_drop_here|escapejs }}",
+    noClue: "{{ rk_t_no_clue|escapejs }}",
+    swapCard: "{{ rk_t_swap_card|escapejs }}",
+    withColon: "{{ rk_t_with_colon|escapejs }}",
+    select: "{{ rk_t_select|escapejs }}",
+    confirmReveal: "{{ rk_t_confirm_reveal|escapejs }}",
+    drawing: "{{ rk_t_drawing|escapejs }}",
+    aiOnline: "{{ rk_t_ai_online|escapejs }}",
+    localModel: "{{ rk_t_local|escapejs }}",
+    aiOfflineFallback: "{{ rk_t_ai_offline_fallback|escapejs }}",
+    confirmKick: "{{ rk_t_confirm_kick|escapejs }}",
+    confirmTransferHost: "{{ rk_t_confirm_transfer_host|escapejs }}",
+    fillSuggestion: "{{ rk_t_fill_suggestion|escapejs }}"
+  };
   const ROOM_CODE = "{{ room.code }}";
   const PLAYER_ID = "{{ player.id }}";
   const PLAYER_TOKEN = "{{ player.token }}";
@@ -1058,8 +1279,8 @@
     if (!btn) return;
     btn.setAttribute("aria-pressed", hideAllNumbers ? "true" : "false");
     btn.innerHTML = hideAllNumbers
-      ? "👁️ {% trans 'Show Numbers' %}"
-      : "🙈 {% trans 'Hide Numbers' %}";
+      ? `👁️ ${escapeHtml(I18N.showNumbers)}`
+      : `🙈 ${escapeHtml(I18N.hideNumbers)}`;
   }
 
   function toggleHideAllNumbers() {
@@ -1097,7 +1318,7 @@
 
   function copyRoomCode() {
     navigator.clipboard.writeText(ROOM_CODE);
-    alert("{% trans 'Room code copied to clipboard!' %}");
+    alert(I18N.roomCodeCopied);
   }
 
   function openRulesModal() { openModal("modal-rules"); }
@@ -1121,7 +1342,7 @@
         img.style.display = "block";
         openModal("modal-seat-qr");
       })
-      .catch(() => alert("{% trans 'Could not load seat QR.' %}"));
+      .catch(() => alert(I18N.couldNotLoadSeatQr));
   }
 
   // WebSocket Setup
@@ -1142,6 +1363,18 @@
     socket.onmessage = (e) => {
       try {
         const data = JSON.parse(e.data);
+        if (data.type === "game.event" && data.event_type === "ai_thinking") {
+          const b = document.getElementById("ai-thinking-banner");
+          const t = document.getElementById("ai-thinking-text");
+          if (t) t.textContent = data.message || I18N.aiHostThinking;
+          if (b) b.style.display = "flex";
+          return;
+        }
+        if (data.type === "game.event" && data.event_type === "ai_thinking_done") {
+          const b = document.getElementById("ai-thinking-banner");
+          if (b) b.style.display = "none";
+          return;
+        }
         if (data.type === "state" && data.state) {
           clearPlayInFlightLock();
           if (data.state.server_time) {
@@ -1176,6 +1409,8 @@
 
   // Render Engine
   function renderGame() {
+    const thinkBanner = document.getElementById("ai-thinking-banner");
+    if (thinkBanner) thinkBanner.style.display = "none";
     const isHost = Boolean(gameState.viewer && gameState.viewer.is_admin);
     const phase = gameState.phase || "lobby";
 
@@ -1242,7 +1477,7 @@
       const startLvlBtn = document.getElementById("btn-start-level");
       if (startLvlBtn) {
         startLvlBtn.disabled = false;
-        startLvlBtn.textContent = "🚀 {% trans 'Deal Cards & Start Match' %}";
+        startLvlBtn.textContent = `🚀 ${I18N.dealCardsStart}`;
       }
       syncLobbySettings();
     }
@@ -1263,7 +1498,16 @@
     document.getElementById("lbl-prompt-title").textContent = p.title || "";
     document.getElementById("lbl-prompt-low").textContent = p.low_desc || "";
     document.getElementById("lbl-prompt-high").textContent = p.high_desc || "";
-    document.getElementById("lbl-prompt-pack").textContent = (p.pack || "Classic").toUpperCase();
+    document.getElementById("lbl-prompt-pack").textContent = (p.pack || I18N.classic).toUpperCase();
+    const aiBadge = document.getElementById("lbl-prompt-ai");
+    if (aiBadge) {
+      if (p.is_ai_generated) {
+        aiBadge.textContent = p.custom_theme ? `✨ ${I18N.ai} · ${p.custom_theme}` : `✨ ${I18N.ai}`;
+        aiBadge.style.display = "inline-flex";
+      } else {
+        aiBadge.style.display = "none";
+      }
+    }
     document.getElementById("lbl-prompt-nsfw").style.display = p.is_nsfw ? "inline-flex" : "none";
   }
 
@@ -1272,7 +1516,7 @@
     const list = document.getElementById("hand-cards-list");
     const viewer = gameState.viewer;
     if (!viewer || !viewer.hand || !viewer.hand.length) {
-      list.innerHTML = `<p style="color:var(--rk-muted);">{% trans "Spectating or waiting for cards..." %}</p>`;
+      list.innerHTML = `<p style="color:var(--rk-muted);">${escapeHtml(I18N.spectatingWaiting)}</p>`;
       return;
     }
 
@@ -1292,12 +1536,12 @@
       const curClue = (card.card_id in draftClues) ? draftClues[card.card_id] : (card.clue || '');
       const numText = hidden ? "••" : card.number;
       const toggleIcon = hidden ? "👁️" : "🙈";
-      const toggleTitle = hidden ? "{% trans 'Show this number' %}" : "{% trans 'Hide this number' %}";
+      const toggleTitle = escapeHtml(hidden ? I18N.showThisNumber : I18N.hideThisNumber);
       return `
         <div class="rk-hand-card ${isPlayed ? 'played' : ''}">
           <div class="rk-hand-card-top">
             <div style="font-size:0.75rem; font-weight:700; color:${isPlayed ? '#94a3b8' : '#6366f1'}; text-transform:uppercase;">
-              ${isPlayed ? '✅ {% trans "On Timeline" %}' : '🔒 {% trans "Secret Card" %}'}
+              ${isPlayed ? `✅ ${escapeHtml(I18N.onTimeline)}` : `🔒 ${escapeHtml(I18N.secretCard)}`}
             </div>
             <button type="button" class="rk-card-btn-mini" onclick="toggleSingleCardVisibility('${card.card_id}')" title="${toggleTitle}" aria-label="${toggleTitle}">
               ${toggleIcon}
@@ -1306,19 +1550,19 @@
           <div class="rk-hand-num ${hidden ? 'shielded' : ''}" onclick="toggleSingleCardVisibility('${card.card_id}')" title="${toggleTitle}">
             ${numText}
           </div>
-          ${hidden ? `<div class="rk-peek-hint">{% trans "Tap to peek" %}</div>` : ''}
+          ${hidden ? `<div class="rk-peek-hint">${escapeHtml(I18N.tapToPeek)}</div>` : ''}
           ${!isPlayed ? `
-            <input type="text" class="rk-hand-clue-input" data-card-id="${card.card_id}" placeholder="{% trans 'Optional clue / hint...' %}" aria-label="{% trans 'Optional clue for card' %}" value="${escapeHtml(curClue)}" onchange="updateCardClue('${card.card_id}', this.value)">
+            <input type="text" class="rk-hand-clue-input" data-card-id="${card.card_id}" placeholder="${escapeHtml(I18N.optionalCluePh)}" aria-label="${escapeHtml(I18N.optionalClueAria)}" value="${escapeHtml(curClue)}" onchange="updateCardClue('${card.card_id}', this.value)">
             <button type="button" class="rk-btn rk-btn-primary" style="width:100%; font-size:0.85rem; padding:0.45rem;" onclick="playCardClick('${card.card_id}')">
-              🎴 {% trans "Place on Timeline" %}
+              🎴 ${escapeHtml(I18N.placeOnTimeline)}
             </button>
           ` : `
             <div style="font-size:0.8rem; color:#64748b; font-style:italic; margin-bottom:0.35rem;">
-              ${card.clue ? `"${escapeHtml(card.clue)}"` : '{% trans "No clue given" %}'}
+              ${card.clue ? `"${escapeHtml(card.clue)}"` : escapeHtml(I18N.noClueGiven)}
             </div>
             ${!isRevealed && gameState.phase === "playing" ? `
               <button type="button" class="rk-btn rk-btn-secondary" style="width:100%; font-size:0.75rem; padding:0.3rem;" onclick="retractCard('${card.card_id}')">
-                ↩️ {% trans "Take Back to Hand" %}
+                ↩️ ${escapeHtml(I18N.takeBackToHand)}
               </button>
             ` : ''}
           `}
@@ -1353,29 +1597,29 @@
       const clueB = pending.card_b_clue ? ` "${escapeHtml(pending.card_b_clue)}"` : "";
       banner.innerHTML = `
         <div style="font-size:0.85rem; color:#1e3a8a; line-height:1.35;">
-          <strong>🔄 {% trans "Proposed Swap:" %}</strong>
+          <strong>🔄 ${escapeHtml(I18N.proposedSwap)}</strong>
           #${pending.idx_a + 1} (${escapeHtml(pending.card_a_player)}${clueA})
           ⇄
           #${pending.idx_b + 1} (${escapeHtml(pending.card_b_player)}${clueB})
           <div style="font-size:0.75rem; color:#64748b; margin-top:0.2rem;">
-            {% trans "Proposed by" %} <strong>${escapeHtml(pending.proposer_name)}</strong>
+            ${escapeHtml(I18N.proposedBy)} <strong>${escapeHtml(pending.proposer_name)}</strong>
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:0.4rem; flex-shrink:0;">
           ${isHost ? `
             <button type="button" class="rk-btn rk-btn-primary" style="padding:0.35rem 0.75rem; font-size:0.8rem;" onclick="approveSwapClick()">
-              ✅ {% trans "Approve Swap" %}
+              ✅ ${escapeHtml(I18N.approveSwap)}
             </button>
             <button type="button" class="rk-btn rk-btn-secondary" style="padding:0.35rem 0.65rem; font-size:0.8rem;" onclick="rejectSwapClick()">
-              ❌ {% trans "Dismiss" %}
+              ❌ ${escapeHtml(I18N.dismiss)}
             </button>
           ` : isProposer ? `
             <button type="button" class="rk-btn rk-btn-secondary" style="padding:0.35rem 0.65rem; font-size:0.8rem;" onclick="rejectSwapClick()">
-              ❌ {% trans "Cancel" %}
+              ❌ ${escapeHtml(I18N.cancel)}
             </button>
           ` : `
             <span style="font-size:0.78rem; color:#64748b; font-style:italic;">
-              ⏳ {% trans "Waiting for moderator consensus..." %}
+              ⏳ ${escapeHtml(I18N.waitingModerator)}
             </span>
           `}
         </div>
@@ -1384,9 +1628,21 @@
       banner.style.display = "none";
     }
 
+    // 1B. AI Host Reveal Commentary
+    const commBox = document.getElementById("ai-commentary-box");
+    const commText = document.getElementById("ai-commentary-text");
+    if (commBox && commText) {
+      if (isRevealed && gameState.ai_commentary) {
+        commText.textContent = gameState.ai_commentary;
+        commBox.style.display = "block";
+      } else {
+        commBox.style.display = "none";
+      }
+    }
+
     // 2. Timeline Track
     if (timeline.length === 0) {
-      track.innerHTML = `<div id="timeline-empty-msg" style="color:#94a3b8; font-size:0.85rem; font-style:italic; padding:1rem 0;">{% trans "No cards played yet. When you feel your number is the lowest remaining, click 'Place on Timeline'!" %}</div>`;
+      track.innerHTML = `<div id="timeline-empty-msg" style="color:#94a3b8; font-size:0.85rem; font-style:italic; padding:1rem 0;">${escapeHtml(I18N.timelineEmpty)}</div>`;
     } else {
       let html = "";
       timeline.forEach((item, index) => {
@@ -1409,21 +1665,21 @@
           numDisplay = `<span class="rk-timeline-num">${item.number}</span>`;
         } else if (isOwner && item.number !== null && item.number !== undefined) {
           if (isCardNumberHidden(item.card_id)) {
-            numDisplay = `<span class="rk-timeline-num" style="color:#6366f1; font-size:1.35rem;" title="{% trans 'Hidden (your card)' %}">🔒 ??? <span style="font-size:0.75rem; font-weight:700;">({% trans 'You' %})</span></span>`;
+            numDisplay = `<span class="rk-timeline-num" style="color:#6366f1; font-size:1.35rem;" title="${escapeHtml(I18N.hiddenYourCard)}">🔒 ??? <span style="font-size:0.75rem; font-weight:700;">(${escapeHtml(I18N.you)})</span></span>`;
           } else {
-            numDisplay = `<span class="rk-timeline-num" style="color:#4f46e5; font-size:1.35rem;" title="{% trans 'Your secret card' %}">🔒 ${item.number}</span>`;
+            numDisplay = `<span class="rk-timeline-num" style="color:#4f46e5; font-size:1.35rem;" title="${escapeHtml(I18N.yourSecretCard)}">🔒 ${item.number}</span>`;
           }
         } else {
-          numDisplay = `<span class="rk-timeline-num" style="color:#94a3b8; font-size:1.35rem;" title="{% trans 'Hidden until reveal' %}">🔒 ???</span>`;
+          numDisplay = `<span class="rk-timeline-num" style="color:#94a3b8; font-size:1.35rem;" title="${escapeHtml(I18N.hiddenUntilReveal)}">🔒 ???</span>`;
         }
 
         let statusMsg = "";
         if (isRevealed) {
           statusMsg = item.is_clash
-            ? `<div style="font-size:0.7rem; font-weight:700; color:#dc2626;">💥 {% trans "CLASH! Lower than previous" %}</div>`
-            : `<div style="font-size:0.7rem; font-weight:700; color:#15803d;">✅ {% trans "Ascending" %}</div>`;
+            ? `<div style="font-size:0.7rem; font-weight:700; color:#dc2626;">💥 ${escapeHtml(I18N.clashLower)}</div>`
+            : `<div style="font-size:0.7rem; font-weight:700; color:#15803d;">✅ ${escapeHtml(I18N.ascending)}</div>`;
         } else {
-          statusMsg = `<div style="font-size:0.7rem; color:#64748b;">🤫 {% trans "Unrevealed" %}</div>`;
+          statusMsg = `<div style="font-size:0.7rem; color:#64748b;">🤫 ${escapeHtml(I18N.unrevealed)}</div>`;
         }
 
         let actionsHtml = "";
@@ -1431,21 +1687,21 @@
           actionsHtml = `
             <div class="rk-timeline-actions">
               ${timeline.length > 1 ? `
-                <button type="button" class="rk-card-btn-mini" onclick="openSwapModal(${index})" title="{% trans 'Propose swap with another card' %}">
-                  ⇄ {% trans "Swap" %}
+                <button type="button" class="rk-card-btn-mini" onclick="openSwapModal(${index})" title="${escapeHtml(I18N.proposeSwapTitle)}">
+                  ⇄ ${escapeHtml(I18N.swap)}
                 </button>
               ` : ''}
               ${isHost && timeline.length > 1 ? `
-                <button type="button" class="rk-card-btn-mini" onclick="moveTimelineCard(${index}, ${index - 1})" ${index === 0 ? 'disabled' : ''} title="{% trans 'Shift Left' %}">
+                <button type="button" class="rk-card-btn-mini" onclick="moveTimelineCard(${index}, ${index - 1})" ${index === 0 ? 'disabled' : ''} title="${escapeHtml(I18N.shiftLeft)}">
                   ◀
                 </button>
-                <button type="button" class="rk-card-btn-mini" onclick="moveTimelineCard(${index}, ${index + 1})" ${index === timeline.length - 1 ? 'disabled' : ''} title="{% trans 'Shift Right' %}">
+                <button type="button" class="rk-card-btn-mini" onclick="moveTimelineCard(${index}, ${index + 1})" ${index === timeline.length - 1 ? 'disabled' : ''} title="${escapeHtml(I18N.shiftRight)}">
                   ▶
                 </button>
               ` : ''}
               ${isOwner ? `
-                <button type="button" class="rk-card-btn-mini retract" onclick="retractCard('${item.card_id}')" title="{% trans 'Take back into hand' %}">
-                  ↩️ {% trans "Retract" %}
+                <button type="button" class="rk-card-btn-mini retract" onclick="retractCard('${item.card_id}')" title="${escapeHtml(I18N.takeBackTitle)}">
+                  ↩️ ${escapeHtml(I18N.retract)}
                 </button>
               ` : ''}
             </div>
@@ -1480,17 +1736,20 @@
 
       revealWrap.innerHTML = `
         <div style="font-size:0.85rem; color:#475569;">
-          🎴 <strong>${timeline.length}</strong> / <strong>${totalDealt}</strong> {% trans "cards placed on timeline" %}
-          ${remaining > 0 ? `<span style="font-size:0.75rem; color:#d97706; margin-left:0.35rem; font-weight:600;">(${remaining} {% trans "remaining in hands" %})</span>` : '<span style="font-size:0.75rem; color:#16a34a; margin-left:0.35rem; font-weight:700;">✅ {% trans "All cards placed!" %}</span>'}
+          🎴 <strong>${timeline.length}</strong> / <strong>${totalDealt}</strong> ${escapeHtml(I18N.cardsPlaced)}
+          ${remaining > 0 ? `<span style="font-size:0.75rem; color:#d97706; margin-left:0.35rem; font-weight:600;">(${remaining} ${escapeHtml(I18N.remainingInHands)})</span>` : `<span style="font-size:0.75rem; color:#16a34a; margin-left:0.35rem; font-weight:700;">✅ ${escapeHtml(I18N.allCardsPlaced)}</span>`}
         </div>
-        <div>
+        <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
           ${isHost ? `
+            <button type="button" id="btn-reroll-theme" class="rk-btn rk-btn-secondary" style="font-size:0.82rem; padding:0.48rem 0.85rem;" onclick="rerollThemeClick(this)">
+              🎲 ${escapeHtml(I18N.newAiTheme)}
+            </button>
             <button type="button" class="rk-btn rk-btn-primary" style="font-size:0.9rem; padding:0.55rem 1.15rem;" onclick="revealTimelineClick()" ${timeline.length === 0 ? 'disabled' : ''}>
-              🃏 {% trans "Reveal & Verify Timeline" %}
+              🃏 ${escapeHtml(I18N.revealVerify)}
             </button>
           ` : `
             <span style="font-size:0.8rem; color:#64748b; font-style:italic;">
-              💬 {% trans "Discuss clues! Moderator will reveal when room agrees." %}
+              💬 ${escapeHtml(I18N.discussClues)}
             </span>
           `}
         </div>
@@ -1500,15 +1759,15 @@
       const clashes = (timeline || []).filter(c => c.is_clash).length;
       revealWrap.innerHTML = `
         <div style="font-size:0.85rem; color:${clashes > 0 ? '#b45309' : '#15803d'}; font-weight:700;">
-          ${clashes === 0 ? '✨ {% trans "Flawless Ascending Order!" %}' : `⚠️ {% trans "Level Completed with" %} ${clashes} {% trans "clash(es)!" %}`}
+          ${clashes === 0 ? `✨ ${escapeHtml(I18N.flawlessAscendingOrder)}` : `⚠️ ${escapeHtml(I18N.levelCompletedWith)} ${clashes} ${escapeHtml(I18N.clashesExcl)}`}
         </div>
         <div style="display:flex; gap:0.5rem; align-items:center;">
           <button type="button" class="rk-btn rk-btn-secondary" style="font-size:0.8rem; padding:0.4rem 0.75rem;" onclick="openModal('modal-level-success')">
-            📜 {% trans "Show Summary" %}
+            📜 ${escapeHtml(I18N.showSummary)}
           </button>
           ${isHost ? `
             <button type="button" class="rk-btn rk-btn-primary" style="font-size:0.85rem; padding:0.45rem 1rem;" onclick="startNextLevelClick()">
-              ⏩ {% trans "Proceed to Next Level" %}
+              ⏩ ${escapeHtml(I18N.proceedNextLevel)}
             </button>
           ` : ''}
         </div>
@@ -1517,15 +1776,15 @@
       revealWrap.style.display = "flex";
       revealWrap.innerHTML = `
         <div style="font-size:0.85rem; color:#dc2626; font-weight:700;">
-          ${gameState.phase === 'victory' ? '🏆 {% trans "Grand Victory!" %}' : '💀 {% trans "Game Over (Out of Lives)" %}'}
+          ${gameState.phase === 'victory' ? `🏆 ${escapeHtml(I18N.grandVictory)}` : `💀 ${escapeHtml(I18N.gameOverLives)}`}
         </div>
         <div style="display:flex; gap:0.5rem; align-items:center;">
           <button type="button" class="rk-btn rk-btn-secondary" style="font-size:0.8rem; padding:0.4rem 0.75rem;" onclick="openModal('modal-gameover')">
-            📜 {% trans "Show Summary" %}
+            📜 ${escapeHtml(I18N.showSummary)}
           </button>
           ${isHost ? `
             <button type="button" class="rk-btn rk-btn-primary" style="font-size:0.85rem; padding:0.45rem 1rem;" onclick="playAgainClick()">
-              🔄 {% trans "Play Again" %}
+              🔄 ${escapeHtml(I18N.playAgain)}
             </button>
           ` : ''}
         </div>
@@ -1556,14 +1815,14 @@
       const isMe = p.id === currentPlayerId;
       const isConnected = p.connected !== false;
       const statusDotColor = isConnected ? "#22c55e" : "#94a3b8";
-      const statusTitle = isConnected ? "{% trans 'Connected' %}" : "{% trans 'Reconnecting...' %}";
+      const statusTitle = escapeHtml(isConnected ? I18N.connected : I18N.reconnecting);
       const avatarHtml = renderPlayerAvatarHtml(p, "player-avatar-sm");
       return `
         <div class="rk-roster-item" style="${isMe ? 'border-left:3px solid var(--rk-primary);' : ''}">
           <div style="display:flex; align-items:center; gap:0.45rem; min-width:0; overflow:hidden;">
             <span class="rk-status-dot" style="background:${statusDotColor};" title="${statusTitle}"></span>
             ${(isMe || isHost) ? `
-              <div style="position:relative; cursor:pointer;" onclick="onRosterColorClick('${p.id}', '${p.color || '#3b82f6'}', ${isMe}, ${isHost})" title="{% trans 'Click to change color' %}">
+              <div style="position:relative; cursor:pointer;" onclick="onRosterColorClick('${p.id}', '${p.color || '#3b82f6'}', ${isMe}, ${isHost})" title="${escapeHtml(I18N.clickChangeColor)}">
                 ${avatarHtml}
               </div>
             ` : avatarHtml}
@@ -1576,8 +1835,8 @@
               🎴 ${p.cards_count || 0}
             </span>
             ${(isHost && !isMe) ? `
-              <button onclick="transferHost('${p.id}')" title="{% trans 'Transfer Host' %}" style="background:none; border:none; cursor:pointer; font-size:0.8rem;">👑</button>
-              <button onclick="kickPlayer('${p.id}')" title="{% trans 'Kick' %}" style="background:none; border:none; cursor:pointer; font-size:0.8rem; color:#ef4444;">&times;</button>
+              <button onclick="transferHost('${p.id}')" title="${escapeHtml(I18N.transferHost)}" style="background:none; border:none; cursor:pointer; font-size:0.8rem;">👑</button>
+              <button onclick="kickPlayer('${p.id}')" title="${escapeHtml(I18N.kick)}" style="background:none; border:none; cursor:pointer; font-size:0.8rem; color:#ef4444;">&times;</button>
             ` : ''}
           </div>
         </div>
@@ -1656,7 +1915,7 @@
     const nextBtn = document.getElementById("btn-next-level");
     if (nextBtn) {
       nextBtn.disabled = false;
-      nextBtn.textContent = "🚀 {% trans 'Advance to Next Level' %}";
+      nextBtn.textContent = `🚀 ${I18N.advanceNextLevel}`;
     }
 
     const clashes = (gameState.timeline || []).filter(c => c.is_clash).length;
@@ -1669,19 +1928,19 @@
 
     if (clashes === 0) {
       if (icon) icon.textContent = "🎉";
-      if (title) title.textContent = "{% trans 'Flawless Ascending!' %}";
-      if (subtitle) subtitle.textContent = "{% trans 'All cards were placed in perfect ascending order!' %}";
+      if (title) title.textContent = I18N.flawlessAscending;
+      if (subtitle) subtitle.textContent = I18N.allCardsPerfect;
       summary.innerHTML = `
-        <strong>{% trans "Level" %} ${clearedLvl} {% trans "Cleared!" %}</strong><br>
-        {% trans "Ready for Level" %} ${nextLvl}! · {% trans "Remaining Lives:" %} <strong>${gameState.lives} ❤️</strong>
+        <strong>${escapeHtml(I18N.level)} ${clearedLvl} ${escapeHtml(I18N.cleared)}</strong><br>
+        ${escapeHtml(I18N.readyForLevel)} ${nextLvl}! · ${escapeHtml(I18N.remainingLives)} <strong>${gameState.lives} ❤️</strong>
       `;
     } else {
       if (icon) icon.textContent = "⚠️";
-      if (title) title.textContent = "{% trans 'Level Survived!' %}";
-      if (subtitle) subtitle.textContent = `${clashes} {% trans "clash(es) detected, but your team survived with lives remaining!" %}`;
+      if (title) title.textContent = I18N.levelSurvived;
+      if (subtitle) subtitle.textContent = `${clashes} ${I18N.clashesSurvived}`;
       summary.innerHTML = `
-        <strong style="color:#d97706;">{% trans "Level" %} ${clearedLvl} {% trans "Survived" %} (${clashes} {% trans "clash(es)" %})</strong><br>
-        {% trans "Ready for Level" %} ${nextLvl}! · {% trans "Remaining Lives:" %} <strong>${gameState.lives} ❤️</strong>
+        <strong style="color:#d97706;">${escapeHtml(I18N.level)} ${clearedLvl} ${escapeHtml(I18N.survived)} (${clashes} ${escapeHtml(I18N.clashes)})</strong><br>
+        ${escapeHtml(I18N.readyForLevel)} ${nextLvl}! · ${escapeHtml(I18N.remainingLives)} <strong>${gameState.lives} ❤️</strong>
       `;
     }
   }
@@ -1697,12 +1956,12 @@
 
     if (isVictory) {
       icon.textContent = "🏆";
-      title.textContent = "{% trans 'Grand Victory!' %}";
-      desc.textContent = "{% trans 'Incredible coordination! Your team cleared all target levels!' %}";
+      title.textContent = I18N.grandVictory;
+      desc.textContent = I18N.victoryDesc;
     } else {
       icon.textContent = "💀";
-      title.textContent = "{% trans 'Game Over!' %}";
-      desc.textContent = "{% trans 'The group ran out of lives. Better luck next time!' %}";
+      title.textContent = I18N.gameOver;
+      desc.textContent = I18N.gameoverDesc;
     }
   }
 
@@ -1711,7 +1970,7 @@
     const btn = document.getElementById("btn-start-level");
     if (btn) {
       btn.disabled = true;
-      btn.textContent = "⏳ {% trans 'Starting...' %}";
+      btn.textContent = `⏳ ${I18N.starting}`;
     }
     wsSend({
       action: "start_level",
@@ -1723,7 +1982,7 @@
     const btn = document.getElementById("btn-next-level");
     if (btn) {
       btn.disabled = true;
-      btn.textContent = "⏳ {% trans 'Starting...' %}";
+      btn.textContent = `⏳ ${I18N.starting}`;
     }
     closeModal("modal-level-success");
     wsSend({
@@ -1774,7 +2033,7 @@
     const prompt = gameState.current_prompt || {};
     const hintEl = document.getElementById("place-card-scale-hint");
     if (hintEl) {
-      hintEl.innerHTML = `<strong>1</strong> (${escapeHtml(prompt.low_desc || "MIN")}) ➔ <strong>100</strong> (${escapeHtml(prompt.high_desc || "MAX")})`;
+      hintEl.innerHTML = `<strong>1</strong> (${escapeHtml(prompt.low_desc || I18N.min)}) ➔ <strong>100</strong> (${escapeHtml(prompt.high_desc || I18N.max)})`;
     }
 
     const slotsEl = document.getElementById("place-card-slots");
@@ -1785,19 +2044,19 @@
     for (let i = 0; i <= total; i++) {
       let label = "";
       if (total === 0) {
-        label = `➕ {% trans "Place at #1" %}`;
+        label = `➕ ${escapeHtml(I18N.placeAt1)}`;
       } else if (i === 0) {
-        label = `➕ {% trans "Place at #1 (Lowest)" %}`;
+        label = `➕ ${escapeHtml(I18N.placeAt1Lowest)}`;
       } else if (i === total) {
-        label = `➕ {% trans "Place at" %} #${total + 1} ({% trans "Highest" %})`;
+        label = `➕ ${escapeHtml(I18N.placeAt)} #${total + 1} (${escapeHtml(I18N.highest)})`;
       } else {
-        label = `➕ {% trans "Place at" %} #${i + 1} ({% trans "Between" %} #${i} &amp; #${i + 1})`;
+        label = `➕ ${escapeHtml(I18N.placeAt)} #${i + 1} (${escapeHtml(I18N.between)} #${i} &amp; #${i + 1})`;
       }
 
       html += `
         <button type="button" class="rk-btn rk-place-slot-btn" onclick="confirmPlaceCardAt(${i})">
           <span>${label}</span>
-          <span style="font-size:0.75rem; font-weight:700;">{% trans "Drop Here" %} ➔</span>
+          <span style="font-size:0.75rem; font-weight:700;">${escapeHtml(I18N.dropHere)} ➔</span>
         </button>
       `;
 
@@ -1808,7 +2067,7 @@
           color: card.player_color,
           initials: card.player_initials
         }, "player-avatar-xs");
-        const clueText = card.clue ? `"${escapeHtml(card.clue)}"` : `<em>{% trans "No clue" %}</em>`;
+        const clueText = card.clue ? `"${escapeHtml(card.clue)}"` : `<em>${escapeHtml(I18N.noClue)}</em>`;
         html += `
           <div class="rk-place-card-preview">
             <span style="display:flex; align-items:center; gap:0.4rem; min-width:0;">
@@ -1853,7 +2112,7 @@
     const sourceClue = sourceCard.clue ? ` "${sourceCard.clue}"` : "";
 
     document.getElementById("swap-modal-subtitle").innerHTML = `
-      {% trans "Swap card" %} <strong>#${fromIdx + 1} (${escapeHtml(sourceCard.player_name)}${escapeHtml(sourceClue)})</strong> {% trans "with:" %}
+      ${escapeHtml(I18N.swapCard)} <strong>#${fromIdx + 1} (${escapeHtml(sourceCard.player_name)}${escapeHtml(sourceClue)})</strong> ${escapeHtml(I18N.withColon)}
     `;
 
     const list = document.getElementById("swap-candidates-list");
@@ -1863,7 +2122,7 @@
       return `
         <button type="button" class="rk-btn rk-btn-secondary" style="text-align:left; display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.85rem;" onclick="confirmSwapProposal(${fromIdx}, ${idx})">
           <span><strong>#${idx + 1}</strong>: ${escapeHtml(card.player_name)}${clue}</span>
-          <span style="font-size:0.8rem; color:var(--rk-primary); font-weight:700;">{% trans "Select" %} ➔</span>
+          <span style="font-size:0.8rem; color:var(--rk-primary); font-weight:700;">${escapeHtml(I18N.select)} ➔</span>
         </button>
       `;
     }).join("");
@@ -1897,7 +2156,7 @@
   }
 
   function revealTimelineClick() {
-    if (confirm("{% trans 'Reveal all cards and verify the ascending order now?' %}")) {
+    if (confirm(I18N.confirmReveal)) {
       wsSend({ action: "reveal_timeline" });
     }
   }
@@ -1906,12 +2165,30 @@
     wsSend({ action: "set_clue", card_id: cardId, clue: clueText });
   }
 
+  function rerollThemeClick(btnEl) {
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.style.opacity = "0.55";
+      btnEl.textContent = `⏳ ${I18N.drawing}`;
+      if (btnEl._lockTimer) clearTimeout(btnEl._lockTimer);
+      btnEl._lockTimer = setTimeout(() => {
+        btnEl.disabled = false;
+        btnEl.style.opacity = "";
+        btnEl.textContent = `🎲 ${I18N.newAiTheme}`;
+      }, 3000);
+    }
+    wsSend({ action: "reroll_prompt", prefer_ai: true });
+  }
+
   function submitSettings() {
     const cardsMode = document.getElementById("cfg-cards-mode").value;
     const lives = parseInt(document.getElementById("cfg-lives").value, 10);
     const pack = document.getElementById("cfg-pack").value;
     const targetLevels = parseInt(document.getElementById("cfg-levels").value, 10);
     const allowNsfw = document.getElementById("cfg-nsfw").checked;
+    const aiPrompts = document.getElementById("cfg-ai-prompts") ? document.getElementById("cfg-ai-prompts").checked : false;
+    const aiCommentary = document.getElementById("cfg-ai-commentary") ? document.getElementById("cfg-ai-commentary").checked : true;
+    const customTheme = document.getElementById("cfg-custom-theme") ? document.getElementById("cfg-custom-theme").value.trim() : "";
 
     wsSend({
       action: "update_settings",
@@ -1920,28 +2197,53 @@
         starting_lives: lives,
         pack: pack,
         target_levels: targetLevels,
-        allow_nsfw: allowNsfw
+        allow_nsfw: allowNsfw,
+        ai_prompts: aiPrompts,
+        ai_commentary: aiCommentary,
+        custom_theme: customTheme
       }
     });
   }
 
   function syncLobbySettings() {
+    const aiPill = document.getElementById("ai-status-pill");
+    const isHost = Boolean(gameState.viewer && gameState.viewer.is_admin);
+    if (aiPill) {
+      if (isHost && gameState.ai_status) {
+        aiPill.style.display = "inline-flex";
+        if (gameState.ai_status.available) {
+          aiPill.style.background = "#ecfdf5";
+          aiPill.style.color = "#065f46";
+          aiPill.textContent = `🟢 ${I18N.aiOnline} (${gameState.ai_status.model || I18N.localModel})`;
+        } else {
+          aiPill.style.background = "#fffbeb";
+          aiPill.style.color = "#92400e";
+          aiPill.textContent = `🟡 ${I18N.aiOfflineFallback}`;
+        }
+      } else {
+        aiPill.style.display = "none";
+      }
+    }
     const s = gameState.settings || {};
     if (s.cards_per_player) document.getElementById("cfg-cards-mode").value = s.cards_per_player;
     if (s.starting_lives) document.getElementById("cfg-lives").value = s.starting_lives;
     if (s.pack) document.getElementById("cfg-pack").value = s.pack;
     if (s.target_levels !== undefined) document.getElementById("cfg-levels").value = s.target_levels;
     if (s.allow_nsfw !== undefined) document.getElementById("cfg-nsfw").checked = Boolean(s.allow_nsfw);
+    if (document.getElementById("cfg-ai-prompts")) document.getElementById("cfg-ai-prompts").checked = Boolean(s.ai_prompts);
+    if (document.getElementById("cfg-ai-commentary")) document.getElementById("cfg-ai-commentary").checked = s.ai_commentary !== false;
+    const themeEl = document.getElementById("cfg-custom-theme");
+    if (themeEl && document.activeElement !== themeEl) themeEl.value = s.custom_theme || "";
   }
 
   function kickPlayer(pid) {
-    if (confirm("{% trans 'Kick this player?' %}")) {
+    if (confirm(I18N.confirmKick)) {
       wsSend({ action: "kick_player", player_id: pid });
     }
   }
 
   function transferHost(pid) {
-    if (confirm("{% trans 'Transfer host role to this player?' %}")) {
+    if (confirm(I18N.confirmTransferHost)) {
       wsSend({ action: "transfer_host", player_id: pid });
     }
   }
@@ -1953,7 +2255,7 @@
     const pack = document.getElementById("suggest-pack").value;
 
     if (!title || !low || !high) {
-      alert("{% trans 'Please fill out the scale theme and both 1 & 100 anchors.' %}");
+      alert(I18N.fillSuggestion);
       return;
     }
 
