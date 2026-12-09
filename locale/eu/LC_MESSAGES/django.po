@@ -3117,40 +3117,40 @@ msgid "Localized translations {lang: text}"
 msgstr "Itzulpen lokalizatuak {lang: testua}"
 
 msgid "Lock &amp; Reveal Who Voted for Who"
-msgstr ""
+msgstr "Blokeatu &amp; Nor bozku zuen erakutsi"
 
 msgid "Lock Forbidden Word & Start Round"
-msgstr ""
+msgstr "Blokeatu Debekatutako Hitza &amp; Txanda Hasi"
 
 msgid "Lock In"
-msgstr ""
+msgstr "Blokeatu"
 
 msgid "Lock In Answer"
-msgstr ""
+msgstr "Erantzuna Blokeatu"
 
 msgid "Lock In Clue"
-msgstr ""
+msgstr "Pistaduna Blokeatu"
 
 msgid "Lock nominations and proceed to the Final Execution Vote?"
-msgstr ""
+msgstr "Izenapeak blokeatu eta Azken Exekuzio Bozketara pasa?"
 
 msgid "Locked In"
-msgstr ""
+msgstr "Blokeatuta"
 
 msgid "Locked in:"
-msgstr ""
+msgstr "Blokeatuta:"
 
 msgid "Log Clue for Table Spymaster"
 msgstr "Erregistratu Mahaiko Espioi-maisuarentzako Argibidea"
 
 msgid "Love conquered all! You and your lover survived together!"
-msgstr ""
+msgstr "Maitasunak dena irabazi zuen! Zu eta zure maitia elkarrekin biziraun zenuen!"
 
 msgid "Lover: {name}"
-msgstr ""
+msgstr "Maitia: {name}"
 
 msgid "Lovers (2 Citizens)"
-msgstr ""
+msgstr "Maitiarrak (2 Hiritar)"
 
 msgid "Lovers (2)"
 msgstr "Maituleak (2)"
@@ -4977,7 +4977,7 @@ msgid "Round {round}"
 msgstr "{round} erronda"
 
 msgid "Round {round}/{max} — Describe: \"{prompt}\" with emojis!"
-msgstr ""
+msgstr "{round}/{max} erronda — Deskribatu: \"{prompt}\" emoijekin!"
 
 msgid "Round {round}/{max} — Guess now!"
 msgstr "{round}/{max} erronda — Orain asmatu!"
@@ -5841,10 +5841,10 @@ msgid "Table Gathering"
 msgstr "Mahaigain Bildutzea"
 
 msgid "Table Vote (Word #{num})"
-msgstr ""
+msgstr "Mahaiko Bozketa (Hitza #{num})"
 
 msgid "Table of contents"
-msgstr ""
+msgstr "Edukien taula"
 
 msgid "Table-First Lupus Highlights"
 msgstr "Mahai inguruko Lupus-en ezaugarri nagusiak"
@@ -6075,7 +6075,7 @@ msgid "Threshold:"
 msgstr "Atalaia:"
 
 msgid "Threshold: {count} votes needed (50%). You can raise your hand for multiple candidates!"
-msgstr ""
+msgstr "Atalaia: {count} boto behar dira (50%). Eskuak altxa ditzakezu hainbat hautagairako!"
 
 msgid "Throw Confetti"
 msgstr "Bota Konfeti"
@@ -6255,22 +6255,22 @@ msgid "Type a message or guess..."
 msgstr "Idatzi mezu bat edo asmakizun bat..."
 
 msgid "Type a message..."
-msgstr ""
+msgstr "Idatzi mezu bat..."
 
 msgid "Type a private reply to this player... (Press Enter)"
-msgstr ""
+msgstr "Idatzi erantzun pribatuko jokalari honi... (Sakatu Enter)"
 
 msgid "Type a whisper below or pick a quick response."
-msgstr ""
+msgstr "Idatzi xuxurla bat behean edo aukeratu erantzun azkar bat."
 
 msgid "Type an answer starting with the letter..."
-msgstr ""
+msgstr "Idatzi {letter} hizkiarekin hasten den erantzun bat..."
 
 msgid "Type an answer starting with {letter} and press Lock In!"
-msgstr ""
+msgstr "Idatzi {letter} hizkiarekin hasten den erantzun bat eta sakatu Lock In!"
 
 msgid "Type at least one spoken answer first for the AI Judge to check."
-msgstr ""
+msgstr "Idatzi gutxienez erantzun hitzatu bat lehenengo AI Judge-ak egiaztatzeko."
 
 msgid "Type clue or what was said orally..."
 msgstr "Idatzi pista edo ahoz esandakoa..."
@@ -7776,37 +7776,37 @@ msgid "{player} is picking emojis..."
 msgstr "{player}(e)k emojiak aukeratzen ari da..."
 
 msgid "{p} guesses {t}"
-msgstr ""
+msgstr "{p}(e)k {t} asmatu du"
 
 msgid "{role} Guide"
-msgstr ""
+msgstr "{role} Gida"
 
 msgid "{soul} guessed {target}"
-msgstr ""
+msgstr "{soul}(e)k {target} asmatu du"
 
 msgid "{voted} / {total} pointing · {timer}"
-msgstr ""
+msgstr "{voted} / {total} seinalatzen · {timer}"
 
 msgid "{winner} Victory"
-msgstr ""
+msgstr "{winner} Rrezonaren Garapena"
 
 msgid "× Kick"
-msgstr ""
+msgstr "× Kanporatu"
 
 msgid "— needs a role assigned!"
-msgstr ""
+msgstr "— rol bat esleitu behar du!"
 
 msgid "— none —"
 msgstr "— bat ere ez —"
 
 msgid "“{answer}” does not start with {letter}! Type a word starting with {letter}."
-msgstr ""
+msgstr "\"{answer}\" ez da {letter} hizkiarekin hasten! Idatzi {letter} hizkiarekin hasten den hitz bat."
 
 msgid "ℹ️ No players currently in Limbo"
-msgstr ""
+msgstr "ℹ️ Unezko jokalariorik ez dago Limbon une honetan"
 
 msgid "ℹ️ Nobody was executed yesterday. No victim available to pardon."
-msgstr ""
+msgstr "ℹ️ Inork ez zuen exekuziorik jaso atzo. Ez dago barkatzeko biktimarik eskuragarri."
 
 msgid "← all galleries"
 msgstr "← galeria guztiak"
@@ -8229,13 +8229,13 @@ msgid "🔍 Standard (Wolves + Detective/Seer + Doctor/Guard + Villagers)"
 msgstr "🔍 Estandarra (Otsoak + Detektibea/Igarlea + Mediku/Zaindaria + Herritarrak)"
 
 msgid "🔒 <strong>Keep this screen open.</strong> As soon as the host starts the game, your secret role card will be dealt automatically!"
-msgstr ""
+msgstr "🔒 <strong>Mantendu pantaila hau irekita.</strong> Ostalariak jokala hasten duenean, zure rol karta sekretua automatikoki banatuko da!"
 
 msgid "🔒 Hidden"
-msgstr ""
+msgstr "🔒 Ezkutata"
 
 msgid "🔒 Hide Votes Again"
-msgstr ""
+msgstr "🔒 Ezkutatu bozak berriro"
 
 msgid "🔒 Role Hidden"
 msgstr "🔒 Rol ezkutua"

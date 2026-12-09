@@ -792,7 +792,7 @@ msgid "Am I silenced?"
 msgstr "დამჩუმეს?"
 
 msgid "Ammunition:"
-msgstr ""
+msgstr "სროლმასა:"
 
 msgid "An error occurred."
 msgstr "შეცდომა მოხდა."
@@ -2772,7 +2772,7 @@ msgid "Innocent Lover"
 msgstr "უმწიკვლო შეყვარებული"
 
 msgid "Insert {name} ({faction})"
-msgstr ""
+msgstr "ჩანრთეთ {name} ({faction})"
 
 msgid "Inspect Table & Seating"
 msgstr "მაგიდასა და სავარჯიშოების შემოწმება"
@@ -3813,7 +3813,7 @@ msgid "Open Generator"
 msgstr "გენერატორის გახსნა"
 
 msgid "Open In-game Chat & Answers"
-msgstr ""
+msgstr "გახსენით თამაშში ჩატი და პასუხები"
 
 msgid "Open Player Link"
 msgstr "მოთამაშის ბმულის გახსნა"
@@ -5844,7 +5844,7 @@ msgid "Table Vote (Word #{num})"
 msgstr "მაგიდის ხმის მიცემა (სიტყვა #{num})"
 
 msgid "Table of contents"
-msgstr ""
+msgstr "სარჩევი"
 
 msgid "Table-First Lupus Highlights"
 msgstr "Table-First Lupus-ის მთავარი მომენტები"
@@ -6600,7 +6600,7 @@ msgid "Waiting for the host to start the game..."
 msgstr "ველოდებით, სანამ მასპინძელი თამაშს დაიწყებს..."
 
 msgid "Waiting for {player} — or type your oral clue below:"
-msgstr ""
+msgstr "ველით {player} — ან დაწერეთ თქვენი ზეპირი მითითება ქვემოთ:"
 
 msgid "Waiting for {player}'s clue... ({cyc})"
 msgstr "ველით {player}-ის მინიშნებას... ({cyc})"
@@ -6663,49 +6663,49 @@ msgid "Whispering with"
 msgstr "ჩურჩული"
 
 msgid "Who in Limbo?"
-msgstr ""
+msgstr "ვინ არის ლიმბოში?"
 
 msgid "Who nominates"
-msgstr ""
+msgstr "ვინ ნომინირებს"
 
 msgid "Who votes to ELIMINATE"
-msgstr ""
+msgstr "ვინ იყენებს ხმას ELIMINACIისთვის"
 
 msgid "Who votes to ELIMINATE {target}?"
-msgstr ""
+msgstr "ვინ იყენებს ხმას {target}-ის ELIMINACIისთვის?"
 
 msgid "Who wants to nominate {target}?"
-msgstr ""
+msgstr "ვინ სურს {target}-ის ნომინირება?"
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
-msgstr ""
+msgstr "Wikisaurus / Wiktionary სემანტიკური მეზობლები"
 
 msgid "Wikisaurus AI Clue Suggestions (tap to pre-fill)"
 msgstr "Wikisaurus AI-ს მინიშნებების შემოთავაზებები (შეეხეთ წინასწარ შესავსებად)"
 
 msgid "Win only if everyone else dies!"
-msgstr ""
+msgstr "გაიმარჯვე მხოლოდ მაშინ, როცა ყველა სხვა მოკვდება!"
 
 msgid "Winner"
-msgstr ""
+msgstr "მომგებიანი"
 
 msgid "Winner reached target points!"
-msgstr ""
+msgstr "მომგებიანმა მიაღწია სამიზნე ქულებს!"
 
 msgid "Winner:"
-msgstr ""
+msgstr "მომგებიანი:"
 
 msgid "Wins"
 msgstr "მოგებები"
 
 msgid "Wins the SmartN Match!"
-msgstr ""
+msgstr "იგებს SmartN მატჩს!"
 
 msgid "Wishlist"
-msgstr ""
+msgstr "სურვილების სია"
 
 msgid "Wishlist ready"
-msgstr ""
+msgstr "სურვილების სია მზადაა"
 
 msgid "Witch"
 msgstr "მქსეველი"
@@ -6879,7 +6879,7 @@ msgid "You have been given full control to lead and narrate this game."
 msgstr "თქვენ მიიღეთ სრული კონტროლი ამ თამაშის მართვისა და მთხრობისთვის."
 
 msgid "You have been muted by the Game Master for the rest of this round."
-msgstr ""
+msgstr "თქვენ დადუმეთ Game Master-ის მიერ ამ რაუნდის დარჩენილი ნაწილისთვის."
 
 msgid "You have been removed from this table by the Game Master."
 msgstr "თამაშის მასტერმა თქვენ მაგიდიდან მოგაგდეთ."
@@ -7800,13 +7800,13 @@ msgid "— none —"
 msgstr "— არცერთი —"
 
 msgid "“{answer}” does not start with {letter}! Type a word starting with {letter}."
-msgstr ""
+msgstr "„{answer}“ არ იწყება {letter}-ით! დაწერეთ სიტყვა, რომელიც იწყება {letter}-ით."
 
 msgid "ℹ️ No players currently in Limbo"
-msgstr ""
+msgstr "ℹ️ ამჟამად ლიმბოში მოთამაშეები არ არიან"
 
 msgid "ℹ️ Nobody was executed yesterday. No victim available to pardon."
-msgstr ""
+msgstr "ℹ️ ვერავი შესრულდა გუშინ. არ არის მსხვერპლი დასალაპარակებლად."
 
 msgid "← all galleries"
 msgstr "← ყველა გალერეა"
@@ -8232,10 +8232,10 @@ msgid "🔒 <strong>Keep this screen open.</strong> As soon as the host starts t
 msgstr ""
 
 msgid "🔒 Hidden"
-msgstr ""
+msgstr "🔒 დამალული"
 
 msgid "🔒 Hide Votes Again"
-msgstr ""
+msgstr "🔒 ხმების ხელახლა დამალვა"
 
 msgid "🔒 Role Hidden"
 msgstr "🔒 Როლი დამალულია"

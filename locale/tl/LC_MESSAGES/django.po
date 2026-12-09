@@ -246,7 +246,7 @@ msgid "3. Final Ballot / Revote"
 msgstr "3. Panghuling Boto / Muling Boto"
 
 msgid "3. NO Numbers Allowed:"
-msgstr ""
+msgstr "3. Bawal ang mga Numero:"
 
 msgid "3. RUNOFF REVOTE (1st Tie)"
 msgstr "3. RUNOFF REVOTE (1st Tie)"
@@ -3963,7 +3963,7 @@ msgid "Pass Turn (Mod)"
 msgstr "Ipasa ang Tira (Mod)"
 
 msgid "Pass the Smartbox to"
-msgstr ""
+msgstr "Ipalit ang Smartbox kay"
 
 msgid "Password"
 msgstr "Password"
@@ -4629,58 +4629,58 @@ msgid "Reloading fresh assets in 1 second..."
 msgstr "Nagre-reload ng fresh assets sa loob ng 1 segundo..."
 
 msgid "Remaining Lives:"
-msgstr ""
+msgstr "Natitirang Buhay:"
 
 msgid "Remaining Phase Time"
-msgstr ""
+msgstr "Natitirang Oras ng Phase"
 
 msgid "Remove"
-msgstr ""
+msgstr "Alisin"
 
 msgid "Remove 1 hand"
-msgstr ""
+msgstr "Alisin ang 1 kamay"
 
 msgid "Remove 1 role"
-msgstr ""
+msgstr "Alisin ang 1 papel"
 
 msgid "Remove 1 vote"
-msgstr ""
+msgstr "Alisin ang 1 boto"
 
 msgid "Remove Player"
-msgstr ""
+msgstr "Alisin ang Manlalaro"
 
 msgid "Remove player"
-msgstr ""
+msgstr "Alisin ang manlalaro"
 
 msgid "Remove silence spell"
-msgstr ""
+msgstr "Alisin ang silence spell"
 
 msgid "Remove this Dawn Override?"
-msgstr ""
+msgstr "Alisin ang Dawn Override na ito?"
 
 msgid "Remove this participant from the room?"
-msgstr ""
+msgstr "Alisin ang kalahok na ito mula sa silid?"
 
 msgid "Remove {name} from the room?"
-msgstr ""
+msgstr "Alisin si {name} mula sa silid?"
 
 msgid "Remove {name} from the table?"
-msgstr ""
+msgstr "Alisin si {name} mula sa mesa?"
 
 msgid "Removed from Table"
-msgstr ""
+msgstr "Inalis mula sa Mesa"
 
 msgid "Removed player"
-msgstr ""
+msgstr "Inalis ang manlalaro"
 
 msgid "Rename Player"
-msgstr ""
+msgstr "Palitan ang Pangalan ng Manlalaro"
 
 msgid "Rename player"
-msgstr ""
+msgstr "Palitan ang pangalan ng manlalaro"
 
 msgid "Rename yourself"
-msgstr ""
+msgstr "Palitan ang iyong pangalan"
 
 msgid "Replay"
 msgstr "I-replay"
@@ -4689,46 +4689,46 @@ msgid "Reroll"
 msgstr "I-reroll"
 
 msgid "Reset"
-msgstr ""
+msgstr "I-reset"
 
 msgid "Reset all game rules and settings back to standard schema defaults?"
-msgstr ""
+msgstr "I-reset lahat ng patakaran at setting ng laro sa mga standard na default?"
 
 msgid "Reset all variables back to standard schema defaults"
-msgstr ""
+msgstr "I-reset lahat ng variables sa mga standard na default"
 
 msgid "Reset current voting session back to fresh state?"
-msgstr ""
+msgstr "I-reset ang kasalukuyang session ng pagboto sa bagong estado?"
 
 msgid "Reset to Defaults"
-msgstr ""
+msgstr "I-reset sa Mga Default"
 
 msgid "Resolve night actions and wake the town?"
-msgstr ""
+msgstr "Isagawa ang mga gawain sa gabi at i-gising ang bayan?"
 
 msgid "Results"
-msgstr ""
+msgstr "Mga Resulta"
 
 msgid "Resume"
 msgstr "Ipagpatuloy"
 
 msgid "Retract"
-msgstr ""
+msgstr "I-atract"
 
 msgid "Return as %(name)s"
 msgstr "Bumalik bilang %(name)s"
 
 msgid "Return from current voting stage back to Nominations?"
-msgstr ""
+msgstr "Bumalik mula sa kasalukuyang yugto ng pagboto pabalik sa Nominasyon?"
 
 msgid "Return this room back to the lobby? Assignments will be cleared."
-msgstr ""
+msgstr "Ibalik ang silang ito sa lobby? Ang mga assignment ay buburahin."
 
 msgid "Return to Games"
-msgstr ""
+msgstr "Bumalik sa mga Laro"
 
 msgid "Return to Lobby"
-msgstr ""
+msgstr "Bumalik sa Lobby"
 
 msgid "Reveal"
 msgstr "Ibunyag"
@@ -7731,25 +7731,25 @@ msgid "{name} - Reconnect QR"
 msgstr "{name} - Reconnect QR"
 
 msgid "{name} had:"
-msgstr ""
+msgstr "Ang {name} ay may:"
 
 msgid "{name} is 'The ME'"
 msgstr "{name} ay ang 'AKO'"
 
 msgid "{name} is speaking in their defense. Listen carefully!"
-msgstr ""
+msgstr "Nagsasalita ang {name} para ipagtanggol ang sarili. Makinig nang mabuti!"
 
 msgid "{name} was banished to Limbo!"
 msgstr "{name} ay ipinatas sa Limbo!"
 
 msgid "{name} was executed by town decree."
-msgstr ""
+msgstr "Ang {name} ay inexecute batay sa desisyon ng bayan."
 
 msgid "{name} was executed by town vote and won the game solo!"
-msgstr ""
+msgstr "Ang {name} ay inexecute ng boto ng bayan at nanalo nang mag-isa sa laro!"
 
 msgid "{name} wins with {score} points!"
-msgstr ""
+msgstr "Nanalo ang {name} na may {score} puntos!"
 
 msgid "{n} Nominated"
 msgstr "{n} Nominate"
@@ -8286,13 +8286,13 @@ msgid "🚀 Auto-Fill {diff} Villager & Start"
 msgstr "🚀 Auto-Fill {diff} mga Villager & Simulan"
 
 msgid "🚀 Auto-Fill {diff} Villagers & Start"
-msgstr ""
+msgstr "🚀 I-auto-fill ang {diff} Villagers at Simulan"
 
 msgid "🚀 Start Game (Needs Players in Room)"
 msgstr "🚀 Simulan ang Laro ({players} Manlalaro & Gabi 1)"
 
 msgid "🚀 Start Game ({players} Players & Night 1)"
-msgstr ""
+msgstr "🚀 Simulan ang Laro ({players} Manlalaro at Gabi 1)"
 
 msgid "🛑 Stop!"
 msgstr "🛑 Stop! (Mga Kategorya at Letra)"
@@ -8301,7 +8301,7 @@ msgid "🛑 Stop! (Categories & Letter)"
 msgstr "🟢 Mabuti: {g} ({gp}%) · 🔴 Masama: {e} ({ep}%) · 🟣 Neutral: {n}"
 
 msgid "🟢 Good: {g} ({gp}%) · 🔴 Evil: {e} ({ep}%) · 🟣 Neutral: {n}"
-msgstr ""
+msgstr "🟢 Mabuti: {g} ({gp}%) · 🔴 Masama: {e} ({ep}%) · 🟣 Neutral: {n}"
 
 msgid "🤐 Am I silenced or suppressed?"
 msgstr "🤐 Huwag Sabihin"
@@ -8322,7 +8322,7 @@ msgid "🤐 Silenced"
 msgstr "🤪 Kakaiba & Pang-araw-araw"
 
 msgid "🤪 Quirky & Everyday"
-msgstr ""
+msgstr "🤪 Kakaiba at Pang-araw-araw"
 
 msgid "🤫 Please stay silent for now."
 msgstr "🤫 Mangyaring manatiling tahimik sa ngayon."
