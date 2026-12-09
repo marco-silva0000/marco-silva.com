@@ -25,6 +25,22 @@ uv run python scripts/translate_with_local_llm.py --tier priority
 uv run python scripts/translate_with_local_llm.py --tier all
 ```
 
+## Pre-Commit i18n Hooks (`validate-i18n-strings` & `sync-i18n-catalogs`)
+
+Configured under `.pre-commit-config.yaml` (`repo: local`):
+
+1. **`validate-i18n-strings`** (`scripts/validate_i18n_strings.py`):
+   - Scans staged `templates/**/*.html` and user-facing `.py` modules (`views.py`, `models.py`, `blocks.py`, `feeds.py`, etc.) for naked untranslated UI strings, unsafe raw `{% trans %}` inside `<script>` without `as <var>`, and naked JS `alert`/`confirm` calls.
+   - Manual full-repo check:
+     ```bash
+     python3 scripts/validate_i18n_strings.py --all
+     ```
+   - Suppress genuine proper nouns or untranslatable snippets using `{# i18n-ignore #}` (or `{# i18n-ignore-start #}` / `{# i18n-ignore-end #}`) in templates, or `# i18n-ignore` in Python.
+2. **`sync-i18n-catalogs`** (`scripts/precommit_i18n_sync.py --stage`):
+   - Automatically extracts newly added translatable keys into all 65 `locale/*/LC_MESSAGES/django.po` catalogs, applies 0-token local prefill, recompiles `.mo` binaries (including `zh_CN`, `zh_TW`, `it_OR` mirrors), and auto-stages modified `.po`/cognates files via `git add`.
+   - Recompiles `.mo` binaries automatically whenever any `django.po` file is edited and staged.
+   - Set `AUTO_TRANSLATE_ON_COMMIT=1` in the environment to automatically translate newly discovered strings across the 13 `core` languages via CT 104 `qwen4:35b` during commit.
+
 ---
 
 _Legacy Antigravity CLI notes below (2026-11-15 with credit-optimized `agy` settings across 578 earlier strings)._

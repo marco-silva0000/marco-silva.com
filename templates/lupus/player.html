@@ -989,6 +989,7 @@ html, body {
       </div>
     </div>
     <div class="app-topbar-right">
+      {# i18n-ignore-start #}
       <select id="player-lang-select" onchange="changePlayerLanguage(this.value)" style="background: #1f2937; color: #94a3b8; border: 1px solid rgba(255,255,255,0.18); border-radius: 6px; font-size: 0.72rem; padding: 2px 4px; cursor: pointer; outline: none; margin-inline-end: 0.35rem;" title="{% trans "Change Language / Idioma" %}">
         <option value="af">🇿🇦 Afrikaans</option>
         <option value="sq">🇦🇱 Albanian</option>
@@ -1055,6 +1056,7 @@ html, body {
         <option value="cy">🇬🇧 Cymraeg</option>
         <option value="yi">🇮🇱 ייִדיש</option>
       </select>
+      {# i18n-ignore-end #}
       <button id="btn-topbar-gameover" onclick="openPlayerModal('gameover-modal')" class="btn btn-sm" style="display: none; background: #7c3aed; color: #fff; border-color: #6d28d9; font-weight: 700; padding: 0.25rem 0.65rem; font-size: 0.78rem;">
         🏆 {% trans "Results" %}
       </button>

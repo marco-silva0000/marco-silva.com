@@ -5,3 +5,18 @@ repos:
       - id: ruff
         args: [--fix]
       - id: ruff-format
+  - repo: local
+    hooks:
+      - id: validate-i18n-strings
+        name: Validate i18n naked strings
+        entry: .venv/bin/python scripts/validate_i18n_strings.py
+        language: system
+        files: ^(?:templates/.*\.html|(?:blog|codenames|docs_portal|dontsay|emojinary|gamerooms|impostor|lupus|photos|rankit|secretsanta|smartn|stop|tools|website)/.*\.py)$
+        exclude: (?:migrations/|/tests\.py$|/test_.*\.py$|/tests_.*\.py$|/tests/|_styles\.html$)
+      - id: sync-i18n-catalogs
+        name: Sync and compile i18n catalogs
+        entry: .venv/bin/python scripts/precommit_i18n_sync.py --stage
+        language: system
+        pass_filenames: true
+        files: ^(?:templates/.*\.html|locale/.*/LC_MESSAGES/django\.po|(?:blog|codenames|docs_portal|dontsay|emojinary|gamerooms|impostor|lupus|photos|rankit|secretsanta|smartn|stop|tools|website)/.*\.py)$
+        exclude: (?:migrations/|/tests\.py$|/test_.*\.py$|/tests_.*\.py$|/tests/)

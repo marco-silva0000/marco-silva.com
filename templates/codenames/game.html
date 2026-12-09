@@ -741,6 +741,7 @@ body { max-width: 1180px !important; }
 {% trans "No clues published yet." as t_cn_no_clues_yet %}
 {% trans "civilian" as t_cn_civilian %}
 {% trans "assassin" as t_cn_aff_assassin %}
+{% trans "Turn Sequence" as t_cn_turn_sequence %}
 <script>
 const I18N = {
   error: "{{ t_cn_error|escapejs }}",
@@ -818,7 +819,8 @@ const I18N = {
   live: "{{ t_cn_live|escapejs }}",
   noCluesYet: "{{ t_cn_no_clues_yet|escapejs }}",
   civilian: "{{ t_cn_civilian|escapejs }}",
-  affAssassin: "{{ t_cn_aff_assassin|escapejs }}"
+  affAssassin: "{{ t_cn_aff_assassin|escapejs }}",
+  turnSequence: "{{ t_cn_turn_sequence|escapejs }}"
 };
 function fmt(tpl, vars) {
   return String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
@@ -1176,7 +1178,7 @@ function renderReplayViewer(rounds) {
       <strong>${esc(r.win_reason || '')}</strong>
     </div>
     <div class="cn-mini-board">${boardHtml}</div>
-    <div class="cn-section-label" style="margin-top:0.85rem;">{% trans "Turn Sequence" %}</div>
+    <div class="cn-section-label" style="margin-top:0.85rem;">${esc(I18N.turnSequence)}</div>
     <div class="cn-log-box">${turnsHtml || esc(I18N.noTurnsLogged)}</div>
   `;
 }
