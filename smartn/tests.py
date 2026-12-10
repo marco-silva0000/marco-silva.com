@@ -52,7 +52,7 @@ class TestSmartNQuestions:
         ids = [q["id"] for q in SMARTN_QUESTIONS]
         assert len(ids) == len(set(ids)), f"Duplicate question IDs found: {[x for x in ids if ids.count(x) > 1]}"
 
-        valid_packs = {"geo", "science", "media", "food", "sports", "history"}
+        valid_packs = {"geo", "science", "media", "food", "sports", "history", "smart10"}
         valid_types = {"true_false", "order", "number", "match"}
 
         for q in SMARTN_QUESTIONS:

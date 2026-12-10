@@ -9,6 +9,14 @@ Supports question types:
 
 from typing import Any
 
+from smartn.deck_i18n import localize_deck
+from smartn.decks.digitized_food import QUESTIONS as DIGITIZED_FOOD_DECK
+from smartn.decks.digitized_geo import QUESTIONS as DIGITIZED_GEO_DECK
+from smartn.decks.digitized_history import QUESTIONS as DIGITIZED_HISTORY_DECK
+from smartn.decks.digitized_media import QUESTIONS as DIGITIZED_MEDIA_DECK
+from smartn.decks.digitized_science import QUESTIONS as DIGITIZED_SCIENCE_DECK
+from smartn.decks.digitized_smart10 import QUESTIONS as DIGITIZED_SMART10_DECK
+from smartn.decks.digitized_sports import QUESTIONS as DIGITIZED_SPORTS_DECK
 from smartn.decks.food import QUESTIONS as FOOD_DECK
 from smartn.decks.geo import QUESTIONS as GEO_DECK
 from smartn.decks.history import QUESTIONS as HISTORY_DECK
@@ -1263,11 +1271,28 @@ SMARTN_QUESTIONS: list[dict[str, Any]] = [
     *FOOD_DECK,
     *SPORTS_DECK,
     *HISTORY_DECK,
+    # Digitized Smart10 card batch (card_processor pipeline, reviewed 2026-12).
+    *DIGITIZED_GEO_DECK,
+    *DIGITIZED_SCIENCE_DECK,
+    *DIGITIZED_MEDIA_DECK,
+    *DIGITIZED_FOOD_DECK,
+    *DIGITIZED_SPORTS_DECK,
+    *DIGITIZED_HISTORY_DECK,
+    *DIGITIZED_SMART10_DECK,
 ]
 
 
-def get_deck(pack_filter: str = "mix", count_filter: str = "all", type_filter: str = "all") -> list[dict[str, Any]]:
-    """Return filtered questions matching the desired pack, answer count, and question type."""
+def get_deck(
+    pack_filter: str = "mix",
+    count_filter: str = "all",
+    type_filter: str = "all",
+    lang: str | None = None,
+) -> list[dict[str, Any]]:
+    """Return filtered questions matching the desired pack, answer count, and question type.
+
+    When *lang* is a locale with a deck catalog (see ``smartn/deck_i18n.py``),
+    prompts and item fields are localized with per-field English fallback.
+    """
     deck = SMARTN_QUESTIONS.copy()
     if pack_filter and pack_filter != "mix":
         deck = [q for q in deck if q.get("pack") == pack_filter]
@@ -1288,4 +1313,4 @@ def get_deck(pack_filter: str = "mix", count_filter: str = "all", type_filter: s
             if type_deck_all:
                 deck = type_deck_all
 
-    return deck
+    return localize_deck(deck, lang)

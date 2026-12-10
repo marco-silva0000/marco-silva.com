@@ -36,7 +36,7 @@ ROOM_EXPIRY_SECONDS = 86400  # 24 hours
 
 DEFAULT_SETTINGS = {
     "mode": "multi_device",  # "multi_device" | "single_device"
-    "pack": "mix",  # "mix", "geo", "media", "science", "history", "food", "sports"
+    "pack": "mix",  # "mix", "geo", "media", "science", "history", "food", "sports", "smart10"
     "type_filter": "all",  # "all" | "order" | "true_false" | "number" | "match"
     "yes_no_scoring": "standard",  # "standard" (true only) | "prediction" (predict true/false)
     "count_filter": "all",  # "all" | "exactly_10"
@@ -56,6 +56,7 @@ PACK_CHOICES = [
     ("history", "🏛️ History & World Civilizations"),
     ("food", "🍕 Food, Cooking & Culinary"),
     ("sports", "⚽ Sports, Rules & Players"),
+    ("smart10", "🇫🇮 Smart10 (Digitized Finnish Cards)"),
 ]
 
 
@@ -451,7 +452,12 @@ def _deal_next_card(state: dict[str, Any], prefer_ai: bool = False) -> dict[str,
             selected = copy.deepcopy(ai_card)
 
     if selected is None:
-        deck = get_deck(pack_filter=pack, count_filter=count_filter, type_filter=type_filter)
+        deck = get_deck(
+            pack_filter=pack,
+            count_filter=count_filter,
+            type_filter=type_filter,
+            lang=state.get("language", "en") or "en",
+        )
 
         used = set(state.get("used_question_ids", []))
         available = [q for q in deck if q["id"] not in used]

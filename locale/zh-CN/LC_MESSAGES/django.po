@@ -32,6 +32,9 @@ msgstr "（将随机发放）"
 msgid "(offline)"
 msgstr "（离线）"
 
+msgid "({n} new)"
+msgstr ""
+
 msgid "(🕊️ Abstained)"
 msgstr "（🕊️ 弃权）"
 
@@ -146,6 +149,42 @@ msgstr "每天 1 篇帖子"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — 仅阵营（公布"
 
+msgid "1. Acceptance of Terms"
+msgstr ""
+
+msgid "1. Nominations"
+msgstr ""
+
+msgid "1. Overview"
+msgstr ""
+
+msgid "1. Secret Numbers:"
+msgstr ""
+
+msgid "1. Teams & Roles Setup"
+msgstr ""
+
+msgid "10 Minutes"
+msgstr ""
+
+msgid "10/2015 – 07/2019 · Faro, Algarve, Portugal"
+msgstr ""
+
+msgid "100 (Highest / Strongest anchor example):"
+msgstr ""
+
+msgid "15 Players: 3 Wolves, SK, Cupid, Jester, Detective, Watson, Doctor, Bodyguard, Angel, Sniper, Witch, Mayor, Villager"
+msgstr ""
+
+msgid "18+ NSFW"
+msgstr ""
+
+msgid "1=easy, 2=medium, 3=hard"
+msgstr ""
+
+msgid "1st Unique Answer"
+msgstr ""
+
 msgid "1st guess ends round"
 msgstr "第1次猜测结束本轮"
 
@@ -170,8 +209,14 @@ msgstr "2. 许可用途"
 msgid "2. Room & Table Settings (Host)"
 msgstr "2. 房间和桌面设置（主持人）"
 
+msgid "2. Subjective Spectrum:"
+msgstr ""
+
 msgid "20 Players: 5 Wolves, SK, Cupid, Jester, Wolf Hunter, Detective, Watson, Doctor, Bodyguard, Angel, Witch, Sniper, Mayor, Martyrdom, Gull, Villagers"
 msgstr "20名玩家：5狼人、摄梦人、丘比特、小丑、狼猎人、侦探、华生、医生、保镖、天使、女巫、狙击手、市长、殉道者、海鸥、村民"
+
+msgid "2nd / 3rd Unique"
+msgstr ""
 
 msgid "3 Cards Each"
 msgstr "每人3张牌"
@@ -200,6 +245,9 @@ msgstr "3. 最终投票"
 msgid "3. Final Ballot / Revote"
 msgstr "3. 最终投票/重新投票"
 
+msgid "3. NO Numbers Allowed:"
+msgstr ""
+
 msgid "3. RUNOFF REVOTE (1st Tie)"
 msgstr "3. 决胜重投（第一次平局）"
 
@@ -223,6 +271,9 @@ msgstr "4. 处决结果"
 
 msgid "4. Limitation of Liability"
 msgstr "4. 责任限制"
+
+msgid "4. Play in Order:"
+msgstr ""
 
 msgid "4. Third-Party Sharing"
 msgstr "4. 第三方共享"
@@ -373,6 +424,9 @@ msgstr "一道咒语封住了你的嘴唇。天黑之前你不能说话、低语
 
 msgid "ACTIVE"
 msgstr "进行中"
+
+msgid "AI"
+msgstr "AI"
 
 msgid "AI Answer Judge & Commentary"
 msgstr "AI 答案判定与点评"
@@ -1031,6 +1085,9 @@ msgstr "代码"
 msgid "COLLISION DETECTED!"
 msgstr "检测到碰撞！"
 
+msgid "CTFs"
+msgstr "CTFs"
+
 msgid "Calendar navigation"
 msgstr "日历导航"
 
@@ -1303,6 +1360,9 @@ msgstr "合作模式"
 
 msgid "Cockpit"
 msgstr "驾驶舱"
+
+msgid "Codenames"
+msgstr "Codenames"
 
 msgid "Collapse notepad"
 msgstr "收起记事本"
@@ -1660,6 +1720,9 @@ msgstr "侦探/先知"
 
 msgid "Detective checked:"
 msgstr "侦探检查了："
+
+msgid "Detective's identity pushed to Watson's device!"
+msgstr ""
 
 msgid "Detonate Grenade"
 msgstr "引爆手榴弹"
@@ -2126,6 +2189,9 @@ msgstr "翻转"
 msgid "Flip seating order (clockwise <-> counter-clockwise)"
 msgstr "翻转座位顺序（顺时针 <-> 逆时针）"
 
+msgid "Focusing on {name}: \"{answer}\""
+msgstr ""
+
 msgid "Food & Culinary"
 msgstr "美食与烹饪"
 
@@ -2200,6 +2266,9 @@ msgstr "游戏结束：获胜者是"
 
 msgid "GEOGRAPHY"
 msgstr "地理"
+
+msgid "GM"
+msgstr "GM"
 
 msgid "GM Cockpit"
 msgstr "游戏主持控制台"
@@ -2600,8 +2669,23 @@ msgstr "用于沙发传递模式的主持人工具。除非打开，否则沙发
 msgid "Host-controlled conclusion: Reveal all roles to players"
 msgstr "主持人控制的结局：向所有玩家揭示角色"
 
+msgid "Host:"
+msgstr "房主:"
+
+msgid "How it works:"
+msgstr ""
+
 msgid "How to Play Rank It! (ito)"
 msgstr "如何玩 Rank It! (ito)"
+
+msgid "How to Play ito:"
+msgstr ""
+
+msgid "How to Play this Role"
+msgstr ""
+
+msgid "How-To Guides"
+msgstr ""
 
 msgid "I code, take pics and many other things"
 msgstr "我写代码、拍照，还有很多其他事情"
@@ -2612,14 +2696,26 @@ msgstr "冒名者"
 msgid "IN LOBBY"
 msgstr "在大厅中"
 
+msgid "ISO"
+msgstr "ISO"
+
 msgid "If a played card is smaller than a previously played card, the group loses 1 Life (💔)!"
 msgstr "如果打出的牌比之前打出的牌小，团队将失去1点生命（💔）！"
+
+msgid "If eliminated, you will NOT detonate immediately. Instead, on the night immediately following your death, you will awaken in secret to trigger an explosive booby trap on your victim!"
+msgstr ""
 
 msgid "If enabled, the Doctor's guard can save a wolf from being shot by the Sniper. (Disabled = sniper penetrates doctor guard)."
 msgstr "如果启用，医生的守护可以阻止狼人被子弹击中。（禁用=狙击手穿透医生守护）。"
 
 msgid "If set, joining via QR code will auto-authenticate players automatically. (💡 Demo trick: GM name containing Marco and password test autofills 10 test players for live demo)."
 msgstr "如果启用，通过二维码加入将自动验证玩家身份。（💡 演示技巧：GM名称包含Marco且密码为test可自动填充10个测试玩家用于现场演示）。"
+
+msgid "If their word is the Common Word, the Impostor wins! If it's the Wrong Word, they still get one chance to figure out the Common Word!"
+msgstr ""
+
+msgid "If you are eliminated, your grenade immediately blows them up with you in public!"
+msgstr ""
 
 msgid "If you have questions about this privacy policy, please contact Marco Silva at <a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>."
 msgstr "如果您对此隐私政策有任何疑问，请联系Marco Silva：<a href=\"mailto:mail@marco-silva.com\">mail@marco-silva.com</a>。"
@@ -2789,6 +2885,9 @@ msgstr "评审之选"
 msgid "Judging"
 msgstr "评审中"
 
+msgid "Kayak, surf, SUP, windsurf"
+msgstr "Kayak, surf, SUP, windsurf"
+
 msgid "Keep Playing"
 msgstr "继续游戏"
 
@@ -2911,6 +3010,9 @@ msgstr "关卡数"
 
 msgid "Lie"
 msgstr "谎言"
+
+msgid "Limbo"
+msgstr "Limbo"
 
 msgid "Limbo & Angel"
 msgstr "边缘与天使"
@@ -3086,6 +3188,9 @@ msgstr "市长拥有豁免权！"
 msgid "MIN"
 msgstr "最小值"
 
+msgid "Mafia"
+msgstr "Mafia"
+
 msgid "Majority Evil"
 msgstr "多数邪恶"
 
@@ -3217,6 +3322,9 @@ msgstr "市长否决 / 取消投票"
 
 msgid "Mayor Veto:"
 msgstr "市长否决："
+
+msgid "Me"
+msgstr "Me"
 
 msgid "Medium (10 <= N <= 22)"
 msgstr "中等难度（10 <= N <= 22）"
@@ -3430,6 +3538,9 @@ msgstr "夜间阶段主持人"
 
 msgid "Night falls. Everyone close your eyes."
 msgstr "夜幕降临。请所有人闭上眼睛。"
+
+msgid "No"
+msgstr "No"
 
 msgid "No Active Lupus Games Right Now"
 msgstr "当前没有活跃的狼人游戏"
@@ -4124,6 +4235,39 @@ msgstr "分"
 msgid "Point & discuss, then click \"🔍 Reveal Word (Consensus)\" on the agreed suspect!"
 msgstr "指认并讨论，然后在商定的嫌疑人上点击"
 
+msgid "Point Finger at Player"
+msgstr ""
+
+msgid "Point silently at the Detective"
+msgstr ""
+
+msgid "Point your phone camera here to join immediately, or open:"
+msgstr ""
+
+msgid "Pointed by: {voters}"
+msgstr ""
+
+msgid "Pointing at"
+msgstr ""
+
+msgid "Pointing → {target}"
+msgstr ""
+
+msgid "Points to Win Match"
+msgstr ""
+
+msgid "Poison Potion (Living Players only)"
+msgstr ""
+
+msgid "Poison Word (Impostor / Drunk)"
+msgstr ""
+
+msgid "Poison Word Mode"
+msgstr ""
+
+msgid "Poisoned Citizen (\"The Drunk\" + Blank Impostor)"
+msgstr ""
+
 msgid "Poisoned Citizen (\"The Drunk\"):"
 msgstr "被毒害的市民（\"酒鬼\"）："
 
@@ -4210,6 +4354,9 @@ msgstr "私密"
 
 msgid "Private 1-on-1 whispers between Host and players"
 msgstr "主持人与玩家之间的私密悄悄话"
+
+msgid "Private guesses"
+msgstr ""
 
 msgid "Private to you"
 msgstr "仅自己可见"
@@ -4316,6 +4463,9 @@ msgstr "将秘密结果推送到侦探屏幕"
 msgid "Put your head down and close your eyes. Listen to the Game Master's voice."
 msgstr "请低头闭眼，仔细听游戏主持人的引导。"
 
+msgid "Q:"
+msgstr "Q:"
+
 msgid "Question / Table Context (Optional):"
 msgstr "问题/表格上下文（可选）："
 
@@ -4324,6 +4474,9 @@ msgstr "提问提示"
 
 msgid "Question Type Filter"
 msgstr "问题类型筛选"
+
+msgid "Question cards, prompts, and interface are localized in %(lang)s."
+msgstr ""
 
 msgid "Question submitted for review!"
 msgstr "问题已提交审核！"
@@ -6548,6 +6701,9 @@ msgstr "女巫药水（两种独立能力）"
 msgid "Witch Revive"
 msgstr "女巫解药"
 
+msgid "Witch Revive:"
+msgstr "女巫解药:"
+
 msgid "Wolf Cub"
 msgstr "小狼"
 
@@ -6725,6 +6881,9 @@ msgstr "您需要授权密钥才能访问此页面。"
 msgid "You possess the executive veto power to cancel an execution vote at night (limit: once per person)."
 msgstr "你拥有行政否决权，可在夜间取消一次处决投票（限制：每人限用一次）。"
 
+msgid "You voted for {target} (tap another seat to change)"
+msgstr ""
+
 msgid "You were attacked by Werewolves and infected. You are now secretly a Werewolf! Play to help the wolves win!"
 msgstr "你被狼人袭击并感染了。你现在秘密是一名狼人！帮助狼群赢得胜利吧！"
 
@@ -6881,6 +7040,12 @@ msgstr "出售中"
 msgid "best guess"
 msgstr "最佳猜测"
 
+msgid "blog"
+msgstr "blog"
+
+msgid "by"
+msgstr "by"
+
 msgid "by {author}"
 msgstr "作者：{author}"
 
@@ -6901,6 +7066,12 @@ msgstr "类别："
 
 msgid "chars"
 msgstr "字符"
+
+msgid "chat..."
+msgstr "chat..."
+
+msgid "chat:"
+msgstr "chat:"
 
 msgid "civilian"
 msgstr "平民"
@@ -6937,6 +7108,9 @@ msgstr "裁剪焦点 Y（%）"
 
 msgid "current speaker"
 msgstr "当前发言者"
+
+msgid "cv"
+msgstr "cv"
 
 msgid "date"
 msgstr "日期"
@@ -7078,6 +7252,9 @@ msgstr "游戏"
 
 msgid "games"
 msgstr "游戏"
+
+msgid "go"
+msgstr "go"
 
 msgid "good"
 msgstr "好"
@@ -7271,8 +7448,14 @@ msgstr "短语"
 msgid "pick your options, hit the button, draw!"
 msgstr "选择你的选项，按下按钮，开始绘制！"
 
+msgid "pictionary"
+msgstr "pictionary"
+
 msgid "places & travel"
 msgstr "地点与旅行"
+
+msgid "planz"
+msgstr "planz"
 
 msgid "play again"
 msgstr "再来一局"
@@ -7411,6 +7594,9 @@ msgstr "上传"
 
 msgid "upload photos"
 msgstr "上传照片"
+
+msgid "url"
+msgstr "url"
 
 msgid "verb"
 msgstr "动词"
@@ -7589,6 +7775,42 @@ msgstr "— 需要分配角色！"
 msgid "— none —"
 msgstr "— 无 —"
 
+msgid "“{answer}” does not start with {letter}! Type a word starting with {letter}."
+msgstr ""
+
+msgid "ℹ️ No players currently in Limbo"
+msgstr ""
+
+msgid "ℹ️ Nobody was executed yesterday. No victim available to pardon."
+msgstr ""
+
+msgid "← all galleries"
+msgstr ""
+
+msgid "← all posts"
+msgstr ""
+
+msgid "← back home"
+msgstr ""
+
+msgid "← galleries"
+msgstr ""
+
+msgid "← newer"
+msgstr ""
+
+msgid "← prev"
+msgstr ""
+
+msgid "↓ Download PDF"
+msgstr ""
+
+msgid "↺ Counter-Clockwise (Left) ➔ Flip ↻"
+msgstr ""
+
+msgid "↻ Clockwise (Right) ➔ Flip ↺"
+msgstr ""
+
 msgid "⏱️ 30s"
 msgstr "⏱️ 30秒"
 
@@ -7672,6 +7894,9 @@ msgstr "✋ 举手提名："
 
 msgid "✏️ Rename"
 msgstr "✏️ 重命名"
+
+msgid "✏️ pictionary"
+msgstr "✏️ pictionary"
 
 msgid "✓ 2 ON"
 msgstr "✓ 2 开启"
@@ -7760,6 +7985,9 @@ msgstr "🎁 神秘圣诞老人与目标配对"
 msgid "🎤 SPEAKING NOW"
 msgstr "🎤 正在发言"
 
+msgid "🎨 Emojinary"
+msgstr "🎨 Emojinary"
+
 msgid "🎬 Pop Culture & Cinema"
 msgstr "🎬 流行文化与电影"
 
@@ -7819,6 +8047,9 @@ msgstr "🏆 查看最终结果"
 
 msgid "🏹 Hunter (Wolves Only) ⇄"
 msgstr "🏹 猎人（仅狼人）⇄"
+
+msgid "🐺 Lupus"
+msgstr "🐺 Lupus"
 
 msgid "🐺 Lupus Hub & Rooms"
 msgstr "🐺 狼人中心与房间"
@@ -7928,6 +8159,9 @@ msgstr "📜 历史与发明"
 msgid "📢 Public Byline"
 msgstr "📢 公开署名"
 
+msgid "📱 QR"
+msgstr "📱 QR"
+
 msgid "🔇 Gazette Muted"
 msgstr "🔇 公报已静音"
 
@@ -8006,6 +8240,9 @@ msgstr "🔢 Rank It! (ito)"
 msgid "🔪 Solo Win ⇄"
 msgstr "⚔️ 单人胜利 ⇄"
 
+msgid "🕵️ Word Impostor"
+msgstr "🕵️ Word Impostor"
+
 msgid "🕵️ Word Impostor (Poison Word)"
 msgstr "🕵️ Word Impostor（毒词）"
 
@@ -8068,6 +8305,9 @@ msgstr "🤫 请暂时保持沉默。"
 
 msgid "🧑 Simple / Classic (No special powers — pure Wolves vs Villagers)"
 msgstr "🧑 简单/经典（无特殊能力——纯狼人与村民对决）"
+
+msgid "🧩 Codenames"
+msgstr "🧩 Codenames"
 
 msgid "🧩 Group Matching Only"
 msgstr "🧩 仅分组匹配"
