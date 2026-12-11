@@ -10,13 +10,11 @@ Supports question types:
 from typing import Any
 
 from smartn.deck_i18n import localize_deck
-from smartn.decks.digitized_food import QUESTIONS as DIGITIZED_FOOD_DECK
-from smartn.decks.digitized_geo import QUESTIONS as DIGITIZED_GEO_DECK
-from smartn.decks.digitized_history import QUESTIONS as DIGITIZED_HISTORY_DECK
-from smartn.decks.digitized_media import QUESTIONS as DIGITIZED_MEDIA_DECK
-from smartn.decks.digitized_science import QUESTIONS as DIGITIZED_SCIENCE_DECK
-from smartn.decks.digitized_smart10 import QUESTIONS as DIGITIZED_SMART10_DECK
-from smartn.decks.digitized_sports import QUESTIONS as DIGITIZED_SPORTS_DECK
+from smartn.decks.digitized_historia import QUESTIONS as DIGITIZED_HISTORIA_DECK
+from smartn.decks.digitized_internetkulture import QUESTIONS as DIGITIZED_INTERNETKULTURE_DECK
+from smartn.decks.digitized_kysymykset import QUESTIONS as DIGITIZED_KYSYMYKSET_DECK
+from smartn.decks.digitized_luonto import QUESTIONS as DIGITIZED_LUONTO_DECK
+from smartn.decks.digitized_sciencefi import QUESTIONS as DIGITIZED_SCIENCEFI_DECK
 from smartn.decks.food import QUESTIONS as FOOD_DECK
 from smartn.decks.geo import QUESTIONS as GEO_DECK
 from smartn.decks.history import QUESTIONS as HISTORY_DECK
@@ -1271,14 +1269,15 @@ SMARTN_QUESTIONS: list[dict[str, Any]] = [
     *FOOD_DECK,
     *SPORTS_DECK,
     *HISTORY_DECK,
-    # Digitized Smart10 card batch (card_processor pipeline, reviewed 2026-12).
-    *DIGITIZED_GEO_DECK,
-    *DIGITIZED_SCIENCE_DECK,
-    *DIGITIZED_MEDIA_DECK,
-    *DIGITIZED_FOOD_DECK,
-    *DIGITIZED_SPORTS_DECK,
-    *DIGITIZED_HISTORY_DECK,
-    *DIGITIZED_SMART10_DECK,
+    # Digitized Smart10 photo batch (card_processor pipeline, reviewed
+    # 2026-12): the five physical packs mirrored 1:1 as site packs, mapped
+    # from operator-provided ground-truth labels (card_processor
+    # scripts/pack_ground_truth.yaml).
+    *DIGITIZED_HISTORIA_DECK,
+    *DIGITIZED_INTERNETKULTURE_DECK,
+    *DIGITIZED_LUONTO_DECK,
+    *DIGITIZED_SCIENCEFI_DECK,
+    *DIGITIZED_KYSYMYKSET_DECK,
 ]
 
 

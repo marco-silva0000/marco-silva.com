@@ -12,7 +12,7 @@ catalogs are safe.
 
 ```json
 {
-  "sn_smart10_201": {
+  "sn_kysymykset_201": {
     "prompt": "<translated question>",
     "items": {
       "1": {"label": "...", "value": "...", "explanation": "..."}

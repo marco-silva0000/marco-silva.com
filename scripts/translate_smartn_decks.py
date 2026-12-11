@@ -14,7 +14,7 @@ cards.
 
 Usage:
   uv run python scripts/translate_smartn_decks.py --langs pt,es
-  uv run python scripts/translate_smartn_decks.py --langs pt --packs smart10
+  uv run python scripts/translate_smartn_decks.py --langs pt --packs kysymykset
   uv run python scripts/translate_smartn_decks.py --langs pt --limit 2 --dry-run
 """
 
@@ -219,7 +219,7 @@ def main() -> int:
         default="pt,es,fr,it",
         help="Comma-separated target locale codes (default: pt,es,fr,it). 'all' = every locale with a UI catalog.",
     )
-    ap.add_argument("--packs", default=None, help="Optional comma-separated pack filter (e.g. smart10,geo).")
+    ap.add_argument("--packs", default=None, help="Optional comma-separated pack filter (e.g. kysymykset,geo).")
     ap.add_argument("--limit", type=int, default=0, help="Max cards per language (smoke tests).")
     ap.add_argument("--chunk-size", type=int, default=5, help="Cards per LLM call (default 5).")
     ap.add_argument("--max-tokens", type=int, default=8192)

@@ -4,6 +4,14 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v185] - 2026-12-11
+
+### Changed
+- **SmartN: Digitized Batch Re-Mapped onto Physical Smart10 Packs (`smartn/`)**:
+  - **Ground-Truth Pack Mapping**: Replaced the stage-2 LLM-guessed pack assignments with the operator-provided physical pack labels (verified against stage-1 corner-number reads HS/NET/NT/sc/1–200). The five physical packs now mirror 1:1 as site packs: `historia` (96 cards), `internetkulture` (91), `luonto` (76), `sciencefi` (89 — avoids colliding with the curated `science` pack), `kysymykset` (169). Ids remain in the reserved `sn_<pack>_201+` range.
+  - **Module Re-Cut**: Removed the dedicated `smart10` pack and the seven LLM-assigned `digitized_*.py` modules; added five ground-truth modules (`smartn/decks/digitized_{historia,internetkulture,luonto,sciencefi,kysymykset}.py`, generated via `card_processor` `scripts/ingest_to_smartn.py --pack-map scripts/pack_ground_truth.yaml`). `PACK_CHOICES`, the question-bank structure test, and the SmartN docs updated (`SMARTN_QUESTIONS` now 685 cards; curated banks untouched).
+  - **Exclusions**: 8 pack-box photos skipped at ingest; 59 QA-gated (`card_makes_sense=False`) and 9 structurally quarantined cards held back on the card_processor side (lists in `output/smartn_staging/_review_gated.json` / `_quarantine.json`).
+
 ## [v184] - 2026-12-11
 
 ### Added & Improved

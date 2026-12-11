@@ -36,7 +36,7 @@ ROOM_EXPIRY_SECONDS = 86400  # 24 hours
 
 DEFAULT_SETTINGS = {
     "mode": "multi_device",  # "multi_device" | "single_device"
-    "pack": "mix",  # "mix", "geo", "media", "science", "history", "food", "sports", "smart10"
+    "pack": "mix",  # "mix", curated topic packs, or the digitized physical Smart10 packs (historia, internetkulture, luonto, sciencefi, kysymykset)
     "type_filter": "all",  # "all" | "order" | "true_false" | "number" | "match"
     "yes_no_scoring": "standard",  # "standard" (true only) | "prediction" (predict true/false)
     "count_filter": "all",  # "all" | "exactly_10"
@@ -56,7 +56,11 @@ PACK_CHOICES = [
     ("history", "🏛️ History & World Civilizations"),
     ("food", "🍕 Food, Cooking & Culinary"),
     ("sports", "⚽ Sports, Rules & Players"),
-    ("smart10", "🇫🇮 Smart10 (Digitized Finnish Cards)"),
+    ("historia", "📜 Historia (Finnish History Pack)"),
+    ("internetkulture", "💻 Internet-kulture (Finnish Pack)"),
+    ("luonto", "🌿 Luonto (Finnish Nature Pack)"),
+    ("sciencefi", "🔬 Science FI (Finnish Science Pack)"),
+    ("kysymykset", "❓ Kysymykset (Finnish Questions Pack)"),
 ]
 
 
