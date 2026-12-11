@@ -4,6 +4,12 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v187] - 2026-12-11
+
+### Added
+- **SmartN: Broken-Card Update Mode (`import_broken_cards --update-manifest`)**:
+  - When `card_processor` re-runs stage 2 + QA on the held-back cards with the deterministic ball-colour pipeline (printed answer-ball pixels are the ground truth for colour answers), the regenerated deck JSONs and a `{stem, pack, file, qa_ok}` manifest can be pushed back into the database: `--update-manifest` overwrites each row's content and promotes the card to `fixed` only when the QA gate passed *and* the saved row is structurally clean — otherwise it stays `broken` for the admin. Operator-fixed cards are protected unless `--force`.
+
 ## [v186] - 2026-12-11
 
 ### Added
