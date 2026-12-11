@@ -149,6 +149,9 @@ msgstr "1 objava dnevno"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Само наклоност (Објављује „ДОБРО“ против „ЗЛО“)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Прихватање услова"
 
@@ -580,6 +583,9 @@ msgstr "Prihvati"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Prihvaćeni engleski sinonimi/varijante"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Приступ одбијен"
@@ -2840,6 +2846,9 @@ msgstr "Ti si na redu! Ukucaj svoj signal:"
 msgid "Item Label"
 msgstr "Ознака ставке"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Лудак"
 
@@ -4478,6 +4487,9 @@ msgstr "Spustite glavu i zatvorite oči. Slušajte glas vodenja igre."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Pitanje / Kontext stola (Opciono):"
 
@@ -5420,6 +5432,12 @@ msgstr "Jednostavna Većina (Jedna Faza)"
 msgid "Single Device (Couch)"
 msgstr "Jedan Uređaj (Na Kauču)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Вештине"
 
@@ -5473,6 +5491,9 @@ msgstr "Pesma"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Poređaj sve igrače abecedno oko stola?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Шпански"
@@ -6679,6 +6700,9 @@ msgstr "Ko glasa za ELIMINACIJU {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Ko želi da nominuje {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semantički susedi"

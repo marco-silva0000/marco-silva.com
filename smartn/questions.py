@@ -1281,6 +1281,39 @@ SMARTN_QUESTIONS: list[dict[str, Any]] = [
 ]
 
 
+def _fixed_cards_from_db() -> list[dict[str, Any]]:
+    """Operator-corrected cards from the database, in deck-card format.
+
+    Returns ``[]`` when the database is unavailable (offline tooling): the
+    static decks always remain playable on their own. See ``smartn/models.py``.
+    """
+    try:
+        from smartn.models import SmartNCard
+
+        return [
+            c.to_deck_card()
+            for c in SmartNCard.objects.filter(status=SmartNCard.Status.FIXED).prefetch_related("items")
+        ]
+    except Exception:  # noqa: BLE001 - dealing cards must never depend on DB reachability
+        return []
+
+
+def _base_deck() -> list[dict[str, Any]]:
+    """Static deck with database-fixed cards overlaid.
+
+    A fixed card replaces the static card with the same id (operator
+    corrections win) or is appended when its id is new.
+    """
+    deck = SMARTN_QUESTIONS.copy()
+    fixed = _fixed_cards_from_db()
+    if not fixed:
+        return deck
+    fixed_by_id = {c["id"]: c for c in fixed}
+    merged = [fixed_by_id.pop(q["id"], q) for q in deck]
+    merged.extend(fixed_by_id.values())
+    return merged
+
+
 def get_deck(
     pack_filter: str = "mix",
     count_filter: str = "all",
@@ -1289,26 +1322,29 @@ def get_deck(
 ) -> list[dict[str, Any]]:
     """Return filtered questions matching the desired pack, answer count, and question type.
 
-    When *lang* is a locale with a deck catalog (see ``smartn/deck_i18n.py``),
-    prompts and item fields are localized with per-field English fallback.
+    The static decks are overlaid with operator-fixed database cards (see
+    ``smartn/models.py`` and ``_base_deck``). When *lang* is a locale with a
+    deck catalog (see ``smartn/deck_i18n.py``), prompts and item fields are
+    localized with per-field English fallback.
     """
-    deck = SMARTN_QUESTIONS.copy()
+    base = _base_deck()
+    deck = base
     if pack_filter and pack_filter != "mix":
         deck = [q for q in deck if q.get("pack") == pack_filter]
         if not deck:
-            deck = SMARTN_QUESTIONS.copy()
+            deck = base
 
     if count_filter == "exactly_10":
         deck = [q for q in deck if q.get("n", 10) == 10]
         if not deck:
-            deck = SMARTN_QUESTIONS.copy()
+            deck = base
 
     if type_filter and type_filter != "all":
         type_deck = [q for q in deck if q.get("type") == type_filter]
         if type_deck:
             deck = type_deck
         else:
-            type_deck_all = [q for q in SMARTN_QUESTIONS if q.get("type") == type_filter]
+            type_deck_all = [q for q in base if q.get("type") == type_filter]
             if type_deck_all:
                 deck = type_deck_all
 

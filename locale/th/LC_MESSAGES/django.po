@@ -149,6 +149,9 @@ msgstr "1 โพสต์ต่อวัน"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — ฝ่ายเท่านั้น (ประกาศ \"คนดี\" เทียบกับ \"คนชั่ว\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. การยอมรับข้อกำหนด"
 
@@ -580,6 +583,9 @@ msgstr "ยอมรับ"
 
 msgid "Accepted English synonyms/variants"
 msgstr "ยอมรับคำพ้องความหมาย/รูปแปรภาษาอังกฤษ"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "การเข้าถึงถูกปฏิเสธ"
@@ -2840,6 +2846,9 @@ msgstr "ถึงตาคุณ! พิมพ์คำใบ้ของคุ�
 msgid "Item Label"
 msgstr "ป้ายสินค้า"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "ตัวตลก"
 
@@ -4478,6 +4487,9 @@ msgstr "ก้มหน้าลงและหลับตา ฟังเส�
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "คำถาม / บริบทโต๊ะ (ไม่บังคับ):"
 
@@ -5420,6 +5432,12 @@ msgstr "เสียงข้างมากแบบง่าย (ขั้น�
 msgid "Single Device (Couch)"
 msgstr "อุปกรณ์เดียว (ดูพร้อมกัน)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "ทักษะ"
 
@@ -5473,6 +5491,9 @@ msgstr "เพลง"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "จัดเรียงผู้เล่นทั้งหมดตามตัวอักษรรอบโต๊ะหรือไม่?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "สเปน"
@@ -6679,6 +6700,9 @@ msgstr "ใครลงคะแนนเพื่อ ELIMINATE {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "ใครต้องการเสนอชื่อ {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary คำที่ความหมายใกล้เคียง"

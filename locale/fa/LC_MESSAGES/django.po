@@ -149,6 +149,9 @@ msgstr "یک پست در روز"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — فقط گرایش (اعلام «خیر» در برابر «شر»)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. پذیرش شرایط"
 
@@ -580,6 +583,9 @@ msgstr "پذیرش"
 
 msgid "Accepted English synonyms/variants"
 msgstr "جایگزین‌ها/گونه‌های انگلیسی پذیرفته شد"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "دسترسی رد شد"
@@ -2840,6 +2846,9 @@ msgstr "نوبت شماست! سرنخ خود را بنویسید:"
 msgid "Item Label"
 msgstr "برچسب مورد"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "دلقک"
 
@@ -4478,6 +4487,9 @@ msgstr "سرتان را پایین بیندازید و چشمانتان را ب�
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "زمینه سؤال / جدول (اختیاری):"
 
@@ -5420,6 +5432,12 @@ msgstr "اکثریت ساده (یک مرحله)"
 msgid "Single Device (Couch)"
 msgstr "تک دستگاه (کانپه)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "مهارت‌ها"
 
@@ -5473,6 +5491,9 @@ msgstr "آهنگ"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "همه بازیکنان را به ترتیب الفبا دور میز مرتب کنم؟"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "اسپانیایی"
@@ -6679,6 +6700,9 @@ msgstr "چه کسی رأی به حذف {target} می‌دهد؟"
 
 msgid "Who wants to nominate {target}?"
 msgstr "چه کسی می‌خواهد {target} را نامزد کند؟"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "همسایه‌های معنایی Wikisaurus / Wiktionary"

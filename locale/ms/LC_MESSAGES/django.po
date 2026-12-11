@@ -149,6 +149,9 @@ msgstr "1 kiriman sehari"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Penjajaran Sahaja (Mengumumkan \"BAIK\" lwn \"JAHAT\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Penerimaan Terma"
 
@@ -580,6 +583,9 @@ msgstr "Terima"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Sinonim/varian Inggeris diterima"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Akses Ditolak"
@@ -2840,6 +2846,9 @@ msgstr "Giliran anda! Taip petunjuk anda:"
 msgid "Item Label"
 msgstr "Label Item"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Penghibur"
 
@@ -4478,6 +4487,9 @@ msgstr "Tundukkan kepala dan pejamkan mata anda. Dengarkan suara Pengarah Permai
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Soalan / Konteks Jadual (Pilihan):"
 
@@ -5420,6 +5432,12 @@ msgstr "Majoriti ringkas (Satu Peringkat)"
 msgid "Single Device (Couch)"
 msgstr "Peranti Tunggal (Sofa)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Kemahiran"
 
@@ -5473,6 +5491,9 @@ msgstr "Lagu"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Susun semua pemain secara abjad di sekeliling meja?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Sepanyol"
@@ -6679,6 +6700,9 @@ msgstr "Siapa yang mengundi untuk HAPUSKAN {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Siapa yang mahu mencalonkan {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Jiran semantik Wikisaurus / Wiktionary"

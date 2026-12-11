@@ -149,6 +149,9 @@ msgstr "1 ieraksts dienā"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Tikai piederība (paziņo \"LABS\" pret \"ĻAUNS\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Noteikumu pieņemšana"
 
@@ -580,6 +583,9 @@ msgstr "Pieņemt"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Apstiprinātas angļu sinonīmi/varianti"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Piekļuve liegta"
@@ -2840,6 +2846,9 @@ msgstr "Jūsu kārta! Ierakstiet savu norādi:"
 msgid "Item Label"
 msgstr "Preces etiķete"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Jokūks"
 
@@ -4478,6 +4487,9 @@ msgstr "Nolieciet galvu un aizveriet acis. Klausieties Game Master balss."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Jautājuma / Galda konteksts (Neobligāts):"
 
@@ -5420,6 +5432,12 @@ msgstr "Vienkārša daudzmazuma vēlēšanās (Viens posms)"
 msgid "Single Device (Couch)"
 msgstr "Viena ierīce (Dīvāna režīms)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Prasmes"
 
@@ -5473,6 +5491,9 @@ msgstr "Dziesma"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Vai sakārtot visus spēlētājus alfabētiskā kārtā apkārt galdam?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Spāņu"
@@ -6679,6 +6700,9 @@ msgstr "Kurš balso PAR {target} IZSLĒGŠANU?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Kurš vēlas nominēt {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semantiskie kaimiņi"

@@ -149,6 +149,9 @@ msgstr "1 post y dydd"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Aliniad yn Unig (Yn cyhoeddi \"DA\" vs \"DRWG\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Derbyn Telerau"
 
@@ -580,6 +583,9 @@ msgstr "Derbyn"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Derbynsynymeon/amrywiadau Saesneg"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Gwrthodwyd Mynediad"
@@ -2840,6 +2846,9 @@ msgstr "Mae dy chweith di! Teipia dy cliw:"
 msgid "Item Label"
 msgstr "Label Eitem"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Ffarsydd"
 
@@ -4478,6 +4487,9 @@ msgstr "Rhowch eich pen i lawr a chau eich llygaid. Gwrandewch ar lais y Mastr G
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Cwestiwn / Cyd-deston Bwrdd (Dewisol):"
 
@@ -5420,6 +5432,12 @@ msgstr "Plurfwydr Syml (Un Gam)"
 msgid "Single Device (Couch)"
 msgstr "Un Dyfais (Ar y Gwely)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Sgiliau"
 
@@ -5473,6 +5491,9 @@ msgstr "Cân"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Trefnu holl chwaraewyr yn ôl yr wyddor o amgylch y bwrdd?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Sbaeneg"
@@ -6679,6 +6700,9 @@ msgstr "Pwy'n pleidleisio i DDILEU {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Pwy hoffai enwi {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Cyfagosion semantig Wikisaurus / Wiktionary"

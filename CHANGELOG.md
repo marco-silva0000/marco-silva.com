@@ -4,6 +4,17 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v186] - 2026-12-11
+
+### Added
+- **SmartN: Database-Backed Broken-Card Fixing Workflow (`smartn/models.py`, `smartn/admin.py`, `smartn/management/commands/import_broken_cards.py`)**:
+  - New `SmartNCard` / `SmartNCardItem` models hold cards that the `card_processor` ingest bridge could not trust (QA review gate `card_makes_sense=False`, or structural failures). `manage.py import_broken_cards` loads the `_review_gated.json` / `_quarantine.json` backlog plus the stage-2 deck JSON, assigns the next free `sn_<pack>_NNN` id, and stores each card as an editable `broken` draft (re-runs are idempotent).
+  - Django admin: item inlines, a collapsed *Source* section explaining why each card was held back, and a validated **mark fixed** bulk action. `status=fixed` enforces the playability contract (`structural_problems()`); a card saved as fixed that fails validation is reverted to broken automatically.
+  - `get_deck()` now overlays `fixed` database cards onto the static decks — replacing the static card with the same `deck_id` or appending when new. Broken cards stay out of rotation. Static decks are unchanged; the database is additive.
+
+### Changed
+- `card_processor` ingest bridge: held-back `_review_gated.json` / `_quarantine.json` entries now record the resolved `pack` (from the ground-truth map) so broken cards can be re-homed by the website import command.
+
 ## [v185] - 2026-12-11
 
 ### Changed

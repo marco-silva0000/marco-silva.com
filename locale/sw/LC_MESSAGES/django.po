@@ -149,6 +149,9 @@ msgstr "Machapisho 1 kwa siku"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Upande Pekee (Inatangaza \"MEMA\" dhidi ya \"MAOVU\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Kukubali Masharti"
 
@@ -580,6 +583,9 @@ msgstr "Kubali"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Visawe/Vibadala vya Kiingereza Vimekubaliwa"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Ufikiaji Umekataliwa"
@@ -2840,6 +2846,9 @@ msgstr "Ni zamu yako! Andika ashara yako:"
 msgid "Item Label"
 msgstr "Lebo ya Kitu"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Mshindani"
 
@@ -4478,6 +4487,9 @@ msgstr "Weka kichwa chini na ufunge macho. Sikiliza sauti ya Mkuu wa Mchezo."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Swali / Muktadha wa Jedwali (Si Lazima):"
 
@@ -5420,6 +5432,12 @@ msgstr "Wengi Zaidi Rahisi (Hatua Moja)"
 msgid "Single Device (Couch)"
 msgstr "Kifaa Kimoja (Kochi)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Ujuzi"
 
@@ -5473,6 +5491,9 @@ msgstr "Wimbo"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Panga wachezaji wote kwa herufi za alfabeti mezani?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Kihispania"
@@ -6679,6 +6700,9 @@ msgstr "Nani anapiga kura kuondoa {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Nani anataka kupendekeza {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Majirani ya kisemantiki kutoka Wikisaurus / Wiktionary"

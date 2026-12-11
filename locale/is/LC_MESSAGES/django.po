@@ -149,6 +149,9 @@ msgstr "1 færsla á dag"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Aðeins fylking (Tilkynnir „GÓÐUR“ á móti „VONDUR“)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Samþykki skilmála"
 
@@ -580,6 +583,9 @@ msgstr "Samþykkja"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Samþykkti enskar samheiti afbrigði"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Aðgangi hafnað"
@@ -2840,6 +2846,9 @@ msgstr "Þín umferð! Skrifaðu in vísbendinguna þína:"
 msgid "Item Label"
 msgstr "Efnisyfirlysing"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Gáleysimaður"
 
@@ -4478,6 +4487,9 @@ msgstr "Laggðu höfuðið og lokaðu augunum. HLUSTADUDDU radd Dómara."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Spurning / borðsamhengi (valkvætt):"
 
@@ -5420,6 +5432,12 @@ msgstr "Einfalt meiri hluti (ein stig)"
 msgid "Single Device (Couch)"
 msgstr "Einn tækja (sofa)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Færni"
 
@@ -5473,6 +5491,9 @@ msgstr "Lag"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Raða öllum leikmönnum í stafrófsröð í kringum borðið?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Spænska"
@@ -6679,6 +6700,9 @@ msgstr "Hver kjósir til AÚTÞÝÐINGAR á {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Hver vill tillita {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary merkingarfylgjur"

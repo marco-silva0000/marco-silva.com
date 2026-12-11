@@ -149,6 +149,9 @@ msgstr "1 post dziennie"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Tylko przynależność (Ogłasza „DOBRY” lub „ZŁY”)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Akceptacja warunków"
 
@@ -580,6 +583,9 @@ msgstr "Zaakceptuj"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Zaakceptowane angielskie synonimy/warianty"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Odmowa dostępu"
@@ -2840,6 +2846,9 @@ msgstr "Twoja kolej! Wpisz swoją podpowiedź:"
 msgid "Item Label"
 msgstr "Etykieta przedmiotu"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Błazen"
 
@@ -4478,6 +4487,9 @@ msgstr "Opuść głowę i zamknij oczy. Słuchaj głosu Mistrza Gry."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Kontekst pytania/tabeli (opcjonalnie):"
 
@@ -5420,6 +5432,12 @@ msgstr "Prosta większość (jeden etap)"
 msgid "Single Device (Couch)"
 msgstr "Jedno urządzenie (sofa)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Umiejętności"
 
@@ -5473,6 +5491,9 @@ msgstr "Piosenka"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Posortować wszystkich graczy alfabetycznie wokół stołu?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Hiszpański"
@@ -6679,6 +6700,9 @@ msgstr "Kto głosuje na WYELIMINOWANIE {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Kto chce nominować {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Semantyczni sąsiedzi z Wikisaurus / Wiktionary"

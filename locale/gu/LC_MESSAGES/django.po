@@ -149,6 +149,9 @@ msgstr "દિવસમાં 1 પોસ્ટ"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — માત્ર સંરેખણ (\"સારું\" વિ \"ખરાબ\" જાહેર કરે છે)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. શરતોની સ્વીકૃતિ"
 
@@ -580,6 +583,9 @@ msgstr "સ્વીકારો"
 
 msgid "Accepted English synonyms/variants"
 msgstr "અંગ્રેજી સમાનાર્થી/વિવિધ સ્વરૂપો સ્વીકાર્યા"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "ઍક્સેસ નકારી"
@@ -2840,6 +2846,9 @@ msgstr "તમારો વારો છે! તમારો સંકેત લ
 msgid "Item Label"
 msgstr "આઇટમ લેબલ"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "વ્યંગવિદ"
 
@@ -4478,6 +4487,9 @@ msgstr "તમારું માથું નીચે કરો અને ત�
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "પ્રશ્ન / ટેબલ સંદર્ભ (વૈકલ્પિક):"
 
@@ -5420,6 +5432,12 @@ msgstr "સરળ બહુमत (એક જ તબક્કો)"
 msgid "Single Device (Couch)"
 msgstr "એક ઉપકરણ (કોચ)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "કૌશલ્યો"
 
@@ -5473,6 +5491,9 @@ msgstr "ગીત"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "ટેબલની આસપાસ બધા ખેલાડીઓને અક્ષરક્રમમાં ગોઠવવું?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "સ્પેનિશ"
@@ -6679,6 +6700,9 @@ msgstr "કોણ {target} ને ELIMINATE કરવા મત આપે છે
 
 msgid "Who wants to nominate {target}?"
 msgstr "કોણ {target} નું નામાંકન કરવા માંગે છે?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semantic neighbors"

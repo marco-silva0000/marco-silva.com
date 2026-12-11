@@ -149,6 +149,9 @@ msgstr "Post wieħed kuljum"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Allinjament Biss (Iħabbar \"TAJJEB\" vs \"ĦAŻIN\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Aċċettazzjoni tat-Termini"
 
@@ -580,6 +583,9 @@ msgstr "Aċċetta"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Synonyms/varjanti bil-Malti aċċettati"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Aċċess Miċħud"
@@ -2840,6 +2846,9 @@ msgstr "Huwa t-turn tiegħek! Ikteb l-indikazzjoni tiegħek:"
 msgid "Item Label"
 msgstr "Tikketta tal-Oġġett"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Jester"
 
@@ -4478,6 +4487,9 @@ msgstr "Żomm rasek 'l isfel u għlaq għajnejk. Isma' l-vożi tal-Game Master."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Mistoqsija / Kuntest tat-Tavola (Faċultattiv):"
 
@@ -5420,6 +5432,12 @@ msgstr "Pluralità Sempliċi (Stadju Waħdat)"
 msgid "Single Device (Couch)"
 msgstr "Apparat Uniku (Couch)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Ħiliet"
 
@@ -5473,6 +5491,9 @@ msgstr "Kanzunetta"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Tissettja l-plejers kollha alfabetikament madwar it-tabilja?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Spanjol"
@@ -6679,6 +6700,9 @@ msgstr "Min jvote biex JIĠMIEN {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Min irid jinominà {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Ġirien semantiċi ta' Wikisaurus / Wiktionary"

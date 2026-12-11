@@ -149,6 +149,9 @@ msgstr "1日1投稿"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — 陣営のみ（「善」vs「悪」をアナウンス）"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. 利用規約への同意"
 
@@ -580,6 +583,9 @@ msgstr "承諾"
 
 msgid "Accepted English synonyms/variants"
 msgstr "英語の同義語・異形を受け入れ"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "アクセスが拒否されました"
@@ -2840,6 +2846,9 @@ msgstr "あなたの番です！ヒントを入力してください："
 msgid "Item Label"
 msgstr "アイテムラベル"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "道化師"
 
@@ -4478,6 +4487,9 @@ msgstr "頭を下げて目を閉じてください。ゲームマスターの声
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "質問/テーブルの文脈（任意）："
 
@@ -5420,6 +5432,12 @@ msgstr "単純多数決（単一段階）"
 msgid "Single Device (Couch)"
 msgstr "シングルデバイス（クッチ）"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "スキル"
 
@@ -5473,6 +5491,9 @@ msgstr "曲"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "全プレイヤーをテーブル上でアルファベット順に並べますか？"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "スペイン語"
@@ -6679,6 +6700,9 @@ msgstr "誰が{target}を排除(ELIMINATE)するかに投票しますか？"
 
 msgid "Who wants to nominate {target}?"
 msgstr "誰が{target}を指名したいと思いますか？"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary 意味的隣接語"

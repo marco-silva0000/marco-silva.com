@@ -149,6 +149,9 @@ msgstr "每天1篇貼文"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — 僅陣營（公佈「GOOD」或「EVIL」）"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. 條款接受"
 
@@ -580,6 +583,9 @@ msgstr "接受"
 
 msgid "Accepted English synonyms/variants"
 msgstr "接受英語同義詞/變體"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "存取被拒"
@@ -2840,6 +2846,9 @@ msgstr "輪到你了！輸入你的線索："
 msgid "Item Label"
 msgstr "物品標籤"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "醜角"
 
@@ -4478,6 +4487,9 @@ msgstr "低下頭，閉上眼睛。聽遊戲主持人的聲音。"
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "問題/表格上下文（可選）："
 
@@ -5420,6 +5432,12 @@ msgstr "簡單多數制（單階段）"
 msgid "Single Device (Couch)"
 msgstr "單一裝置（本地同螢幕）"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "技能"
 
@@ -5473,6 +5491,9 @@ msgstr "歌曲"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "按字母順序列出桌上所有玩家？"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "西班牙語"
@@ -6679,6 +6700,9 @@ msgstr "誰投票淘汰 {target}？"
 
 msgid "Who wants to nominate {target}?"
 msgstr "誰想提名 {target}？"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary 語義近義詞"

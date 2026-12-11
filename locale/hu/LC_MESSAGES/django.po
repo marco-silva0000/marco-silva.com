@@ -149,6 +149,9 @@ msgstr "Napi 1 bejegyzés"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Csak hovatartozás (Bejelenti: \"JÓ\" vagy \"GONOSZ\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. A feltételek elfogadása"
 
@@ -580,6 +583,9 @@ msgstr "Elfogad"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Elfogadott angol szinonimák/változatok"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Hozzáférés megtagadva"
@@ -2840,6 +2846,9 @@ msgstr "A te köröd! Írd be a jelzésedet:"
 msgid "Item Label"
 msgstr "Címke"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Bolond"
 
@@ -4478,6 +4487,9 @@ msgstr "Hajtsd le a fejed és csukd be a szemed. Hallgasd a Játkmester hangját
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Kérdés / asztali kontextus (opcionális):"
 
@@ -5420,6 +5432,12 @@ msgstr "Egyszerű többségi (egyetlen szakasz)"
 msgid "Single Device (Couch)"
 msgstr "Egy eszköz (kanapé)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Készségek"
 
@@ -5473,6 +5491,9 @@ msgstr "Dal"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Rendezze minden játékost abc szerinti sorrendben az asztalnál?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Spanyol"
@@ -6679,6 +6700,9 @@ msgstr "Ki szavaz KIKÖSZÖNTÉS-re {target} ellen?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Ki szeretné jelölni {target}-ot?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary szemantikai szomszédok"

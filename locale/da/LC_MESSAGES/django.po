@@ -149,6 +149,9 @@ msgstr "1 indlæg om dagen"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Kun alliance (Annoncerer \"GOD\" mod \"OND\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Accept af vilkår"
 
@@ -580,6 +583,9 @@ msgstr "Acceptér"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Accepterede engelske synonymer/varianter"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Adgang nægtet"
@@ -2840,6 +2846,9 @@ msgstr "Det er din tur! Skriv dit spor:"
 msgid "Item Label"
 msgstr "Varelabel"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Jester"
 
@@ -4478,6 +4487,9 @@ msgstr "Læg hovedet ned og luk øjnene. Lyt til Spillelederens stemme."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Spørgsmål / Bordkontekst (valgfrit):"
 
@@ -5420,6 +5432,12 @@ msgstr "Simpel flertalsafgørelse (Enkelt trin)"
 msgid "Single Device (Couch)"
 msgstr "Enkelt enhed (Couch)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Færdigheder"
 
@@ -5473,6 +5491,9 @@ msgstr "Sang"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Sortér alle spillere alfabetisk rundt om bordet?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Spansk"
@@ -6679,6 +6700,9 @@ msgstr "Hvem stemmer for at ELIMINERE {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Hvem vil nominere {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semantiske naboer"

@@ -149,6 +149,9 @@ msgstr "1 პოსტი დღეში"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — მხოლოდ ალიანსი (აცხადებს \"კეთილი\" vs \"ბოროტი\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. პირობებზე დათანხმება"
 
@@ -580,6 +583,9 @@ msgstr "მიღება"
 
 msgid "Accepted English synonyms/variants"
 msgstr "მიღებული ინგლისური სინონიმები/ვარიანტები"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "წვდომა უარყოფილია"
@@ -2840,6 +2846,9 @@ msgstr "თქვენი რაউზია! ჩაწერეთ თქვ�
 msgid "Item Label"
 msgstr "პროდუქტის ეტიკეტი"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "ტირგა"
 
@@ -4478,6 +4487,9 @@ msgstr "დაიხარეთ თავი და დახუროთ თ�
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "კითხვის / ცხრილის კონტექსტი (სურვილისამებრ):"
 
@@ -5420,6 +5432,12 @@ msgstr "მარტივი უმრავლესობა (ერთი �
 msgid "Single Device (Couch)"
 msgstr "ერთი მოწყობილობა (კანაპე)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "უნარები"
 
@@ -5473,6 +5491,9 @@ msgstr "სიმღერა"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "დაალაგო ყველა მოთამაშე ალფაბიტურად მაგიდის გარშემო?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "ესპანური"
@@ -6679,6 +6700,9 @@ msgstr "ვინ იყენებს ხმას {target}-ის ELIMINACI�
 
 msgid "Who wants to nominate {target}?"
 msgstr "ვინ სურს {target}-ის ნომინირება?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary სემანტიკური მეზობლები"

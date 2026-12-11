@@ -149,6 +149,9 @@ msgstr "రోజుకు 1 పోస్ట్"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — అనుకూలత మాత్రమే (\"మంచి\" వర్సెస్ \"చెడు\" ప్రకటిస్తుంది)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. నిబంధనల అంగీకారం"
 
@@ -580,6 +583,9 @@ msgstr "ఆమోదిస్తున్నాను"
 
 msgid "Accepted English synonyms/variants"
 msgstr "ఇంగ్లీష్ పర్యాయపదాలు/వేరియంట్‌లు ఆమోదించబడ్డాయి"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "ప్రాప్యత నిరాకరించబడింది"
@@ -2840,6 +2846,9 @@ msgstr "ఇది మీ వంతు! మీ సూచనను టైప్ �
 msgid "Item Label"
 msgstr "వస్తువు లేబుల్"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "జోకర్"
 
@@ -4478,6 +4487,9 @@ msgstr "మీ తలను వంచి కళ్లు మూసుకోం�
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "ప్రశ్న / టేబుల్ సందర్భం (ఐచ్ఛికం):"
 
@@ -5420,6 +5432,12 @@ msgstr "సరళ బహుళత్వం (ఒకే దశ)"
 msgid "Single Device (Couch)"
 msgstr "ఒక పరికరం (కౌచ్)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "నైపుణ్యాలు"
 
@@ -5473,6 +5491,9 @@ msgstr "పాట"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "అన్ని ఆటగాళ్లను టేబుల్ చుట్టూ అక్షర క్రమంలో వరుసబెట్టాలా?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "స్పానిష్"
@@ -6679,6 +6700,9 @@ msgstr "ఎవరు {target} ను ELIMINATE చేయడానికి ఓ�
 
 msgid "Who wants to nominate {target}?"
 msgstr "ఎవరు {target} ను నామినేట్ చేయాలనుకుంటున్నారు?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary అర్థ సామీప్యులు"

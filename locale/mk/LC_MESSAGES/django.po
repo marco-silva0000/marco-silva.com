@@ -149,6 +149,9 @@ msgstr "1 објава дневно"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Само усогласување (Објавува „ДОБРО“ наспроти „ЗЛО“)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Прифаќање на условите"
 
@@ -580,6 +583,9 @@ msgstr "Прифати"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Прифатени англиски синоними/варијанти"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Пристапот е одбиен"
@@ -2840,6 +2846,9 @@ msgstr "Твој е ред! Напиши го својот сигнал:"
 msgid "Item Label"
 msgstr "Етикета на ставка"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Јестер"
 
@@ -4478,6 +4487,9 @@ msgstr "Спуштете глава и затворете ги очите. Сл�
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Прашање / Контекст на табела (Опционално):"
 
@@ -5420,6 +5432,12 @@ msgstr "Едноставно Мнозинство (Една Фаза)"
 msgid "Single Device (Couch)"
 msgstr "Един Уред (На Кауч)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Вештини"
 
@@ -5473,6 +5491,9 @@ msgstr "Песна"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Подреди ги сите играчи азбучно околу масата?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Шпански"
@@ -6679,6 +6700,9 @@ msgstr "Кој гласа за ЕЛИМИНАЦИЈА на {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Кој сака да номинира {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary семантки соседи"

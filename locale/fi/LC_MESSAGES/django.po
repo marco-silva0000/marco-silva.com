@@ -149,6 +149,9 @@ msgstr "1 julkaisu päivässä"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Vain suuntaus (Ilmoittaa \"HYVÄ\" vs \"PAHA\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Käyttöehtojen hyväksyminen"
 
@@ -580,6 +583,9 @@ msgstr "Hyväksy"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Hyväksytyt englanninkieliset synonyymit/muodot"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Pääsy evätty"
@@ -2840,6 +2846,9 @@ msgstr "On sinun vuorosi! Kirjoita vihjeesi:"
 msgid "Item Label"
 msgstr "Tuotteenimike"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Ilveksijä"
 
@@ -4478,6 +4487,9 @@ msgstr "Laske pää alas ja sulje silmäsi. Kuuntele pelinjohtajan ääntä."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Kysymys / Pöydän konteksti (valinnainen):"
 
@@ -5420,6 +5432,12 @@ msgstr "Yksinkertainen enemmistö (yksivaiheinen)"
 msgid "Single Device (Couch)"
 msgstr "Yksi laite (sohvapeli)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Taidot"
 
@@ -5473,6 +5491,9 @@ msgstr "Kappale"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Järjestääkö kaikki pelaajat aakkossten mukaisesti pöydän ympäri?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Espanja"
@@ -6679,6 +6700,9 @@ msgstr "Kuka äänestää POISTamaan {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Kuka haluaa ehdottaa {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semanttiset naapurit"

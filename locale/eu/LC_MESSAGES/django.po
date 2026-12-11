@@ -149,6 +149,9 @@ msgstr "Egunero bidalketa 1"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Lerrokatzea bakarrik (\"ONA\" ala \"GAIZTOA\" iragartzen du)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Baldintzen onarpena"
 
@@ -580,6 +583,9 @@ msgstr "Onartu"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Onartutako ingeleseko sinonimoak/bariantzak"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Sarbidea Ukatua"
@@ -2840,6 +2846,9 @@ msgstr "Zure txanda da! Idatzi zuri adierazpena:"
 msgid "Item Label"
 msgstr "Elementuaren Etiketa"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Barregarria"
 
@@ -4478,6 +4487,9 @@ msgstr "Burua behera jarri eta begiak itxi. Entzun Joko Maisuaren ahotsa."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Galdera / Mahai Testuingurua (Aukerakoa):"
 
@@ -5420,6 +5432,12 @@ msgstr "Bozka Sinplea (Etapa bakarra)"
 msgid "Single Device (Couch)"
 msgstr "Gailu bakarra (Sofoan)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Trebetasunak"
 
@@ -5473,6 +5491,9 @@ msgstr "Abestia"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Jokalari guztiak alfabetikoki ordenatu mahai inguruan?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Gaztelania"
@@ -6679,6 +6700,9 @@ msgstr "Nork bozkatzen du {target} ALTZATU?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Nork nahi du {target} izendatu?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semantiko ingurukoak"

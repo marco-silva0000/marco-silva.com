@@ -149,6 +149,9 @@ msgstr "Un post pe zi"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Doar aliniere (Anunță \"BUN\" vs \"RĂU\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Acceptarea termenilor"
 
@@ -580,6 +583,9 @@ msgstr "Acceptă"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Sinonime/variante în engleză acceptate"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Acces interzis"
@@ -2840,6 +2846,9 @@ msgstr "Este rândul tău! Scrie indiciul tău:"
 msgid "Item Label"
 msgstr "Etichetă articol"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Născocitor"
 
@@ -4478,6 +4487,9 @@ msgstr "Ţi-şi capul jos şi închide ochii. Ascultă vocea maestrului de joc."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Întrebare / Context masă (Opțional):"
 
@@ -5420,6 +5432,12 @@ msgstr "Pluralitate simplă (O singură etapă)"
 msgid "Single Device (Couch)"
 msgstr "Dispozitiv unic (Canapea)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Abilități"
 
@@ -5473,6 +5491,9 @@ msgstr "Cântec"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Ordonează toți jucătorii alfabetic în jurul mesei?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Spaniolă"
@@ -6679,6 +6700,9 @@ msgstr "Cine votează pentru a-l ELIMINA pe {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Cine vrea să-l nominalizeze pe {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Vecini semantic Wiki-saurus / Wikționary"

@@ -149,6 +149,9 @@ msgstr "1 piblikasyon pa jou"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Aliyman Sèlman (Anonse \"BON\" vs \"MOVE\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Akseptasyon Kondisyon yo"
 
@@ -580,6 +583,9 @@ msgstr "Aksepte"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Sinonim/varyan Anglè aksepte"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Aksè Refize"
@@ -2840,6 +2846,9 @@ msgstr "Se pwen ou! Ekri endis ou:"
 msgid "Item Label"
 msgstr "Label Objè"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Jokè"
 
@@ -4478,6 +4487,9 @@ msgstr "Basse tèt ou e fèmen je ou. Koute vwa Mèt Jwèt la."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Kesyon / Kontèks Tab (Opsyonèl):"
 
@@ -5420,6 +5432,12 @@ msgstr "Pliralite senp (Yon sèl etap)"
 msgid "Single Device (Couch)"
 msgstr "Sèl Aparèy (Soufè)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Konpetans yo"
 
@@ -5473,6 +5491,9 @@ msgstr "Chante"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Klasman tout jwè yo alfabetikman toupatou sou tab la?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Panyòl"
@@ -6679,6 +6700,9 @@ msgstr "Ki moun ki vote pou ELIMINE {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Ki moun ki vle pwopoze {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "vwazin semantik Wikisaurus / Wiktionary"

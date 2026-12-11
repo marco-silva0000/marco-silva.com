@@ -149,6 +149,9 @@ msgstr "1 postim në ditë"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Vetëm Prirja (Shpall \"I MIRË\" kundër \"I KEQ\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Pranimi i Kushteve"
 
@@ -580,6 +583,9 @@ msgstr "Prano"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Pranojmë sinonime/variante angleze"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Qasja u Refuzua"
@@ -2840,6 +2846,9 @@ msgstr "Është radha jot! Shkruaj tregun tënd:"
 msgid "Item Label"
 msgstr "Etiketa e Artikullit"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Joker"
 
@@ -4478,6 +4487,9 @@ msgstr "ulini kokën dhe mbyllni sytë. Dëgjoni zërin e Masterit të Lojës."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Pyetja / Konteksti i Tabelës (Opsionale):"
 
@@ -5420,6 +5432,12 @@ msgstr "Shumica e Thjeshtë (Fazë e Vetme)"
 msgid "Single Device (Couch)"
 msgstr "Një Pajisje (Divan)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Aftësitë"
 
@@ -5473,6 +5491,9 @@ msgstr "Këngë"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Të renditen të gjithë lojtaret alfabetikisht rreth tavolinës?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Spanjisht"
@@ -6679,6 +6700,9 @@ msgstr "Kush voton për të ELIMINUAR {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Kush dëshiron të propozojë {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Fjalë kuptimore Wikisaurus / Wiktionary"

@@ -149,6 +149,9 @@ msgstr "1 príspevok denne"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Iba zaradenie (Oznamuje „DOBRO“ vs „ZLO“)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Prijatie podmienok"
 
@@ -580,6 +583,9 @@ msgstr "Prijať"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Prijaté anglické synonymá/varianty"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Prístup zamietnutý"
@@ -2840,6 +2846,9 @@ msgstr "Si si na rade! Napíš svoju hádanku:"
 msgid "Item Label"
 msgstr "Štítok položky"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Blázni"
 
@@ -4478,6 +4487,9 @@ msgstr "Skloňte hlavu a zavrite oči. Počúvajte hlas Pána hry."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Otázka / Kontext stola (Voliteľné):"
 
@@ -5420,6 +5432,12 @@ msgstr "Jednoduchá Väčšina (Jedna Fáza)"
 msgid "Single Device (Couch)"
 msgstr "Jedno Zariadenie (Pohovka)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Zručnosti"
 
@@ -5473,6 +5491,9 @@ msgstr "Spev"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Zoradiť všetkých hráčov abecedne okolo stola?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Španielčina"
@@ -6679,6 +6700,9 @@ msgstr "Kto hlasuje za VYLÚČENIE {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Kto chce nominovať {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semantickej susedia"

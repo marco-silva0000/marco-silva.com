@@ -149,6 +149,9 @@ msgstr "1 פּאָסט טאָג איז טאָג"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — בלויז אויסריכטונג (מאָלדט \"גוט\" קעגן \"שלעכט\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. הסכמה צו באַדינגונגען"
 
@@ -580,6 +583,9 @@ msgstr "אנעמען"
 
 msgid "Accepted English synonyms/variants"
 msgstr "אנגענומען ענגלישע סינאנימס/ואריאנטן"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "צוטריט אָפּגעזאָגט"
@@ -2840,6 +2846,9 @@ msgstr "עס איז דיין טור! טיפּ דיין קלו:"
 msgid "Item Label"
 msgstr "אייטעם עלעבעל"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "יעסטער"
 
@@ -4478,6 +4487,9 @@ msgstr "לייגן דעם קאָפּ אַראָפּ און פֿאַרמאַכן 
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "פֿראַגע / טיש קאָנטעקסט (אופֿציע):"
 
@@ -5420,6 +5432,12 @@ msgstr "פשוט מערהייט (איינע סטאַדיע)"
 msgid "Single Device (Couch)"
 msgstr "איין דעווייס (אויפן ספעיער)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "פֿעיִקייטן"
 
@@ -5473,6 +5491,9 @@ msgstr "ליד"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "סארטירן אלע שפילער אלוועיז דורכן טיש?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "שפאניש"
@@ -6679,6 +6700,9 @@ msgstr "ווער שטים צו אויסשטויסן {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "ווער וויל נאָמינירן {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "וויקיסורוס / ויקשיאָנערי סעמאַנטישע נבּערישע"

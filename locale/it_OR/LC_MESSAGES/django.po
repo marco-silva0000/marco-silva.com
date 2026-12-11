@@ -149,6 +149,9 @@ msgstr "1 post a juèrne"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Solu Allineamentu (Dice \"BONI\" o \"MALI\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Accettazione di li Condizioni"
 
@@ -580,6 +583,9 @@ msgstr "Accittari"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Accittate sinonimi/varjanti ininglesi"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Accessu Negatu"
@@ -2840,6 +2846,9 @@ msgstr "È lu to turnu! Scrivi lu to indizzju:"
 msgid "Item Label"
 msgstr "Etichetta d'ogghjettu"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Jrestane"
 
@@ -4478,6 +4487,9 @@ msgstr "Vòl'a teste e ciure l'uècchie. Ascolte a vote d'u Game Master."
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Cuestione / Contesto d'a tavule (Oziunale):"
 
@@ -5417,6 +5429,12 @@ msgstr "Maggioranze sìmmple (nande stage)"
 msgid "Single Device (Couch)"
 msgstr "Nande device (scrane)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Capacità"
 
@@ -5470,6 +5488,9 @@ msgstr "Canne"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Vuò ordene tutte le giucature alfabeticamente attorne a'a tavole?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Spagnuolu"
@@ -6673,6 +6694,9 @@ msgstr "Chi vuta pi ELIMINARI {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Chi volesse numinari {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Vicini semantichi di Wikisaurus / Wiktionary"

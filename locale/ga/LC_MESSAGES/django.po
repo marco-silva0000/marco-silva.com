@@ -149,6 +149,9 @@ msgstr "1 post in aghaidh an lae"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Ailíniú Amháin (Fógraíonn \"MAITH\" vs \"OLC\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Glacadh leis na Téarmaí"
 
@@ -580,6 +583,9 @@ msgstr "Glac"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Glactar le comhchiallaigh/saincheisteanna Béarla"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Rochtain Diúltaithe"
@@ -2840,6 +2846,9 @@ msgstr "Tá do sheal agatsa! Clóigh do chnéad:"
 msgid "Item Label"
 msgstr "Lipéad Mír"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Giota"
 
@@ -4478,6 +4487,9 @@ msgstr "Cuir do cheann síos agus dún do shúile. Éist le guth an Máistir Clu
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Comhthéacs Cheist / Tábla (Roghnach):"
 
@@ -5420,6 +5432,12 @@ msgstr "Uimhir Phlúrálach Shimplí (Aon Chéim)"
 msgid "Single Device (Couch)"
 msgstr "Aon Fheistín (Couch)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Scileanna"
 
@@ -5473,6 +5491,9 @@ msgstr "Amhrán"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "An bhfuil gach imreoir a shórtáil de réir aibítreamh timpeall an bhord?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Spáinnis"
@@ -6679,6 +6700,9 @@ msgstr "Cé a vótáil le LÉIGINT {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Cé ar mian leis/léith {target} a ainmniú?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Comharsana shémantacha Wikisaurus / Wiktionary"

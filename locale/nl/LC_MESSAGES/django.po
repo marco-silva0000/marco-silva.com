@@ -149,6 +149,9 @@ msgstr "1 bericht per dag"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Alleen gezindheid (Kondigt \"GOED\" vs \"KWAAD\" aan)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Aanvaarding van voorwaarden"
 
@@ -580,6 +583,9 @@ msgstr "Accepteren"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Engelse synoniemen/varianten geaccepteerd"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Toegang geweigerd"
@@ -2840,6 +2846,9 @@ msgstr "Het is jouw beurt! Typ je aanwijzing:"
 msgid "Item Label"
 msgstr "Itemlabel"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Jester"
 
@@ -4478,6 +4487,9 @@ msgstr "Zet je hoofd omlaag en sluit je ogen. Luister naar de stem van de Game M
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Vraag / tafelcontext (optioneel):"
 
@@ -5420,6 +5432,12 @@ msgstr "Simpele meerderheid (enkele fase)"
 msgid "Single Device (Couch)"
 msgstr "Eén apparaat (couch)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Vaardigheden"
 
@@ -5473,6 +5491,9 @@ msgstr "Nummer"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Alle spelers alfabetisch rond de tafel sorteren?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Spaans"
@@ -6679,6 +6700,9 @@ msgstr "Wie stemt om {target} te ELIMINEREN?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Wie wil {target} nomineren?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semantische buren"

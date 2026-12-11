@@ -149,6 +149,9 @@ msgstr "하루 1개 게시물"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — 성향만 (공지: \"GOOD\" vs \"EVIL\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. 이용약관 동의"
 
@@ -580,6 +583,9 @@ msgstr "수락"
 
 msgid "Accepted English synonyms/variants"
 msgstr "영어 동의어/변형 허용"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "접근이 거부되었습니다"
@@ -2840,6 +2846,9 @@ msgstr "당신의 차례입니다! 힌트를 입력하세요:"
 msgid "Item Label"
 msgstr "아이템 라벨"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "광대"
 
@@ -4478,6 +4487,9 @@ msgstr "고개를 숙이고 눈을 감으세요. 게임 마스터의 목소리�
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "질문/테이블 맥락 (선택사항):"
 
@@ -5420,6 +5432,12 @@ msgstr "단순 다수결 (단일 단계)"
 msgid "Single Device (Couch)"
 msgstr "단일 기기 (카우치)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "기술"
 
@@ -5473,6 +5491,9 @@ msgstr "노래"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "모든 플레이어를 테이블에서 알파벳 순으로 정렬할까요?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "스페인어"
@@ -6679,6 +6700,9 @@ msgstr "누가 {target}을(를) 제거(ELIMINATE)하는 데 투표하나요?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "누가 {target}을(를) 지명하고 싶으신가요?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "위키사우루스 / 위키셔너리 의미 인접어"

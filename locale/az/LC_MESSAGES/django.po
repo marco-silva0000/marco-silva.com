@@ -149,6 +149,9 @@ msgstr "Gündə 1 paylaşım"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Yalnız Tərəf (\"YAXŞI\" və ya \"PİS\" olduğu elan edilir)"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Şərtlərin Qəbulu"
 
@@ -580,6 +583,9 @@ msgstr "Qəbul et"
 
 msgid "Accepted English synonyms/variants"
 msgstr "İngilis sinonim/variantları qəbul edildi"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Giriş Qadağandır"
@@ -2840,6 +2846,9 @@ msgstr "Sizin növbənizdir! İpucunuzu yazın:"
 msgid "Item Label"
 msgstr "Element Etiketi"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Soyqırımcı"
 
@@ -4478,6 +4487,9 @@ msgstr "Başınızı aşağı salın və gözlərinizi yumun. Game Master-in sə
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Sual / Masa Konteksti (İxtiyari):"
 
@@ -5420,6 +5432,12 @@ msgstr "Sadə Çoxluq (Tək Mərhələ)"
 msgid "Single Device (Couch)"
 msgstr "Tək Cihaz (Kouch)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Bacarıqlar"
 
@@ -5473,6 +5491,9 @@ msgstr "Mahnı"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Bütün oyunçuları masada əlifba sırası ilə sıralamaq?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "İspan dili"
@@ -6679,6 +6700,9 @@ msgstr "Kim {target}-i ELİMİNASİYA üçün səs verir?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Kim {target}-i nominasiya etmək istəyir?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semantik qonşuları"

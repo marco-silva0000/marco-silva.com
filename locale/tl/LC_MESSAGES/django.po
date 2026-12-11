@@ -149,6 +149,9 @@ msgstr "1 post kada araw"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Alignment Lamang (Iniaanunsyo ang \"MABUTI\" vs \"MASAMA\")"
 
+msgid "1-based slot number."
+msgstr ""
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Pagtanggap sa mga Tuntunin"
 
@@ -580,6 +583,9 @@ msgstr "Tanggapin"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Tinanggap na mga kataga/baryante sa Ingles"
+
+msgid "Accepted aliases, one per line."
+msgstr ""
 
 msgid "Access Denied"
 msgstr "Tanggihan ang Akses"
@@ -2840,6 +2846,9 @@ msgstr "Ikaw ang may turn! I-type ang iyong clue:"
 msgid "Item Label"
 msgstr "Label ng Item"
 
+msgid "Item count; slots must run 1..n."
+msgstr ""
+
 msgid "Jester"
 msgstr "Joker"
 
@@ -4478,6 +4487,9 @@ msgstr "Ituom ang ulo mo at isara ang iyong mga mata. Makinig sa boses ng Game M
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Tanong / Konteksto ng Table (Opsiyonal):"
 
@@ -5420,6 +5432,12 @@ msgstr "Simpleng Plurality (Isang Yugto)"
 msgid "Single Device (Couch)"
 msgstr "Isang Device (Couch)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr ""
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr ""
+
 msgid "Skills"
 msgstr "Mga Kasanayan"
 
@@ -5473,6 +5491,9 @@ msgstr "Kanta"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Ayusin lahat ng manlalaro ayon sa alpabeto sa paligid ng mesa?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Spanish"
 msgstr "Espanyol"
@@ -6679,6 +6700,9 @@ msgstr "Sino ang boboto na ELIMINAHIN si {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Sino ang gustong mag-nominar kay {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr ""
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semantic neighbors"

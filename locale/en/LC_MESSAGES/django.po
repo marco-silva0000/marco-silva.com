@@ -149,6 +149,9 @@ msgstr "1 post per day"
 msgid "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 msgstr "1 — Alignment Only (Announces \"GOOD\" vs \"EVIL\")"
 
+msgid "1-based slot number."
+msgstr "1-based slot number."
+
 msgid "1. Acceptance of Terms"
 msgstr "1. Acceptance of Terms"
 
@@ -580,6 +583,9 @@ msgstr "Accept"
 
 msgid "Accepted English synonyms/variants"
 msgstr "Accepted English synonyms/variants"
+
+msgid "Accepted aliases, one per line."
+msgstr "Accepted aliases, one per line."
 
 msgid "Access Denied"
 msgstr "Access Denied"
@@ -2834,6 +2840,9 @@ msgstr "It's your turn! Type your clue:"
 msgid "Item Label"
 msgstr "Item Label"
 
+msgid "Item count; slots must run 1..n."
+msgstr "Item count; slots must run 1..n."
+
 msgid "Jester"
 msgstr "Jester"
 
@@ -4463,6 +4472,9 @@ msgstr "Put your head down and close your eyes. Listen to the Game Master's voic
 msgid "Q:"
 msgstr "Q:"
 
+msgid "QA review summary / structural problems (context for the fixer)."
+msgstr "QA review summary / structural problems (context for the fixer)."
+
 msgid "Question / Table Context (Optional):"
 msgstr "Question / Table Context (Optional):"
 
@@ -5396,6 +5408,12 @@ msgstr "Simple Plurality (Single Stage)"
 msgid "Single Device (Couch)"
 msgstr "Single Device (Couch)"
 
+msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+msgstr "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
+
+msgid "Site pack id, e.g. kysymykset."
+msgstr "Site pack id, e.g. kysymykset."
+
 msgid "Skills"
 msgstr "Skills"
 
@@ -5449,6 +5467,9 @@ msgstr "Song"
 
 msgid "Sort all players alphabetically around the table?"
 msgstr "Sort all players alphabetically around the table?"
+
+msgid "Source photo stem, e.g. IMG_1808."
+msgstr "Source photo stem, e.g. IMG_1808."
 
 msgid "Spanish"
 msgstr "Spanish"
@@ -6649,6 +6670,9 @@ msgstr "Who votes to ELIMINATE {target}?"
 
 msgid "Who wants to nominate {target}?"
 msgstr "Who wants to nominate {target}?"
+
+msgid "Why the card_processor ingest bridge held this card back."
+msgstr "Why the card_processor ingest bridge held this card back."
 
 msgid "Wikisaurus / Wiktionary semantic neighbors"
 msgstr "Wikisaurus / Wiktionary semantic neighbors"
