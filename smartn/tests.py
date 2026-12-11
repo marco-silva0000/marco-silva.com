@@ -268,6 +268,107 @@ class TestSmartNBrokenCardWorkflow:
         call_command("import_broken_cards", "--staging", str(staging), "--deck-dir", str(deck_dir))
         assert SmartNCard.objects.count() == 2
 
+    def test_update_mode_overwrites_and_gates_status(self, tmp_path):
+        import json
+
+        from django.core.management import call_command
+
+        from smartn.models import SmartNCard
+
+        deck_dir = tmp_path / "deck_v2"
+        deck_dir.mkdir()
+        good = {
+            "id": "sn_historia_901",
+            "pack": "historia",
+            "prompt": "Fixed by the pipeline?",
+            "type": "match",
+            "n": 2,
+            "items": [
+                _deck_item(slot=1, label="L1", value="Green", aliases=["vihreä"]),
+                _deck_item(slot=2, label="L2", value="Blue"),
+            ],
+        }
+        incomplete = {
+            "id": "sn_historia_902",
+            "pack": "historia",
+            "prompt": "Still gaps?",
+            "type": "match",
+            "n": 2,
+            "items": [
+                _deck_item(slot=1, label="L1", value="Green"),
+                _deck_item(slot=2, label="", value="", explanation=""),
+            ],
+        }
+        (deck_dir / "IMG_9001.json").write_text(json.dumps(good))
+        (deck_dir / "IMG_9002.json").write_text(json.dumps(incomplete))
+
+        self._make_card(stem="IMG_9001", prompt="old prompt")
+        self._make_card(stem="IMG_9002", deck_id="sn_historia_902", n=2)
+        self._make_card(stem="IMG_9003", deck_id="sn_historia_903", status="fixed", n=2)
+
+        manifest_path = tmp_path / "_regenerated.json"
+        manifest_path.write_text(
+            json.dumps(
+                [
+                    {
+                        "stem": "IMG_9001",
+                        "pack": "historia",
+                        "file": "IMG_9001.json",
+                        "qa_ok": True,
+                        "summary": "clean now",
+                    },
+                    {
+                        "stem": "IMG_9002",
+                        "pack": "historia",
+                        "file": "IMG_9002.json",
+                        "qa_ok": True,
+                        "summary": "gap remains",
+                    },
+                    {
+                        "stem": "IMG_9003",
+                        "pack": "historia",
+                        "file": "IMG_9001.json",
+                        "qa_ok": True,
+                        "summary": "operator card",
+                    },
+                ]
+            )
+        )
+
+        call_command(
+            "import_broken_cards",
+            "--update-manifest",
+            str(manifest_path),
+            "--update-deck-dir",
+            str(deck_dir),
+        )
+
+        one = SmartNCard.objects.get(stem="IMG_9001")
+        assert one.status == "fixed"
+        assert one.prompt == "Fixed by the pipeline?"
+        assert one.type == "match" and one.n == 2 and one.items.count() == 2
+        assert one.items.get(slot=1).aliases == "vihreä"
+        assert one.source_notes == "clean now"
+
+        # qa_ok but structurally incomplete: stays broken for the admin
+        two = SmartNCard.objects.get(stem="IMG_9002")
+        assert two.status == "broken"
+
+        # operator-fixed cards are never overwritten without --force
+        three = SmartNCard.objects.get(stem="IMG_9003")
+        assert three.status == "fixed" and three.prompt == "Test prompt?"
+
+        call_command(
+            "import_broken_cards",
+            "--update-manifest",
+            str(manifest_path),
+            "--update-deck-dir",
+            str(deck_dir),
+            "--force",
+        )
+        three.refresh_from_db()
+        assert three.prompt == "Fixed by the pipeline?"
+
     def test_fixed_cards_merge_into_get_deck(self):
         from smartn.models import SmartNCard
 
