@@ -4,6 +4,16 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v188] - 2026-12-12
+
+### Changed
+- **SmartN: Digitized Smart10 Decks Regenerated with the Audited `card_processor` Pipeline** (`smartn/decks/digitized_*.py`; card_processor branch `audit-fixes` @ `1068781`):
+  - Printed check/cross symbols are now the answer key: 64 previously missed marks recovered (thin red crosses on the historia deck, checks hidden behind card doodles), and stage 2 forces `is_correct` / Yes-No to the print instead of the LLM's world knowledge.
+  - Answer-ball colours measured in CIE Lab (HSV misread orange as red, yellow as orange, black/navy as blue/purple). Slot geometry is fitted to the regular spoke grid, so stray strokes no longer misassign slots. Order-card ranks, grey-deck answers and truncated or garbled choices are re-read from tight label crops.
+  - No-fabrication policy end to end: empty answers are no longer filled in by the LLM; such cards stay out of the static decks.
+  - Static digitized cards: 478 (historia 92, internetkulture 86, kysymykset 150, luonto 67, sciencefi 83; was 521). The 67 cards already managed in the database are excluded from the static modules and their ids are never reused. Cards held back by the QA gate or structural checks are imported as `broken` drafts for the admin; the existing broken cards receive the regenerated content via `import_broken_cards --update-manifest`.
+- `website/version.py` `VERSION_COUNTER` brought in line with `VERSION` (it was left at 186 in v187).
+
 ## [v187] - 2026-12-11
 
 ### Added
