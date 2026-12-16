@@ -7,6 +7,8 @@
     "prompt": "Which of these countries border Germany?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -132,6 +134,8 @@
     "prompt": "Capital cities starting with the letter 'B'",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -250,6 +254,8 @@
     "prompt": "Countries located entirely in the Southern Hemisphere",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -366,6 +372,8 @@
     "prompt": "World's longest rivers: Order by length (1 = Longest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -495,6 +503,8 @@
     "prompt": "Which of these countries are completely landlocked (have no ocean coastline)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -616,6 +626,8 @@
     "prompt": "Is the listed city the official national capital of its country?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -733,6 +745,8 @@
     "prompt": "Which of these countries share a direct land border with Brazil?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -847,6 +861,8 @@
     "prompt": "Does the Equator (0° latitude) pass directly through the land territory of this country?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -963,6 +979,8 @@
     "prompt": "Does this island nation have ZERO international land borders with any other country?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1081,6 +1099,8 @@
     "prompt": "Does the national flag of this country contain ZERO blue?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1200,6 +1220,8 @@
     "prompt": "Does the Danube River flow through or along the border of this European country?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1321,6 +1343,8 @@
     "prompt": "Does this country have a natural coastline on the Mediterranean Sea (including its sub-seas)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1439,6 +1463,8 @@
     "prompt": "Does the mainland territory of this country observe only a SINGLE official standard time zone?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1555,6 +1581,8 @@
     "prompt": "Which of these U.S. states have a coastline on the Gulf of Mexico?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1670,6 +1698,8 @@
     "prompt": "UNESCO World Heritage Sites: Is the landmark located in the country paired with it?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1792,6 +1822,8 @@
     "prompt": "Mountain Ranges of the World: Is this mountain range located on the continent specified?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1911,6 +1943,8 @@
     "prompt": "Deserts of the World: Is the geographical statement about this desert factually true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2033,6 +2067,8 @@
     "prompt": "Is this national capital city situated directly on an ocean or sea coast?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2151,6 +2187,8 @@
     "prompt": "Microstates, Enclaves & Exclaves: Is this geographical statement factually true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2268,6 +2306,8 @@
     "prompt": "Straits & Canals: Does this maritime chokepoint directly connect the two bodies of water listed?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2394,6 +2434,8 @@
     "prompt": "Rivers & Capitals: Does this river flow directly through the capital city paired with it?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2525,6 +2567,8 @@
     "prompt": "Is this European country geographically located on either the Scandinavian or Iberian Peninsula?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2643,6 +2687,8 @@
     "prompt": "World's 10 Largest Countries by Total Area: Order from 1 (Largest) to 10",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2769,6 +2815,8 @@
     "prompt": "Major Islands of the World: Order by Land Area (1 = Largest Island)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2897,6 +2945,8 @@
     "prompt": "World Capitals by Longitude: Order from West to East (1 = Furthest West, 10 = Furthest East)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3026,6 +3076,8 @@
     "prompt": "Famous Mountain Summits: Official Elevation Above Sea Level (in meters)",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3155,6 +3207,8 @@
     "prompt": "International Land Borders: How many distinct countries share a direct land border with each nation?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3284,6 +3338,8 @@
     "prompt": "Major Seas and Bays of the World: Match each to its parent Ocean",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3406,6 +3462,8 @@
     "prompt": "Sovereign Countries of the World: Match each nation to its Continent",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,

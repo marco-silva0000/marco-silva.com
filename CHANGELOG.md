@@ -4,6 +4,16 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v190] - 2026-12-16
+
+### Added
+- **SmartN: Two-Pass Local LLM Cultural QA & Difficulty Categorization (All 757 Cards)**:
+  - Added `scripts/classify_smartn_decks.py` using CT 104 local LLM (`qwen4:35b`, zero cloud tokens):
+    - **Pass 1 (`is_finnish_specific`)**: Evaluated all 757 cards without pack-name or alias leakage, flagging **136/757** (`18.0%`) cards requiring Finland-specific domestic knowledge (`0/164` curated; `72/198` `kysymykset`, `32/92` `luonto`, `16/102` `internetkulture`, `14/100` `sciencefi`, `2/101` `historia`) and **621/757** (`82.0%`) international cards.
+    - **Pass 2 (`difficulty`)**: Categorized all 757 cards for an international trivia audience across **107 easy**, **306 medium**, **194 hard**, and **150 very_hard** (with all 136 Finnish-specific cards kept in the deck and deterministically set to `very_hard`).
+  - Added `is_finnish_specific` and `difficulty` (`Difficulty`: `easy`, `medium`, `hard`, `very_hard`) fields to `SmartNCard` (`smartn/models.py`), schema migration `0004_card_difficulty_and_finnish_flag`, and backfill migration `0005_backfill_difficulty_and_finnish_flag`.
+  - Exposed `difficulty` and `is_finnish_specific` in `SmartNCardAdmin` (`list_display`, `list_filter`, `"Classification"` fieldset, plus `mark_finnish_specific` / `unmark_finnish_specific` bulk actions), `sync_smartn_cards`, and `get_deck(difficulty_filter=..., exclude_finnish_specific=...)`.
+
 ## [v189] - 2026-12-16
 
 ### Changed

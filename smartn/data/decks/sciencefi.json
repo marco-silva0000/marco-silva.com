@@ -7,6 +7,8 @@
     "prompt": "A shape or solid that has only straight sides (no curved surfaces)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -119,6 +121,8 @@
     "prompt": "Where is the following muscle located?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -240,6 +244,8 @@
     "prompt": "Finnish research stations from south to north (1 = southernmost)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -357,6 +363,8 @@
     "prompt": "In which century did each explorer make the majority of their exploration voyages?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -481,6 +489,8 @@
     "prompt": "Rank these human bones from head to toe (1 = topmost)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -592,6 +602,8 @@
     "prompt": "Put these audio inventions in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -710,6 +722,8 @@
     "prompt": "Which decade is each sci-fi comedy from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -836,6 +850,8 @@
     "prompt": "Rank these units of length by size (1 = smallest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -947,6 +963,8 @@
     "prompt": "Which of these elements are classified as noble gases?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1061,6 +1079,8 @@
     "prompt": "Which SI unit (base or derived) measures which physical quantity?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1182,6 +1202,8 @@
     "prompt": "Which decade was this pioneering achievement from?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1303,6 +1325,8 @@
     "prompt": "Put the history of spaceflight in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1420,6 +1444,8 @@
     "prompt": "Was a known astronomer?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1533,6 +1559,8 @@
     "prompt": "Was it invented in the 1800s or the 1900s?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1656,6 +1684,8 @@
     "prompt": "Which of these elements are classified as precious metals?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1767,6 +1797,8 @@
     "prompt": "A person who has significantly influenced psychology",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1883,6 +1915,8 @@
     "prompt": "Which medical specialty is the research area of…?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2005,6 +2039,8 @@
     "prompt": "Is it an optical device?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2116,6 +2152,8 @@
     "prompt": "Fire can be ignited by...",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2227,6 +2265,8 @@
     "prompt": "Was a vaccine for this disease invented in the 1800s or the 1900s?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2338,6 +2378,8 @@
     "prompt": "What nationality is this famous mathematician?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2461,6 +2503,8 @@
     "prompt": "Was a known philosopher?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2574,6 +2618,8 @@
     "prompt": "Was it invented in the 1600s or the 1700s?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2695,6 +2741,8 @@
     "prompt": "Is it a synthetic fibre?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2806,6 +2854,8 @@
     "prompt": "Most common elements in the Milky Way galaxy (1 = most common)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2917,6 +2967,8 @@
     "prompt": "Natural science or social science?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3048,6 +3100,8 @@
     "prompt": "Which of these are medical inventions from the 1800s?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3160,6 +3214,8 @@
     "prompt": "Which language does the word for 'computer' come from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3282,6 +3338,8 @@
     "prompt": "Is it a prime number?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -3394,6 +3452,8 @@
     "prompt": "Rank these gases by their concentration in the Earth's atmosphere (1 = most abundant)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3505,6 +3565,8 @@
     "prompt": "Which unit of measurement?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3616,6 +3678,8 @@
     "prompt": "Has been a cosmonaut?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3737,6 +3801,8 @@
     "prompt": "Is it a painkiller?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3849,6 +3915,8 @@
     "prompt": "What does this branch of biology study?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3970,6 +4038,8 @@
     "prompt": "Finnish universities in order of founding (1 = oldest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -4084,6 +4154,8 @@
     "prompt": "Was/were known as an economist?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -4196,6 +4268,8 @@
     "prompt": "Is this an Ivy League university in the United States?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -4310,6 +4384,8 @@
     "prompt": "An element whose name starts with a different letter than its chemical symbol",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -4429,6 +4505,8 @@
     "prompt": "Is it a branch of mathematics?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4541,6 +4619,8 @@
     "prompt": "Has been awarded the title of Archiater (Professor Emeritus)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -4652,6 +4732,8 @@
     "prompt": "Single star or constellation?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4777,6 +4859,8 @@
     "prompt": "Inventions that Leonardo da Vinci already sketched or conceived",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4888,6 +4972,8 @@
     "prompt": "Metal or nonmetal?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -5009,6 +5095,8 @@
     "prompt": "Which field of science does each research institute belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5144,6 +5232,8 @@
     "prompt": "Has this Finnish president obtained a doctoral degree?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5276,6 +5366,8 @@
     "prompt": "Order the following Southern Finnish coastal weather stations from east to west (1 = easternmost)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5387,6 +5479,8 @@
     "prompt": "Is the cause of the disease a virus or a bacterium?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -5504,6 +5598,8 @@
     "prompt": "What colour shade?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -5625,6 +5721,8 @@
     "prompt": "Was / was not a well-known sociologist?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5739,6 +5837,8 @@
     "prompt": "Which of these statements about teeth are true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5850,6 +5950,8 @@
     "prompt": "Is the substance a solid, liquid, or gas at room temperature?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5961,6 +6063,8 @@
     "prompt": "Is it a laboratory tool?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -6074,6 +6178,8 @@
     "prompt": "A temperature scale named after its inventor",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -6192,6 +6298,8 @@
     "prompt": "Rank the substances by pH value (1 = most acidic, 10 = most alkaline)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -6304,6 +6412,8 @@
     "prompt": "Was/were they Finnish Academy professors?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -6415,6 +6525,8 @@
     "prompt": "Is it a scientific publication?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -6528,6 +6640,8 @@
     "prompt": "Explored the Arctic region",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6641,6 +6755,8 @@
     "prompt": "Which Nordic country is this invention or application from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -6762,6 +6878,8 @@
     "prompt": "Was an ancient Greek philosopher?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6880,6 +6998,8 @@
     "prompt": "Alloy or plastic?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7001,6 +7121,8 @@
     "prompt": "Large numbers in order of magnitude (1 = smallest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7113,6 +7235,8 @@
     "prompt": "Space objects in discovery order (1 = earliest discovery)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7232,6 +7356,8 @@
     "prompt": "What does this field of study examine?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7353,6 +7479,8 @@
     "prompt": "Who has received the Nobel Prize in science?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7467,6 +7595,8 @@
     "prompt": "What is the first name of the famous researcher?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -7588,6 +7718,8 @@
     "prompt": "Works at a university (not in all of them)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -7699,6 +7831,8 @@
     "prompt": "Which celestial body have these space probes primarily studied?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7827,6 +7961,8 @@
     "prompt": "Is this a part of the eye?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7938,6 +8074,8 @@
     "prompt": "What university degree does the abbreviation stand for?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -8059,6 +8197,8 @@
     "prompt": "Is this a surgical instrument?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8171,6 +8311,8 @@
     "prompt": "A silver-coloured element",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -8282,6 +8424,8 @@
     "prompt": "In which decade was each of these science fiction films (original version) first released?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8410,6 +8554,8 @@
     "prompt": "Science fiction writers by birth year (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8526,6 +8672,8 @@
     "prompt": "What is…?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8640,6 +8788,8 @@
     "prompt": "Is this a concept in economics?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -8753,6 +8903,8 @@
     "prompt": "Order the types of electromagnetic radiation by wavelength (1 = shortest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -8864,6 +9016,8 @@
     "prompt": "Is it a term in physics?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -8978,6 +9132,8 @@
     "prompt": "Archaeological discoveries in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9089,6 +9245,8 @@
     "prompt": "Parts of a microscope",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -9203,6 +9361,8 @@
     "prompt": "Which of these are concepts in statistics?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9314,6 +9474,8 @@
     "prompt": "What is…?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -9435,6 +9597,8 @@
     "prompt": "Which academic field of study does each student organisation at the University of Helsinki belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -9557,6 +9721,8 @@
     "prompt": "What does this measuring device measure?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9678,6 +9844,8 @@
     "prompt": "In which country is the university located?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9799,6 +9967,8 @@
     "prompt": "Which of these are parts of the human brain?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9911,6 +10081,8 @@
     "prompt": "Which country is each pharmaceutical company from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10035,6 +10207,8 @@
     "prompt": "Which academic field does each sub-discipline belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10157,6 +10331,8 @@
     "prompt": "Rank these epidemics/pandemics in chronological order of when they first emerged (1 = earliest).",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10268,6 +10444,8 @@
     "prompt": "Is this person a known researcher of Uralic languages?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -10394,6 +10572,8 @@
     "prompt": "Is it a subfield of physics?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10505,6 +10685,8 @@
     "prompt": "Who has received the Nobel Prize twice?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10617,6 +10799,8 @@
     "prompt": "Which economics term?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10739,6 +10923,8 @@
     "prompt": "In which decade was this invention introduced?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10852,6 +11038,8 @@
     "prompt": "A researcher after whom a chemical element has been named",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10972,6 +11160,8 @@
     "prompt": "A fictional doctor on television",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11083,6 +11273,8 @@
     "prompt": "Who explored the Antarctic region?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -11198,6 +11390,8 @@
     "prompt": "Dominant or recessive inherited trait?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -11329,6 +11523,8 @@
     "prompt": "Is it a concept in mathematics?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11440,6 +11636,8 @@
     "prompt": "What colour is this metal in a flame test?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -11562,6 +11760,8 @@
     "prompt": "Is it a metalloid or a nonmetal?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,

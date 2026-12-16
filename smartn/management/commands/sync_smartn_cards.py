@@ -115,6 +115,8 @@ class Command(BaseCommand):
             deck_id = c["id"]
             stem = (c.get("stem") or "").strip() or None
             source = c.get("source") or (SmartNCard.Source.DIGITIZED if stem else SmartNCard.Source.CURATED)
+            is_finnish_specific = bool(c.get("is_finnish_specific", False))
+            difficulty = c.get("difficulty") or SmartNCard.Difficulty.MEDIUM
             problems = _card_structural_problems(c)
             status = SmartNCard.Status.DRAFT if problems else SmartNCard.Status.PUBLISHED
 
@@ -137,6 +139,8 @@ class Command(BaseCommand):
                 existing.prompt = c["prompt"]
                 existing.type = c["type"]
                 existing.n = c.get("n", len(c.get("items", [])))
+                existing.is_finnish_specific = is_finnish_specific
+                existing.difficulty = difficulty
                 existing.status = status
                 existing.notes = "; ".join(problems) if problems else existing.notes
                 existing.save()
@@ -169,6 +173,8 @@ class Command(BaseCommand):
                     prompt=c["prompt"],
                     type=c["type"],
                     n=c.get("n", len(c.get("items", []))),
+                    is_finnish_specific=is_finnish_specific,
+                    difficulty=difficulty,
                     status=status,
                     notes="; ".join(problems) if problems else "",
                 )

@@ -33,6 +33,8 @@ def load_seed_questions() -> list[dict[str, Any]]:
                     "prompt": card["prompt"],
                     "type": card["type"],
                     "n": card["n"],
+                    "is_finnish_specific": bool(card.get("is_finnish_specific", False)),
+                    "difficulty": card.get("difficulty", "medium"),
                     "items": card["items"],
                 }
             )
@@ -73,8 +75,10 @@ def get_deck(
     count_filter: str = "all",
     type_filter: str = "all",
     lang: str | None = None,
+    difficulty_filter: str = "all",
+    exclude_finnish_specific: bool = False,
 ) -> list[dict[str, Any]]:
-    """Return filtered questions matching the desired pack, answer count, and question type.
+    """Return filtered questions matching pack, answer count, type, and difficulty.
 
     Reads published cards from the database (falling back to the JSON seed
     catalog when the DB is unavailable or unseeded). When *lang* is a locale
@@ -101,5 +105,19 @@ def get_deck(
             type_deck_all = [q for q in base if q.get("type") == type_filter]
             if type_deck_all:
                 deck = type_deck_all
+
+    if exclude_finnish_specific:
+        non_fi_deck = [q for q in deck if not q.get("is_finnish_specific")]
+        if non_fi_deck:
+            deck = non_fi_deck
+
+    if difficulty_filter and difficulty_filter != "all":
+        diff_deck = [q for q in deck if q.get("difficulty") == difficulty_filter]
+        if diff_deck:
+            deck = diff_deck
+        else:
+            diff_deck_all = [q for q in base if q.get("difficulty") == difficulty_filter]
+            if diff_deck_all:
+                deck = diff_deck_all
 
     return localize_deck(deck, lang)

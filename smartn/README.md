@@ -43,8 +43,9 @@ SmartN is a real-time multiplayer trivia game built on Django Channels, Redis, a
 
 ### Question Decks & Localization (Reference)
 - **Database Single Source of Truth (`smartn/models.py`)**: All 757 cards (164 curated + 593 digitized) live in `SmartNCard` and `SmartNCardItem` and are managed directly in the Django admin (`SmartN cards`). `get_deck()` queries `status=published` rows directly; `status=draft` rows are editable drafts hidden from gameplay. `published` always enforces structural playability (`structural_problems()`).
-- **Canonical Seed Files (`smartn/data/decks/*.json`)**: 11 JSON pack files (one per pack) seed the database via migrations (`0003_seed_all_smartn_cards`) and `manage.py sync_smartn_cards`. `SMARTN_QUESTIONS` exposes the seed catalog for offline scripts (`scripts/translate_smartn_decks.py`), and `_base_deck()` falls back to it only when the database is unavailable or unseeded.
-- `get_deck(pack_filter, count_filter, type_filter, lang)` localizes cards when `lang` has a catalog in `smartn/data/deck_i18n/<lang>.json` (see the catalog `README.md` there); missing fields fall back to English per field. Aliases always keep the original Finnish/English print forms.
+- **Card Classification Fields**: Every card stores `is_finnish_specific` (`bool`; `true` when fair play requires Finland-specific domestic cultural, geographic, or language knowledge) and `difficulty` (`easy`, `medium`, `hard`, `very_hard` calibrated for an international audience; `is_finnish_specific=true` always sets `difficulty="very_hard"` while keeping the card in the deck).
+- **Canonical Seed Files (`smartn/data/decks/*.json`)**: 11 JSON pack files (one per pack) seed the database via migrations (`0003_seed_all_smartn_cards`, `0005_backfill_difficulty_and_finnish_flag`) and `manage.py sync_smartn_cards`. `SMARTN_QUESTIONS` exposes the seed catalog for offline scripts (`scripts/translate_smartn_decks.py`), and `_base_deck()` falls back to it only when the database is unavailable or unseeded.
+- `get_deck(pack_filter, count_filter, type_filter, lang, difficulty_filter="all", exclude_finnish_specific=False)` supports filtering by `difficulty_filter` and `exclude_finnish_specific`, and localizes cards when `lang` has a catalog in `smartn/data/deck_i18n/<lang>.json` (see the catalog `README.md` there); missing fields fall back to English per field. Aliases always keep the original Finnish/English print forms.
 
 ---
 
@@ -98,3 +99,14 @@ All 757 SmartN cards (curated, digitized, and manually authored) are stored in P
    ```
    Pass `--reset-digitized` to cleanly replace all `source=digitized` cards; `source=manual` cards are never overwritten.
 4. **Verify**: `USE_SQLITE=1 uv run python -c "import django; django.setup(); from smartn.questions import get_deck; print(len(get_deck()))"` returns the live published count.
+
+### How to Classify Card Finnish-Specificity and Difficulty
+Prerequisites: CT 104 local LLM reachable (`LOCAL_LLM_URL`, default `http://192.168.1.104:11434/v1`).
+1. Smoke-test on one pack without modifying JSON files:
+   `uv run python scripts/classify_smartn_decks.py --packs food --dry-run`
+2. Run both QA passes across all 11 packs (Pass 1 sets `is_finnish_specific`; Pass 2 sets `difficulty` and clamps Finnish-specific cards to `very_hard`):
+   `uv run python scripts/classify_smartn_decks.py --pass both`
+3. Sync the updated JSON fields into the database catalog:
+   `uv run python manage.py sync_smartn_cards --overwrite`
+4. Verify in Python that all 757 cards carry valid `is_finnish_specific` and `difficulty` values:
+   `USE_SQLITE=1 uv run python -c "import django; django.setup(); from smartn.questions import get_deck; print(len(get_deck(exclude_finnish_specific=True)))"`

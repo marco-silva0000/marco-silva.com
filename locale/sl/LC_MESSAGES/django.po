@@ -1901,6 +1901,9 @@ msgstr "Vsak imenovan igralec ima na voljo omejen čas, da mestanom prikaže svo
 msgid "Each player secretly receives numbered cards from 1 to 100. Work together to play them into the central timeline in ascending order without ever revealing your exact number! Discuss and share clues based on the round's spectrum."
 msgstr "Vsak igralec skrivaj prejme oštevilčene kartice od 1 do 100. Delujte skupaj, da jih igrate v centralno časovnico naraščajoče vrstne redi, ne da bi kdaj razkrili svojo točno številko! Pogovarjajte se in delite namige glede na spekter kroga."
 
+msgid "Easy"
+msgstr "Lahko"
+
 msgid "Easy Letters Only (Skip Q, X, Z)"
 msgstr "Samo preproste črke (Preskoči Q, X, Z)"
 
@@ -2023,6 +2026,9 @@ msgstr "Napaka"
 
 msgid "Estimated count of valid answers"
 msgstr "Ocenjeno število veljavnih odgovorov"
+
+msgid "Estimated trivia difficulty for an international audience."
+msgstr ""
 
 msgid "Evaluated scan:"
 msgstr "Ocenjen sken:"
@@ -2542,6 +2548,9 @@ msgstr "Roke dvignjene"
 
 msgid "Hands raised:"
 msgstr "Dvignjene roke:"
+
+msgid "Hard"
+msgstr "Težko"
 
 msgid "Harsh (-50 pts penalty)"
 msgstr "Strogo (-50 točk kazen)"
@@ -3349,6 +3358,9 @@ msgstr "Veto župana:"
 
 msgid "Me"
 msgstr "Me"
+
+msgid "Medium"
+msgstr "Srednje"
 
 msgid "Medium (10 <= N <= 22)"
 msgstr "Srednje (10 <= N <= 22)"
@@ -4717,6 +4729,9 @@ msgstr "Preimenuj sebe"
 
 msgid "Replay"
 msgstr "Ponovitev"
+
+msgid "Requires Finland-specific cultural, geographic, or language knowledge."
+msgstr ""
 
 msgid "Reroll"
 msgstr "Ponovno vrzi"
@@ -6499,6 +6514,9 @@ msgstr "Glagol"
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Navpična goriščna točka: 0=zgoraj, 50=sredina, 100=spodaj."
+
+msgid "Very Hard"
+msgstr ""
 
 msgid "Veto"
 msgstr "Veto"

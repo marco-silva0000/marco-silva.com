@@ -7,6 +7,8 @@
     "prompt": "Planets in our Solar System: Order from closest to Sun (1 = Closest)",
     "type": "order",
     "n": 8,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -112,6 +114,8 @@
     "prompt": "Mammals that lay eggs (Monotremes) vs give live birth",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -230,6 +234,8 @@
     "prompt": "Chemical elements named after famous scientists",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -351,6 +357,8 @@
     "prompt": "Chemistry: Which of these chemical elements are Noble Gases (Group 18 of the Periodic Table)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -484,6 +492,8 @@
     "prompt": "Chemistry: Which of these chemical elements belong to the Halogen group (Group 17)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -616,6 +626,8 @@
     "prompt": "Periodic Table: Which of these elements are liquid at or just above room temperature (below 30°C / 86°F)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -750,6 +762,8 @@
     "prompt": "Solar System: Which of these natural moons orbit the planet Jupiter?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -868,6 +882,8 @@
     "prompt": "Space Exploration: Which of these spacecraft operated as wheeled surface rovers on Mars?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -988,6 +1004,8 @@
     "prompt": "Astronomy: Which of these Solar System worlds have a solid rocky or icy surface (rather than being gas or ice giants)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1107,6 +1125,8 @@
     "prompt": "Human Anatomy: Which of these bones are located in the human leg, knee, ankle, or foot?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1233,6 +1253,8 @@
     "prompt": "Biochemistry & Nutrition: Which of these vitamins are Water-Soluble (as opposed to Fat-Soluble)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1370,6 +1392,8 @@
     "prompt": "Human Physiology: Which of these organs belong to the digestive tract or accessory digestive system?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1494,6 +1518,8 @@
     "prompt": "Marine Biology: Which of these aquatic animals belong to the infraorder Cetacea (whales, dolphins, and porpoises)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1621,6 +1647,8 @@
     "prompt": "Zoology: Which of these animals are naturally VENOMOUS (actively injecting toxins via fangs, spurs, bites, or harpoons)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1747,6 +1775,8 @@
     "prompt": "Ornithology: Which of these living bird species are naturally flightless?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1870,6 +1900,8 @@
     "prompt": "Botany: Which of these plant foods are classified botanically as FRUITS (seed-bearing structures formed from a flower's ovary)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1996,6 +2028,8 @@
     "prompt": "Botany: Which of these plants are genuinely CARNIVOROUS (trapping and digesting insects or small animals for nutrients)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2120,6 +2154,8 @@
     "prompt": "Physics: Which of these physical quantities are VECTORS (defined by both magnitude and direction, unlike scalars)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2242,6 +2278,8 @@
     "prompt": "Metrology: Which of these are among the 7 official SI Base Units (rather than derived SI units)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2367,6 +2405,8 @@
     "prompt": "History of Science: Which of these scientists won the Nobel Prize TWICE?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2489,6 +2529,8 @@
     "prompt": "Wave Physics: Which of these are Electromagnetic Waves (capable of traveling through the vacuum of outer space)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2617,6 +2659,8 @@
     "prompt": "Periodic Table: Order these chemical elements by Atomic Number from lowest to highest (1 = Lowest Z, 10 = Highest Z)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2767,6 +2811,8 @@
     "prompt": "Solar System: Order these 10 worlds by mean orbital distance from the Sun (1 = Closest to Sun, 10 = Farthest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2895,6 +2941,8 @@
     "prompt": "Solar System: Order these planets and moons by equatorial diameter from largest to smallest (1 = Largest, 10 = Smallest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3025,6 +3073,8 @@
     "prompt": "Chemistry: What is the exact Atomic Number (number of protons) of each chemical element?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3167,6 +3217,8 @@
     "prompt": "Science by the Numbers: State the exact numerical value for each fundamental scientific fact",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3300,6 +3352,8 @@
     "prompt": "Vertebrate Taxonomy: Match each animal to its correct vertebrate group (Mammal, Reptile, Amphibian, or Fish)",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3443,6 +3497,8 @@
     "prompt": "Branches of Science: Match each landmark discovery and pioneer to its primary discipline (Physics, Chemistry, Biology, or Astronomy)",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,

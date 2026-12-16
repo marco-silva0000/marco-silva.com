@@ -7,6 +7,8 @@
     "prompt": "Major historical events: Century in which they occurred",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -138,6 +140,8 @@
     "prompt": "Wonders of the Ancient World: Did they really have a documented location?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -261,6 +265,8 @@
     "prompt": "Which of these Roman Emperors belonged to the founding Julio-Claudian dynasty?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -384,6 +390,8 @@
     "prompt": "Which of these ancient civilizations or empires originated in Mesopotamia (the Tigris–Euphrates river system)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -514,6 +522,8 @@
     "prompt": "Which of these historical rulers governed Ancient Egypt as Pharaoh?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -640,6 +650,8 @@
     "prompt": "Which of these ancient cities were Greek city-states (poleis) or founded as Greek colonies?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -760,6 +772,8 @@
     "prompt": "Which of these pre-Columbian cities and monuments were built by the Maya civilization?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -875,6 +889,8 @@
     "prompt": "Which of these monarchs ruled England as part of the Plantagenet or Tudor dynasties (1154–1603)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1000,6 +1016,8 @@
     "prompt": "Which of these artists were masters of the Italian Renaissance (14th–16th centuries)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1122,6 +1140,8 @@
     "prompt": "Which of these Age of Discovery explorers sailed on expeditions commissioned by the Crown of Portugal?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1241,6 +1261,8 @@
     "prompt": "Which of these US states were among the original Thirteen Colonies that declared independence in 1776?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1354,6 +1376,8 @@
     "prompt": "Which of these figures of the French Revolution were executed by guillotine?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1475,6 +1499,8 @@
     "prompt": "Which of these technological breakthroughs were invented during the Industrial Revolution era (1750–1900)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1600,6 +1626,8 @@
     "prompt": "Which of these US Presidents served in office during the 19th century (1801–1900)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1721,6 +1749,8 @@
     "prompt": "Which of these nations fought on the side of the Allied Powers (Entente) during World War I?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1845,6 +1875,8 @@
     "prompt": "Which of these major military battles or operations took place during World War II (1939–1945)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1968,6 +2000,8 @@
     "prompt": "Which of these historic treaties and accords were signed during the 20th century (1901–2000)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2090,6 +2124,8 @@
     "prompt": "Which of these world-famous archaeological monuments were built BEFORE the year 1000 CE?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2206,6 +2242,8 @@
     "prompt": "Which of these 20th-century Space Race milestones were achieved FIRST by the Soviet Union (USSR) rather than the United States?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2333,6 +2371,8 @@
     "prompt": "Which of these geopolitical crises and milestones occurred during the Cold War era (1947–1991)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2455,6 +2495,8 @@
     "prompt": "World History Timeline: Order these milestone events chronologically from earliest to latest (1 = Earliest, 10 = Latest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2595,6 +2637,8 @@
     "prompt": "US Presidents: Order these ten presidents chronologically by the start of their presidency (1 = Earliest, 10 = Latest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2727,6 +2771,8 @@
     "prompt": "20th-Century Milestones: Order these events chronologically from earliest to latest (1 = Earliest, 10 = Latest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2864,6 +2910,8 @@
     "prompt": "Landmark Dates in World History: In what exact year (CE) did each event occur?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2992,6 +3040,8 @@
     "prompt": "Royal & Imperial Regnal Numbers: What number (Roman numeral value) belongs to each famous monarch?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3130,6 +3180,8 @@
     "prompt": "Ancient & Medieval Monuments: Match each archaeological site to the empire or civilization that built it (Roman, Maya, Inca, or Khmer)",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3264,6 +3316,8 @@
     "prompt": "Ruling Dynasties of World History: Match each royal or imperial dynasty to the nation it governed (China, England, Russia, or Japan)",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,

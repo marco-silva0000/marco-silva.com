@@ -72,6 +72,12 @@ class TestSmartNQuestions:
             assert q["pack"] in valid_packs, f"Invalid pack {q.get('pack')} in {q['id']}"
             assert q["prompt"], f"Missing prompt in {q['id']}"
             assert q["type"] in valid_types, f"Invalid type {q.get('type')} in {q['id']}"
+            assert isinstance(q["is_finnish_specific"], bool), f"Missing/invalid is_finnish_specific in {q['id']}"
+            assert q["difficulty"] in {"easy", "medium", "hard", "very_hard"}, (
+                f"Invalid difficulty {q.get('difficulty')} in {q['id']}"
+            )
+            if q["is_finnish_specific"]:
+                assert q["difficulty"] == "very_hard", f"Finnish-specific card {q['id']} must be very_hard"
             assert "items" in q, f"Missing items in {q['id']}"
             assert len(q["items"]) == q.get("n", 10), f"Items count mismatch in {q['id']}"
 
@@ -99,6 +105,16 @@ class TestSmartNQuestions:
         exact_deck = get_deck(count_filter="exactly_10")
         assert len(exact_deck) == len([q for q in SMARTN_QUESTIONS if q.get("n", 10) == 10])
         assert all(q.get("n", 10) == 10 for q in exact_deck)
+
+        easy_deck = get_deck(difficulty_filter="easy")
+        assert easy_deck and all(q["difficulty"] == "easy" for q in easy_deck)
+
+        intl_deck = get_deck(exclude_finnish_specific=True)
+        assert intl_deck and all(not q["is_finnish_specific"] for q in intl_deck)
+
+        localized_deck = get_deck(pack_filter="food", difficulty_filter="medium", lang="pt")
+        assert localized_deck
+        assert all("is_finnish_specific" in q and q["difficulty"] == "medium" for q in localized_deck)
 
 
 def _deck_item(slot=1, label="Label", value="Value", is_correct=True, aliases=None, explanation="Why"):
@@ -247,6 +263,8 @@ class TestSmartNCardCatalog:
                 "prompt": "Synced prompt?",
                 "type": "match",
                 "n": 2,
+                "is_finnish_specific": True,
+                "difficulty": "very_hard",
                 "items": [
                     _deck_item(slot=1, label="L1", value="V1", aliases=["fi1"]),
                     _deck_item(slot=2, label="L2", value="V2", aliases=["fi2"]),
@@ -278,14 +296,18 @@ class TestSmartNCardCatalog:
         c950 = SmartNCard.objects.get(deck_id="sn_historia_950")
         c951 = SmartNCard.objects.get(deck_id="sn_historia_951")
         assert c950.status == SmartNCard.Status.PUBLISHED and c950.items.count() == 2
+        assert c950.is_finnish_specific is True and c950.difficulty == SmartNCard.Difficulty.VERY_HARD
         assert c951.status == SmartNCard.Status.DRAFT
 
         # Manual cards untouched and overwrite updates existing digitized cards
         seed_payload[0]["prompt"] = "Updated synced prompt?"
+        seed_payload[0]["is_finnish_specific"] = False
+        seed_payload[0]["difficulty"] = "easy"
         (decks_dir / "historia.json").write_text(json.dumps(seed_payload))
         call_command("sync_smartn_cards", "--decks-dir", str(decks_dir), "--overwrite")
         c950.refresh_from_db()
         assert c950.prompt == "Updated synced prompt?"
+        assert c950.is_finnish_specific is False and c950.difficulty == SmartNCard.Difficulty.EASY
         assert SmartNCard.objects.get(deck_id="sn_historia_952").prompt == "Manual card"
 
     def test_admin_publish_and_unpublish_actions(self):
@@ -297,6 +319,8 @@ class TestSmartNCardCatalog:
         from smartn.models import SmartNCard
 
         admin_obj = SmartNCardAdmin(SmartNCard, AdminSite())
+        assert "difficulty" in admin_obj.list_display and "is_finnish_specific" in admin_obj.list_display
+        assert "difficulty" in admin_obj.list_filter and "is_finnish_specific" in admin_obj.list_filter
         rf = RequestFactory()
         req = rf.post("/admin/smartn/smartncard/")
         req.session = {}
@@ -306,6 +330,14 @@ class TestSmartNCardCatalog:
         admin_obj.publish_cards(req, SmartNCard.objects.filter(pk=draft.pk))
         draft.refresh_from_db()
         assert draft.status == SmartNCard.Status.PUBLISHED
+
+        admin_obj.mark_finnish_specific(req, SmartNCard.objects.filter(pk=draft.pk))
+        draft.refresh_from_db()
+        assert draft.is_finnish_specific is True and draft.difficulty == SmartNCard.Difficulty.VERY_HARD
+
+        admin_obj.unmark_finnish_specific(req, SmartNCard.objects.filter(pk=draft.pk))
+        draft.refresh_from_db()
+        assert draft.is_finnish_specific is False
 
         admin_obj.unpublish_cards(req, SmartNCard.objects.filter(pk=draft.pk))
         draft.refresh_from_db()

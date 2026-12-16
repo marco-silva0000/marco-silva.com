@@ -7,6 +7,8 @@
     "prompt": "Ingredients in traditional Italian Carbonara",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -131,6 +133,8 @@
     "prompt": "Authentic Paella Valenciana: Ingredients traditionally used in Valencia's classic recipe",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -267,6 +271,8 @@
     "prompt": "French Classical Cuisine: Are these one of Auguste Escoffier's five Mother Sauces (Sauces Mères)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -389,6 +395,8 @@
     "prompt": "Botanical Classifications: Are these fruits classified as true berries in botany?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -516,6 +524,8 @@
     "prompt": "European Artisan Cheeses: Are these PDO/AOP cheeses traditionally made primarily from sheep's milk?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -634,6 +644,8 @@
     "prompt": "Portuguese Pastel de Nata: Ingredients used in an authentic Pastel de Nata",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -760,6 +772,8 @@
     "prompt": "Nightshade Family (Solanaceae): Do these edible crops belong to the nightshade plant family?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -893,6 +907,8 @@
     "prompt": "Viticulture & Wine: Are these grape varieties dark-skinned red wine grapes?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1010,6 +1026,8 @@
     "prompt": "IBA Official Cocktails: Do these classic cocktails use Gin as their primary base spirit?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1122,6 +1140,8 @@
     "prompt": "Spice Botany: Are these culinary spices harvested from the fruit, seed, or seed pod of a plant (rather than bark, root, or flower bud/stigma)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1250,6 +1270,8 @@
     "prompt": "Japanese Cuisine: Are these classic Japanese dishes primarily based on rice (rather than noodles)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1367,6 +1389,8 @@
     "prompt": "Louisiana Gumbo: Authentic foundations and ingredients of Cajun & Creole Gumbo",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1488,6 +1512,8 @@
     "prompt": "French Pastry Technique: Are these pastries made from laminated dough or choux pastry (pâte à choux)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1605,6 +1631,8 @@
     "prompt": "Brazilian Feijoada Completa: Traditional ingredients and table accompaniments",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1729,6 +1757,8 @@
     "prompt": "Coffee Science & Botany: Are these statements about coffee beans and roasting factually True?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1844,6 +1874,8 @@
     "prompt": "Mexican Gastronomy: Did these iconic dishes and preparations originate in Mexico?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1959,6 +1991,8 @@
     "prompt": "Provençal Ratatouille: Traditional vegetables and aromatics in an authentic Nice Ratatouille",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2090,6 +2124,8 @@
     "prompt": "Michelin Guide History: Have these iconic restaurants ever held the maximum Three Michelin Stars?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2205,6 +2241,8 @@
     "prompt": "Thai Green Curry Paste (Gaeng Keow Wan): Are these ingredients pounded into traditional green curry paste?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2332,6 +2370,8 @@
     "prompt": "Scoville Heat Scale: Order these chili peppers and compounds from mildest to hottest (1 = Mildest, 10 = Hottest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2461,6 +2501,8 @@
     "prompt": "Cheese Maturation & Affinage: Order these cheeses from shortest to longest typical aging duration (1 = Freshest, 10 = Longest Aged)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2587,6 +2629,8 @@
     "prompt": "Alcohol by Volume (ABV): Order these beverages from lowest to highest typical alcohol concentration (1 = Lowest ABV, 10 = Highest ABV)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2716,6 +2760,8 @@
     "prompt": "Culinary Science & Nutrition Numbers: Exact values in food chemistry and gastronomy",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2838,6 +2884,8 @@
     "prompt": "Spirits, Spices & PDO Regulations: Key numbers, percentages, and Scoville benchmarks",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2962,6 +3010,8 @@
     "prompt": "World Cheeses: Match each iconic cheese to its traditional primary milk source (Cow, Sheep, Goat, or Water Buffalo)",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3093,6 +3143,8 @@
     "prompt": "Culinary Geography: Match each traditional dish to its country of origin",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,

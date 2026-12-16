@@ -7,6 +7,8 @@
     "prompt": "Which country does this sausage come from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -140,6 +142,8 @@
     "prompt": "A city founded by Per Brahe",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -252,6 +256,8 @@
     "prompt": "Rank these Finnish lakes by depth (1 = deepest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -367,6 +373,8 @@
     "prompt": "Which Finnish cities have a crown in their coat of arms?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -480,6 +488,8 @@
     "prompt": "Which country does this Mediterranean island belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -610,6 +620,8 @@
     "prompt": "Rivers flowing in Germany",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -722,6 +734,8 @@
     "prompt": "Which city is this famous square in?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -851,6 +865,8 @@
     "prompt": "Rank these Canadian cities from west (1) to east (10)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -968,6 +984,8 @@
     "prompt": "Is it an island in Estonia?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -1079,6 +1097,8 @@
     "prompt": "What is the capital city of this Finnish region?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -1200,6 +1220,8 @@
     "prompt": "A city located on the Rhine river",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1315,6 +1337,8 @@
     "prompt": "Was there a municipality in ceded Karelia on the shore of Lake Ladoga?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -1426,6 +1450,8 @@
     "prompt": "Rank these US states from west (1) to east (10)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1539,6 +1565,8 @@
     "prompt": "Is this a French overseas territory?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1655,6 +1683,8 @@
     "prompt": "Finnish coastal cities in order (1 = northernmost)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -1766,6 +1796,8 @@
     "prompt": "Is this African country located south or north of the equator?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1898,6 +1930,8 @@
     "prompt": "Rank the Finnish–Russian border crossing points from north (1) to south (10)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -2010,6 +2044,8 @@
     "prompt": "What colour is the middle horizontal stripe on these countries' flags?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2141,6 +2177,8 @@
     "prompt": "Which of these cities lies on the route of Runo ja raja -tie (Poem and Border Road)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -2253,6 +2291,8 @@
     "prompt": "Is this a neighbouring country of China?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2367,6 +2407,8 @@
     "prompt": "Moscow or St. Petersburg sight?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2498,6 +2540,8 @@
     "prompt": "Rank these African rivers by length (1 = longest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2620,6 +2664,8 @@
     "prompt": "Which countries have an eagle in their coat of arms?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2738,6 +2784,8 @@
     "prompt": "Belongs to the island of Hawaii",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2851,6 +2899,8 @@
     "prompt": "Which countries have a lion in their coat of arms?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2962,6 +3012,8 @@
     "prompt": "Russian cities in order from east (1) to west (10)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3088,6 +3140,8 @@
     "prompt": "Which South American country is the capital city the capital of?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3215,6 +3269,8 @@
     "prompt": "In which century was the war fought?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -3378,6 +3434,8 @@
     "prompt": "Order the comic strips by their start year (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -3489,6 +3547,8 @@
     "prompt": "What is the missing woman's name in each song title?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3610,6 +3670,8 @@
     "prompt": "Is this a character in the Peanuts comic strip?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -3721,6 +3783,8 @@
     "prompt": "Order these TV series by their premiere year (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -3835,6 +3899,8 @@
     "prompt": "Rank the magazines by founding order (1 = oldest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -3946,6 +4012,8 @@
     "prompt": "Did Aki or Mika Kaurismäki direct this film?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -4061,6 +4129,8 @@
     "prompt": "Which movie is each famous tune from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -4187,6 +4257,8 @@
     "prompt": "British comedy series by start year (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -4303,6 +4375,8 @@
     "prompt": "Put the events of ABBA's career in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -4435,6 +4509,8 @@
     "prompt": "Who has played this character in the TV series Syke (Side by Side)?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -4556,6 +4632,8 @@
     "prompt": "Which Finnish municipalities have a boat in their coat of arms?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -4669,6 +4747,8 @@
     "prompt": "Is it a woodwind instrument?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4787,6 +4867,8 @@
     "prompt": "Alfred Hitchcock's films in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4907,6 +4989,8 @@
     "prompt": "In which city is this trotting track located?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5032,6 +5116,8 @@
     "prompt": "Order these Finnish TV quiz shows by their first year of broadcast (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5147,6 +5233,8 @@
     "prompt": "Which artist name is this singer known by?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5269,6 +5357,8 @@
     "prompt": "Which of these countries participated in the first Eurovision Song Contest in 1956?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -5383,6 +5473,8 @@
     "prompt": "In which order were these Miss Finland winners crowned? (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5494,6 +5586,8 @@
     "prompt": "Which of these countries have the Alps within their territory?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5617,6 +5711,8 @@
     "prompt": "Put these events from Elvis Presley's life in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5728,6 +5824,8 @@
     "prompt": "Which language does each word for 'ice cream' belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5850,6 +5948,8 @@
     "prompt": "In which country is the headquarters of this bank located?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5972,6 +6072,8 @@
     "prompt": "Put these Spede Pasanen films in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -6089,6 +6191,8 @@
     "prompt": "Which European language does each word for 'gingerbread' belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -6210,6 +6314,8 @@
     "prompt": "In which country is the headquarters of this UN organisation located?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6340,6 +6446,8 @@
     "prompt": "Is this an NFL, NBA or MLB player?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -6451,6 +6559,8 @@
     "prompt": "A US president who died in office",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6562,6 +6672,8 @@
     "prompt": "Does this country's flag have horizontal or vertical stripes?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -6683,6 +6795,8 @@
     "prompt": "Which country is each motorcycle manufacturer from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -6805,6 +6919,8 @@
     "prompt": "Order the films of Tauno Palo chronologically (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -6916,6 +7032,8 @@
     "prompt": "What is the home country of each Formula 1 champion?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7047,6 +7165,8 @@
     "prompt": "Put these Rolling Stones singles in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7158,6 +7278,8 @@
     "prompt": "Did they die in a car accident or as a result of one?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7271,6 +7393,8 @@
     "prompt": "Which city can you see each of these observation towers / water towers in?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -7392,6 +7516,8 @@
     "prompt": "Whose spouse was this Finnish president? (Match the first name to the president.)",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -7513,6 +7639,8 @@
     "prompt": "Disney animated films in release order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -7624,6 +7752,8 @@
     "prompt": "Which country's public broadcaster does each of these belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7745,6 +7875,8 @@
     "prompt": "A film set in New York",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7857,6 +7989,8 @@
     "prompt": "Olympic arenas in order of construction (1 = oldest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7975,6 +8109,8 @@
     "prompt": "Which of these are films directed by Quentin Tarantino?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8091,6 +8227,8 @@
     "prompt": "Has played for the Finland national basketball team?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -8203,6 +8341,8 @@
     "prompt": "Composed and written by Juice Leskinen",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -8315,6 +8455,8 @@
     "prompt": "Did this British Prime Minister represent the Conservative Party or the Labour Party?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8436,6 +8578,8 @@
     "prompt": "Which countries have a crescent moon in their flag?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -8552,6 +8696,8 @@
     "prompt": "Which countries have a single star on their flag?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -8669,6 +8815,8 @@
     "prompt": "Which decade was each of these songs a #1 hit on the US Billboard chart?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -8784,6 +8932,8 @@
     "prompt": "In which country is this newspaper published?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8907,6 +9057,8 @@
     "prompt": "Did this happen in 1960?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9020,6 +9172,8 @@
     "prompt": "Is it a German car brand?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9131,6 +9285,8 @@
     "prompt": "Which US states have a coastline on the Atlantic Ocean?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9242,6 +9398,8 @@
     "prompt": "Is it a NATO member country?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9354,6 +9512,8 @@
     "prompt": "Countries where the Beatles performed",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9465,6 +9625,8 @@
     "prompt": "What is the nationality of each composer?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9596,6 +9758,8 @@
     "prompt": "In which city is this cultural venue located?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -9718,6 +9882,8 @@
     "prompt": "What is the first name of this famous rock guitarist?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9840,6 +10006,8 @@
     "prompt": "Was a French fashion designer?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9952,6 +10120,8 @@
     "prompt": "Which characters survive the war in 'The Unknown Soldier'?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -10064,6 +10234,8 @@
     "prompt": "Is this person a Finnish ice hockey goaltender?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10175,6 +10347,8 @@
     "prompt": "Known jazz saxophonist",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10291,6 +10465,8 @@
     "prompt": "Did it happen in 1970?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10412,6 +10588,8 @@
     "prompt": "Decade of the first Wimbledon singles championship for these players",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10534,6 +10712,8 @@
     "prompt": "British car brand",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -10646,6 +10826,8 @@
     "prompt": "Whose artist/duo/band hit is this?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -10768,6 +10950,8 @@
     "prompt": "A city where you can study medicine",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -10879,6 +11063,8 @@
     "prompt": "Is it a Romance language?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11000,6 +11186,8 @@
     "prompt": "Which colour (in English) is missing from the song title?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11123,6 +11311,8 @@
     "prompt": "Is it a headwear?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -11234,6 +11424,8 @@
     "prompt": "Is it a play by Aleksis Kivi?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -11349,6 +11541,8 @@
     "prompt": "A film set in Paris",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -11467,6 +11661,8 @@
     "prompt": "An ice hockey player who played over 200 A-level international matches in their career",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -11579,6 +11775,8 @@
     "prompt": "Is this a well-known jazz trumpeter?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11690,6 +11888,8 @@
     "prompt": "Is it a milk-based product?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11810,6 +12010,8 @@
     "prompt": "Is this a suburb of Helsinki, Turku, or Tampere?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -11922,6 +12124,8 @@
     "prompt": "Is it a garrison town?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -12034,6 +12238,8 @@
     "prompt": "A footballer who played for the France national team",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -12148,6 +12354,8 @@
     "prompt": "Which current eurozone country used this former currency? (as of 2021)",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -12276,6 +12484,8 @@
     "prompt": "In which town is this museum located?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -12406,6 +12616,8 @@
     "prompt": "Has this person been a member of the band Hanoi Rocks?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -12519,6 +12731,8 @@
     "prompt": "Finnish albums in order of release (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -12631,6 +12845,8 @@
     "prompt": "Is this a character in the Kalevala?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -12742,6 +12958,8 @@
     "prompt": "Japanese car brands",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -12854,6 +13072,8 @@
     "prompt": "Who has played Tarzan in a movie?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -12966,6 +13186,8 @@
     "prompt": "Eppu Normaali's albums in release order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -13081,6 +13303,8 @@
     "prompt": "Finnish rivers ranked by length (1 = longest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -13193,6 +13417,8 @@
     "prompt": "Which Finnish ice hockey SM-series team played from this home city?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -13314,6 +13540,8 @@
     "prompt": "Has this country won medals at the Bandy World Championships?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -13436,6 +13664,8 @@
     "prompt": "Convicted as a war criminal (in Finland's post-war sotasyylliset trials)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -13551,6 +13781,8 @@
     "prompt": "In which language did the Nobel Prize-winning author publish?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -13672,6 +13904,8 @@
     "prompt": "How many times has the driver won Rally Finland (Rally of Jyväskylä)?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -13788,6 +14022,8 @@
     "prompt": "Which of these films is set in London?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -13904,6 +14140,8 @@
     "prompt": "Which of these are novels written by Agatha Christie?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -14020,6 +14258,8 @@
     "prompt": "Is this a character from a comic strip?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -14131,6 +14371,8 @@
     "prompt": "Did it happen in 1980?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -14242,6 +14484,8 @@
     "prompt": "Is / is not a Swedish rock band?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -14358,6 +14602,8 @@
     "prompt": "In which country is the motor racing circuit located?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -14481,6 +14727,8 @@
     "prompt": "Authors in order of birth year (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -14597,6 +14845,8 @@
     "prompt": "What is the base colour of each country's flag?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -14725,6 +14975,8 @@
     "prompt": "Is it a type of footwear?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -14843,6 +15095,8 @@
     "prompt": "Which of these books were written by Mika Waltari?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -14954,6 +15208,8 @@
     "prompt": "Dice game or card game?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -15065,6 +15321,8 @@
     "prompt": "NHL teams in order of joining the league (1 = oldest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -15187,6 +15445,8 @@
     "prompt": "Which of these are books by Mauri Kunnas?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -15301,6 +15561,8 @@
     "prompt": "Was a known golfer?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -15413,6 +15675,8 @@
     "prompt": "Is this a Moomin character?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -15526,6 +15790,8 @@
     "prompt": "Rank these Finnish flag days in calendar order (1 = earliest in the year)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -15641,6 +15907,8 @@
     "prompt": "What is the missing word in the proverb?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -15764,6 +16032,8 @@
     "prompt": "Which of these films does Al Pacino star in?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -15880,6 +16150,8 @@
     "prompt": "Is this a villain in a James Bond film?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -15996,6 +16268,8 @@
     "prompt": "In which country is each of these UNESCO World Heritage Sites located?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -16117,6 +16391,8 @@
     "prompt": "Rank the Finnish Navy military ranks in order (1 = highest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -16229,6 +16505,8 @@
     "prompt": "What is the base colour of this road sign?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -16351,6 +16629,8 @@
     "prompt": "Was a Russian composer?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -16481,6 +16761,8 @@
     "prompt": "In which decade did each monarch come to power?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -16621,6 +16903,8 @@
     "prompt": "Which dish is the anagram?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -16751,6 +17035,8 @@
     "prompt": "Which of these are Western films directed by John Ford?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -16862,6 +17148,8 @@
     "prompt": "Japanese, Chinese, or South Korean company?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -16985,6 +17273,8 @@
     "prompt": "Which of these musicals were composed by Andrew Lloyd Webber?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -17097,6 +17387,8 @@
     "prompt": "What animal is in this football club's logo?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -17218,6 +17510,8 @@
     "prompt": "Was a spouse of Elizabeth Taylor?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -17329,6 +17623,8 @@
     "prompt": "In which month is each of these international days celebrated?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -17470,6 +17766,8 @@
     "prompt": "Started their film career in the 1930s",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -17582,6 +17880,8 @@
     "prompt": "Which country does this internet domain belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -17703,6 +18003,8 @@
     "prompt": "Did it happen in 1990?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -17820,6 +18122,8 @@
     "prompt": "Was this hit sung by Tom Jones or Engelbert Humperdinck?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -17943,6 +18247,8 @@
     "prompt": "Which country does this dance originate from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -18066,6 +18372,8 @@
     "prompt": "A building designed by Alvar Aalto",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -18181,6 +18489,8 @@
     "prompt": "In which century was this opera house built?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -18322,6 +18632,8 @@
     "prompt": "Known for its casinos",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -18438,6 +18750,8 @@
     "prompt": "Teams Jari Kurri has played for",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -18551,6 +18865,8 @@
     "prompt": "Which country is this tire manufacturer from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -18686,6 +19002,8 @@
     "prompt": "Main course or dessert?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -18812,6 +19130,8 @@
     "prompt": "Was a Spanish visual artist?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -18933,6 +19253,8 @@
     "prompt": "Which Finnish president was born in this municipality?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -19060,6 +19382,8 @@
     "prompt": "Is the vehicle powered by muscle power or by a motor?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -19181,6 +19505,8 @@
     "prompt": "Football at the Olympic Games Finland has participated in",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -19293,6 +19619,8 @@
     "prompt": "Which opera is by Giuseppe Verdi and which is by Giacomo Puccini?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -19418,6 +19746,8 @@
     "prompt": "Which of these are games designed for only two players?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -19530,6 +19860,8 @@
     "prompt": "Which Uuno Turhapuro movie character is this?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -19652,6 +19984,8 @@
     "prompt": "19th or 20th century novel?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -19783,6 +20117,8 @@
     "prompt": "What does this golf term mean?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -19904,6 +20240,8 @@
     "prompt": "Was this a battlefield in the Finnish War of 1808–1809?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -20017,6 +20355,8 @@
     "prompt": "In which country is each wine region located?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -20146,6 +20486,8 @@
     "prompt": "Male or female soul group?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -20268,6 +20610,8 @@
     "prompt": "Which of these are pen names used by Urho Kekkonen?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -20382,6 +20726,8 @@
     "prompt": "Which Beatle was each of these women married to or engaged to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -20503,6 +20849,8 @@
     "prompt": "Who played this winning character in Putous sketch competition?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -20624,6 +20972,8 @@
     "prompt": "A film directed by Dome Karukoski",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -20735,6 +21085,8 @@
     "prompt": "What is the name of this Asterix character?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -20856,6 +21208,8 @@
     "prompt": "Rank the following Germanic languages by number of speakers (1 = most speakers)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -20976,6 +21330,8 @@
     "prompt": "Is it a cryptocurrency?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -21088,6 +21444,8 @@
     "prompt": "Put the events of Mannerheim's life in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -21209,6 +21567,8 @@
     "prompt": "Has worked as a host of a TV talk show?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -21323,6 +21683,8 @@
     "prompt": "Which country's native-language name is this?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -21450,6 +21812,8 @@
     "prompt": "What colour is the passport of…?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -21571,6 +21935,8 @@
     "prompt": "Finnish ski jumpers who have won the Four Hills Tournament",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -21682,6 +22048,8 @@
     "prompt": "First name of a famous painter?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -21804,6 +22172,8 @@
     "prompt": "Who wrote the book?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -21926,6 +22296,8 @@
     "prompt": "Is this a character created by Astrid Lindgren?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -22047,6 +22419,8 @@
     "prompt": "Is this a lumberjack's tool?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -22158,6 +22532,8 @@
     "prompt": "Which Finnish region's song begins with these lyrics?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -22281,6 +22657,8 @@
     "prompt": "Which of these painters represented Impressionism?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -22395,6 +22773,8 @@
     "prompt": "British or American actor?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -22517,6 +22897,8 @@
     "prompt": "Did the following Nobel Peace Prize laureates receive their prize in the 1900s or the 2000s?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -22639,6 +23021,8 @@
     "prompt": "Which of these are films in which Marilyn Monroe acted?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -22759,6 +23143,8 @@
     "prompt": "Which country was each bicycle brand originally from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -22880,6 +23266,8 @@
     "prompt": "19th-century or 20th-century Russian writer?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -23018,6 +23406,8 @@
     "prompt": "Is this Charlie Chaplin film a silent or a sound film?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -23129,6 +23519,8 @@
     "prompt": "What is the main sport of each athlete?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -23253,6 +23645,8 @@
     "prompt": "What was the final standing of each team in the first season of Finland's new SM-liiga (1975–76)?",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -23365,6 +23759,8 @@
     "prompt": "What is the normal number of periods or halves in a match of each sport?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,

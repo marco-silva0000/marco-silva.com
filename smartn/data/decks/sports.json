@@ -7,6 +7,8 @@
     "prompt": "Number of players on the field / court per team during active play",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -136,6 +138,8 @@
     "prompt": "Which of these countries have won the FIFA Men's World Cup at least once?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -259,6 +263,8 @@
     "prompt": "Which of these countries hosted or co-hosted a FIFA Men's World Cup between 1930 and 2022?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -379,6 +385,8 @@
     "prompt": "Which of these track and field events are part of the official Olympic Men's Decathlon?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -506,6 +514,8 @@
     "prompt": "Which of these disciplines are contested at the Winter Olympic Games?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -625,6 +635,8 @@
     "prompt": "Which of these tennis players achieved a Career Grand Slam in singles (winning all 4 majors)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -746,6 +758,8 @@
     "prompt": "Which of these racing drivers won at least one Formula 1 World Drivers' Championship?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -869,6 +883,8 @@
     "prompt": "Which of these NBA franchises have won at least one NBA Championship?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -991,6 +1007,8 @@
     "prompt": "Which of these statements about professional road cycling's three Grand Tours are true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1112,6 +1130,8 @@
     "prompt": "Which of these rules and facts about Olympic and professional combat sports are true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1233,6 +1253,8 @@
     "prompt": "Which of these statements about the rules and formats of cricket are true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1354,6 +1376,8 @@
     "prompt": "Which of these official sports equipment and venue specifications are factually true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1473,6 +1497,8 @@
     "prompt": "Which of these cities have hosted the Summer Olympic Games at least once?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1590,6 +1616,8 @@
     "prompt": "Which of these Formula 1 circuits are correctly paired with the country where they are located?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1710,6 +1738,8 @@
     "prompt": "Which of these statements about professional golf and its Major Championships are true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1825,6 +1855,8 @@
     "prompt": "Which of these rules and facts about NFL American Football are true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1942,6 +1974,8 @@
     "prompt": "Which of these football clubs have won the European Cup / UEFA Champions League at least once?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2062,6 +2096,8 @@
     "prompt": "Which of these statements about Major League Baseball (MLB) rules and history are true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2179,6 +2215,8 @@
     "prompt": "Which of these NBA basketball rules, league structure facts, and records are true?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2297,6 +2335,8 @@
     "prompt": "Summer Olympic Host Cities (1988–2024): Order chronologically from earliest to most recent (1 = 1988, 10 = 2024)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2435,6 +2475,8 @@
     "prompt": "Athletic & Endurance Race Distances: Order from shortest to longest (1 = Shortest, 10 = Longest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2575,6 +2617,8 @@
     "prompt": "Professional Boxing Weight Classes: Order from lightest to heaviest upper limit (1 = Lightest, 10 = Heaviest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2716,6 +2760,8 @@
     "prompt": "Regulation durations and target scores in major sports: What is the exact number?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2842,6 +2888,8 @@
     "prompt": "Sports by the numbers: Active player counts, scoring values, and iconic totals",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2971,6 +3019,8 @@
     "prompt": "Match each sporting term or scoring play to its sport",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3094,6 +3144,8 @@
     "prompt": "Match each iconic sports venue or Grand Slam tournament to its host city",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,

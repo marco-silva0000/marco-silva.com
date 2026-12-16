@@ -7,6 +7,8 @@
     "prompt": "A state that became independent from the Soviet Union",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -123,6 +125,8 @@
     "prompt": "Was once a British colony or protectorate?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -240,6 +244,8 @@
     "prompt": "In which decade did each of these countries last gain independence?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -361,6 +367,8 @@
     "prompt": "Which of these countries became independent from Portugal?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -475,6 +483,8 @@
     "prompt": "Which of these countries became independent from Spain?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -590,6 +600,8 @@
     "prompt": "Was it a former Venetian colony or outpost?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -702,6 +714,8 @@
     "prompt": "Geological periods in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -813,6 +827,8 @@
     "prompt": "Which of these countries have gained independence from the United Kingdom?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -928,6 +944,8 @@
     "prompt": "Which commander made history in this battle?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1050,6 +1068,8 @@
     "prompt": "Put the events in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1163,6 +1183,8 @@
     "prompt": "Ally or enemy of the Habsburgs in the Thirty Years' War?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1285,6 +1307,8 @@
     "prompt": "Was a ruler of the Holy Roman Empire?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -1407,6 +1431,8 @@
     "prompt": "Did it happen in the 1400s or the 1500s?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1528,6 +1554,8 @@
     "prompt": "Who has served as President of the United States?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1641,6 +1669,8 @@
     "prompt": "In what year during the 1980s did this happen?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1752,6 +1782,8 @@
     "prompt": "Was assassinated?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1864,6 +1896,8 @@
     "prompt": "Order these conflicts by duration (1 = shortest period)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1977,6 +2011,8 @@
     "prompt": "Which country took part in World War II already in 1939?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2088,6 +2124,8 @@
     "prompt": "Was a member of the Order of the British Empire?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2207,6 +2245,8 @@
     "prompt": "Countries where capital punishment is still in use (as of 2021)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2320,6 +2360,8 @@
     "prompt": "Has served as Prime Minister of the United Kingdom?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2432,6 +2474,8 @@
     "prompt": "Which Greek god or goddess is associated with each of these?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2553,6 +2597,8 @@
     "prompt": "What is this famous ship?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2674,6 +2720,8 @@
     "prompt": "In what year did this country join the EU or its predecessor?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2794,6 +2842,8 @@
     "prompt": "US states in order of admission to the Union (1 = oldest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2905,6 +2955,8 @@
     "prompt": "Is it a NATO member?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3023,6 +3075,8 @@
     "prompt": "In which year of the 2000s did this happen?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3135,6 +3189,8 @@
     "prompt": "Which countries have their own army?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3250,6 +3306,8 @@
     "prompt": "Served as Chancellor of Germany",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3362,6 +3420,8 @@
     "prompt": "Which political party did this US president belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -3497,6 +3557,8 @@
     "prompt": "Put the heads of state of France in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3612,6 +3674,8 @@
     "prompt": "French heads of state in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3727,6 +3791,8 @@
     "prompt": "Put the events in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3841,6 +3907,8 @@
     "prompt": "Who appears on US banknotes ($1–$100)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3953,6 +4021,8 @@
     "prompt": "Nordic history in the 1900s: put these events in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -4074,6 +4144,8 @@
     "prompt": "Which of these were military operations in World War II?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -4196,6 +4268,8 @@
     "prompt": "What is the first name of this head of state (2020)?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -4329,6 +4403,8 @@
     "prompt": "Which explorer or expedition leader was the first to arrive here or made this journey?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4458,6 +4534,8 @@
     "prompt": "Which country does this autonomous or special administrative territory belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4579,6 +4657,8 @@
     "prompt": "Which civilization or culture is each place associated with?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -4701,6 +4781,8 @@
     "prompt": "Was the country part of World War I?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4812,6 +4894,8 @@
     "prompt": "What is the first name of this US president?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4933,6 +5017,8 @@
     "prompt": "Which country's explorer is this?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -5058,6 +5144,8 @@
     "prompt": "In which century was this discovery made?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -5179,6 +5267,8 @@
     "prompt": "Was a Roman emperor?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -5290,6 +5380,8 @@
     "prompt": "First appearances of these events in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5408,6 +5500,8 @@
     "prompt": "Which century in French history does each event belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -5529,6 +5623,8 @@
     "prompt": "Whose achievement was first?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -5650,6 +5746,8 @@
     "prompt": "In which country did this terrorist attack take place?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5776,6 +5874,8 @@
     "prompt": "Put these Cold War events in chronological order (1 = first)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -5894,6 +5994,8 @@
     "prompt": "Is a member of the Commonwealth?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6009,6 +6111,8 @@
     "prompt": "Which of these are ethnic groups in Mongolia?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -6121,6 +6225,8 @@
     "prompt": "Which country's head of state was this person during World War I?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6250,6 +6356,8 @@
     "prompt": "Which of these cities belonged to the Hanseatic League?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -6364,6 +6472,8 @@
     "prompt": "Greece, Rome, or neither?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6475,6 +6585,8 @@
     "prompt": "Former head of state or party leader of the Soviet Union",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6607,6 +6719,8 @@
     "prompt": "Which countries became independent from Yugoslavia?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -6721,6 +6835,8 @@
     "prompt": "Put the events in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -6833,6 +6949,8 @@
     "prompt": "Which Roman god or goddess is associated with each of the following?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6956,6 +7074,8 @@
     "prompt": "There was an English king…",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -7068,6 +7188,8 @@
     "prompt": "Did it happen in the 1800s or the 1900s?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7180,6 +7302,8 @@
     "prompt": "Ruler of the Russian Empire after the year 1700",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7302,6 +7426,8 @@
     "prompt": "In which century of English history?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7423,6 +7549,8 @@
     "prompt": "In which year in the 1970s did this happen?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7544,6 +7672,8 @@
     "prompt": "Maya, Inca or Aztec culture?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7670,6 +7800,8 @@
     "prompt": "Which South American country did each of these leaders head?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7792,6 +7924,8 @@
     "prompt": "Was a ruler of the Republic of Florence?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7921,6 +8055,8 @@
     "prompt": "Did this person fight for the Union or the Confederacy in the American Civil War?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8042,6 +8178,8 @@
     "prompt": "Which Crusade was this event part of — the First, Second, or Third?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -8153,6 +8291,8 @@
     "prompt": "Was this an important trade good for the English East India Company?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8265,6 +8405,8 @@
     "prompt": "Was or is it a proxy war?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -8376,6 +8518,8 @@
     "prompt": "Which year did each World War I event take place?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8488,6 +8632,8 @@
     "prompt": "Did it happen in the 1600s or the 1700s?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8609,6 +8755,8 @@
     "prompt": "Which of these statements are true about the Peloponnesian War?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -8725,6 +8873,8 @@
     "prompt": "In what year in the 1990s did this happen?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8846,6 +8996,8 @@
     "prompt": "Which kingdom did each of these rulers govern?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -8967,6 +9119,8 @@
     "prompt": "Put the events of the Vietnam War in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9093,6 +9247,8 @@
     "prompt": "In which year in the 2000s did this happen?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9205,6 +9361,8 @@
     "prompt": "Which country joined the United Nations in 2000 or later?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9321,6 +9479,8 @@
     "prompt": "Put these events in chronological order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9433,6 +9593,8 @@
     "prompt": "Which dynasty does this ruler belong to: Merovingian, Carolingian, or Ottonian?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -9562,6 +9724,8 @@
     "prompt": "Battles of the American Civil War",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9674,6 +9838,8 @@
     "prompt": "In which century of German history?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9795,6 +9961,8 @@
     "prompt": "Before or after the start of the Common Era?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -9916,6 +10084,8 @@
     "prompt": "Did this happen in Spanish history in exactly those years?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10027,6 +10197,8 @@
     "prompt": "Was there an empress of Japan?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10145,6 +10317,8 @@
     "prompt": "Events of the Industrial Revolution in Britain (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10266,6 +10440,8 @@
     "prompt": "Was a well-known representative of the Enlightenment?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -10382,6 +10558,8 @@
     "prompt": "Did they lead a North American country in the 1900s?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10496,6 +10674,8 @@
     "prompt": "Served as President of France in the 1900s",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10611,6 +10791,8 @@
     "prompt": "What does this name refer to in Scandinavian mythology?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10736,6 +10918,8 @@
     "prompt": "In which century was this invented?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10861,6 +11045,8 @@
     "prompt": "Was there a sultan of the Ottoman Empire by this name?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10976,6 +11162,8 @@
     "prompt": "The peace treaty ends which war?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -11103,6 +11291,8 @@
     "prompt": "Was a human rights activist?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -11225,6 +11415,8 @@
     "prompt": "In which year in the 1950s did this happen?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11336,6 +11528,8 @@
     "prompt": "Which century in Nordic history?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -11458,6 +11652,8 @@
     "prompt": "Was a member of the Warsaw Pact?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11570,6 +11766,8 @@
     "prompt": "Was the coin originally made of gold, silver, or bronze?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -11691,6 +11889,8 @@
     "prompt": "Which war does each book tell about?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -11832,6 +12032,8 @@
     "prompt": "Which of these people fled Nazi Germany (or Austria) abroad?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,

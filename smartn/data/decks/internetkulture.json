@@ -7,6 +7,8 @@
     "prompt": "Founded in the 1990s or the 2000s?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -129,6 +131,8 @@
     "prompt": "What is the logo colour of each app (other than white)?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -262,6 +266,8 @@
     "prompt": "In which decade was the service or website founded?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -384,6 +390,8 @@
     "prompt": "Which platform did each internet phenomenon spread worldwide through?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -505,6 +513,8 @@
     "prompt": "Order these social media platforms by their founding year (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -618,6 +628,8 @@
     "prompt": "Jake Paul or Logan Paul?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -739,6 +751,8 @@
     "prompt": "Is this a well-known Finnish YouTube channel?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -851,6 +865,8 @@
     "prompt": "Whose well-known service's logo is this?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -972,6 +988,8 @@
     "prompt": "Which video game or game series is this quote from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1099,6 +1117,8 @@
     "prompt": "Which original streaming service is each series from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1219,6 +1239,8 @@
     "prompt": "The Hype House or The Sway House?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1342,6 +1364,8 @@
     "prompt": "Is this a genuine viral TikTok sound or song?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1455,6 +1479,8 @@
     "prompt": "What is the maximum number of players in a standard online match?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1567,6 +1593,8 @@
     "prompt": "Viral trend: 2023, 2024 or 2025?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -1685,6 +1713,8 @@
     "prompt": "What is the name of this social media platform feature?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1812,6 +1842,8 @@
     "prompt": "Which of these have been viral internet challenges (up to 2025)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1925,6 +1957,8 @@
     "prompt": "What words does the abbreviation stand for?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2046,6 +2080,8 @@
     "prompt": "Was it among Spotify's 10 most-listened-to Finnish podcasts in 2025?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -2159,6 +2195,8 @@
     "prompt": "Is this mobile game published by Supercell, Rovio, or neither?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2281,6 +2319,8 @@
     "prompt": "Video genre, podcast genre, or social media feature?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2410,6 +2450,8 @@
     "prompt": "Internet phenomena by year of going viral (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2522,6 +2564,8 @@
     "prompt": "Which of these platforms is fundamentally anonymous?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -2633,6 +2677,8 @@
     "prompt": "Which file extension belongs to image, audio, or video files?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2755,6 +2801,8 @@
     "prompt": "Is this a Finnish YouTuber?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -2869,6 +2917,8 @@
     "prompt": "What colour \"hat\" does a hacker use according to hacker terminology?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3010,6 +3060,8 @@
     "prompt": "What is the HTTP status code number?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3133,6 +3185,8 @@
     "prompt": "Is this a popular Reddit community (subreddit)?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3247,6 +3301,8 @@
     "prompt": "What words do these domain name suffixes come from?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3369,6 +3425,8 @@
     "prompt": "In which decade was each of these online games first released?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -3490,6 +3548,8 @@
     "prompt": "Is this feature from Instagram, X, or LinkedIn?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3608,6 +3668,8 @@
     "prompt": "Has been a viral internet meme (as of 2025)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -3719,6 +3781,8 @@
     "prompt": "Which technology giant (current or former) does this slogan belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3842,6 +3906,8 @@
     "prompt": "Is this a real, widely known font?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -3953,6 +4019,8 @@
     "prompt": "Which online game series does each expansion or title belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -4075,6 +4143,8 @@
     "prompt": "Who or what is the star of the video?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4203,6 +4273,8 @@
     "prompt": "Is this a real, widely known copypasta?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -4316,6 +4388,8 @@
     "prompt": "Video game, social media platform, or web browser?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -4441,6 +4515,8 @@
     "prompt": "Is it a social media app, an image editing app, or a password manager?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4562,6 +4638,8 @@
     "prompt": "Where was each video clip filmed?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -4683,6 +4761,8 @@
     "prompt": "What is each person's best-known invention?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -4809,6 +4889,8 @@
     "prompt": "This is a famous deepfake video",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -4920,6 +5002,8 @@
     "prompt": "What is the person's YouTuber name?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5041,6 +5125,8 @@
     "prompt": "Gaming, music, or crowdfunding service?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -5163,6 +5249,8 @@
     "prompt": "Which of these are discussion topics on Suomi24?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5275,6 +5363,8 @@
     "prompt": "What is the real name of the 2010s YouTube beauty guru?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -5386,6 +5476,8 @@
     "prompt": "Is this a genuine online store or marketplace?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5499,6 +5591,8 @@
     "prompt": "Does the term belong to fanfiction, video game, or podcast culture?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5620,6 +5714,8 @@
     "prompt": "In which decade was each technology company founded?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5743,6 +5839,8 @@
     "prompt": "Has over one million Instagram followers (2025)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -5856,6 +5954,8 @@
     "prompt": "Android versions in release order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -5969,6 +6069,8 @@
     "prompt": "Was this a feature of IRC-Galleria?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -6082,6 +6184,8 @@
     "prompt": "A character originating from a video game",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6194,6 +6298,8 @@
     "prompt": "What decimal (base-10) number does each binary number correspond to?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -6305,6 +6411,8 @@
     "prompt": "Is this a known ASMR trigger?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6417,6 +6525,8 @@
     "prompt": "Which of these are automatically created personal playlists on Spotify?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6531,6 +6641,8 @@
     "prompt": "Cloud storage, project management, or messaging app?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -6653,6 +6765,8 @@
     "prompt": "Cloud storage, project management, or messaging app?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -6775,6 +6889,8 @@
     "prompt": "A common saying on imageboards",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -6888,6 +7004,8 @@
     "prompt": "Internet-themed films in release order (1 = earliest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7004,6 +7122,8 @@
     "prompt": "Which of these are things that a browser's Incognito mode enables?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -7115,6 +7235,8 @@
     "prompt": "VPN service, antivirus program, or anonymous browser?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -7239,6 +7361,8 @@
     "prompt": "What is the brand colour (other than black or white) of this website or service?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -7370,6 +7494,8 @@
     "prompt": "Is this a real instant messaging service?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7485,6 +7611,8 @@
     "prompt": "Rank these web browsers by their global market share (April 2025; 1 = largest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7604,6 +7732,8 @@
     "prompt": "What does this expression mean?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -7716,6 +7846,8 @@
     "prompt": "Is this a real, known rickrolling variant or event?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7827,6 +7959,8 @@
     "prompt": "Is this a real, known rickrolling variant or event?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -7938,6 +8072,8 @@
     "prompt": "Internet meme, TV series, or board game?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8052,6 +8188,8 @@
     "prompt": "Which English internet slang word matches each definition?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8173,6 +8311,8 @@
     "prompt": "Are these real Flash animation portals from the 2000s?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -8293,6 +8433,8 @@
     "prompt": "Was the first version of the software released in the 1990s or the 2000s?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8418,6 +8560,8 @@
     "prompt": "Is it a cryptocurrency?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -8537,6 +8681,8 @@
     "prompt": "Known as a Flash game",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8651,6 +8797,8 @@
     "prompt": "Things associated with the Anonymous hacktivist group",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -8771,6 +8919,8 @@
     "prompt": "Is this game an FPS, RTS, or MOBA?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -8885,6 +9035,8 @@
     "prompt": "Which cat became famous from an internet meme or online publication?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9009,6 +9161,8 @@
     "prompt": "How many...?",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9130,6 +9284,8 @@
     "prompt": "Was among Finland's 10 most common passwords in 2025?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -9241,6 +9397,8 @@
     "prompt": "Whose influencer-founded brand is this?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9364,6 +9522,8 @@
     "prompt": "What is the English name for this video or vlog style?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -9489,6 +9649,8 @@
     "prompt": "Which object or thing is associated with each famous internet video?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9612,6 +9774,8 @@
     "prompt": "Phrases that have gone viral in internet culture",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -9728,6 +9892,8 @@
     "prompt": "Which decade did each cybersecurity event occur in?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -9850,6 +10016,8 @@
     "prompt": "Rank MrBeast's most popular videos by view count (November 2025; most viewed first)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -9971,6 +10139,8 @@
     "prompt": "Is this person known in the field of IT security or software?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -10089,6 +10259,8 @@
     "prompt": "Is it a search engine?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -10200,6 +10372,8 @@
     "prompt": "What is the name of this internet aesthetic or style?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10325,6 +10499,8 @@
     "prompt": "In which decade was the following online service or technology developed?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -10454,6 +10630,8 @@
     "prompt": "Whose internet memes do these comments belong to?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -10575,6 +10753,8 @@
     "prompt": "What type of malware?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -10705,6 +10885,8 @@
     "prompt": "Is it true about the \"Me at the zoo\" video?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -10817,6 +10999,8 @@
     "prompt": "Who is the original performer of a popular TikTok dance?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -10938,6 +11122,8 @@
     "prompt": "Is this feature from Facebook, Reddit, or Discord?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -11073,6 +11259,8 @@
     "prompt": "True about the game Among Us?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11184,6 +11372,8 @@
     "prompt": "What does each Windows keyboard shortcut do?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -11305,6 +11495,8 @@
     "prompt": "A final boss you often encounter in memes",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11419,6 +11611,8 @@
     "prompt": "Which animal is associated with each meme?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11544,6 +11738,8 @@
     "prompt": "Which company acquired the service in the given year?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11665,6 +11861,8 @@
     "prompt": "Is this a Finnish podcast?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": true,
+    "difficulty": "very_hard",
     "items": [
       {
         "slot": 1,
@@ -11776,6 +11974,8 @@
     "prompt": "Is this a rule of netiquette?",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -11888,6 +12088,8 @@
     "prompt": "A video series known from BuzzFeed",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -11999,6 +12201,8 @@
     "prompt": "Is this company primarily involved in video games, streaming, or hardware?",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,

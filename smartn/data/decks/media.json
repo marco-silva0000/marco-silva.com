@@ -7,6 +7,8 @@
     "prompt": "Films directed by Christopher Nolan",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -127,6 +129,8 @@
     "prompt": "Animated Disney & Pixar films: Release decade",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -263,6 +267,8 @@
     "prompt": "Actors who officially portrayed James Bond in Eon Productions films",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -384,6 +390,8 @@
     "prompt": "Films directed by Quentin Tarantino",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -509,6 +517,8 @@
     "prompt": "Films that won the Academy Award (Oscar) for Best Picture",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -633,6 +643,8 @@
     "prompt": "Films directed by Steven Spielberg",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -759,6 +771,8 @@
     "prompt": "Animated feature films produced by Pixar Animation Studios",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -881,6 +895,8 @@
     "prompt": "Superheroes who belong to Marvel (rather than DC Comics)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1009,6 +1025,8 @@
     "prompt": "Films directed by Martin Scorsese",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1132,6 +1150,8 @@
     "prompt": "Films in which Leonardo DiCaprio appeared as an actor",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1257,6 +1277,8 @@
     "prompt": "Characters who appear in the original Star Wars trilogy (Episodes IV–VI, 1977–1983)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -1378,6 +1400,8 @@
     "prompt": "Television series that originally aired on HBO",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1496,6 +1520,8 @@
     "prompt": "Movies adapted from novels or novellas written by Stephen King",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1620,6 +1646,8 @@
     "prompt": "Animated feature films directed by Hayao Miyazaki (Studio Ghibli)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1741,6 +1769,8 @@
     "prompt": "Movies or TV series adapted from an existing video game franchise",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -1860,6 +1890,8 @@
     "prompt": "Actors who have won a competitive Academy Award (Oscar) for acting",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -1973,6 +2005,8 @@
     "prompt": "Films in which Tom Hanks starred (live-action or lead voice role)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2093,6 +2127,8 @@
     "prompt": "Famous Movie Quotes: Was this exact wording actually spoken in the film? (True Quote vs Misquote)",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2217,6 +2253,8 @@
     "prompt": "Characters who are part of the original nine-member Fellowship of the Ring in The Lord of the Rings",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,
@@ -2334,6 +2372,8 @@
     "prompt": "Films directed by Stanley Kubrick",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2452,6 +2492,8 @@
     "prompt": "Films that have grossed over $1 billion USD worldwide at the box office",
     "type": "true_false",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "hard",
     "items": [
       {
         "slot": 1,
@@ -2571,6 +2613,8 @@
     "prompt": "Star Wars live-action theatrical films: Order by initial release date (1 = Earliest, 10 = Latest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2712,6 +2756,8 @@
     "prompt": "Marvel Cinematic Universe (MCU) films: Order chronologically by theatrical release (1 = Earliest, 10 = Latest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2853,6 +2899,8 @@
     "prompt": "Cinema Milestones: Order chronologically by original release year (1 = Oldest, 10 = Newest)",
     "type": "order",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -2995,6 +3043,8 @@
     "prompt": "Iconic Movies: Year of original theatrical release",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3125,6 +3175,8 @@
     "prompt": "Completed Television Series: Total number of seasons aired from premiere to series finale",
     "type": "number",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3248,6 +3300,8 @@
     "prompt": "Sci-Fi & Action Blockbusters: Match each film to its director",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "medium",
     "items": [
       {
         "slot": 1,
@@ -3385,6 +3439,8 @@
     "prompt": "Animated Feature Films: Match each movie to the animation studio that produced it",
     "type": "match",
     "n": 10,
+    "is_finnish_specific": false,
+    "difficulty": "easy",
     "items": [
       {
         "slot": 1,

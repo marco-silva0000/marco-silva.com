@@ -19,6 +19,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 VALID_CARD_TYPES = ("true_false", "order", "number", "match")
+VALID_CARD_DIFFICULTIES = ("easy", "medium", "hard", "very_hard")
 CARD_PACK_CHOICES = [
     ("geo", "geo"),
     ("media", "media"),
@@ -82,6 +83,12 @@ class SmartNCard(models.Model):
         DIGITIZED = "digitized", _("Digitized (Smart10)")
         MANUAL = "manual", _("Manual (Admin)")
 
+    class Difficulty(models.TextChoices):
+        EASY = "easy", _("Easy")
+        MEDIUM = "medium", _("Medium")
+        HARD = "hard", _("Hard")
+        VERY_HARD = "very_hard", _("Very Hard")
+
     stem = models.CharField(
         max_length=32,
         unique=True,
@@ -109,6 +116,16 @@ class SmartNCard(models.Model):
     prompt = models.TextField()
     type = models.CharField(max_length=16, choices=[(t, t) for t in VALID_CARD_TYPES])
     n = models.PositiveIntegerField(default=10, help_text=_("Item count; slots must run 1..n."))
+    is_finnish_specific = models.BooleanField(
+        default=False,
+        help_text=_("Requires Finland-specific cultural, geographic, or language knowledge."),
+    )
+    difficulty = models.CharField(
+        max_length=16,
+        choices=Difficulty.choices,
+        default=Difficulty.MEDIUM,
+        help_text=_("Estimated trivia difficulty for an international audience."),
+    )
     status = models.CharField(
         max_length=16,
         choices=Status.choices,
@@ -164,6 +181,8 @@ class SmartNCard(models.Model):
                 problems.append("another card already uses this id")
         if self.type not in VALID_CARD_TYPES:
             problems.append(f"unknown type '{self.type}'")
+        if self.difficulty not in VALID_CARD_DIFFICULTIES:
+            problems.append(f"unknown difficulty '{self.difficulty}'")
         if self.status == self.Status.PUBLISHED and self.pk:
             problems.extend(structural_problems(self))
         if problems:
@@ -184,6 +203,8 @@ class SmartNCard(models.Model):
             "prompt": self.prompt,
             "type": self.type,
             "n": self.n,
+            "is_finnish_specific": self.is_finnish_specific,
+            "difficulty": self.difficulty,
             "items": [it.to_deck_item() for it in self.items.all()],
         }
 
