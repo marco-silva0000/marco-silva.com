@@ -317,6 +317,9 @@ msgstr "500 — κάτι πήγε στραβά"
 msgid "6. Contact"
 msgstr "6. Επικοινωνία"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Νίκη:"
 
@@ -325,6 +328,9 @@ msgstr "60 Δευτερόλεπτα"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 Λεπτά (Αναλυτικό)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 πτ</strong> / <strong>11 πτ</strong> (10 πτ για 4ο+)"
@@ -802,6 +808,9 @@ msgstr "Πάντα καλέσιμη (noop αν η Μάγισσα είναι νε
 
 msgid "Am I silenced?"
 msgstr "Είμαι σιωπηλή;"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Πυρομαχικά:"
@@ -1742,6 +1751,9 @@ msgstr "Έκδοση Ανάπτυξης"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Περιγράψτε ταινίες, τραγούδια και φράσεις με emojis σε γύρους Round Robin, Ομαδική Προετοιμασία ή Επιλογή του Κριτή."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Ντετέκτιβ"
 
@@ -1810,6 +1822,9 @@ msgstr "Απόρριψη"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Απόρριψη ειδοποίησης και συνέχιση του παιχνιδιού"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Όνομα Εμφάνισης"
@@ -2123,6 +2138,9 @@ msgstr "Έξοδος στη Λίστα Δωματίων"
 msgid "Expand notepad"
 msgstr "Ανάπτυξη σημειωματάριου"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Εξήγηση"
 
@@ -2167,6 +2185,15 @@ msgstr "Ταχύτερη Μαντεψιά:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Η ταχύτερη μοναδική απάντηση που ξεκινά με αυτό το γράμμα κερδίζει έως και 15 πόντους!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Συμπλήρωση"
@@ -2513,6 +2540,9 @@ msgstr "Μεγάλη Νίκη!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Τελεία! Δείτε ποιος κατέκτησε το συλλογικό νου!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Θλιμμένος Εραστής"
 
@@ -2783,6 +2813,9 @@ msgstr "Κάθε γύρο, οι παίκτες λαμβάνουν μια συγ�
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Σε αυτή την αυτόνομη έκδοση Django, δεν έχει επισυναφτεί τοπική δέσμη αυτή τη στιγμή."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Εντοπισμός συμβάντων, ανάλυση SIEM αρχείων καταγραφής, περιορισμός, ταξινόμηση κακόβουλου λογισμικού και ψηφιακή εγκληματολογική."
 
@@ -2866,6 +2899,12 @@ msgstr "Μη έγκυρο αντικείμενο JSON."
 
 msgid "Invalid JSON payload."
 msgstr "Μη έγκυρο απόδοσης JSON."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Μη έγκυρο διακριτικό επανασύνδεσης παίκτη."
@@ -3149,6 +3188,9 @@ msgstr "Ζωντανή Συνομιλία Δωματίου"
 msgid "Live grenade is primed on:"
 msgstr "Η ζωντανή χειροβομβίδα είναι ετοιμοπόλεμη σε:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Ζωντανοί και νεκροί παίκτες στέλνουν πρωινές φήμες που διαβάζονται δυνατά στην αυγή."
 
@@ -3431,6 +3473,9 @@ msgstr "Αφίξεις στη Μέση του Παιχνιδιού:"
 msgid "Minority Evil"
 msgstr "Μειοψηφία Κακή"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Μείγμα (Βάση Λέξεων + Διασκεδαστικές Προτροπές Ιστοσελίδας)"
 
@@ -3541,6 +3586,9 @@ msgstr "Χρειάζεται ψήφο"
 
 msgid "Nervous"
 msgstr "Νευρικός"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Ουδέτερος"
@@ -4070,6 +4118,9 @@ msgstr "Παύση χρονομέτρου"
 msgid "Pause/Resume Timer"
 msgstr "Παύση/Συνέχιση Χρονομέτρησης"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Δείτε τον μυστικό ρόλο"
 
@@ -4286,6 +4337,9 @@ msgstr "Παикτέστε δυνατά στο τραπέζι;"
 msgid "Please choose who they guess is the Angel."
 msgstr "Παρακαλώ επιλέξτε ποιον νομίζουν ότι είναι ο Άγγελος."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Παρακαλώ εισαγάγετε όνομα παίκτη."
 
@@ -4300,6 +4354,9 @@ msgstr "Παρακαλώ εισάγετε τουλάχιστον 5 χαρακτ�
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Παρακαλώ συμπληρώστε το θέμα της κλίμακας και τα άκρα 1 & 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Παρακαλώ επιλέξτε έναν ζωντανό Παикτών για το ζωντανό grenade Μαρτυρίου."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Ερώτηση / Πλαίσιο Πινάκων (Προαιρετικά):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Ερώτηση"
@@ -4784,6 +4853,21 @@ msgstr "Μετονομασία"
 msgid "Replay"
 msgstr "Επανάληψη"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Επαναφορά στις προεπιλογές"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Εκτέλεση νυχτερινών ενεργειών και ξύπνημα της πόλης;"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Αποτελέσματα"
@@ -4867,6 +4954,9 @@ msgstr "Αλλαγή σειράς καθισμάτων (Δεξιόστροφα <
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Έλεγχος τίτλων παικτών &amp; ανάγνωση εγκεκριμένων αποκλειστικών στη αυγή"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Επανεξέταση ολόκληρου του γύρου Stop!, οριακών περιπτώσεων κατηγοριοποίησης και διπλότυπων ίδιας ιδέας"
@@ -5381,6 +5471,9 @@ msgstr "Αποστολή"
 msgid "Send Clue"
 msgstr "Αποστολή Ένδειξης"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Αποστολή πακέτου καρουζέλ Instagram στο Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Αποστολή στην Εφημερίδα"
 
 msgid "Send to Limbo"
 msgstr "Αποστολή στο Λίμπο"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Έμπειρος Προγραμματιστής Λογισμικού Κυβερνοασφάλειας"
@@ -5849,6 +5945,9 @@ msgstr "Υποβολή για Έλεγχο"
 msgid "Submitted"
 msgstr "Υποβλήθηκε"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Υποβολή στον Διαιτητή Παιχνιδιού..."
 
@@ -6101,6 +6200,9 @@ msgstr "Όροι Χρήσης - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Όροι Χρήσης - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Ευχαριστούμε! Η ερώτησή σας υποβλήθηκε και τέθηκε σε σειρά αναμονής για αξιολόγηση. Μόλις εγκριθεί από τον Game Master, θα εμφανιστεί στις ενεργές περιστροφές του παιχνιδιού!"
 
@@ -6299,6 +6401,9 @@ msgstr "Εναλλαγή κατάστασης σύγκρουσης ή μοναδ
 msgid "Too many requests. Please slow down."
 msgstr "Πάρα πολλά αιτήματα. Παρακαλώ επιβραδύνετε."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Κορυφαίοι 2 Υποψήφιοι"
 
@@ -6442,6 +6547,9 @@ msgstr "Πληκτρολογήστε εδώ τη φαντασμαγορική σ
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Προστασία από τυπογραφικά λάθη & θολές συγκρούσεις"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "Λάθος"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Λανθασμένη Μαντεψιά / Παράλειψη (Νίκη Πολιτών)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "ΕΙΣΑΙ ΣΤΗ ΔΙΚΗ!"

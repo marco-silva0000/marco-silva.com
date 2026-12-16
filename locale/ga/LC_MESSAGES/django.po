@@ -317,6 +317,9 @@ msgstr "500 — chuaigh rud éigin mícheart"
 msgid "6. Contact"
 msgstr "6. Teagmháil"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Bua:"
 
@@ -325,6 +328,9 @@ msgstr "60 Soicind"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 Nóiméad (Fónta)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 pt</strong> / <strong>11 pt</strong> (10 pt do 4ú+)"
@@ -802,6 +808,9 @@ msgstr "Inghlan ghairm i gcónaí (noop má tá an Bhruidín marbh, i Limbo, nó
 
 msgid "Am I silenced?"
 msgstr "An bhfuim mé sáith?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Uimhreán:"
@@ -1742,6 +1751,9 @@ msgstr "Leagan Suloigithe"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Tuairiscigh scannáin, amhráin agus frásaí le heemojis i Round Robin, Collective Prep, nó Roghnú an Breithiúna."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Briongnaithe"
 
@@ -1810,6 +1822,9 @@ msgstr "Diúltaithe"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Diúltaigh an fógra agus lean ag imirt"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Ainm Taispeána"
@@ -2123,6 +2138,9 @@ msgstr "Amach go Liosta Seomraí"
 msgid "Expand notepad"
 msgstr "Leathnaigh nóta páipéir"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Míniú"
 
@@ -2167,6 +2185,15 @@ msgstr "Meastachán Tapúla:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "An freagra uathúil tapúla a thosaíonn leis an litir seo a bhuaíonn suas go 15 pt!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Líon"
@@ -2513,6 +2540,9 @@ msgstr "Bua Mhór!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Cluiche iontach! Féach ar bhuaigh duine an hionramhach!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Grá Dhiofraíte"
 
@@ -2783,6 +2813,9 @@ msgstr "I ngach babhta, faigheann imreoirí prompt ar leith. Cuir do fhreagra is
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Sa chás Django seo, níl aon bhundlan áitiúil ceangailte faoi láthair."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Braite eachtraí, anailís loga SIEM, coimeádáil, triage malartíochta, agus forensics digiteach."
 
@@ -2866,6 +2899,12 @@ msgstr "Réad JSON neaitheidiúil."
 
 msgid "Invalid JSON payload."
 msgstr "Lód JSON neaitheidiúil."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Comhartha athnascailt imreora neaitheidiúil."
@@ -3149,6 +3188,9 @@ msgstr "Comhrá Seomra Beo"
 msgid "Live grenade is primed on:"
 msgstr "Tá an ghrenád beo curtha ar seachrán ag:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Cuireann imreoirí beo agus tite ráflaí maidine isteach a léitear os ard ag breacadh an lae."
 
@@ -3431,6 +3473,9 @@ msgstr "Teacht Lár an Chluiche:"
 msgid "Minority Evil"
 msgstr "Olchíos Mionlae"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Measc (Bunachar Focal + Spreagadh Grinn Gréasáin)"
 
@@ -3541,6 +3586,9 @@ msgstr "Teastaíonn Vóta"
 
 msgid "Nervous"
 msgstr "Ábhar"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neodrach"
@@ -4070,6 +4118,9 @@ msgstr "Cuir Uaineadóir ar Sos"
 msgid "Pause/Resume Timer"
 msgstr "Sos/Coinnigh an Tóiméadair"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Amharc ar an ról rúndiamhair"
 
@@ -4286,6 +4337,9 @@ msgstr "Ag cluichí go hard ar an mbord?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Roghnaigh le do thoil cé acu ceapann siad gurb é an Aingeal é."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Cuir isteach ainm imreora, le do thoil."
 
@@ -4300,6 +4354,9 @@ msgstr "Cuir isteadh 5 carachtar ar a laghad don cheist nó an chatagóir le do 
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Líon isteach téama an scála agus an dá ancaire 1 & 100 le do thoil."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Roghnaigh imreoir beo don buama láimhe Martírachta le do thoil."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Comhthéacs Cheist / Tábla (Roghnach):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Treoir Cheiste"
@@ -4784,6 +4853,21 @@ msgstr "Athainmnigh duit féin"
 msgid "Replay"
 msgstr "Athchluich"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Athshocraigh go Réamhshocruithe"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Réitigh gníomhartha oíche agus coiscúil an baile?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Torthaí"
@@ -4867,6 +4954,9 @@ msgstr "An bhfilleáil ar ord suíocháin na tábla (Deiseal <-> Tuathal)?"
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Athbhreithnigh ceannlínte imreoirí &amp; léigh scéalanna faofa ag bréagán an bháin"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Ag athbhreithniú ar iomlán ar an babhta Stop!, cásanna teoranta catagóire, agus dúbladaí an bhearta chéanna"
@@ -5381,6 +5471,9 @@ msgstr "Seol"
 msgid "Send Clue"
 msgstr "Seol Leide"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Seol paca carúil Instagram chuig Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Seol chuig an Gazait"
 
 msgid "Send to Limbo"
 msgstr "Seol chuig Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Forbríoder Sófteara Cibertimuhnacha Sinsearach"
@@ -5849,6 +5945,9 @@ msgstr "Seol le hAthbhreithniú"
 msgid "Submitted"
 msgstr "Curtha isteach"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Ag seoladh chuig an Máistir Cluiche..."
 
@@ -6101,6 +6200,9 @@ msgstr "Téarmaí Seirbhíse - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Téarmaí Seirbhíse - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Go raibh maith agat! Curtha do cheist isteach agus cur in aschluair í le athbhreithniú. Nuair a cheadófar í ag an Maistir Cluiche, tabharfar faoi deara í i rothlaithe cluiche gníomhacha!"
 
@@ -6299,6 +6401,9 @@ msgstr "Scoránaigh stádas imbhuailte vs uathúil"
 msgid "Too many requests. Please slow down."
 msgstr "Iomarca iarratas. Moill, le do thoil."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "An 2 Iarrthóir Barr"
 
@@ -6442,6 +6547,9 @@ msgstr "Clóscríobh do chlé spectral anseo..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Cosaint ó Thípos & Imshluaiseacht"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "Mícheart"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Tomhas Mícheart / Scipeall (Buaiteann Saithir)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "TÁ TÚ AR TRIAL!"

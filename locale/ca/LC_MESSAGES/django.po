@@ -317,6 +317,9 @@ msgstr "500 — alguna cosa ha anat malament"
 msgid "6. Contact"
 msgstr "6. Contacte"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Victòria:"
 
@@ -325,6 +328,9 @@ msgstr "60 segons"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 minuts (Tranquil)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts per al 4r+)"
@@ -802,6 +808,9 @@ msgstr "Sempre cridable (noop si la Bruixa està morta, al Limbo o suprimida)"
 
 msgid "Am I silenced?"
 msgstr "Estic silenciat?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Municions:"
@@ -1742,6 +1751,9 @@ msgstr "Versió de Desplegament"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Describe pel·lícules, cançons i frases amb emojis en Round Robin, Preparació Col·lectiva o Elecció del Jutge."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detectiu"
 
@@ -1810,6 +1822,9 @@ msgstr "Descarta"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Descarta l'avís i continua jugant"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Nom visible"
@@ -2123,6 +2138,9 @@ msgstr "Torna a la Llista de Sales"
 msgid "Expand notepad"
 msgstr "Amplia el bloc de notes"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Explicació"
 
@@ -2167,6 +2185,15 @@ msgstr "Resposta més ràpida:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "La resposta única més ràpida que comenci amb aquesta lletra guanya fins a 15 punts!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Omplir"
@@ -2513,6 +2540,9 @@ msgstr "Gran Victòria!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Partida fantàstica! Mira qui ha conquerit la ment col·lectiva!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Amant Destrossat pel Dol"
 
@@ -2783,6 +2813,9 @@ msgstr "En cada ronda, els jugadors reben un enunciado específic. Envieu la vos
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "En aquesta instància independent de Django, actualment no hi ha cap paquet local adjunt."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Detecció d'incident, anàlisi de registres SIEM, contenció, triatge de malware i forensia digital."
 
@@ -2866,6 +2899,12 @@ msgstr "Objecte JSON no vàlid."
 
 msgid "Invalid JSON payload."
 msgstr "Càrrega JSON no vàlida."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Token de reconnectació del jugador no vàlid."
@@ -3149,6 +3188,9 @@ msgstr "Xat de la sala en directe"
 msgid "Live grenade is primed on:"
 msgstr "La granada activa està preparada a:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Els jugadors vius i caiguts envien rumors matinals que es llegeixen en veu alta a l'alba."
 
@@ -3431,6 +3473,9 @@ msgstr "Arribades a mitja partida:"
 msgid "Minority Evil"
 msgstr "Mal menoria"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Mix (Base de dades de paraules + Prompts divertits web)"
 
@@ -3541,6 +3586,9 @@ msgstr "Necessita vot"
 
 msgid "Nervous"
 msgstr "Nerviós"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutral"
@@ -4070,6 +4118,9 @@ msgstr "Posa en pausa el temporitzador"
 msgid "Pause/Resume Timer"
 msgstr "Pausa/Reprèn el temps"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Espia el rol secret"
 
@@ -4286,6 +4337,9 @@ msgstr "Jugueu en veu alta a taula?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Seleccioneu qui creuen que és l'Angel."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Si us plau, introdueix un nom de jugador."
 
@@ -4300,6 +4354,9 @@ msgstr "Introduïu almenys 5 caràcters per a la pregunta o la categoria."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Omplineu el tema de l'escala i els dos punts d'ancoratge 1 i 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Seleccioneu un jugador viu per al Martiri amb granada activa."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Pregunta / Context de taula (opcional):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Pista de pregunta"
@@ -4784,6 +4853,21 @@ msgstr "Reanomena-te a tu mateix/a"
 msgid "Replay"
 msgstr "Repetició"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Restableix als valors per defecte"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Vols resoldre les accions nocturnes i despertar el poble?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Resultats"
@@ -4867,6 +4954,9 @@ msgstr "Invertiu l'ordre de seients de la taula (Sentit horari <-> Sentit antiho
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Revisa els titulars dels jugadors i llegeix les exclusives aprovades a l'alba"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Revisant la ronda completa de Stop!, casos límit d'encaix de categoria i duplicats de la mateixa idea"
@@ -5381,6 +5471,9 @@ msgstr "Envia"
 msgid "Send Clue"
 msgstr "Envia Pista"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Envia el paquet de carrusel d'Instagram a Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Envia a la Gazette"
 
 msgid "Send to Limbo"
 msgstr "Envia a l'Obrador"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Desenvolupador Sènior de Programari de Ciberseguretat"
@@ -5849,6 +5945,9 @@ msgstr "Envia per a revisió"
 msgid "Submitted"
 msgstr "Enviat"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Enviant al Mestre de Joc..."
 
@@ -6101,6 +6200,9 @@ msgstr "Termes del servei - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Termes del servei - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Gràcies! La teva pregunta s'ha enviat i s'ha posat a la cua per a revisió. Un cop aprovada pel Mestre de Joc, apareixerà en les rotacions actives del joc!"
 
@@ -6299,6 +6401,9 @@ msgstr "Canvia l'estat de col·lisió vs únic"
 msgid "Too many requests. Please slow down."
 msgstr "Massives sol·licituds. Si us plau, ves a poc a poc."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 Nominats"
 
@@ -6442,6 +6547,9 @@ msgstr "Escriu aquí la teva pista espectral..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Protecció contra errors de tecleig i col·lisions difuses"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "Taula U"
@@ -6955,6 +7063,9 @@ msgstr "Incorrecte"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Encert erroni / Passa (Guanyen els Ciutadans)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "ESTAS SENTAT A JUDICI!"

@@ -1,0 +1,185 @@
+{% load i18n %}
+<!-- Shared Anonymous Question Feedback Modal -->
+<div id="modal-question-feedback" role="dialog" aria-modal="true" aria-labelledby="qfb-modal-title" onclick="if(event.target===this)closeQuestionFeedbackModal()" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.72); z-index:10050; align-items:center; justify-content:center; padding:1rem;">
+  <div style="background:#ffffff; color:#0f172a; border-radius:16px; max-width:460px; width:100%; padding:1.25rem; box-shadow:0 24px 48px -12px rgba(0,0,0,0.45); max-height:90vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:0.65rem; margin-bottom:0.85rem;">
+      <h3 id="qfb-modal-title" style="margin:0; font-size:1.05rem; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:0.4rem;">
+        <span>🚩</span> {% trans "Report or Review Question" %}
+      </h3>
+      <button type="button" onclick="closeQuestionFeedbackModal()" style="background:none; border:none; font-size:1.45rem; line-height:1; color:#64748b; cursor:pointer; padding:0 0.25rem;" aria-label="{% trans 'Close' %}">&times;</button>
+    </div>
+
+    <form id="qfb-form" onsubmit="submitQuestionFeedback(event)">
+      {% csrf_token %}
+      <input type="hidden" id="qfb-game-type" value="">
+      <input type="hidden" id="qfb-question-id" value="">
+      <input type="hidden" id="qfb-language" value="en">
+
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:0.55rem 0.75rem; margin-bottom:0.75rem;">
+        <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; margin-bottom:0.18rem;">
+          {% trans "Question / Prompt" %}
+        </div>
+        <div id="qfb-question-preview" style="font-size:0.86rem; font-weight:700; color:#1e293b; word-break:break-word;">—</div>
+      </div>
+
+      <div style="margin-bottom:0.75rem;">
+        <label for="qfb-reason" style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.25rem;">
+          {% trans "Feedback Category" %}
+        </label>
+        <select id="qfb-reason" style="width:100%; padding:0.48rem 0.6rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.86rem; background:#ffffff; color:#0f172a; box-sizing:border-box;">
+          <option value="wrong_answer">{% trans "Wrong or outdated answer" %}</option>
+          <option value="typo_translation">{% trans "Typo or translation issue" %}</option>
+          <option value="ambiguous">{% trans "Ambiguous or confusing wording" %}</option>
+          <option value="too_local">{% trans "Too region-specific / obscure" %}</option>
+          <option value="inappropriate">{% trans "Inappropriate content" %}</option>
+          <option value="great_question">{% trans "Great question!" %}</option>
+          <option value="other">{% trans "Other" %}</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:0.6rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+          <label for="qfb-comment" style="font-size:0.8rem; font-weight:700; color:#334155;">
+            {% trans "Details (optional, required for 'Other')" %}
+          </label>
+          <span id="qfb-char-count" style="font-size:0.72rem; color:#64748b;">0 / 500</span>
+        </div>
+        <textarea id="qfb-comment" rows="3" maxlength="500" oninput="updateQfbCharCount()" placeholder="{% trans 'Explain briefly what looks wrong or how we can improve this item...' %}" style="width:100%; padding:0.5rem 0.65rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem; color:#0f172a; background:#ffffff; resize:vertical; box-sizing:border-box;"></textarea>
+      </div>
+
+      <p style="margin:0 0 0.75rem 0; font-size:0.74rem; line-height:1.38; color:#475569; background:#f1f5f9; border-radius:8px; padding:0.45rem 0.65rem;">
+        🔒 {% trans "Submitted anonymously to improve game questions — please do not include personal information." %}
+        <a href="{% url 'privacy-policy' %}" target="_blank" rel="noopener" style="color:#2563eb; font-weight:600; text-decoration:underline;">{% trans "Privacy Policy" %}</a>
+      </p>
+
+      <div id="qfb-status-msg" style="display:none; font-size:0.82rem; font-weight:600; margin-bottom:0.7rem; padding:0.45rem 0.65rem; border-radius:8px;"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button type="button" onclick="closeQuestionFeedbackModal()" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; padding:0.45rem 0.9rem; border-radius:8px; font-weight:600; font-size:0.84rem; cursor:pointer;">
+          {% trans "Cancel" %}
+        </button>
+        <button type="submit" id="qfb-submit-btn" style="background:#2563eb; color:#ffffff; border:none; padding:0.45rem 1rem; border-radius:8px; font-weight:700; font-size:0.84rem; cursor:pointer;">
+          {% trans "Send Feedback" %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% trans "Sending..." as qfb_t_sending %}
+{% trans "Send Feedback" as qfb_t_send %}
+{% trans "Please enter a brief explanation when selecting Other." as qfb_t_need_comment %}
+{% trans "Network error submitting feedback." as qfb_t_net_err %}
+<script>
+  (function() {
+    const QFB_ENDPOINT = "{% url 'gamerooms:submit-feedback' %}";
+    const QFB_I18N = {
+      sending: "{{ qfb_t_sending|escapejs }}",
+      send: "{{ qfb_t_send|escapejs }}",
+      needComment: "{{ qfb_t_need_comment|escapejs }}",
+      netErr: "{{ qfb_t_net_err|escapejs }}"
+    };
+    let qfbSubmitting = false;
+
+    window.updateQfbCharCount = function() {
+      const ta = document.getElementById("qfb-comment");
+      const cnt = document.getElementById("qfb-char-count");
+      if (ta && cnt) cnt.textContent = `${ta.value.length} / 500`;
+    };
+
+    window.openQuestionFeedbackModal = function(opts) {
+      const cfg = opts || {};
+      const modal = document.getElementById("modal-question-feedback");
+      if (!modal) return;
+      document.getElementById("qfb-game-type").value = String(cfg.gameType || "other");
+      document.getElementById("qfb-question-id").value = String(cfg.questionId || "");
+      document.getElementById("qfb-language").value = String(cfg.language || "en");
+      document.getElementById("qfb-question-preview").textContent = String(cfg.questionSnapshot || "—");
+      document.getElementById("qfb-reason").value = String(cfg.reason || "wrong_answer");
+      document.getElementById("qfb-comment").value = "";
+      window.updateQfbCharCount();
+
+      const statusEl = document.getElementById("qfb-status-msg");
+      if (statusEl) {
+        statusEl.style.display = "none";
+        statusEl.textContent = "";
+      }
+      const btn = document.getElementById("qfb-submit-btn");
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = QFB_I18N.send;
+      }
+      qfbSubmitting = false;
+      modal.style.display = "flex";
+    };
+
+    window.closeQuestionFeedbackModal = function() {
+      const modal = document.getElementById("modal-question-feedback");
+      if (modal) modal.style.display = "none";
+    };
+
+    window.submitQuestionFeedback = async function(ev) {
+      if (ev) ev.preventDefault();
+      if (qfbSubmitting) return;
+
+      const reason = document.getElementById("qfb-reason").value;
+      const comment = document.getElementById("qfb-comment").value.trim();
+      const statusEl = document.getElementById("qfb-status-msg");
+      const showStatus = (ok, text) => {
+        if (!statusEl) return;
+        statusEl.style.display = "block";
+        statusEl.style.background = ok ? "#dcfce7" : "#fee2e2";
+        statusEl.style.color = ok ? "#166534" : "#991b1b";
+        statusEl.textContent = text;
+      };
+
+      if (reason === "other" && comment.length < 3) {
+        showStatus(false, QFB_I18N.needComment);
+        return;
+      }
+
+      const csrfInput = document.querySelector('#qfb-form input[name="csrfmiddlewaretoken"]');
+      const csrfToken = csrfInput ? csrfInput.value : "";
+      const btn = document.getElementById("qfb-submit-btn");
+
+      qfbSubmitting = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = QFB_I18N.sending;
+      }
+
+      try {
+        const resp = await fetch(QFB_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": csrfToken
+          },
+          body: JSON.stringify({
+            game_type: document.getElementById("qfb-game-type").value,
+            question_id: document.getElementById("qfb-question-id").value,
+            question_snapshot: document.getElementById("qfb-question-preview").textContent,
+            reason: reason,
+            comment: comment,
+            language: document.getElementById("qfb-language").value
+          })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.success) {
+          showStatus(true, data.message || "OK");
+          setTimeout(() => window.closeQuestionFeedbackModal(), 1200);
+        } else {
+          showStatus(false, data.message || QFB_I18N.netErr);
+        }
+      } catch (_err) {
+        showStatus(false, QFB_I18N.netErr);
+      } finally {
+        qfbSubmitting = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = QFB_I18N.send;
+        }
+      }
+    };
+  })();
+</script>

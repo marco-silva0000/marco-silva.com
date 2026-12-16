@@ -441,9 +441,10 @@ body { max-width: 1080px !important; }
           </div>
           <div id="reveal-words-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0.55rem; margin-bottom:0.75rem;"></div>
           <div id="reveal-votes-list" style="font-size:0.8rem; color:#334155; margin-bottom:0.75rem;"></div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
             <button type="button" id="btn-next-round" class="imp-btn imp-btn-primary" onclick="sendAction('next_round')" style="display:none;">➡️ {% trans "Next Round" %}</button>
             <button type="button" id="btn-play-again" class="imp-btn imp-btn-green" onclick="sendAction('play_again')" style="display:none;">🔄 {% trans "Back to Lobby / Play Again" %}</button>
+            <button type="button" class="imp-btn" onclick="openImpostorFeedback()" style="margin-left:auto; font-size:0.75rem;">🚩 {% trans "Feedback" %}</button>
           </div>
         </div>
 
@@ -551,6 +552,8 @@ body { max-width: 1080px !important; }
     <a id="player-qr-open-link" href="#" target="_blank" rel="noopener" class="imp-btn primary" style="display:none; text-decoration:none;">🔗 {% trans "Open Player Link" %}</a>
   </div>
 </div>
+
+{% include "gamerooms/components/question_feedback_modal.html" %}
 
 <script src="{% static 'gamerooms/player_badges.js' %}?v={{ version_counter }}"></script>
 {% trans "Redraw new secret words and pick a new Impostor for this round?" as t_imp_confirm_redraw %}
@@ -1603,6 +1606,18 @@ function renderState() {
     `<div class="imp-chat-item"><strong>${escapeHtml(c.sender)}:</strong> ${escapeHtml(c.text)}</div>`
   ).join('');
   cb.scrollTop = cb.scrollHeight;
+}
+
+function openImpostorFeedback() {
+  const rev = (state && state.reveal) || {};
+  const pair = rev.citizen_word ? `${rev.citizen_word} vs ${rev.poison_word || ''}` : '';
+  if (!pair) return;
+  openQuestionFeedbackModal({
+    gameType: 'impostor',
+    questionId: rev.pair_key || pair.toLowerCase(),
+    questionSnapshot: pair,
+    language: (state && state.language) || 'en'
+  });
 }
 
 renderState();

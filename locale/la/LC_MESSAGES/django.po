@@ -317,6 +317,9 @@ msgstr "500 — aliquid male evenit"
 msgid "6. Contact"
 msgstr "6. Contactus"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "VI. Victoria:"
 
@@ -325,6 +328,9 @@ msgstr "60 Secunda"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 Minuta (Meditate)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>XIII puncta</strong> / <strong>XI puncta</strong> (X puncta pro IV+)"
@@ -802,6 +808,9 @@ msgstr "Semper appellabilis (nil si Saga mortua est, in Limbo, vel suppressa)"
 
 msgid "Am I silenced?"
 msgstr "Silentiumne sum?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Emptio:"
@@ -1742,6 +1751,9 @@ msgstr "Editio Explicata"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Pelliculas, cantica et phrases cum emoji describere in Round Robin, Collective Prep, vel Iudicis Electione."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Investigator"
 
@@ -1810,6 +1822,9 @@ msgstr "Dimitte"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Monitum dimitte et lude continue"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Nomen Propositum"
@@ -2123,6 +2138,9 @@ msgstr "Ad Listam Camerae Redire"
 msgid "Expand notepad"
 msgstr "Notas expandere"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Explicatio"
 
@@ -2167,6 +2185,15 @@ msgstr "Coniectura Celerrima:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Celerrima responsio singularis hac littera incipiens usque ad 15 puncta meret!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Imple"
@@ -2513,6 +2540,9 @@ msgstr "Magnifica Victoria!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Certamen mirificum! Vide quis mentem collectivam vicerit!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Amans Fractus"
 
@@ -2783,6 +2813,9 @@ msgstr "In omni circulo, ludentes certum argumentum accipiunt. Respondendum tuum
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "In hac singulari instance Django, nullum fasciculum locale nunc adhaeret."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Detectio incidentium, analysis logs SIEM, continmentum, triage malarum, et forensia digitalis."
 
@@ -2866,6 +2899,12 @@ msgstr "JSON obiectum invalidum."
 
 msgid "Invalid JSON payload."
 msgstr "JSON missitium invalidum."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Signum reconexio lusoris invalidum."
@@ -3149,6 +3188,9 @@ msgstr "Colloquium Cubicularis Vivum"
 msgid "Live grenade is primed on:"
 msgstr "Viva granata parata est ad:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Lusores vivi lapsique rumores matutinos subiciunt clara voce diluculo legendos."
 
@@ -3431,6 +3473,9 @@ msgstr "Inter Ludum Advenientes:"
 msgid "Minority Evil"
 msgstr "Malitia Minoritatis"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Mix (Thesaurus Verborum + Promotiones Ludicrae)"
 
@@ -3541,6 +3586,9 @@ msgstr "Votum requiritur"
 
 msgid "Nervous"
 msgstr "Animosus"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutralis"
@@ -4070,6 +4118,9 @@ msgstr "Intermitte Temporatrum"
 msgid "Pause/Resume Timer"
 msgstr "Pausa/Redintegrare Temporis Mensurae"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Inspicere secretum munus"
 
@@ -4286,6 +4337,9 @@ msgstr "Plane fortis apud mensam?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Quem Angelum esse coniectare videatur, quaesumus, elige."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Quaeso scribe nomen lusoris."
 
@@ -4300,6 +4354,9 @@ msgstr "Quaesumus, saltem V litteras pro quaestione vel categoria inscribe."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Quaesumus, argumentum scalae atque utrumque anchorum I et C L inscribe."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Quaesumus, elige ludentem vivum pro martyrii granata vivente."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Quaestio / Tabula Contextus (Optionale):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Praeceptum Quaestionis"
@@ -4784,6 +4853,21 @@ msgstr "Te ipsum renominare"
 msgid "Replay"
 msgstr "Iteratio"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Ad norma restitue"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Nocturnas actiones resolve et oppidum excita?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Eventus"
@@ -4867,6 +4954,9 @@ msgstr "Ordinem sedium tabulae inversum (Horarium <-> Contrahorarium)?"
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Titulos ludentium review &amp; scoops approbatos aurora lege"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Plenam circulum Stop! plenam recensens, casus categoriae limites, et eadem idea duplicata"
@@ -5381,6 +5471,9 @@ msgstr "Mitte"
 msgid "Send Clue"
 msgstr "Indicium Mitte"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Mitte fasciculum caruselli Instagrammici ad Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Ad Gazettam mitte"
 
 msgid "Send to Limbo"
 msgstr "Ad Limbo mitte"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Proveter Software Cybersecuritatis Senior"
@@ -5849,6 +5945,9 @@ msgstr "Ad Recognitionem Submitte"
 msgid "Submitted"
 msgstr "Submissum"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Mitto ad Magistrum Ludi..."
 
@@ -6101,6 +6200,9 @@ msgstr "Termini Ministerii - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Termini Ministerii - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Gratias tibi! Quaestio tua submissa est et ad recognitionem ordinata. A Magistro Ludorum probata, in rotationes ludorum activorum veniet!"
 
@@ -6299,6 +6401,9 @@ msgstr "Collisions an unicam status mutare"
 msgid "Too many requests. Please slow down."
 msgstr "Plures petitiones. Lentius quaesumus."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Primi Duo Nomineati"
 
@@ -6442,6 +6547,9 @@ msgstr "Scribe tuum indicium spectrale hic..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Protectio a Typo & Conflictus Confusi"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Tabula"
@@ -6955,6 +7063,9 @@ msgstr "Minus"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Coniectura Minus / Transmissio (Cives Vincunt)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "TU IUDICIUM SUBIS!"

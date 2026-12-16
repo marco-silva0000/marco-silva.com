@@ -4,6 +4,16 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v192] - 2026-12-17
+
+### Added
+- **Global Probabilistic Question Heat Engine (`gamerooms/question_heat.py`, `QuestionUsage`)**:
+  - Added per-`(game_type, question_id)` usage and exponentially decaying heat telemetry (`14-day` half-life, inverse weight $w = \max(0.02, 1 / (1 + \text{heat})^{1.5})$) so recently dealt questions are substantially less likely to repeat across games while remaining possible and cooling down naturally over time.
+  - Wired `pick_weighted_question()` into all 6 question/prompt/word-based party games: **SmartN**, **Rank It!**, **Don't Say**, **Stop!**, **Word Impostor**, and **Emojinary** (with safe `database_sync_to_async` wrapping in Emojinary async handlers and Django Admin heat-reset actions).
+- **Anonymous Question Feedback System & Privacy Notice (`QuestionFeedback`, `/games/feedback/`)**:
+  - Added anonymous `QuestionFeedback` model (`gamerooms/migrations/0007_questionusage_and_feedback.py`), Django Admin moderation queue (`mark_reviewed`, `mark_resolved`, `mark_dismissed`), and hardened `POST /games/feedback/` endpoint with CSRF protection, dual-window rate limiting (`5/min`, `20/hr`), strict enum allowlisting, control-char stripping, duplicate suppression, and zero PII storage.
+  - Added shared `templates/gamerooms/components/question_feedback_modal.html` and compact zero-spoiler `🚩 Feedback` triggers across **SmartN**, **Rank It!**, **Don't Say**, **Stop!**, **Word Impostor**, and **Emojinary**, plus a GDPR/privacy section on `/privacy-policy/` (`templates/bot_privacy.html`).
+
 ## [v191] - 2026-12-16
 
 ### Changed

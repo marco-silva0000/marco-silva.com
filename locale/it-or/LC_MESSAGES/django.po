@@ -317,6 +317,9 @@ msgstr "500 — carcosa scè storta"
 msgid "6. Contact"
 msgstr "6. Cuntatti"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Vittorie:"
 
@@ -325,6 +328,9 @@ msgstr "60 Secondi"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 Minuti (Pinzatu)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 punde</strong> / <strong>11 punde</strong> (10 punde pe 4° +)"
@@ -802,6 +808,9 @@ msgstr "Sempre chiamabile (niente si 'a Strega è muèrte, in Limbe o soppresse)
 
 msgid "Am I silenced?"
 msgstr "Sône zittenziate?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Mmunizzione:"
@@ -1742,6 +1751,9 @@ msgstr "Versioni di dispiegamentu"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Descrivi film, cianzi e frasi cu l'emoji in Turnu a turnu, Preparazioni Collective o Scicchiata d'u Giudice."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detective"
 
@@ -1810,6 +1822,9 @@ msgstr "Scarta"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Scarta l'avvisu e cuntinua a jucari"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Nomi te Mostra"
@@ -2123,6 +2138,9 @@ msgstr "Turna a lista de stanzhi"
 msgid "Expand notepad"
 msgstr "Spanne 'u notepad"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Spiegazione"
 
@@ -2167,6 +2185,15 @@ msgstr "Cchiù susa nnizzata:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "A cchiù susa rrispostta uneca ca accumincia cu sta lèttre pigghje fin'a 15 punti!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Riempie"
@@ -2513,6 +2540,9 @@ msgstr "Vittoria cchiù granna!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Partita cchiù bella! Vide chi avìu vinciutu u cerviddu cumuni!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Amante stracciata u cori"
 
@@ -2783,6 +2813,9 @@ msgstr "In ogne gire, i jucature ricève 'n argomende specifiche. Manne a to ris
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "In st'àltru Django, 'nce nisciune pacchette locale collegate."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Rilevazione de l'incidente, analisi d'i log SIEM, contenimende, triage d'u malware, e forensiche digitale."
 
@@ -2866,6 +2899,12 @@ msgstr "Ogghjettu JSON invalidu."
 
 msgid "Invalid JSON payload."
 msgstr "Payload JSON invalidu."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Token de riconnessione de jucatore invalidu."
@@ -3149,6 +3188,9 @@ msgstr "Chat dâ stanza live"
 msgid "Live grenade is primed on:"
 msgstr "La granata live è primata supra:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Li vivi e li murti màndanu vuscìsci ti matina ca vìnunu 'llèggiuti a 'll'arba."
 
@@ -3431,6 +3473,9 @@ msgstr "Arrivi a menza partita:"
 msgid "Minority Evil"
 msgstr "Malvaziu minuranzu"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Mischia (DB di paroli + Prompts web divertenti)"
 
@@ -3541,6 +3586,9 @@ msgstr "Vòte missciune"
 
 msgid "Nervous"
 msgstr "Turmentàte"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutràle"
@@ -4070,6 +4118,9 @@ msgstr "Metti 'n Pausa lu Timer"
 msgid "Pause/Resume Timer"
 msgstr "Pausa/Ripigghie u timer"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Sguardà u rolu sigretu"
 
@@ -4286,6 +4337,9 @@ msgstr "Suonannu a voce àuta ncoppâ tavola?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Pejjacàche chi credite ca l'Àngelu è."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Pe ffavore mietti nu nnomu giucatore."
 
@@ -4300,6 +4354,9 @@ msgstr "Agghisci almeno 5 littri pe' a dumanna o a categurìa."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Agghisci u tema d'a scala e ambe du'ànchiri 1 e 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Pejjacàche nu jucaturi vivu pe' a granata viva d'u Martìriu."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Cuestione / Contesto d'a tavule (Oziunale):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Domanne promte"
@@ -4784,6 +4853,21 @@ msgstr "Rinomete a te stessu"
 msgid "Replay"
 msgstr "Sciùca n'àutra fiata"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Azzere a' predefinite"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Vogghie risolve a azioni d'a notte e svegghie a paese?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Resultate"
@@ -4867,6 +4954,9 @@ msgstr "Vulete girà l'ordine de posti a tavule (in senzu d'u rellòghe <--> in 
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Riguarde le tiutole de li jucature &amp; leggjite le nuse approve at'a uramare"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Sto riguarrenne u turnu cumpletu de Stop!, le casi limite de categorie, e le duplicati de stissa idea"
@@ -5378,6 +5468,9 @@ msgstr "Manna"
 msgid "Send Clue"
 msgstr "Manna u Suggerimentu"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Manna lu pacchettu carousel pi Instagram a Telegram"
 
@@ -5392,6 +5485,9 @@ msgstr "Manna ô Giurnale"
 
 msgid "Send to Limbo"
 msgstr "Manna ô Limbu"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Svilluppatore Senior Software Cybersecurity"
@@ -5846,6 +5942,9 @@ msgstr "Mannà pi rivisioni"
 msgid "Submitted"
 msgstr "Mannatu"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Stau mannannu ô Game Master..."
 
@@ -6095,6 +6194,9 @@ msgstr "Cundizzioni ti lu Servizziu - Bot Telegram Homelab"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Cundizzioni ti lu Servizziu - Bot Telegram Homelab - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Grassie! La toja dumanna è stata mmannate e mise in fila pe 'a revisione. Quanne 'u Game Master 'a approva, apparirà intë le turne attive dë juochje!"
 
@@ -6293,6 +6395,9 @@ msgstr "Cambia status collisione vs unicu"
 msgid "Too many requests. Please slow down."
 msgstr "Troppi richieste. Pi favuri rallentati."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 Candidati"
 
@@ -6436,6 +6541,9 @@ msgstr "Scrìcchë 'u to 'nnicë spettrale què..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Pruteziune cundrë 'rrure de battitùre e scuntrë sfusate"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6949,6 +7057,9 @@ msgstr "Sbraciata"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Indrinzu Sbraciata / Passa (Vìnce i Cittadine)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "Sei in Giudìsie!"

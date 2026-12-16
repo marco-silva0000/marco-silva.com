@@ -1,9 +1,12 @@
+import hashlib
 import json
 import random
+import re
 import urllib.parse
 from urllib.parse import urlencode
 
 from django.conf import settings
+from django.core.cache import cache
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -16,7 +19,7 @@ from .language_support import (
     get_language_support_matrix,
     normalize_language_code,
 )
-from .models import Room, create_user_prompt_suggestion
+from .models import QuestionFeedback, Room, create_user_prompt_suggestion
 from .security import is_rate_limited, safe_json_dumps
 
 
@@ -373,6 +376,95 @@ def suggest_prompt(request):
             ),
             "prompt_id": prompt_obj.prompt_id if prompt_obj else None,
         }
+    )
+
+
+def _clean_feedback_text(raw: object, max_len: int) -> str:
+    """Strip C0/C1 control chars/separators and collapse excessive whitespace cleanly."""
+    if raw is None:
+        return ""
+    cleaned = re.sub(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]+", " ", str(raw))
+    return " ".join(cleaned.split()).strip()[:max_len]
+
+
+@require_POST
+def submit_question_feedback(request):
+    """Strictly anonymous, rate-limited endpoint for player feedback on game items."""
+    if is_rate_limited(request, scope="question_feedback_min", limit=5, window_seconds=60) or is_rate_limited(
+        request, scope="question_feedback_hr", limit=20, window_seconds=3600
+    ):
+        return JsonResponse({"success": False, "message": _("Too many requests. Please slow down.")}, status=429)
+
+    if len(request.body or b"") > 4096:
+        return JsonResponse({"success": False, "message": _("Payload too large.")}, status=400)
+
+    if request.content_type == "application/json":
+        try:
+            data = json.loads((request.body or b"{}").decode("utf-8"))
+        except Exception:
+            return JsonResponse({"success": False, "message": _("Invalid JSON payload.")}, status=400)
+        if not isinstance(data, dict):
+            return JsonResponse({"success": False, "message": _("Invalid JSON payload.")}, status=400)
+    else:
+        data = request.POST
+
+    game_type = _clean_feedback_text(data.get("game_type"), 32).lower()
+    if game_type not in QuestionFeedback.VALID_GAME_TYPES:
+        return JsonResponse({"success": False, "message": _("Invalid game type.")}, status=400)
+
+    reason = _clean_feedback_text(data.get("reason"), 32).lower()
+    if reason not in QuestionFeedback.VALID_REASONS:
+        return JsonResponse({"success": False, "message": _("Invalid feedback reason.")}, status=400)
+
+    question_id = _clean_feedback_text(data.get("question_id"), 120)
+    question_snapshot = _clean_feedback_text(data.get("question_snapshot"), 300)
+    comment = _clean_feedback_text(data.get("comment"), 500)
+    raw_lang = _clean_feedback_text(data.get("language"), 12)
+    language = raw_lang if re.fullmatch(r"[A-Za-z0-9_-]{2,12}", raw_lang) else "en"
+
+    if not question_id and len(question_snapshot) < 2:
+        return JsonResponse(
+            {"success": False, "message": _("Missing question identifier or preview.")},
+            status=400,
+        )
+
+    if reason == QuestionFeedback.REASON_OTHER and len(comment) < 3:
+        return JsonResponse(
+            {"success": False, "message": _("Please include a short note when selecting Other.")},
+            status=400,
+        )
+
+    dup_digest = hashlib.sha256(f"{game_type}|{question_id}|{reason}|{comment}".encode("utf-8")).hexdigest()[:24]
+    dup_key = f"qfb:dup:{dup_digest}"
+    try:
+        if cache.get(dup_key):
+            return JsonResponse(
+                {
+                    "success": True,
+                    "duplicate": True,
+                    "message": _("Feedback already received. Thank you!"),
+                },
+                status=200,
+            )
+        cache.set(dup_key, 1, timeout=120)
+    except Exception:
+        pass
+
+    QuestionFeedback.objects.create(
+        game_type=game_type,
+        question_id=question_id,
+        question_snapshot=question_snapshot,
+        reason=reason,
+        comment=comment,
+        language=language,
+    )
+
+    return JsonResponse(
+        {
+            "success": True,
+            "message": _("Thank you! Your anonymous feedback has been queued for review."),
+        },
+        status=201,
     )
 
 

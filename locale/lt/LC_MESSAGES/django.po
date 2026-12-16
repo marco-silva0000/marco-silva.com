@@ -317,6 +317,9 @@ msgstr "500 — kažkas nutiko ne taip"
 msgid "6. Contact"
 msgstr "6. Kontaktai"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Pergalė:"
 
@@ -325,6 +328,9 @@ msgstr "60 sekundžių"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 minutės (apgalvota)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 tšk.</strong> / <strong>11 tšk.</strong> (10 tšk. nuo 4-os vietos)"
@@ -802,6 +808,9 @@ msgstr "Visada kviečiama (noop, jei Ragana mirusi, Limbo arba nuslopinta)"
 
 msgid "Am I silenced?"
 msgstr "Ar nutildytas?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Šovariai:"
@@ -1742,6 +1751,9 @@ msgstr "Diegimo versija"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Apibūdink filmas, dainas ir frazes su emoji per „Round Robin“, „Collective Prep“ arba Teisėjo pasirinkimą."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektyvas"
 
@@ -1810,6 +1822,9 @@ msgstr "Atmesti"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Atmesti įspėjimą ir tęsi žaisti"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Rodomas vardas"
@@ -2123,6 +2138,9 @@ msgstr "Grįžti į kambarių sąrašą"
 msgid "Expand notepad"
 msgstr "Išskleisti notatų bloką"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Paaiškinimas"
 
@@ -2167,6 +2185,15 @@ msgstr "Greičiausias spėjimas:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Greičiausias unikalus atsakymas, prasidedantis šia raide, gauna iki 15 taškų!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Užpildyti"
@@ -2513,6 +2540,9 @@ msgstr "Didžiulė pergalė!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Nuostabi rungtynės! Žiūrėk, kas užvaldė bendrąją sąmonę!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Sugriautas meilės mylimasis"
 
@@ -2783,6 +2813,9 @@ msgstr "Kiekviename rate žaidėjai gauna konkretų paskatinimą. Pateik savo at
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Šioje nepriklausomoje Django instancijoje šiuo metu nėra pridėto lokalaus rinkinio."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Incidentų aptikimas, SIEM žurnalų analizė, izoliavimas, kenksmingos programinės įrangos trijažas ir skaitmeninė forensika."
 
@@ -2866,6 +2899,12 @@ msgstr "Neteisingas JSON objektas."
 
 msgid "Invalid JSON payload."
 msgstr "Neteisingas JSON siunta."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Neteisingas žaidėjo prisijungimo prie naujo ženklas."
@@ -3149,6 +3188,9 @@ msgstr "Tiesioginio kambario pokalbis"
 msgid "Live grenade is primed on:"
 msgstr "Tiesioginė granata aktyvuota pas:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Gyvi ir kritę žaidėjai pateikia rytinius gandus, kurie skaitomi balsu auštant."
 
@@ -3431,6 +3473,9 @@ msgstr "Atvykėliai žaidimo viduryje:"
 msgid "Minority Evil"
 msgstr "Mažumos Piktybė"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Mišinys (Žodžių DB + Linksni Interneto Užduotys)"
 
@@ -3541,6 +3586,9 @@ msgstr "Reikalingas balsavimas"
 
 msgid "Nervous"
 msgstr "Nerovingas"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutralus"
@@ -4070,6 +4118,9 @@ msgstr "Pristabdyti laikmatį"
 msgid "Pause/Resume Timer"
 msgstr "Pauzė/Tęsti Laikmatį"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Peržiūrėti slaptąją rolę"
 
@@ -4286,6 +4337,9 @@ msgstr "Žaidžiate garsiai prie stalo?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Prašome pasirinkti, ką jie mano, kad yra Dvasia."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Įveskite žaidėjo vardą."
 
@@ -4300,6 +4354,9 @@ msgstr "Prašome įvesti bent 5 simbolius savo klausimui ar kategorijai."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Prašome užpildyti skalės temą ir abu 1 bei 100 ryšius."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Prašome pasirinkti gyvą žaidėją Martyro live granatai."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Klausimo / Stalo kontekstas (Neprivalomas):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Klausimo užklausa"
@@ -4784,6 +4853,21 @@ msgstr "Pervardinti save"
 msgid "Replay"
 msgstr "Pakartojimas"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Atstatyti į numatytuosius"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Išspręsti nakties veiksmus ir pabudinti miestą?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Rezultatai"
@@ -4867,6 +4954,9 @@ msgstr "Apversti stalo sėdimųjų tvarką (Pagal laikrodžio rodyklę <-> Prie�
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Peržiūrėk žaidėjų antraštes ir skaityk patvirtintas ekskliuzyvas auštant"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Peržiūri pilną Stop! ratą, kategorijos kraštinius atvejus ir tų pačių idėjų dublikatus"
@@ -5381,6 +5471,9 @@ msgstr "Siųsti"
 msgid "Send Clue"
 msgstr "Siųsti Užuominą"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Siųsti „Instagram“ karuselės paketą į „Telegram“"
 
@@ -5395,6 +5488,9 @@ msgstr "Siųsti į Gazetą"
 
 msgid "Send to Limbo"
 msgstr "Siųsti į Limbą"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Vyresnysis Kibersaugumo Programinės Įrangos Kūrėjas"
@@ -5849,6 +5945,9 @@ msgstr "Pateikti peržiūrai"
 msgid "Submitted"
 msgstr "Pateikta"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Pateikiama Žaidimų vedėjui..."
 
@@ -6101,6 +6200,9 @@ msgstr "Paslaugų teikimo sąlygos – „Homelab Telegram Bot“"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Paslaugų teikimo sąlygos – „Homelab Telegram Bot“ – Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Ačiū! Jūsų klausimas pateiktas ir įtrauktas į peržiūrą. Kai jį patvirtins Žaidimų vedėjas, jis bus rodomas aktyviuose žaidimų cikluose!"
 
@@ -6299,6 +6401,9 @@ msgstr "Perjungti susidūrimo arba unikalumo būseną"
 msgid "Too many requests. Please slow down."
 msgstr "Per daug užklausų. Prašome sulėtinti."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 nominantai"
 
@@ -6442,6 +6547,9 @@ msgstr "Čia įveskite savo sąmosoosą užuominą..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Rašybos klaidų ir netikslumo apsauga"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Lentelė"
@@ -6955,6 +7063,9 @@ msgstr "Neteisingai"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Neteisinga spėjimo / Praleisti (Miestiečiai laimi)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "TAVE TEISIAMA!"

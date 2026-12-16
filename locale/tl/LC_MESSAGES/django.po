@@ -317,6 +317,9 @@ msgstr "500 — may nagkaproblema"
 msgid "6. Contact"
 msgstr "6. Makipag-ugnayan"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Panalo:"
 
@@ -325,6 +328,9 @@ msgstr "60 Segundo"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 Minuto (Pinag-isipan)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 puntos</strong> / <strong>11 puntos</strong> (10 puntos para 4th+)"
@@ -802,6 +808,9 @@ msgstr "Palaging ma-call (noop kung ang Witch ay patay, nasa Limbo, o suppressed
 
 msgid "Am I silenced?"
 msgstr "Natahimik ba ako?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Bala:"
@@ -1742,6 +1751,9 @@ msgstr "Bersyon ng Deployment"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Ilalarawan ang mga pelikula, kanta, at parirala gamit ang mga emoji sa Round Robin, Collective Prep, o Judge's Pick."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektib"
 
@@ -1810,6 +1822,9 @@ msgstr "Itanggal"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Ignorehin ang alerto at magpatuloy sa paglaro"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Pangalan na Ipapakita"
@@ -2123,6 +2138,9 @@ msgstr "Bumalik sa Listahan ng Room"
 msgid "Expand notepad"
 msgstr "Palawakin ang notepad"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Paliwanag"
 
@@ -2167,6 +2185,15 @@ msgstr "Pinakamabilisang Hula:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Ang pinakamabilisang unique na sagot na nagsisimula sa letrang ito ay kumikita ng hanggang 15 pts!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Punan"
@@ -2513,6 +2540,9 @@ msgstr "Kamayuan!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Angkahal na laro! Tingnan kung sino ang sumakop sa hivemind!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Nalulungkot na Minito"
 
@@ -2783,6 +2813,9 @@ msgstr "Sa bawat round, nakakatanggap ang mga manlalaro ng tiyak na prompt. Isum
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Sa standalone Django instance na ito, walya kasalukuyang lokal na bundle na nakakabit."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Detection ng insidente, pagsusuri ng SIEM log, pagkontrol, malware triage, at digital forensics."
 
@@ -2866,6 +2899,12 @@ msgstr "Hindi Wastong JSON object."
 
 msgid "Invalid JSON payload."
 msgstr "Hindi Wastong JSON payload."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Hindi Wastong player reconnect token."
@@ -3149,6 +3188,9 @@ msgstr "Live Room Chat"
 msgid "Live grenade is primed on:"
 msgstr "Ang live grenade ay naka-primed sa:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Ang mga buhay at natalong manlalaro ay nagpapadala ng tsismis sa umaga na binabasa nang malakas sa madaling araw."
 
@@ -3431,6 +3473,9 @@ msgstr "Mga Dumating sa Kalagitnaan ng Laro:"
 msgid "Minority Evil"
 msgstr "Minority Evil"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Mix (Word DB + Fun Web Prompts)"
 
@@ -3541,6 +3586,9 @@ msgstr "Kailangan ng boto"
 
 msgid "Nervous"
 msgstr "Nerbyoso"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutral"
@@ -4070,6 +4118,9 @@ msgstr "I-pause ang Timer"
 msgid "Pause/Resume Timer"
 msgstr "I-Pause/Ituloy ang Timer"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Tingnan ang lihim na papel"
 
@@ -4286,6 +4337,9 @@ msgstr "Naglalaro nang malakas sa mesa?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Paki piliin kung sino sa tingin nila ay ang Angel."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Mangyaring maglagay ng pangalan ng manlalaro."
 
@@ -4300,6 +4354,9 @@ msgstr "Maglagay ng hindi bababa sa 5 character para sa iyong tanong o kategorya
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Punanong punan ang tema ng scale at parehong 1 & 100 na anchors."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Paki piliin ang isang buhay na manlalaro para sa Martyrdom live grenade."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Tanong / Konteksto ng Table (Opsiyonal):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Question Prompt"
@@ -4784,6 +4853,21 @@ msgstr "Palitan ang iyong pangalan"
 msgid "Replay"
 msgstr "I-replay"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "I-reset sa Mga Default"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Isagawa ang mga gawain sa gabi at i-gising ang bayan?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Mga Resulta"
@@ -4867,6 +4954,9 @@ msgstr "Baligtahin ang pagkakasunod-sunod ng upuan sa mesa (Clockwise <-> Counte
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Suriin ang mga headline ng manlalaro at basahin ang mga aprubadong scoop sa madaling araw"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Sinusuri ang buong round ng Stop!, mga edge case ng category fit at mga duplicate ng parehong ideya"
@@ -5381,6 +5471,9 @@ msgstr "Ipadala"
 msgid "Send Clue"
 msgstr "Ipadala ang Clue"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Ipadala ang Instagram carousel pack sa Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Ipadala sa Gazette"
 
 msgid "Send to Limbo"
 msgstr "Ipadala sa Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Senior Cybersecurity Software Developer"
@@ -5849,6 +5945,9 @@ msgstr "Isumite Para sa Pagsusuri"
 msgid "Submitted"
 msgstr "Naisumite"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Ipinapasa sa Game Master..."
 
@@ -6101,6 +6200,9 @@ msgstr "Mga Tuntunin ng Serbisyo - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Mga Tuntunin ng Serbisyo - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Salamat! Ang iyong tanong ay isinumite at nakapila para sa pagsusuri. Kapag aprubado ng Game Master, lalabas ito sa mga aktibong game rotation!"
 
@@ -6299,6 +6401,9 @@ msgstr "I-toggle ang collision vs unique status"
 msgid "Too many requests. Please slow down."
 msgstr "Masyadong maraming requests. Paki-bagal po."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 Nominees"
 
@@ -6442,6 +6547,9 @@ msgstr "I-type dito ang iyong spectral na clue..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Proteksyon laban sa Typo & Fuzzy Clash"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "Mali"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Maling Hula / Pass (Nanalo ang mga Mamamayan)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "NIKAHATOL KA SA PAGSUSULIT!"

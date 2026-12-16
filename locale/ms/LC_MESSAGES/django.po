@@ -317,6 +317,9 @@ msgstr "500 — sesuatu tidak kena"
 msgid "6. Contact"
 msgstr "6. Hubungi"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Kemenangan:"
 
@@ -325,6 +328,9 @@ msgstr "60 Saat"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 Minit (Santai)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 mata</strong> / <strong>11 mata</strong> (10 mata untuk tempat 4+)"
@@ -802,6 +808,9 @@ msgstr "Sentiasa boleh dipanggil (noop jika Penyihir mati, di Limbo, atau diteka
 
 msgid "Am I silenced?"
 msgstr "Adakah saya dibisukan?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Peluru:"
@@ -1742,6 +1751,9 @@ msgstr "Versi Penyebaran"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Terangkan filem, lagu, dan frasa dengan emoji dalam Pusingan Robin, Persiapan Kolektif, atau Pilihan Hakim."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektif"
 
@@ -1810,6 +1822,9 @@ msgstr "Tutup"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Tutup amaran dan terus bermain"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Nama Paparan"
@@ -2123,6 +2138,9 @@ msgstr "Kembali ke Senarai Bilik"
 msgid "Expand notepad"
 msgstr "Perluaskan notepad"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Penjelasan"
 
@@ -2167,6 +2185,15 @@ msgstr "Tekaan Tercepat:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Jawapan unik terpantas yang bermula dengan huruf ini memperoleh sehingga 15 mata!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Isi"
@@ -2513,6 +2540,9 @@ msgstr "Kemenangan Hebat!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Perlawanan hebat! Lihat siapa yang menawan hivemind!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Peminat Terhimpit"
 
@@ -2783,6 +2813,9 @@ msgstr "Dalam setiap pusingan, pemain menerima arahan khusus. Hantar jawapan and
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Dalam instance Django berasingan ini, tiada bundle tempatan sedang dilampirkan."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Pengesanan insiden, analisis log SIEM, pembendungan, triaj malware, dan forensik digital."
 
@@ -2866,6 +2899,12 @@ msgstr "Objek JSON tidak sah."
 
 msgid "Invalid JSON payload."
 msgstr "Muatan JSON tidak sah."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Token sambungan semula pemain tidak sah."
@@ -3149,6 +3188,9 @@ msgstr "Sembang Bilik Langsung"
 msgid "Live grenade is primed on:"
 msgstr "Granat aktif tersedia di:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Pemain yang masih hidup & tumbang menghantar khabar angin pagi yang dibacakan dengan lantang semasa fajar."
 
@@ -3431,6 +3473,9 @@ msgstr "Ketibaan Pertengahan Permainan:"
 msgid "Minority Evil"
 msgstr "Kebanyakan Jahat"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Gabungan (Pangkalan Data Perkataan + Promens Web Menarik)"
 
@@ -3541,6 +3586,9 @@ msgstr "Perlu undian"
 
 msgid "Nervous"
 msgstr "Gelisah"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutral"
@@ -4070,6 +4118,9 @@ msgstr "Jedakan Pemasa"
 msgid "Pause/Resume Timer"
 msgstr "Jeda/Sambung Pemasa"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Intip peranan rahsia"
 
@@ -4286,6 +4337,9 @@ msgstr "Main kuat-kuat di meja?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Sila pilih siapa yang mereka sangka sebagai Malaikat."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Sila masukkan nama pemain."
 
@@ -4300,6 +4354,9 @@ msgstr "Sila masukkan sekurang-kurangnya 5 aksara untuk soalan atau kategori and
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Sila isi tema skala dan kedua-dua pangkalan 1 & 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Sila pilih pemain yang masih hidup untuk granat hidup Martir."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Soalan / Konteks Jadual (Pilihan):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Prompt Soalan"
@@ -4784,6 +4853,21 @@ msgstr "Tukar nama anda sendiri"
 msgid "Replay"
 msgstr "Ulang main"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Tetapkan Semula ke Lalai"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Selesaikan tindakan malam dan bangunkan pekan?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Keputusan"
@@ -4867,6 +4954,9 @@ msgstr "Terbalikkan susunan tempat duduk meja (Mengikut jam <-> Lawan jam)?"
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Semak tajuk pemain &amp; baca berita kelulusan waktu subuh"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Menyemak pusingan penuh Stop!, kes tepi kesesuaian kategori, dan pendua idea yang sama"
@@ -5381,6 +5471,9 @@ msgstr "Hantar"
 msgid "Send Clue"
 msgstr "Hantar Petunjuk"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Hantar pek karusel Instagram ke Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Hantar ke Gazette"
 
 msgid "Send to Limbo"
 msgstr "Hantar ke Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Pembangun Perisian Keselamatan Siber Kanan"
@@ -5849,6 +5945,9 @@ msgstr "Hantar untuk Semakan"
 msgid "Submitted"
 msgstr "Dihantar"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Menghantar kepada Game Master..."
 
@@ -6101,6 +6200,9 @@ msgstr "Syarat Perkhidmatan - Bot Telegram Homelab"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Syarat Perkhidmatan - Bot Telegram Homelab - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Terima kasih! Soalan anda telah dihantar dan dimasukkan ke dalam senarai untuk semakan. Setelah diluluskan oleh Game Master, ia akan muncul dalam putaran permainan aktif!"
 
@@ -6299,6 +6401,9 @@ msgstr "Togol status perlanggaran vs unik"
 msgid "Too many requests. Please slow down."
 msgstr "Terlalu banyak permintaan. Sila perlahan."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "2 Calon Teratas"
 
@@ -6442,6 +6547,9 @@ msgstr "Taip petunjuk spektral anda di sini..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Perlindungan daripada Typo & Perlanggaran Kabur"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "Jadual-U"
@@ -6955,6 +7063,9 @@ msgstr "Salah"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Tebakan Salah / Lepas (Warganegara Menang)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "ANDA DIADILI!"

@@ -4,7 +4,6 @@ import copy
 import difflib
 import json
 import os
-import random
 import re
 import time
 import unicodedata
@@ -767,7 +766,13 @@ def pick_unused_word(state: dict[str, Any], words: Optional[list[tuple[str, str]
         # Reset used pool if exhausted
         state["used_words"] = []
         available = list(words)
-    word, cat = random.choice(available)
+    from gamerooms.question_heat import pick_weighted_question
+
+    word, cat = pick_weighted_question(
+        "emojinary",
+        available,
+        lambda pair: str(pair[0]).strip().lower(),
+    )
     state.setdefault("used_words", []).append(word)
     return word, cat
 

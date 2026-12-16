@@ -245,7 +245,12 @@ body { max-width: 1080px !important; }
 
         <!-- Full-Row Category / Question -->
         <div style="width:100%;">
-          <div id="hero-category-title" style="font-size:1.45rem; font-weight:800; line-height:1.28; color:#ffffff; word-break:break-word;">{% trans "Category" %}</div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+            <div id="hero-category-title" style="font-size:1.45rem; font-weight:800; line-height:1.28; color:#ffffff; word-break:break-word;">{% trans "Category" %}</div>
+            <button type="button" onclick="openStopFeedback()" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.28); color:#e2e8f0; border-radius:999px; padding:0.18rem 0.55rem; font-size:0.72rem; font-weight:700; cursor:pointer; flex-shrink:0;" title="{% trans 'Report or review this category' %}">
+              🚩 {% trans "Feedback" %}
+            </button>
+          </div>
           <div id="hero-category-sub" style="font-size:0.8rem; color:#cbd5e1; margin-top:0.25rem;">
             {% trans "Fastest unique answer starting with this letter earns up to 15 pts!" %}
           </div>
@@ -674,6 +679,7 @@ body { max-width: 1080px !important; }
 
 <!-- Centralized Color Picker Modal -->
 {% include "gamerooms/components/color_picker_modal.html" %}
+{% include "gamerooms/components/question_feedback_modal.html" %}
 
 <script src="{% static 'gamerooms/player_badges.js' %}?v={{ version_counter }}"></script>
 {% trans "Copied!" as t_stp_copied %}
@@ -1714,6 +1720,17 @@ function submitPromptSuggestion() {
     closeModal("modal-suggest-prompt");
     if (fb) fb.style.display = "none";
   }, 2200);
+}
+
+function openStopFeedback() {
+  const cat = (gameState && gameState.current_category) || {};
+  if (!cat.id && !cat.title) return;
+  openQuestionFeedbackModal({
+    gameType: "stop",
+    questionId: cat.id || "",
+    questionSnapshot: cat.raw_title || cat.title || "",
+    language: (gameState && gameState.language) || "en"
+  });
 }
 
 renderState();

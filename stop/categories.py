@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from gamerooms.language_support import get_lexicon_language_key, normalize_language_code
+from gamerooms.question_heat import pick_weighted_question
 from impostor.word_pairs import normalize_text
 
 _sys_rng = random.SystemRandom()
@@ -646,7 +647,7 @@ def pick_category_and_letter(
         unused_presets = [c for c in presets if c["id"] not in used_set]
         if not unused_presets:
             unused_presets = presets
-        chosen_cat = dict(_sys_rng.choice(unused_presets))
+        chosen_cat = dict(pick_weighted_question("stop", unused_presets, lambda c: str(c.get("id", ""))))
 
     if forced_letter and forced_letter.strip() and forced_letter.strip()[0].isalpha():
         letter = forced_letter.strip()[0].upper()

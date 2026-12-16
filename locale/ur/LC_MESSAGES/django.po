@@ -317,6 +317,9 @@ msgstr "500 — کچھ غلط ہو گیا"
 msgid "6. Contact"
 msgstr "6. رابطہ"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "۶. فتح:"
 
@@ -325,6 +328,9 @@ msgstr "60 سیکنڈ"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 منٹ (سوچ سمجھ کر)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>۱۳ پوائنٹس</strong> / <strong>۱۱ پوائنٹس</strong> (چوتھے اور اس کے بعد کے لیے ۱۰ پوائنٹس)"
@@ -802,6 +808,9 @@ msgstr "ہمیشہ کال کرنے کے قابل (اگر Witch مر گئی ہو�
 
 msgid "Am I silenced?"
 msgstr "کیا مجھے خاموش کر دیا گیا ہے؟"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "خرپوش:"
@@ -1742,6 +1751,9 @@ msgstr "ڈپلائے ورژن"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "موویز، گانے اور جملوں کو ایموجیز سے راؤنڈ رابن، اجتماعی تیاری یا جج کے انتخاب میں بیان کریں۔"
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "جانچ باز"
 
@@ -1810,6 +1822,9 @@ msgstr "خارج کریں"
 
 msgid "Dismiss alert and keep playing"
 msgstr "الرٹ خارج کریں اور کھیلتے رہیں"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "ڈسپلے کا نام"
@@ -2123,6 +2138,9 @@ msgstr "روم لسٹ پر واپس جائیں"
 msgid "Expand notepad"
 msgstr "نوٹ پیڈ بڑا کریں"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "وضاحت"
 
@@ -2167,6 +2185,15 @@ msgstr "تیز ترین اندازہ:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "اس لٹر سے شروع ہونے والا سب سے تیز یونیک جواب 15 پوائنٹس تک جیتتا ہے!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "بھریں"
@@ -2513,6 +2540,9 @@ msgstr "عظیم فتح!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "شاندار میچ! دیکھو جس نے ہائی مائنڈ پر قبضہ کیا!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "غمگین عاشق"
 
@@ -2783,6 +2813,9 @@ msgstr "ہر راؤنڈ میں کھلاڑیوں کو ایک مخصوص موضو�
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "اس آزاد Django انسٹینس میں، فی الحال کوئی مقامی بंडل منسلک نہیں ہے۔"
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "واقعے کی تشخیص، SIEM لاگ تجزیہ، قابو پانا، مائل ویئر ٹریج، اور ڈیجیٹل فورنسکس۔"
 
@@ -2866,6 +2899,12 @@ msgstr "غلط JSON آبجیکٹ۔"
 
 msgid "Invalid JSON payload."
 msgstr "غلط JSON پی لوڈ۔"
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "کھلاڑی کا ری کنیکٹ ٹوکن غلط ہے۔"
@@ -3149,6 +3188,9 @@ msgstr "لائیو روم چیٹ"
 msgid "Live grenade is primed on:"
 msgstr "لائیو گرینیڈ پرائم ہے:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "زندہ اور ہلاک شدہ کھلاڑی صبح کی افواہیں جمع کراتے ہیں جو صبح سویرے بلند آواز میں پڑھی جاتی ہیں۔"
 
@@ -3431,6 +3473,9 @@ msgstr "کھیل کے دوران آمد:"
 msgid "Minority Evil"
 msgstr "minority شریر"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "مکس (ورڈ ڈی بی + فن ویب پرامپٹس)"
 
@@ -3541,6 +3586,9 @@ msgstr "ووٹ کی ضرورت ہے"
 
 msgid "Nervous"
 msgstr "پریشان"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "غیر جانبدار"
@@ -4070,6 +4118,9 @@ msgstr "ٹائمر روکیں"
 msgid "Pause/Resume Timer"
 msgstr "ٹائمر روکیں/جاری رکھیں"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "خفیہ رول دیکھیں"
 
@@ -4286,6 +4337,9 @@ msgstr "کیا کھیل کی میز پر بلند آواز میں کھیل رہ�
 msgid "Please choose who they guess is the Angel."
 msgstr "براہ کرم منتخب کریں کہ وہ کس کو فرشتہ سمجھتے ہیں۔"
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "براہ کرم کھلاڑی کا نام درج کریں۔"
 
@@ -4300,6 +4354,9 @@ msgstr "براہ کرم سوال یا زمرے کے لیے کم از کم ۵ ح�
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "براہ کرم پیمانے کا موضوع اور دونوں ۱ اور ۱۰۰ اینکرز پُر کریں۔"
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "براہ کرم شہادت والی لائیو گرنیڈ کے لیے ایک زندہ کھلاڑی منتخب کریں۔"
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "سوال / ٹیبل سیاق و سباق (اختیاری):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "سوال کا پرامپٹ"
@@ -4784,6 +4853,21 @@ msgstr "اپنا نام بدلیں"
 msgid "Replay"
 msgstr "ری پلے"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "ڈیفالٹ پر ری سیٹ کریں"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "کیا رات کے ایکشنز مکمل کریں اور ٹاؤن کو جگائیں؟"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "نتائج"
@@ -4867,6 +4954,9 @@ msgstr "ٹیزل بیٹھنے کا ترتیب الٹ دیں (گھڑی کی سم�
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "کھلاڑیوں کے عنوانات دیکھیں اور صبح سویرے منظور شدہ خبریں پڑھیں"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Stop! کا مکمل راؤنڈ، کیٹیگری فٹ کے کناروں کے کیسز، اور ایک ہی خیال کی نقلیں جائزہ لے رہا ہے"
@@ -5381,6 +5471,9 @@ msgstr "بھیجیں"
 msgid "Send Clue"
 msgstr "کلویں بھیجیں"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "انسٹاگرام کیروسل پیک ٹیلیگرام پر بھیجیں"
 
@@ -5395,6 +5488,9 @@ msgstr "گزیٹ کو بھیجیں"
 
 msgid "Send to Limbo"
 msgstr "لمبو کو بھیجیں"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "senior سائبر سیکیورٹی سافٹ ویئر ڈویلپر"
@@ -5849,6 +5945,9 @@ msgstr "جائزے کے لیے جمع کرائیں"
 msgid "Submitted"
 msgstr "جمع کرایا گیا"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "گیم ماسٹر کو بھیجا جا رہا ہے..."
 
@@ -6101,6 +6200,9 @@ msgstr "شرائط و ضوابط - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "شرائط و ضوابط - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "شکریہ! آپ کا سوال جمع ہو گیا اور جائزے کے لیے قطار میں لگا دیا گیا۔ گیم ماسٹر کی منظوری کے بعد یہ فعال گیم راؤنڈز میں ظاہر ہو گا!"
 
@@ -6299,6 +6401,9 @@ msgstr "ٹکر بمقابلہ یونیک اسٹیٹس تبدیل کریں"
 msgid "Too many requests. Please slow down."
 msgstr "بہت زیادہ درخواستیں۔ براہ کرم آہستہ کریں۔"
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "2 بہترین امیدوار"
 
@@ -6442,6 +6547,9 @@ msgstr "اپنا روحانی اشارہ یہاں ٹائپ کریں..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "ٹائپو اور فزی کلاش پروٹیکشن"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "غلط"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "غلط اندازہ / پاس (شہریوں کی فتح)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "تمہارا مقدمہ ہو رہا ہے!"

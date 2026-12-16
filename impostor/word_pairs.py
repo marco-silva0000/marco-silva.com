@@ -1,7 +1,6 @@
 """Curated & Wiktionary-localized Word Impostor + Poison Word pair generator."""
 
 import json
-import random
 import re
 import unicodedata
 from functools import lru_cache
@@ -10,6 +9,7 @@ from typing import Any, Optional
 
 from emojinary.game_state import get_word_lexicon
 from gamerooms.language_support import get_lexicon_language_key, normalize_language_code
+from gamerooms.question_heat import pick_weighted_question
 
 # Format: (citizen_word, poison_word, lethal_taboo_word, category)
 # Pairs are intentionally laterally distanced (sharing 1-2 abstract traits rather than being near-synonyms)
@@ -287,9 +287,11 @@ def pick_impostor_pair(
         pool = list(CURATED_IMPOSTOR_PAIRS)
 
     unused = [p for p in pool if f"{normalize_text(p[0])}::{normalize_text(p[1])}" not in used_set]
-    if unused:
-        chosen = random.choice(unused)
-    else:
-        chosen = random.choice(pool)
+    candidates = unused if unused else pool
+    chosen = pick_weighted_question(
+        "impostor",
+        candidates,
+        lambda p: f"{normalize_text(p[0])}::{normalize_text(p[1])}",
+    )
 
     return localize_impostor_pair(chosen[0], chosen[1], chosen[2], chosen[3], lang_code=lang_code)

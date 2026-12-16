@@ -317,6 +317,9 @@ msgstr "500 — ஏதோ தவறு நடந்துவிட்டது"
 msgid "6. Contact"
 msgstr "6. தொடர்பு"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. வெற்றி:"
 
@@ -325,6 +328,9 @@ msgstr "60 வினாடிகள்"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 நிமிடங்கள் (நிதானமாக)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 புள்ளிகள்</strong> / <strong>11 புள்ளிகள்</strong> (4+ க்கு 10 புள்ளிகள்)"
@@ -802,6 +808,9 @@ msgstr "எப்போதும் அழைக்கக்கூடியத�
 
 msgid "Am I silenced?"
 msgstr "நான் அடக்கம் செய்யப்பட்டேனா?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "குண்டு உறைபனி:"
@@ -1742,6 +1751,9 @@ msgstr "வரிசைப்படுத்தல் பதிப்பு"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Round Robin, Collective Prep, அல்லது Judge's Pick இல் emojis மூலம் படங்கள், பாடல்கள், மற்றும் சொற்றொடர்களை விவரிங்கள்."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "விசாரணையர்"
 
@@ -1810,6 +1822,9 @@ msgstr "நிராகரி"
 
 msgid "Dismiss alert and keep playing"
 msgstr "எச்சரிக்கையை நிராகரித்து விளையாட்டை தொடரவும்"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "காட்சி பெயர்"
@@ -2123,6 +2138,9 @@ msgstr "அறை பட்டியலுக்குச் செல்"
 msgid "Expand notepad"
 msgstr "குறிப்புப் புத்தகத்தை விரிவாக்கு"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "விளக்கம்"
 
@@ -2167,6 +2185,15 @@ msgstr "விரைவான ஊகம்:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "இந்த எழுத்தில் தொடங்கும் விரைவான தனித்துவ பதில் 15 புள்ளிகள் வரை பெறும்!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "நிரப்பு"
@@ -2513,6 +2540,9 @@ msgstr "பெரிய வெற்றி!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "அருமையான ஆட்டம்! யார் மனதும் நெறியைக் கைப்பற்றினார் என்று பாருங்கள்!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "துயல்-பீடித்த காதலர்"
 
@@ -2783,6 +2813,9 @@ msgstr "ஒவ்வொரு சுற்றிலும், ஆட்டக்
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "இந்த தனி Django சூழலில், தற்போது எந்த உள்ளூர் தொகுப்பும் இணைக்கப்படவில்லை."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "நிகழ்வு கண்டறிதல், SIEM பதிவு பகுப்பாய்வு, கட்டுப்பாடு, நுண்ணுயிர் வகைப்பாடு, மற்றும் டிஜிட்டல் மருத்துவவியல்."
 
@@ -2866,6 +2899,12 @@ msgstr "தவறான JSON ஆப்ஜெக்ட்."
 
 msgid "Invalid JSON payload."
 msgstr "தவறான JSON பेलோடு."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "தவறான வீரர் மறுஇணைப்பு டோக்கன்."
@@ -3149,6 +3188,9 @@ msgstr "நேரலை அறை அரட்டை"
 msgid "Live grenade is primed on:"
 msgstr "நேரலை குண்டு தயாராக உள்ளது:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "உயிருடன் இருப்பவர்களும் வீழ்ந்த வீரர்களும் விடியற்காலையில் சத்தமாக வாசிக்கப்படும் காலை வதந்திகளைச் சமர்ப்பிக்கிறார்கள்."
 
@@ -3431,6 +3473,9 @@ msgstr "ஆட்டத்தின் இடையில் வந்தவர�
 msgid "Minority Evil"
 msgstr "சிறுபான்மை தீங்கு"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "கலவை (Word DB + வேடிக்கை வலை வினவல்கள்)"
 
@@ -3541,6 +3586,9 @@ msgstr "வாக்கு தேவை"
 
 msgid "Nervous"
 msgstr "பீதி"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "நடுநிலை"
@@ -4070,6 +4118,9 @@ msgstr "நேரமானிய இடைநிறுத்து"
 msgid "Pause/Resume Timer"
 msgstr "நேரம் இடைநிறுத்து/மீண்டும்"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "ரகசிய பாத்திரத்தை பார்"
 
@@ -4286,6 +4337,9 @@ msgstr "மேசை அருகில் உரக்க விளையாட
 msgid "Please choose who they guess is the Angel."
 msgstr "யார் தேவதூதன் என்று அவர்கள் யூகிக்கிறார்கள் என்பதைத் தேர்ந்தெடுக்கவும்."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "தயவுசெய்து ஒரு வீரரின் பெயரை உள்ளிடவும்."
 
@@ -4300,6 +4354,9 @@ msgstr "உங்கள் கேள்வி அல்லது வகைக்
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "அளவுகோல் தலைப்பையும் 1 & 100 ஆணைகளையும் நிரப்பவும்."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "ஷஹாத் மரணத்திற்கான நேரடி கைகுண்டத்தை ஒரு உயிருள்ள வீரரைத் தேர்ந்தெடுக்கவும்."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "கேள்வி / மேசை சூழல் (விருப்பம்):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "கேள்வி பிராம்ப்ட்"
@@ -4784,6 +4853,21 @@ msgstr "உங்கள் பெயரை மாற்றுங்கள்"
 msgid "Replay"
 msgstr "மறுமுறை இயக்கு"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "இயல்புநிலைகளுக்கு மீட்டம�
 
 msgid "Resolve night actions and wake the town?"
 msgstr "இரவு செயல்களை தீர்த்து நகரத்தை எழுப்பவா?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "முடிவுகள்"
@@ -4867,6 +4954,9 @@ msgstr "அட்டவணை இருக்கை வரிசையை மா
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "ஆட்டாளர் தலைப்புகளை மதிப்பாய்வு செய்து விடியலில் அனுமதிக்கப்பட்ட ஸ்கூப்ஸ் படிக்கவும்"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "முழு Stop! சுற்றை மதிப்பாய்வு செய்தல், வகை பொருத்த விளிம்பு நிகழ்வுகள், மற்றும் ஒரே கருப்பு நகல்கள்"
@@ -5381,6 +5471,9 @@ msgstr "அனுப்பு"
 msgid "Send Clue"
 msgstr "குறியீட்டை அனுப்பு"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Instagram carousel தொகுப்பை Telegram-க்கு அனுப்பவும்"
 
@@ -5395,6 +5488,9 @@ msgstr "பத்திரிகைக்கு அனுப்பு"
 
 msgid "Send to Limbo"
 msgstr "லிம்போவுக்கு அனுப்பு"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "மூத்த சைபர்& security மென்பொருள் டெவலப்பர்"
@@ -5849,6 +5945,9 @@ msgstr "பரிசீலனைக்கு அனுப்பவும்"
 msgid "Submitted"
 msgstr "சமர்ப்பிக்கப்பட்டது"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "கேம் மாஸ்டருக்கு அனுப்புகிறோம்..."
 
@@ -6101,6 +6200,9 @@ msgstr "சேவை விதிமுறைகள் - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "சேவை விதிமுறைகள் - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "நன்றி! உங்கள் கேள்வி சமர்ப்பிக்கப்பட்டு மதிப்பாய்வுக்காக வரிசைப்படுத்தப்பட்டுள்ளது. Game Master ஒப்புதல் அளித்தால், அது செயலில் உள்ள game சுழற்சிகளில் தோன்றும்!"
 
@@ -6299,6 +6401,9 @@ msgstr "மோதல் மற்றும் தனித்துவ நில
 msgid "Too many requests. Please slow down."
 msgstr "அதிகமான கோரிக்கைகள். தயவுசெய்து மெதுவாகவும்."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "முதல் 2 பரிந்துரைப்புகள்"
 
@@ -6442,6 +6547,9 @@ msgstr "உங்கள் பேய் சமிக்ஞையை இங்க
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "பிழை & அறிய முடியாத மோதல் பாதுகாப்பு"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-அட்டவணை"
@@ -6955,6 +7063,9 @@ msgstr "தவறு"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "தவறான ஊகம் / தாண்டுகிறேன் (குடிமக்கள் வெற்றி)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "நீங்கள் விசாரணையில் உள்ளீர்கள்!"

@@ -317,6 +317,9 @@ msgstr "500 — došlo je do pogreške"
 msgid "6. Contact"
 msgstr "6. Kontakt"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Pobjeda:"
 
@@ -325,6 +328,9 @@ msgstr "60 sekundi"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 minuta (promišljeno)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 bodova</strong> / <strong>11 bodova</strong> (10 bodova za 4. i dalje)"
@@ -802,6 +808,9 @@ msgstr "Uvijek pozivno (bez efekta ako je Vještica mrtva, u Limbu ili suppressa
 
 msgid "Am I silenced?"
 msgstr "Zamolknut sam?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Strelja:"
@@ -1742,6 +1751,9 @@ msgstr "Verzija implementacije"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Opisujte filmove, pjesme i fraze emojijima u Round Robinu, Collective Prep ili Judge's Pick."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektiv"
 
@@ -1810,6 +1822,9 @@ msgstr "Odbaci"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Odbaci upozorenje i nastavi igru"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Ime za prikaz"
@@ -2123,6 +2138,9 @@ msgstr "Natrag na popis soba"
 msgid "Expand notepad"
 msgstr "Proširiti bilježnicu"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Objašnjenje"
 
@@ -2167,6 +2185,15 @@ msgstr "Najbrža pretpostavka:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Najbrži jedinstveni odgovor koji počinje ovim slovom nosi do 15 bodova!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Ispuni"
@@ -2513,6 +2540,9 @@ msgstr "Velika pobjeda!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Odlična utakmica! Provjerite tko je osvojio umove masovne svijesti!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Zaljubljenac obuzet tugom"
 
@@ -2783,6 +2813,9 @@ msgstr "U svakoj rundi igrači dobivaju specifičan upit. Pošaljite svoj odgovo
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "U ovom samostalnom Django primjerku trenutno nije priložen lokalni bundle."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Detekcija incidenata, analiza SIEM logova, sadržavanje, trijaža malware-a i digitalna forenzika."
 
@@ -2866,6 +2899,12 @@ msgstr "Neispravan JSON objekt."
 
 msgid "Invalid JSON payload."
 msgstr "Neispravan JSON sadržaj."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Neispravan token za ponovno spajanje igrača."
@@ -3149,6 +3188,9 @@ msgstr "Chat u sobi uživo"
 msgid "Live grenade is primed on:"
 msgstr "Aktivna bomba je postavljena na:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Živi i pali igrači šalju jutarnje glasine koje se naglas čitaju u zoru."
 
@@ -3431,6 +3473,9 @@ msgstr "Dolasci usred igre:"
 msgid "Minority Evil"
 msgstr "Manjinsko Zlo"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Mješavina (Baza riječi + Zabavni web upiti)"
 
@@ -3541,6 +3586,9 @@ msgstr "Potreban glas"
 
 msgid "Nervous"
 msgstr "Nervozan"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutralan"
@@ -4070,6 +4118,9 @@ msgstr "Pauziraj mjerač vremena"
 msgid "Pause/Resume Timer"
 msgstr "Pauziraj/Nastavi tajmer"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Provri tajnu ulogu"
 
@@ -4286,6 +4337,9 @@ msgstr "Igraš naglas za stolom?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Molimo odaberite koga smatraju Anđelom."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Molimo unesite ime igrača."
 
@@ -4300,6 +4354,9 @@ msgstr "Unesite najmanje 5 znakova za svoje pitanje ili kategoriju."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Molimo popunite temu ljestvice i oba shvaćanja 1 i 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Molimo odaberite živog igrača za živi bombica Mučeništva."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Kontekst pitanja / tablice (neobavezno):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Upit za pitanje"
@@ -4784,6 +4853,21 @@ msgstr "Preimenuj sebe"
 msgid "Replay"
 msgstr "Ponovni pregled"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Resetiraj na zadano"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Riješiti noćne radnje i probuditi grad?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Rezultati"
@@ -4867,6 +4954,9 @@ msgstr "Promijeniti raspored sjedenja za stolom (U smjeru kazaljke na satu <-> U
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Pregledajte naslove igrača &amp; pročitajte odobrene ekskluzive u zoru"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Pregledavam punu rundu Stop!, rubne slučajeve kategorija i duplicite istih ideja"
@@ -5381,6 +5471,9 @@ msgstr "Pošalji"
 msgid "Send Clue"
 msgstr "Pošalji nagovještaj"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Pošalji Instagram vrtuljak paket na Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Pošalji u Gazetu"
 
 msgid "Send to Limbo"
 msgstr "Pošalji u Limb"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Senior developer softvera za kibersigurnost"
@@ -5849,6 +5945,9 @@ msgstr "Pošalji na pregled"
 msgid "Submitted"
 msgstr "Poslano"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Slanje voditelju igre..."
 
@@ -6101,6 +6200,9 @@ msgstr "Uvjeti pružanja usluge - Telegram bot za Homelab"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Uvjeti pružanja usluge - Telegram bot za Homelab - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Hvala! Vaše pitanje je poslano i stavljeno na čeka listu za pregled. Nakon odobrenja od Voditelja igre pojavit će se u aktivnim rotacijama igre!"
 
@@ -6299,6 +6401,9 @@ msgstr "Prebacivanje između statusa sudara i jedinstvenog"
 msgid "Too many requests. Please slow down."
 msgstr "Previše zahtjeva. Usporite, molim."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 nominiranih"
 
@@ -6442,6 +6547,9 @@ msgstr "Upišite svoj spektralni trag ovdje..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Zaštita od grešaka i nejasnih slovnih sukoba"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-tablica"
@@ -6955,6 +7063,9 @@ msgstr "Netočno"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Pogrešna pretpostavka / Prolaz (Građani pobjeđuju)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "SUODENI STE SUĐENJU!"

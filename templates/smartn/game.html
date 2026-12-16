@@ -1108,7 +1108,12 @@
     <div class="smartbox-outer">
       <!-- Card Prompt Header -->
       <div class="smartbox-header">
-        <div id="smartbox-pack-badge" class="smartbox-prompt-pack">🌍 {% trans "GEOGRAPHY" %}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
+          <div id="smartbox-pack-badge" class="smartbox-prompt-pack">🌍 {% trans "GEOGRAPHY" %}</div>
+          <button type="button" onclick="openSmartnFeedback()" title="{% trans 'Report or review this question' %}" style="background:rgba(15,23,42,0.55); border:1px solid #475569; color:#cbd5e1; border-radius:999px; padding:0.18rem 0.55rem; font-size:0.72rem; font-weight:700; cursor:pointer;">
+            🚩 {% trans "Feedback" %}
+          </button>
+        </div>
         <div id="smartbox-round-num" style="font-size:0.8rem; font-weight:700; color:var(--sn-muted); margin-bottom:0.25rem;">
           {% trans "CARD" %} #1
         </div>
@@ -1504,6 +1509,8 @@
 
 <!-- Centralized Player Color Picker Modal -->
 {% include "gamerooms/components/color_picker_modal.html" %}
+<!-- Shared Anonymous Question Feedback Modal -->
+{% include "gamerooms/components/question_feedback_modal.html" %}
 
 <!-- Toast Notifications Container -->
 <div id="sn-toast-container" class="sn-toast-container" aria-live="polite"></div>
@@ -2580,6 +2587,17 @@
   // Suggest Prompt
   function openSuggestPromptModal() {
     document.getElementById("modal-suggest-prompt").style.display = "flex";
+  }
+
+  function openSmartnFeedback() {
+    const card = (gameState && gameState.card) || {};
+    if (!card.id && !card.prompt) return;
+    openQuestionFeedbackModal({
+      gameType: "smartn",
+      questionId: card.id || "",
+      questionSnapshot: card.prompt || "",
+      language: "{{ room.language|default:'en'|escapejs }}"
+    });
   }
 
   function closeSuggestPromptModal() {

@@ -317,6 +317,9 @@ msgstr "500 — 發生問題"
 msgid "6. Contact"
 msgstr "6. 聯絡我們"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. 勝利："
 
@@ -325,6 +328,9 @@ msgstr "60 秒"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 分鐘（從容）"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13分</strong> / <strong>11分</strong>（第4名及以後為10分）"
@@ -802,6 +808,9 @@ msgstr "始終可呼叫（若女巫死亡、處於靈薄獄或被壓制則無效
 
 msgid "Am I silenced?"
 msgstr "我被禁語了嗎？"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "彈藥："
@@ -1742,6 +1751,9 @@ msgstr "部署版本"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "在輪流轉、集體準備或評審精選模式中，用表情符號描述電影、歌曲和短語。"
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "偵探"
 
@@ -1810,6 +1822,9 @@ msgstr "關閉"
 
 msgid "Dismiss alert and keep playing"
 msgstr "關閉提醒並繼續遊戲"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "顯示名稱"
@@ -2123,6 +2138,9 @@ msgstr "返回房間清單"
 msgid "Expand notepad"
 msgstr "展開記事本"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "說明"
 
@@ -2167,6 +2185,15 @@ msgstr "最快猜測："
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "以此字母開頭的最快獨特答案最多可獲得15分！"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "填入"
@@ -2513,6 +2540,9 @@ msgstr "偉大的勝利！"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "精彩比賽！來看看誰征服了蜂巢思維！"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "痛失摯愛的恋人"
 
@@ -2783,6 +2813,9 @@ msgstr "每一輪，玩家都會收到一個特定的提示。請祕密提交你
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "在此獨立的 Django 實例中，當前未附加本地套件。"
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "事件偵測、SIEM 日誌分析、遏制處置、惡意軟體分類以及數位取證。"
 
@@ -2866,6 +2899,12 @@ msgstr "無效的 JSON 物件。"
 
 msgid "Invalid JSON payload."
 msgstr "無效的 JSON 資料。"
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "無效的玩家重連權杖。"
@@ -3149,6 +3188,9 @@ msgstr "即時房間聊天"
 msgid "Live grenade is primed on:"
 msgstr "已啟動的定時炸彈在："
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "存活與出局玩家提交早晨謠言，將在黎明時宣讀。"
 
@@ -3431,6 +3473,9 @@ msgstr "中途加入者："
 msgid "Minority Evil"
 msgstr "少數邪惡陣營"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "混合（詞庫 + 趣味網路提示）"
 
@@ -3541,6 +3586,9 @@ msgstr "需要投票"
 
 msgid "Nervous"
 msgstr "緊張"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "中立"
@@ -4070,6 +4118,9 @@ msgstr "暫停計時器"
 msgid "Pause/Resume Timer"
 msgstr "暫停/繼續計時器"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "偷看祕密角色"
 
@@ -4286,6 +4337,9 @@ msgstr "在大聲在桌上玩？"
 msgid "Please choose who they guess is the Angel."
 msgstr "請選擇他們猜誰是天使。"
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "請輸入玩家名稱。"
 
@@ -4300,6 +4354,9 @@ msgstr "請為您的問題或類別輸入至少5個字元。"
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "請填寫量表主題以及兩端（1和100）的錨點。"
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "請選擇一名存活的玩家作為殉道者的活手榴彈。"
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "問題/表格上下文（可選）："
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "問題提示"
@@ -4784,6 +4853,21 @@ msgstr "重新命名自己"
 msgid "Replay"
 msgstr "重播"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "重設為預設值"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "結算夜間行動並喚醒小鎮？"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "結果"
@@ -4867,6 +4954,9 @@ msgstr "反轉桌次順序（順時針 ↔ 逆時針）？"
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "檢視玩家標題並在黎明時閱讀已批准的獨家新聞"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "審查完整的 Stop! 回合、類別契合的邊緣情況以及相同創意的重複項"
@@ -5381,6 +5471,9 @@ msgstr "傳送"
 msgid "Send Clue"
 msgstr "發送線索"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "傳送 Instagram 輪播包至 Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "發送至公報"
 
 msgid "Send to Limbo"
 msgstr "送入靈薄獄"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "進階網路安全軟體開發工程師"
@@ -5849,6 +5945,9 @@ msgstr "提交審核"
 msgid "Submitted"
 msgstr "已提交"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "正在提交給遊戲主持人……"
 
@@ -6101,6 +6200,9 @@ msgstr "服務條款 - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "服務條款 - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "感謝！您的問題已提交並進入審核佇列。經遊戲主持人批准後，它將出現在活躍遊戲輪換中！"
 
@@ -6299,6 +6401,9 @@ msgstr "切換碰撞與唯一狀態"
 msgid "Too many requests. Please slow down."
 msgstr "請求過多，請放慢速度。"
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "兩強提名"
 
@@ -6442,6 +6547,9 @@ msgstr "在此輸入你的幽靈線索..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "錯字與模糊比對衝突保護"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "錯誤"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "猜錯/跳過（平民獲勝）"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "你正在受審！"

@@ -27,6 +27,7 @@ from gamerooms.ai_helpers import (
 )
 from gamerooms.player_colors import assign_distinct_player_color, get_player_initials
 from gamerooms.prompt_engine.evaluator import get_ai_status
+from gamerooms.question_heat import pick_weighted_question
 from smartn.questions import SMARTN_QUESTIONS, get_deck
 
 logger = logging.getLogger(__name__)
@@ -506,7 +507,7 @@ def _deal_next_card(state: dict[str, Any], prefer_ai: bool = False) -> dict[str,
         if not available:
             available = SMARTN_QUESTIONS
 
-        selected = copy.deepcopy(random.choice(available))
+        selected = copy.deepcopy(pick_weighted_question("smartn", available, lambda q: str(q.get("id", ""))))
 
     # Universal item shuffling for ALL cards so slot numbers 1..N never leak sequence or authored order
     items = selected.get("items", [])

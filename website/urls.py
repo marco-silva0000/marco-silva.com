@@ -26,7 +26,7 @@ urlpatterns = [
     path("bot/privacy-policy", TemplateView.as_view(template_name="bot_privacy.html")),
     path("bot/terms-of-service/", TemplateView.as_view(template_name="bot_terms.html"), name="bot-terms-of-service"),
     path("bot/terms-of-service", TemplateView.as_view(template_name="bot_terms.html")),
-    path("privacy-policy/", TemplateView.as_view(template_name="bot_privacy.html")),
+    path("privacy-policy/", TemplateView.as_view(template_name="bot_privacy.html"), name="privacy-policy"),
     path("terms-of-service/", TemplateView.as_view(template_name="bot_terms.html")),
     path("i18n/", include("django.conf.urls.i18n")),
     path("photos/", include("photos.urls")),

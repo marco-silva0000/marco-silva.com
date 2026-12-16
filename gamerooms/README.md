@@ -33,6 +33,20 @@ Centralized question and prompt deck.
 - `status` (*CharField*): `approved`, `pending_review`, `rejected`, `archived`.
 - `times_used` (*PositiveIntegerField*): Frequency counter for deck balancing.
 
+#### `QuestionUsage` (`gamerooms/question_heat.py`)
+Global question cooldown and repeat-prevention counter across party games (`(game_type, question_id)` unique key):
+- `times_used` (*PositiveIntegerField*): Total delivery count.
+- `heat` (*FloatField*): Accumulated heat score decayed exponentially with a 14-day half-life (`effective_heat`), converted into probabilistic draw weight $\max(0.02,\, 1 / (1 + \text{heat})^{1.5})$.
+- `last_used_at` (*DateTimeField, nullable*): Timestamp of the most recent draw.
+
+#### `QuestionFeedback`
+Strictly anonymous player feedback queue submitted via `POST /games/feedback/`:
+- `game_type` (*CharField*): Allowlisted game slug (`smartn`, `rankit`, `dontsay`, `stop`, `impostor`, `emojinary`, `codenames`, `other`).
+- `question_id` (*CharField(120)*) & `question_snapshot` (*CharField(300)*): Identifier and visible text preview of the reported item.
+- `reason` (*CharField*): `wrong_answer`, `typo_translation`, `ambiguous`, `too_local`, `inappropriate`, `great_question`, `other`.
+- `comment` (*TextField(500)*): Optional anonymous player note (required when `reason="other"`).
+- `status` (*CharField*): `open`, `reviewed`, `resolved`, `dismissed`.
+
 ### Accessible Player Color Palette (`gamerooms/player_colors.py`)
 
 Contains 12 high-contrast, WCAG-compliant colors ensuring distinct player identification across dark and light game themes:

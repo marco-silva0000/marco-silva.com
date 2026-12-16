@@ -290,6 +290,7 @@ body { max-width: 1180px !important; }
             <div class="ej-word-controls">
               <button type="button" class="ej-btn" id="btn-reroll" onclick="rerollWord()" style="font-size:0.78rem;padding:0.3rem 0.6rem;">🎲 {% trans "Reroll" %} <span id="rerolls-left-badge"></span></button>
               <button type="button" class="ej-btn ej-btn-primary" id="btn-send-prompt" onclick="sendPrompt()" style="display:none;font-size:0.78rem;padding:0.3rem 0.7rem;">✅ {% trans "Use Prompt" %}</button>
+              <button type="button" class="ej-btn" onclick="openEmojinaryFeedback()" style="font-size:0.74rem;padding:0.28rem 0.55rem;" title="{% trans 'Report or review this word/phrase' %}">🚩 {% trans "Feedback" %}</button>
             </div>
           </div>
           <div id="custom-word-row" style="display:none;margin-top:0.5rem;gap:0.4rem;">
@@ -563,6 +564,8 @@ body { max-width: 1180px !important; }
 </div>
 
 <div id="overlay"></div>
+
+{% include "gamerooms/components/question_feedback_modal.html" %}
 
 <script src="{% static 'gamerooms/player_badges.js' %}?v={{ version_counter }}"></script>
 <script src="{% static 'vendor/js-confetti.browser.js' %}"></script>
@@ -1720,6 +1723,18 @@ function handleBestGuessLegacy(d) {
 
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function openEmojinaryFeedback() {
+  const s = currentState || {};
+  const w = s.current_word || (s.history && s.history.length ? s.history[s.history.length - 1].word : '');
+  if (!w) return;
+  openQuestionFeedbackModal({
+    gameType: 'emojinary',
+    questionId: String(w).trim().toLowerCase(),
+    questionSnapshot: String(w),
+    language: s.language || 'en'
+  });
 }
 
 renderPage(0);

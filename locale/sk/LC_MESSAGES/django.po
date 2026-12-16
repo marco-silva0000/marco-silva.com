@@ -317,6 +317,9 @@ msgstr "500 — niečo sa pokazilo"
 msgid "6. Contact"
 msgstr "6. Kontakt"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Víťazstvo:"
 
@@ -325,6 +328,9 @@ msgstr "60 sekúnd"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 minút (premyslené)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 bodov</strong> / <strong>11 bodov</strong> (10 bodov pre 4. a ďalej)"
@@ -802,6 +808,9 @@ msgstr "Vždy zavolaný (noop, ak je čarodejnica mŕtva, v Limbe alebo potlače
 
 msgid "Am I silenced?"
 msgstr "Som utlmený?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Munícia:"
@@ -1742,6 +1751,9 @@ msgstr "Nasadená verzia"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Opisujte filmy, piesne a frázy pomocou emoji v hrách Round Robin, Collective Prep alebo Judge's Pick."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektív"
 
@@ -1810,6 +1822,9 @@ msgstr "Zahodit"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Zavrieť upozornenie a pokračovať v hre"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Zobrazované meno"
@@ -2123,6 +2138,9 @@ msgstr "Odísť na Zoznam Miestností"
 msgid "Expand notepad"
 msgstr "Rozbavi poznámkový blok"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Vysvetlenie"
 
@@ -2167,6 +2185,15 @@ msgstr "Najrýchlejší tip:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Najrýchlejšia unikátna odpoveď začínajúca týmto písmenom prináša až 15 bodov!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Vyplniť"
@@ -2513,6 +2540,9 @@ msgstr "Veľké víťazstvo!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Skvelý zápas! Pozri, kto dobyl collective mind!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Zarmútený Milovník"
 
@@ -2783,6 +2813,9 @@ msgstr "V každom kole sa hráči dostanú špecifickú výzvu. Odovzdajte svoju
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "V tejto samostatnej inštancii Django nie je momentálne pripojený žiadny lokálny bundle."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Detekcia incidentov, analýza SIEM logov, obsahnutie, malvér triage a digitálna forenzika."
 
@@ -2866,6 +2899,12 @@ msgstr "Neplatný objekt JSON."
 
 msgid "Invalid JSON payload."
 msgstr "Neplatná dátová zásielka JSON."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Neplatný token na opätovné pripojenie hráča."
@@ -3149,6 +3188,9 @@ msgstr "Živý chat v miestnosti"
 msgid "Live grenade is primed on:"
 msgstr "Aktivačná granátka je aktivovaná na:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Živí aj padlí hráči posielajú ranné chýry, ktoré sa nahlas čítajú za úsvitu."
 
@@ -3431,6 +3473,9 @@ msgstr "Príchody uprostred hry:"
 msgid "Minority Evil"
 msgstr "Menšinový Zlý"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Zmiešané (Databáza slov + Zábavné sieťové výzvy)"
 
@@ -3541,6 +3586,9 @@ msgstr "Potrebný hlas"
 
 msgid "Nervous"
 msgstr "Nervózny"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutrálny"
@@ -4070,6 +4118,9 @@ msgstr "Pozastaviť časovač"
 msgid "Pause/Resume Timer"
 msgstr "Pozastaviť/Obnoviť časovač"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Nahliadnuť tajnú rolu"
 
@@ -4286,6 +4337,9 @@ msgstr "Hráte nahlas pri stole?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Prosím, vyberte si, kto si myslia, že je Anděl."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Zadajte meno hráča."
 
@@ -4300,6 +4354,9 @@ msgstr "Prosím, zadajte aspoň 5 znakov pre vašu otázku alebo kategóriu."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Prosím, vyplňte tému škály a obe kotvy 1 & 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Prosím, vyberte si živého hráča pre Živý granát mučeníctva."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Otázka / Kontext stola (Voliteľné):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Výzva na otázku"
@@ -4784,6 +4853,21 @@ msgstr "Premenovať sa"
 msgid "Replay"
 msgstr "Záznam hry"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Obnoviť na predvolené"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Naozaj chcete vyriešiť nočné akcie a prebudiť mesto?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Výsledky"
@@ -4867,6 +4954,9 @@ msgstr "Obrátiť poradie sedenia pri stole (V smere hodinových ručičiek ↔ 
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Prezrite titulky hráčov &amp; čítajte schválené šarády na úsvite"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Revízia celého kola Stop!, hraničné prípady kategórie a duplicity rovnakej myšlienky"
@@ -5381,6 +5471,9 @@ msgstr "Odoslať"
 msgid "Send Clue"
 msgstr "Poslať stopu"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Odoslať balík karuselu pre Instagram do Telegramu"
 
@@ -5395,6 +5488,9 @@ msgstr "Poslať do Gazety"
 
 msgid "Send to Limbo"
 msgstr "Poslať do Limba"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Senior Vývojár Softvéru Kyberbezpečnosti"
@@ -5849,6 +5945,9 @@ msgstr "Odoslať na Kontrolu"
 msgid "Submitted"
 msgstr "Odoslané"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Odosielanie Game Masterovi..."
 
@@ -6101,6 +6200,9 @@ msgstr "Podmienky poskytovania služby - Telegram bot pre Homelab"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Podmienky poskytovania služby - Telegram bot pre Homelab - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Ďakujeme! Tvoja otázka bola odoslaná a zaradená na kontrolu. Po schválení Game Masterom sa objaví v aktívnych rotáciách hry!"
 
@@ -6299,6 +6401,9 @@ msgstr "Prepnúť stav kolízie vs. unikát"
 msgid "Too many requests. Please slow down."
 msgstr "Príliš veľa požiadaviek. Prosím, spomaľte."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 Nomino vaní"
 
@@ -6442,6 +6547,9 @@ msgstr "Sem napíšte svoju duchovnú stopu..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Ochrana proti preklepom a nejasným stretom"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-tabuľka"
@@ -6955,6 +7063,9 @@ msgstr "Nesprávne"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Nesprávny tip / Pass (Občania vyhrávajú)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "STE NA SÚDE!"

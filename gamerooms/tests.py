@@ -724,3 +724,183 @@ class TestSuggestPromptAPI:
         assert created.domain == "food"
         assert created.submitter_name == "GourmetChef"
         assert "Eggplant" in created.sample_answers
+
+
+class TestQuestionHeatEngine:
+    def test_exponential_decay_and_weight_floor(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from gamerooms.question_heat import MIN_WEIGHT, effective_heat, heat_weight
+
+        now = timezone.now()
+        # 14-day half-life halves heat cleanly after 14 days
+        assert effective_heat(8.0, now - timedelta(days=14), now=now) == pytest.approx(4.0, rel=1e-3)
+        assert effective_heat(8.0, now - timedelta(days=28), now=now) == pytest.approx(2.0, rel=1e-3)
+        assert effective_heat(0.0, now, now=now) == 0.0
+
+        # Cold items have weight 1.0; hot items drop monotonically above floor
+        assert heat_weight(0.0) == pytest.approx(1.0)
+        assert heat_weight(1.0) < heat_weight(0.0)
+        assert heat_weight(10.0) >= MIN_WEIGHT
+        assert heat_weight(1000.0) == MIN_WEIGHT
+
+    def test_pick_weighted_question_prefers_cold_items_and_records_usage(self, db):
+        from collections import Counter
+
+        from django.utils import timezone
+
+        from gamerooms.models import QuestionUsage
+        from gamerooms.question_heat import pick_weighted_question
+
+        now = timezone.now()
+        QuestionUsage.objects.create(
+            game_type="smartn",
+            question_id="q_hot",
+            times_used=20,
+            heat=20.0,
+            last_used_at=now,
+        )
+
+        candidates = [{"id": "q_hot"}, {"id": "q_cold"}]
+        picks = Counter(
+            pick_weighted_question("smartn", candidates, lambda q: q["id"], record=False)["id"] for _ in range(300)
+        )
+        assert picks["q_cold"] > picks["q_hot"] * 5
+
+        chosen = pick_weighted_question("smartn", [{"id": "q_recorded"}], lambda q: q["id"], record=True)
+        assert chosen["id"] == "q_recorded"
+        rec = QuestionUsage.objects.get(game_type="smartn", question_id="q_recorded")
+        assert rec.times_used == 1
+        assert rec.heat == pytest.approx(1.0)
+        assert rec.last_used_at is not None
+
+
+class TestQuestionFeedbackSecurityAndAdmin:
+    def test_feedback_validation_sanitization_rate_limit_and_zero_pii(self, client, db):
+        from django.contrib.messages.storage.fallback import FallbackStorage
+        from django.core.cache import cache
+        from django.test import Client, RequestFactory
+
+        from gamerooms.admin import QuestionFeedbackAdmin, QuestionUsageAdmin
+        from gamerooms.models import QuestionFeedback, QuestionUsage
+
+        cache.clear()
+        url = reverse("gamerooms:submit-feedback")
+
+        # 1. CSRF check rejects tokenless POST when CSRF enforcement is enabled
+        csrf_client = Client(enforce_csrf_checks=True)
+        resp_nocsrf = csrf_client.post(
+            url,
+            {"game_type": "smartn", "question_id": "sn_geo_001", "reason": "wrong_answer"},
+            content_type="application/json",
+        )
+        assert resp_nocsrf.status_code == 403
+
+        # 2. Allowlisted game_type & reason validation
+        resp_bad_game = client.post(
+            url,
+            {"game_type": "hacked_game", "question_id": "x", "reason": "wrong_answer"},
+            content_type="application/json",
+        )
+        assert resp_bad_game.status_code == 400
+
+        resp_bad_reason = client.post(
+            url,
+            {"game_type": "smartn", "question_id": "sn_geo_001", "reason": "sql_inject"},
+            content_type="application/json",
+        )
+        assert resp_bad_reason.status_code == 400
+
+        # 3. 'other' requires explanation comment
+        resp_other_empty = client.post(
+            url,
+            {"game_type": "smartn", "question_id": "sn_geo_001", "reason": "other", "comment": ""},
+            content_type="application/json",
+        )
+        assert resp_other_empty.status_code == 400
+
+        # 4. Valid POST strips control chars, ignores status/admin_notes mass-assignment, stores zero PII
+        resp_ok = client.post(
+            url,
+            {
+                "game_type": "smartn",
+                "question_id": "sn_geo_001",
+                "question_snapshot": "<b>Capitals\n\x00of Europe</b>",
+                "reason": "typo_translation",
+                "comment": "Spelling typo\r\nin label",
+                "language": "pt",
+                "status": "resolved",
+                "admin_notes": "forged",
+            },
+            content_type="application/json",
+        )
+        assert resp_ok.status_code == 201
+        fb = QuestionFeedback.objects.get(question_id="sn_geo_001")
+        assert fb.status == QuestionFeedback.STATUS_OPEN
+        assert fb.admin_notes == ""
+        assert fb.question_snapshot == "<b>Capitals of Europe</b>"
+        assert fb.comment == "Spelling typo in label"
+        assert fb.language == "pt"
+        field_names = {f.name for f in QuestionFeedback._meta.fields}
+        assert not (field_names & {"ip_address", "user_agent", "submitter_name", "email", "session_key"})
+
+        # 5. Duplicate suppression within 120s returns 200 without inserting duplicate row
+        resp_dup = client.post(
+            url,
+            {
+                "game_type": "smartn",
+                "question_id": "sn_geo_001",
+                "question_snapshot": "<b>Capitals of Europe</b>",
+                "reason": "typo_translation",
+                "comment": "Spelling typo in label",
+                "language": "pt",
+            },
+            content_type="application/json",
+        )
+        assert resp_dup.status_code == 200
+        assert resp_dup.json()["duplicate"] is True
+        assert QuestionFeedback.objects.count() == 1
+
+        # 6. Rate limiting (5/min) triggers 429 on 6th attempt
+        cache.clear()
+        for idx in range(5):
+            r = client.post(
+                url,
+                {"game_type": "rankit", "question_id": f"rk_{idx}", "reason": "great_question"},
+                content_type="application/json",
+            )
+            assert r.status_code == 201
+        r_limited = client.post(
+            url,
+            {"game_type": "rankit", "question_id": "rk_overflow", "reason": "great_question"},
+            content_type="application/json",
+        )
+        assert r_limited.status_code == 429
+
+        # 7. Admin moderation & heat reset actions work cleanly
+        rf = RequestFactory()
+        req = rf.post("/admin/gamerooms/questionfeedback/")
+        setattr(req, "session", {})
+        setattr(req, "_messages", FallbackStorage(req))
+
+        fb_admin = QuestionFeedbackAdmin(QuestionFeedback, None)
+        fb_admin.mark_reviewed(req, QuestionFeedback.objects.filter(pk=fb.pk))
+        fb.refresh_from_db()
+        assert fb.status == QuestionFeedback.STATUS_REVIEWED
+        fb_admin.mark_resolved(req, QuestionFeedback.objects.filter(pk=fb.pk))
+        fb.refresh_from_db()
+        assert fb.status == QuestionFeedback.STATUS_RESOLVED
+
+        usage = QuestionUsage.objects.create(game_type="smartn", question_id="sn_geo_001", times_used=5, heat=4.2)
+        u_admin = QuestionUsageAdmin(QuestionUsage, None)
+        u_admin.reset_heat(req, QuestionUsage.objects.filter(pk=usage.pk))
+        usage.refresh_from_db()
+        assert usage.times_used == 0
+        assert usage.heat == 0.0
+
+        # 8. Privacy policy route renders party game & anonymous feedback notice
+        priv_resp = client.get(reverse("privacy-policy"))
+        assert priv_resp.status_code == 200
+        assert "Anonymous Question Feedback" in priv_resp.content.decode("utf-8")

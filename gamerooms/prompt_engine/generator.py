@@ -9,6 +9,8 @@ Also manages fallback to curated gold prompts in deck.py.
 import random
 from typing import Any, Optional
 
+from gamerooms.question_heat import pick_weighted_question
+
 from .deck import GOLD_PROMPTS, get_curated_deck
 from .frames import ALL_FRAMES, ActionSlot, LimiterSlot, SemanticFrame, SubjectSlot, TargetSlot
 
@@ -137,7 +139,11 @@ def _pick_from_db(
         if not least_used_pool:
             return None
 
-        chosen_prompt = _rng.choice(least_used_pool)
+        chosen_prompt = pick_weighted_question(
+            game_type,
+            least_used_pool,
+            lambda obj: str(obj.prompt_id),
+        )
         chosen_prompt.record_usage()
         return chosen_prompt.to_dict(language=language)
     except Exception:
@@ -307,7 +313,13 @@ def get_next_prompt(
         # Sprinkle variety: prioritize least-used prompts from the static pool
         min_u = min((_STATIC_DECK_USAGE.get(p.get("id", ""), 0) for p in pool_to_pick), default=0)
         least_used_pool = [p for p in pool_to_pick if _STATIC_DECK_USAGE.get(p.get("id", ""), 0) <= min_u + 1]
-        chosen = dict(_rng.choice(least_used_pool or pool_to_pick))
+        chosen = dict(
+            pick_weighted_question(
+                "dontsay",
+                least_used_pool or pool_to_pick,
+                lambda p: str(p.get("id", "")),
+            )
+        )
         chosen.setdefault("difficulty", _inferred_prompt_difficulty(chosen))
 
         p_id = chosen.get("id", "")
@@ -354,7 +366,7 @@ def get_next_prompt(
         return synth
 
     # Ultimate fallback to any gold prompt
-    chosen = dict(_rng.choice(GOLD_PROMPTS))
+    chosen = dict(pick_weighted_question("dontsay", GOLD_PROMPTS, lambda p: str(p.get("id", ""))))
     chosen["cardinality_bracket"] = "broad"
     chosen["display_text"] = chosen["text"]
     return chosen

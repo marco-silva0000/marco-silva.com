@@ -317,6 +317,9 @@ msgstr "500 — diçka shkoi keq"
 msgid "6. Contact"
 msgstr "6. Kontakti"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Fitore:"
 
@@ -325,6 +328,9 @@ msgstr "60 Sekonda"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 Minuta (E ngadaltë)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 pikë</strong> / <strong>11 pikë</strong> (10 pikë për 4-in e sipër)"
@@ -802,6 +808,9 @@ msgstr "Gjithmonë i thirrshëm (noop nëse Buharja është e vdekur, në Limbo,
 
 msgid "Am I silenced?"
 msgstr "A jam heshtur?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Fuqish:"
@@ -1742,6 +1751,9 @@ msgstr "Versioni i Vendosjes"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Përshkruaj filma, këngë dhe shprehje me emoji në Round Robin, Collective Prep, ose Judge's Pick."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektiv"
 
@@ -1810,6 +1822,9 @@ msgstr "Refuzo"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Mbyll njoftimin dhe vazhdo lojën"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Emri i shfaqur"
@@ -2123,6 +2138,9 @@ msgstr "Kthehu te Lista e Dhomave"
 msgid "Expand notepad"
 msgstr "Zgjero bllokun e shënimeve"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Shpjegim"
 
@@ -2167,6 +2185,15 @@ msgstr "Hamenduesi më i Shpejtë:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Përgjigjja unike më e shpejtë që fillon me këtë shkronjë fiton deri në 15 pikë!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Plotëso"
@@ -2513,6 +2540,9 @@ msgstr "Fitore e Madhe!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Ndeshje e shkëlqyer! Shiko se kush u mbizotëroi në hivemind!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Dashnar i Dhimbur"
 
@@ -2783,6 +2813,9 @@ msgstr "Në çdo raund, lojtaret marrin një premtim specifik. Dërgo përgjigje
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Në këtë instancë të veçantë Django, aktualisht nuk është lidhur asnjë bundle vendor."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Zbulimi i incidenteve, analiza e log-eve SIEM, përmbajtja, triage i malware-it dhe forenzika digjitale."
 
@@ -2866,6 +2899,12 @@ msgstr "Objekt JSON i pavlefshëm."
 
 msgid "Invalid JSON payload."
 msgstr "Ngarkesë JSON e pavlefshme."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Simbol i pavlefshëm ribashkimi i lojtarit."
@@ -3149,6 +3188,9 @@ msgstr "Bisedbëdhënie dhomëze live"
 msgid "Live grenade is primed on:"
 msgstr "Granata live është gati te:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Lojtarët e gjallë dhe të rënë dërgojnë thashethemet e mëngjesit që lexohen me zë të lartë në agim."
 
@@ -3431,6 +3473,9 @@ msgstr "Hyrjet gjatë lojës:"
 msgid "Minority Evil"
 msgstr "Minoriteti i të Rëve"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Përzierje (DB Fjalësh + Prompta Web Argëtues)"
 
@@ -3541,6 +3586,9 @@ msgstr "Kërkohet votim"
 
 msgid "Nervous"
 msgstr "I/Nervoz"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutral"
@@ -4070,6 +4118,9 @@ msgstr "Pauzo Kohëmatësin"
 msgid "Pause/Resume Timer"
 msgstr "Ndalo/Vazhdo Kohën"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Shiko rolin sekret"
 
@@ -4286,6 +4337,9 @@ msgstr "Luhani me shprehje në tavolinë?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Ju lutem zgjidhni se kush mendohet se është Engjëulli."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Ju lutemi shkruani një emër lojtari."
 
@@ -4300,6 +4354,9 @@ msgstr "Ju lutem shkruani të paktën 5 karaktere për pyetjen ose kategorinë t
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Ju lutem plotësoni temën e shkallës dhe të dyja ankorat 1 & 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Ju lutem zgjidhni një lojtar gjall për granatën e gjallë Martirizmi."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Pyetja / Konteksti i Tabelës (Opsionale):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Udhëzim Pyetjeje"
@@ -4784,6 +4853,21 @@ msgstr "Riemroje veten"
 msgid "Replay"
 msgstr "Riluaj"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Rivendos në Vlerat e Parapara"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Të zgjidhen veprimet e natës dhe të zgjohet qyteti?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Rezultatet"
@@ -4867,6 +4954,9 @@ msgstr "Të përmbysësh radhën e uljes në tryezë (Kahunar <-> Kundërkahunar
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Rishikoni kryefjalët e lojtarëve &amp; lexoni lajmet e miratuara në agim"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Duke shqyrtuar raundin e plotë Stop!, rastet kufitare të përshtatshmërisë së kategorisë dhe dublikatat e së njëjtës ide"
@@ -5381,6 +5471,9 @@ msgstr "Dërgo"
 msgid "Send Clue"
 msgstr "Dërge Sinjal"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Dërgo paketën e karuselit të Instagram-it në Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Dërgo në Gazetë"
 
 msgid "Send to Limbo"
 msgstr "Dërgo në Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Zhvillues Softueresh i Sigurisë Kibernetike Superior"
@@ -5849,6 +5945,9 @@ msgstr "Dorëzo për shqyrtim"
 msgid "Submitted"
 msgstr "U dorëzua"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Duke u dorëzuar te Mjeshti i Lojës..."
 
@@ -6101,6 +6200,9 @@ msgstr "Kushtet e Shërbimit - Boti Telegram i Homelab-it"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Kushtet e Shërbimit - Boti Telegram i Homelab-it - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Faleminderit! Pyetja juaj është dërguar dhe vendosur në radhë për shqyrtim. Pasi të miratohet nga Game Master-i, do të shfaqet në rotacionet aktive të lojës!"
 
@@ -6299,6 +6401,9 @@ msgstr "Ndrysho gjendjen forca vs unik"
 msgid "Too many requests. Please slow down."
 msgstr "Shumë kërkesa. Ju lutemi ngadalësoni."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "2 Kandidatët e Parë"
 
@@ -6442,6 +6547,9 @@ msgstr "Shkruaj këtu sinjali tënd spektral..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Mbrojtje nga Gabimet e Shkrimit & përplasje e paqartësive"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "Tabela U"
@@ -6955,6 +7063,9 @@ msgstr "Gabim"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Hamendim / Kalim (Banorët Fituan)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "JE NË PROCES!"

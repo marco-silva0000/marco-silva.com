@@ -63,7 +63,7 @@ class BestGuessMixin:
             p["score"] = 0
 
         words = await self._bg_get_words(state)
-        state = next_round(state, words)
+        state = await database_sync_to_async(next_round)(state, words)
         state["phase"] = "picking"
         state["submissions"] = {}
         s = state.get("settings", {})
@@ -93,7 +93,7 @@ class BestGuessMixin:
             return
 
         words = await self._bg_get_words(state)
-        word, cat = pick_unused_word(state, words)
+        word, cat = await database_sync_to_async(pick_unused_word)(state, words)
         state["current_word"] = word
         state["current_category"] = cat
         state["rerolls_used"] = state.get("rerolls_used", 0) + 1
@@ -300,7 +300,7 @@ class BestGuessMixin:
             return
 
         words = await self._bg_get_words(state)
-        state = next_round(state, words)
+        state = await database_sync_to_async(next_round)(state, words)
         state["phase"] = "picking"
         state["submissions"] = {}
         set_phase_timer(state, s.get("emoji_timer", 60))

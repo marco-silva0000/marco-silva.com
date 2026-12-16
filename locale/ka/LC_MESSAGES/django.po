@@ -317,6 +317,9 @@ msgstr "500 — რაღაც შეცდომა მოხდა"
 msgid "6. Contact"
 msgstr "6. კონტაქტი"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. გამარჯვება:"
 
@@ -325,6 +328,9 @@ msgstr "60 წამი"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 წუთი (გააზრებული)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 ქულა</strong> / <strong>11 ქულა</strong> (10 ქულა 4-ე+ için)"
@@ -802,6 +808,9 @@ msgstr "ყოველთვის გამოძახებადი (noop, 
 
 msgid "Am I silenced?"
 msgstr "დამჩუმეს?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "სროლმასა:"
@@ -1742,6 +1751,9 @@ msgstr "გადანაწელების ვერსია"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "აღწერეთ ფილმები, სიმღერები და ფრაზები ემოჯებით რაუნდ რობინში, კოლექტიურ მომზადებაში ან მსაჯის არჩევანში."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "დეტექტივი"
 
@@ -1810,6 +1822,9 @@ msgstr "გაუქმება"
 
 msgid "Dismiss alert and keep playing"
 msgstr "გააქროს გაფრთხილება და თამაში გააგრძელე"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "საჩვენებელი სახელი"
@@ -2123,6 +2138,9 @@ msgstr "ოთახების სიაზე დაბრუნება"
 msgid "Expand notepad"
 msgstr "ბლოკნოტის გაფართოება"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "ახსნა"
 
@@ -2167,6 +2185,15 @@ msgstr "სწრაფესი ვარაუდი:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "ამ ასლით დაწყებული ყველაზე სწრაფი უნიკალური პასუხი 15 ქულამდე იღებს!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "შევსება"
@@ -2513,6 +2540,9 @@ msgstr "დიდი გამარჯვება!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "შესანიშნავი თამაში! ნახე ვინ დაიპყრო ერთი გონება!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "მწუხარად შეყვარებული"
 
@@ -2783,6 +2813,9 @@ msgstr "ყოველ რაუნდში მოთამაშეები 
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "ამ დამოუკიდებელ Django ინსტანცში ამჟამად ლოკალური ბანდლი არ არის დამატებული."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "ინციდენტების აღმოჩენა, SIEM ლოგების ანალიზი, იზოლაცია, მალვერის ტრიაჟი და ციფრული ფორენსიკა."
 
@@ -2866,6 +2899,12 @@ msgstr "არასწორი JSON ობიექტი."
 
 msgid "Invalid JSON payload."
 msgstr "არასწორი JSON პეილოადი."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "არასწორი მოთამაშის ხელახალი დაკავშირების ტოკენი."
@@ -3149,6 +3188,9 @@ msgstr "ლაივ ოთახის ჩატი"
 msgid "Live grenade is primed on:"
 msgstr "ლაივ გრანატი აქტიურებულია:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "ცოცხალი და დაცემული მოთამაშეები აგზავნიან დილის ჭორებს, რომლებიც ხმამაღლა იკითხება განთიადისას."
 
@@ -3431,6 +3473,9 @@ msgstr "შუა თამაშში შემოსულები:"
 msgid "Minority Evil"
 msgstr "მცირეობრივი ბოროტება"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "შერეული (სიტყვების ბაზა + სახალისო ვებ-ჰაერინები)"
 
@@ -3541,6 +3586,9 @@ msgstr "საჭიროა ხმა"
 
 msgid "Nervous"
 msgstr "ნერვიული"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "ნეიტრალური"
@@ -4070,6 +4118,9 @@ msgstr "ტაიმერის დაპაუზება"
 msgid "Pause/Resume Timer"
 msgstr "ტაიმერის პაუზა/გაგრძელება"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "საიდუმლო როლის ნახვა"
 
@@ -4286,6 +4337,9 @@ msgstr "თამაშობთ ხმამაღლა მაგიდას�
 msgid "Please choose who they guess is the Angel."
 msgstr "გთხოვთ აირჩიოთ ვინ ფიქრობენ, რომ არის ანგელოზი."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "გთხოვთ შეიყვანოთ მოთამაშის სახელი."
 
@@ -4300,6 +4354,9 @@ msgstr "გთხოვთ შეიყვანოთ მინიმუმ 5 �
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "გთხოვთ შეავსოთ სკალის თემა და ორივე ქუდა 1 და 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "გთხოვთ აირჩიოთ ცოცხალი მოთამაშე სასტიმობის ცოცხალი გრანატისთვის."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "კითხვის / ცხრილის კონტექსტი (სურვილისამებრ):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "კითხვის პრომპტი"
@@ -4784,6 +4853,21 @@ msgstr "საკუთარი სახელის გადასახე�
 msgid "Replay"
 msgstr "განმეორება"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "ნაგულისხმევის დაბრუნება"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "ღამის ქმედებები ამოხსნილ იქნას და ქალაქი გაიღვიძოს?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "შედეგები"
@@ -4867,6 +4954,9 @@ msgstr "შევუცვალოთ მაგიდასთან ზედ�
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "გადახედეთ მოთამაშეთა სათაურებს &amp; წაიკითხეთ დამტკიცებული ექსკლუზივები გათენებისას"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "ვსწავლობ Stop!-ის სრულ რაუნდს, კატეგორიის საზღვრულ შემთხვევებს და იდეების გამეორებას"
@@ -5381,6 +5471,9 @@ msgstr "გაგზავნა"
 msgid "Send Clue"
 msgstr "მინიშნების გაგზავნა"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Instagram-ის კარუსელის პაკეტის გაგზავნა Telegram-ში"
 
@@ -5395,6 +5488,9 @@ msgstr "გაზეთში გაგზავნა"
 
 msgid "Send to Limbo"
 msgstr "ლიმბოში გადაგზავნა"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "უფროსი კიბერუსაფრთხოების პროგრამისტი"
@@ -5849,6 +5945,9 @@ msgstr "გაგზავნა გადასამოწმებლად"
 msgid "Submitted"
 msgstr "გაგზავნილია"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "იგზავნება თამაშის მასტერისკენ..."
 
@@ -6101,6 +6200,9 @@ msgstr "მომსახურების პირობები - Homelab 
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "მომსახურების პირობები - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "მადლობა! თქვენი კითხვა გაიგზავნა და დაისვა გადასამოწმებლად. თამაშის მძღოლის დამტკიცების შემდეგ, ის გამოჩნდება აქტიურ თამაშის რუტინებში!"
 
@@ -6299,6 +6401,9 @@ msgstr "სვერტვის და უნიკალურობის ს
 msgid "Too many requests. Please slow down."
 msgstr "ზედმეტად ბევრი მოთხოვნა. გთხოვთ, შეანელოთ."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr ";top 2 ნომინანტი"
 
@@ -6442,6 +6547,9 @@ msgstr "აქ ჩაწერეთ თქვენი სპექტრალ
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "შეცდომებისა და არამდეგ სიმბოლოების დაცვა"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-ცხრილი"
@@ -6955,6 +7063,9 @@ msgstr "არასწორია"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "არასწორი ვარაუდი / გამტანობა (მოქალაქეები იგებენ)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "თქვენ სასამართლოს წინაშე ხართ!"

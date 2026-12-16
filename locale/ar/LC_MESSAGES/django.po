@@ -317,6 +317,9 @@ msgstr "500 — حدث خطأ ما"
 msgid "6. Contact"
 msgstr "6. التواصل"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. النصر:"
 
@@ -325,6 +328,9 @@ msgstr "60 ثانية"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 دقائق (متأنٍ)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 نقطة</strong> / <strong>11 نقطة</strong> (10 نقاط للمركز الرابع وما بعده)"
@@ -802,6 +808,9 @@ msgstr "قابل للاستدعاء دائماً (لا شيء إذا كانت ا
 
 msgid "Am I silenced?"
 msgstr "هل تم إسكاتي؟"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "الذخيرة:"
@@ -1742,6 +1751,9 @@ msgstr "إصدار النشر"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "صف الأفلام والأغاني والعبارات بالرموز التعبيرية في الجولة بالدور أو التحضير الجماعي أو اختيار الحكم."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "المحقق"
 
@@ -1810,6 +1822,9 @@ msgstr "تجاهل"
 
 msgid "Dismiss alert and keep playing"
 msgstr "تجاهل التنبيه ومواصلة اللعب"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "الاسم المعروض"
@@ -2123,6 +2138,9 @@ msgstr "العودة إلى قائمة الغرف"
 msgid "Expand notepad"
 msgstr "توسيع المفكرة"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "الشرح"
 
@@ -2167,6 +2185,15 @@ msgstr "أسرع تخمين:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "أسرع إجابة فريدة تبدأ بهذا الحرف تكسب حتى 15 نقطة!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "تعبئة"
@@ -2513,6 +2540,9 @@ msgstr "انتصار عظيم!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "مباراة رائعة! اكتشف من غزا العقل الجماعي!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "عاشق محزون"
 
@@ -2783,6 +2813,9 @@ msgstr "في كل جولة، يتلقى اللاعبون سؤالاً محددا
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "في نسخة Django المستقلة هذه، لم يتم حالياً ربط أي حزمة محلية."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "كشف الحوادث، وتحليل سجلات SIEM، والاحتواء، وفرز البرمجيات الضارة، والطب الشرعي الرقمي."
 
@@ -2866,6 +2899,12 @@ msgstr "كائن JSON غير صالح."
 
 msgid "Invalid JSON payload."
 msgstr "حمولة JSON غير صالحة."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "رمز إعادة اتصال اللاعب غير صالح."
@@ -3149,6 +3188,9 @@ msgstr "دردشة الغرفة المباشرة"
 msgid "Live grenade is primed on:"
 msgstr "العبوة الحية مفعّلة على:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "يقدم اللاعبون الأحياء والراحلون شائعات الصباح لتُقرأ بصوت عالٍ عند الفجر."
 
@@ -3431,6 +3473,9 @@ msgstr "الوافدون في منتصف اللعبة:"
 msgid "Minority Evil"
 msgstr "شرير أقلية"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "مزيج (قاعدة كلمات + مطالب ويب ممتعة)"
 
@@ -3541,6 +3586,9 @@ msgstr "يحتاج تصويت"
 
 msgid "Nervous"
 msgstr "متوتر"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "محايد"
@@ -4070,6 +4118,9 @@ msgstr "إيقاف المؤقت مؤقتاً"
 msgid "Pause/Resume Timer"
 msgstr "إيقاف/استئناف المؤقت"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "إلقاء نظرة على الدور السري"
 
@@ -4286,6 +4337,9 @@ msgstr "تلعب بصوت عالٍ على الطاولة؟"
 msgid "Please choose who they guess is the Angel."
 msgstr "يرجى اختيار من يعتقدون أن الملاك هو."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "يرجى إدخال اسم اللاعب."
 
@@ -4300,6 +4354,9 @@ msgstr "يرجى إدخال 5 أحرف على الأقل للسؤال أو ال�
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "يرجى ملء موضوع المقياس وكلا المرساتين 1 و100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "يرجى اختيار لاعب حي للقنبلة الحية للاستشهاد."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "سياق السؤال / الجدول (اختياري):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "موجه السؤال"
@@ -4784,6 +4853,21 @@ msgstr "إعادة تسمية نفسك"
 msgid "Replay"
 msgstr "إعادة العرض"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "إعادة التعيين إلى الافتراضي"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "هل تريد تنفيذ أفعال الليل وإيقاظ المدينة؟"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "النتائج"
@@ -4867,6 +4954,9 @@ msgstr "عكس ترتيب جلوس الطاولة (مع عقارب الساعة 
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "راجع عناوين اللاعبين واقرأ الأخبار المعتمدة عند الفجر"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "مراجعة جولة Stop! الكاملة، والحالات الحدية لتصنيف الفئة، والتكرارات ذات الفكرة نفسها"
@@ -5381,6 +5471,9 @@ msgstr "إرسال"
 msgid "Send Clue"
 msgstr "إرسال تلميح"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "إرسال حزمة كاروسيل إنستغرام إلى تيليجرام"
 
@@ -5395,6 +5488,9 @@ msgstr "إرسال إلى الجريدة"
 
 msgid "Send to Limbo"
 msgstr "إرسال إلى Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "مطور برمجيات أمن سيبراني أول"
@@ -5849,6 +5945,9 @@ msgstr "إرسال للمراجعة"
 msgid "Submitted"
 msgstr "تم إرسال"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "جارٍ الإرسال إلى سيد اللعبة..."
 
@@ -6101,6 +6200,9 @@ msgstr "شروط الخدمة - بوت تيليجرام Homelab"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "شروط الخدمة - بوت تيليجرام Homelab - ماركو سيلفا"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "شكراً لك! تم إرسال سؤالك وتم وضعه في قائمة الانتظار للمراجعة. بعد الموافقة عليه من قبل سيد اللعبة، سيظهر في جولات اللعب النشطة!"
 
@@ -6299,6 +6401,9 @@ msgstr "تبديل حالة التصادم مقابل الفريد"
 msgid "Too many requests. Please slow down."
 msgstr "طلبات كثيرة جدًا. يرجى التباطؤ."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "أفضل مرشحين (2)"
 
@@ -6442,6 +6547,9 @@ msgstr "اكتب تلميحك الطيفية هنا..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "حماية من أخطاء الطباعة والتشابه الضبابي"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "جدول U"
@@ -6955,6 +7063,9 @@ msgstr "خاطئ"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "تخمين خاطئ / تمرير (الفوز للمواطنين)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "أنتِ في مثوبتك!"

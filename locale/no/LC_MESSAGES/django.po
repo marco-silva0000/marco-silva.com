@@ -317,6 +317,9 @@ msgstr "500 — noe gikk galt"
 msgid "6. Contact"
 msgstr "6. Kontakt"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Seier:"
 
@@ -325,6 +328,9 @@ msgstr "60 sekunder"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 minutter (Gjennomtenkt)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 poeng</strong> / <strong>11 poeng</strong> (10 poeng for 4.+)"
@@ -802,6 +808,9 @@ msgstr "Alltid kallbar (gjør ingenting hvis Heksa er død, i Limbo, eller under
 
 msgid "Am I silenced?"
 msgstr "Er jeg taus?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Ammunisjon:"
@@ -1742,6 +1751,9 @@ msgstr "Utrullingsversjon"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Beskriv filmer, sanger og fraser med emojis i Round Robin, Collective Prep eller Judge's Pick."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektiv"
 
@@ -1810,6 +1822,9 @@ msgstr "Avvis"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Lukk varselet og fortsett å spille"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Visningsnavn"
@@ -2123,6 +2138,9 @@ msgstr "Gå til Romliste"
 msgid "Expand notepad"
 msgstr "Utvid notatblokk"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Forklaring"
 
@@ -2167,6 +2185,15 @@ msgstr "Raskeste gjett:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Raskeste unike svar som starter med denne bokstaven tjener opptil 15 poeng!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Fyll"
@@ -2513,6 +2540,9 @@ msgstr "Stor Seier!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Flott kamp! Sjekk hvem som erobret hivemind!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Grief-Struck Elsker"
 
@@ -2783,6 +2813,9 @@ msgstr "I hver runde mottar spillerne en spesifikk oppfordring. Send inn svaret 
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "I denne standalone Django-instansen er det for øyeblikket ikke festet noe lokalt bundle."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Hendelsesdeteksjon, SIEM-logganalyse, inneholdelse, malware-triage og digital rettsmedisin."
 
@@ -2866,6 +2899,12 @@ msgstr "Ugyldig JSON-objekt."
 
 msgid "Invalid JSON payload."
 msgstr "Ugyldig JSON-data."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Ugyldig spillertilkoblingstoken."
@@ -3149,6 +3188,9 @@ msgstr "Direkte romchat"
 msgid "Live grenade is primed on:"
 msgstr "Den levende granaten er klarert på:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Levende og falne spillere sender inn morgenrykter som leses høyt ved daggry."
 
@@ -3431,6 +3473,9 @@ msgstr "Ankomster midt i spillet:"
 msgid "Minority Evil"
 msgstr "Mindretalls ond"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Blanding (ordDB + morsomme web-prompts)"
 
@@ -3541,6 +3586,9 @@ msgstr "Trenger stemme"
 
 msgid "Nervous"
 msgstr "Nervøs"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Nøytral"
@@ -4070,6 +4118,9 @@ msgstr "Sett tidtaker på pause"
 msgid "Pause/Resume Timer"
 msgstr "Pause/Resume Timer"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Peek secret role"
 
@@ -4286,6 +4337,9 @@ msgstr "Spiller du høyt ved bordet?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Velg hvem de tror er Engelen."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Vennligst skriv inn et spillernavn."
 
@@ -4300,6 +4354,9 @@ msgstr "Skriv inn minst 5 tegn for spørsmålet eller kategorien din."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Fyll ut skalaemnet og begge ankerpunktene 1 og 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Velg en spillende spiller for Martyrdoms levande granat."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Spørsmål / Bordkontekst (Valgfritt):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Spørsmålprompt"
@@ -4784,6 +4853,21 @@ msgstr "Endre navnet ditt"
 msgid "Replay"
 msgstr "Spill på nytt"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Tilbakestill til standard"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Løse nattaksjoner og vekke byen?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Resultater"
@@ -4867,6 +4954,9 @@ msgstr "Endre seterekkelfølgen (medurs <-> moturs)?"
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Se overskriftene til spillerne &amp; les godkjente nyheter ved daggry"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Gjennomfører hele Stop!-runden, kategoritilpasning i grensetilfeller, og duplikater av samme idé"
@@ -5381,6 +5471,9 @@ msgstr "Send"
 msgid "Send Clue"
 msgstr "Send hint"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Send Instagram-karusellpakke til Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Send til Gazette"
 
 msgid "Send to Limbo"
 msgstr "Send til Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Senior Cybersecurity Software-utvikler"
@@ -5849,6 +5945,9 @@ msgstr "Send inn til gjennomgang"
 msgid "Submitted"
 msgstr "Sendt inn"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Sender til spillmester..."
 
@@ -6101,6 +6200,9 @@ msgstr "Vilkår for bruk – Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Vilkår for bruk – Homelab Telegram Bot – Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Takk! Ditt spørsmål har blitt sendt og satt i kø for gjennomgang. Når det er godkjent av Game Master, vil det vises i aktive spillrunder!"
 
@@ -6299,6 +6401,9 @@ msgstr "Veksle kollisjons- vs. unik-status"
 msgid "Too many requests. Please slow down."
 msgstr "For mange forespørsler. Vennligst senk farten."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "De 2 øverste kandidatene"
 
@@ -6442,6 +6547,9 @@ msgstr "Skriv din spektrale ledetråd her..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Beskyttelse mot stavfeil & uskarpe kollisjoner"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "Feil"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Feil gjett / Pass (Borgarna vinner)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "DU ER UNDER RETTER GANG!"

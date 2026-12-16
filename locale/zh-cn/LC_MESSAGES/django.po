@@ -317,6 +317,9 @@ msgstr ""
 msgid "6. Contact"
 msgstr ""
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr ""
 
@@ -324,6 +327,9 @@ msgid "60 Seconds"
 msgstr ""
 
 msgid "7 Minutes (Deliberate)"
+msgstr ""
+
+msgid "7. Contact"
 msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
@@ -798,6 +804,9 @@ msgid "Always callable (noop if Witch is dead, in Limbo, or suppressed)"
 msgstr ""
 
 msgid "Am I silenced?"
+msgstr ""
+
+msgid "Ambiguous or confusing wording"
 msgstr ""
 
 msgid "Ammunition:"
@@ -1736,6 +1745,9 @@ msgstr ""
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr ""
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr ""
 
@@ -1803,6 +1815,9 @@ msgid "Dismiss"
 msgstr ""
 
 msgid "Dismiss alert and keep playing"
+msgstr ""
+
+msgid "Dismissed"
 msgstr ""
 
 msgid "Display Name"
@@ -2117,6 +2132,9 @@ msgstr ""
 msgid "Expand notepad"
 msgstr ""
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr ""
 
@@ -2160,6 +2178,15 @@ msgid "Fastest Guess:"
 msgstr ""
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
+msgstr ""
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
 msgstr ""
 
 msgid "Fill"
@@ -2507,6 +2534,9 @@ msgstr ""
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr ""
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr ""
 
@@ -2777,6 +2807,9 @@ msgstr ""
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr ""
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr ""
 
@@ -2859,6 +2892,12 @@ msgid "Invalid JSON object."
 msgstr ""
 
 msgid "Invalid JSON payload."
+msgstr ""
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
 msgstr ""
 
 msgid "Invalid player reconnect token."
@@ -3135,6 +3174,9 @@ msgid "Live Room Chat"
 msgstr ""
 
 msgid "Live grenade is primed on:"
+msgstr ""
+
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
 msgstr ""
 
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
@@ -3419,6 +3461,9 @@ msgstr ""
 msgid "Minority Evil"
 msgstr ""
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Moderator Vote Controls — Pick a player and suspect below, or tap a pill & seat on the table:"
 msgstr ""
 
@@ -3522,6 +3567,9 @@ msgid "Needs vote"
 msgstr ""
 
 msgid "Nervous"
+msgstr ""
+
+msgid "Network error submitting feedback."
 msgstr ""
 
 msgid "Neutral"
@@ -4046,6 +4094,9 @@ msgstr ""
 msgid "Pause/Resume Timer"
 msgstr ""
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr ""
 
@@ -4259,6 +4310,9 @@ msgstr ""
 msgid "Please choose who they guess is the Angel."
 msgstr ""
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr ""
 
@@ -4272,6 +4326,9 @@ msgid "Please enter at least 5 characters for your question or category."
 msgstr ""
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
+msgstr ""
+
+msgid "Please include a short note when selecting Other."
 msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
@@ -4538,7 +4595,19 @@ msgstr ""
 msgid "Q:"
 msgstr "Q:"
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
+msgstr ""
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
 msgstr ""
 
 msgid "Question Prompt"
@@ -4748,6 +4817,21 @@ msgstr ""
 msgid "Replay"
 msgstr ""
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4770,6 +4854,9 @@ msgid "Reset to Defaults"
 msgstr ""
 
 msgid "Resolve night actions and wake the town?"
+msgstr ""
+
+msgid "Resolved"
 msgstr ""
 
 msgid "Results"
@@ -4830,6 +4917,9 @@ msgid "Reverse the table seating order (Clockwise <-> Counter-Clockwise)?"
 msgstr ""
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
+msgstr ""
+
+msgid "Reviewed"
 msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
@@ -5336,6 +5426,9 @@ msgstr ""
 msgid "Send Clue"
 msgstr ""
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr ""
 
@@ -5349,6 +5442,9 @@ msgid "Send to Gazette"
 msgstr ""
 
 msgid "Send to Limbo"
+msgstr ""
+
+msgid "Sending..."
 msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
@@ -5795,6 +5891,9 @@ msgstr ""
 msgid "Submitted"
 msgstr ""
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr ""
 
@@ -6044,6 +6143,9 @@ msgstr ""
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr ""
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr ""
 
@@ -6236,6 +6338,9 @@ msgstr ""
 msgid "Too many requests. Please slow down."
 msgstr ""
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr ""
 
@@ -6375,6 +6480,9 @@ msgid "Type your spectral clue here..."
 msgstr ""
 
 msgid "Typo & Fuzzy Clash Protection"
+msgstr ""
+
+msgid "Typo or translation issue"
 msgstr ""
 
 msgid "U-Table"
@@ -6885,6 +6993,9 @@ msgid "Wrong"
 msgstr ""
 
 msgid "Wrong Guess / Pass (Citizens Win)"
+msgstr ""
+
+msgid "Wrong or outdated answer"
 msgstr ""
 
 msgid "YOU ARE ON TRIAL!"

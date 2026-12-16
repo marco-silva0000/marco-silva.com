@@ -317,6 +317,9 @@ msgstr "500 — aeth rhywbeth o'i le"
 msgid "6. Contact"
 msgstr "6. Cyswllt"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Buddugoliaeth:"
 
@@ -325,6 +328,9 @@ msgstr "60 Eiliad"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 Munud (Pwyllog)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 pwt</strong> / <strong>11 pwt</strong> (10 pwt ar gyfer 4fed+)"
@@ -802,6 +808,9 @@ msgstr "Galwad bob amser (noop os yw'r Swyddfaer wedi marw, yn Limbo, neu wedi'i
 
 msgid "Am I silenced?"
 msgstr "Wf i'm tawelu?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Ffwylio:"
@@ -1742,6 +1751,9 @@ msgstr "Fersiwn Dosbarthu"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Disgrifiwch ffilmiau, hanebau a mynegiadau â emojis yn Rownd Robin, Paratoi Cyfunol neu Dewis y Barnwr."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Casglwr"
 
@@ -1810,6 +1822,9 @@ msgstr "Gwrthod"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Diardd yr rhybudd a pharhau i chwarae"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Enw Arddangos"
@@ -2123,6 +2138,9 @@ msgstr "Allforio i Restr Ystafelloedd"
 msgid "Expand notepad"
 msgstr "Ehangu nodiadau"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Esboniad"
 
@@ -2167,6 +2185,15 @@ msgstr "Dyfaliant Cyflymaf:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Mae'r ateb unigryw cyflymaf yn dechrau â'r llythyren hon yn ennill hyd at 15 pwynt!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Llenwi"
@@ -2513,6 +2540,9 @@ msgstr "Buddugoliaeth Fawr!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Gêm gwych! Gwelwch pwy sydd wedi goresgyn y meddwl cwm!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Carwr Galar"
 
@@ -2783,6 +2813,9 @@ msgstr "Ym mhob rownd, mae chwylwyr yn derbyn awgrym penodol. Cyflwyno dy ateb y
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Yn yr enghraifft Django annibynnol hon, nid oes pecyn lleol wedi'i gysylltu ar hyn o bryd."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Canfudd incidentau, dadansoddi logiau SIEM, cynhwysiant, triage maleisedd, a ffreneg digidol."
 
@@ -2866,6 +2899,12 @@ msgstr "Gwrthrych JSON annilys."
 
 msgid "Invalid JSON payload."
 msgstr "Llwyth JSON annilys."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Tocyn ail-gysylltu chwaraewr annilys."
@@ -3149,6 +3188,9 @@ msgstr "Sgyrsiau Ystafell Byw"
 msgid "Live grenade is primed on:"
 msgstr "Mae'r lenwi fyssg wedi'i chodi ar:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Mae chwaraewyr byw a chwympedig yn cyflwyno sibrydion boreol i'w darllen yn uchel ar doriad y wawr."
 
@@ -3431,6 +3473,9 @@ msgstr "Cyrhaeddiadau Canol Gêm:"
 msgid "Minority Evil"
 msgstr "Llefrodiaeth Drwg"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Cymysg (Cronfa Geiriau + Gwestiynau Gwerin Gwired)"
 
@@ -3541,6 +3586,9 @@ msgstr "Angen rhagbleisio"
 
 msgid "Nervous"
 msgstr "Nerus"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Niwtral"
@@ -4070,6 +4118,9 @@ msgstr "Oedi'r Amserydd"
 msgid "Pause/Resume Timer"
 msgstr "Seibio/Ailgychwyn Y Timer"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Golwg ar rôl gyfrinachol"
 
@@ -4286,6 +4337,9 @@ msgstr "Chwarae'n uchel wrth y bwrdd?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Dewiswch bwy maent yn dybio mai'r Angel ydyw."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Rhowch enw chwaraewr, os gwelwch yn dda."
 
@@ -4300,6 +4354,9 @@ msgstr "Rhowch o leiaf 5 nod ar gyfer eich cwestiwn neu gategori."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Llenwch themat y raddfa a dau angor 1 & 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Dewiswch chwaraewr byw ar gyfer y bom fyw Martyrdom."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Cwestiwn / Cyd-deston Bwrdd (Dewisol):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Agwedd Cwestiwn"
@@ -4784,6 +4853,21 @@ msgstr "Ailenwi eich hun"
 msgid "Replay"
 msgstr "Ailchwarae"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Ailosod i Ddiofynion"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Datrys gweithredoedd nos a deffro'r dref?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Canlyniadau"
@@ -4867,6 +4954,9 @@ msgstr "Gwrthdroi trefn eistedd y bwrdd (Clocwedd <-> Gwrth-glocwedd)?"
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Adolygu pennawdau chwaraewyr &amp; darllen sgopiau cymeradwy ar wawr"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Yn adolygu'r cylch Stop! cyfan, achosion ymyl categori, a dyblygau un syniad"
@@ -5381,6 +5471,9 @@ msgstr "Anfon"
 msgid "Send Clue"
 msgstr "Anfon Awgrym"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Anfon pecyn carwsél Instagram i Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Anfon i'r Gazette"
 
 msgid "Send to Limbo"
 msgstr "Anfon i Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Datblygwr Meddalwedd Seiberddiogelwch Uwchradd"
@@ -5849,6 +5945,9 @@ msgstr "Anfon ar gyfer Adolygu"
 msgid "Submitted"
 msgstr "Anfonwyd"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Yn anfon i'r Meistr Gêm..."
 
@@ -6101,6 +6200,9 @@ msgstr "Telerau Gwasanaeth - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Telerau Gwasanaeth - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Diolch! Mae eich cwestiwn wedi'i gyflwyno a'i roi yn nghiwil ar gyfer adolygu. Unwaith ei gymeradwyo gan y Feistr Gêm, ymddengys ef mewn troi gêm gweithredol!"
 
@@ -6299,6 +6401,9 @@ msgstr "Toglo statws gwrthdrawiad vs unigryw"
 msgid "Too many requests. Please slow down."
 msgstr "Gormod o geisiadau. Arhoswch yn arafach."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "2 Ymgeisydd Gorau"
 
@@ -6442,6 +6547,9 @@ msgstr "Teipiwch eich awgrym sbectrol chi yma..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Gwarchod Gwall Typo & Gwrthdaro Cymylog"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "Anghywir"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Tybiad Anghywir / Pas (Buddugoliaeth y Dinesyddion)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "RYDYCH CHI'N CAU!"

@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from .models import GamePrompt, Room
+from .models import GamePrompt, QuestionFeedback, QuestionUsage, Room
 
 
 @admin.register(GamePrompt)
@@ -191,3 +191,99 @@ class RoomAdmin(admin.ModelAdmin):
             bg,
             label,
         )
+
+
+@admin.register(QuestionUsage)
+class QuestionUsageAdmin(admin.ModelAdmin):
+    list_display = (
+        "game_type",
+        "question_id",
+        "times_used",
+        "heat",
+        "effective_heat_display",
+        "last_used_at",
+    )
+    list_filter = ("game_type",)
+    search_fields = ("question_id",)
+    ordering = ("-heat", "-times_used")
+    readonly_fields = ("game_type", "question_id", "times_used", "heat", "last_used_at")
+    actions = ["reset_heat"]
+
+    @admin.display(description="Effective Heat (Decayed)")
+    def effective_heat_display(self, obj):
+        from .question_heat import effective_heat
+
+        return f"{effective_heat(obj.heat, obj.last_used_at):.2f}"
+
+    @admin.action(description="❄️ Cool down / reset heat")
+    def reset_heat(self, request, queryset):
+        updated = queryset.update(times_used=0, heat=0.0, last_used_at=None)
+        self.message_user(request, f"Heat reset to 0 for {updated} question record(s).")
+
+
+@admin.register(QuestionFeedback)
+class QuestionFeedbackAdmin(admin.ModelAdmin):
+    list_display = (
+        "status_badge",
+        "game_type",
+        "reason",
+        "question_id",
+        "snapshot_preview",
+        "comment_preview",
+        "language",
+        "created_at",
+    )
+    list_filter = ("status", "game_type", "reason", "language", "created_at")
+    search_fields = ("question_id", "question_snapshot", "comment", "admin_notes")
+    ordering = ("-created_at",)
+    readonly_fields = (
+        "game_type",
+        "question_id",
+        "question_snapshot",
+        "reason",
+        "comment",
+        "language",
+        "created_at",
+        "updated_at",
+    )
+    actions = ["mark_reviewed", "mark_resolved", "mark_dismissed"]
+
+    @admin.display(description="Question")
+    def snapshot_preview(self, obj):
+        snap = obj.question_snapshot or ""
+        return snap[:60] + ("..." if len(snap) > 60 else "")
+
+    @admin.display(description="Comment")
+    def comment_preview(self, obj):
+        c = obj.comment or ""
+        return c[:70] + ("..." if len(c) > 70 else "")
+
+    @admin.display(description="Status")
+    def status_badge(self, obj):
+        colors = {
+            QuestionFeedback.STATUS_OPEN: ("#d97706", "Open"),
+            QuestionFeedback.STATUS_REVIEWED: ("#2563eb", "Reviewed"),
+            QuestionFeedback.STATUS_RESOLVED: ("#16a34a", "Resolved"),
+            QuestionFeedback.STATUS_DISMISSED: ("#64748b", "Dismissed"),
+        }
+        bg, label = colors.get(obj.status, ("#475569", obj.status))
+        return format_html(
+            '<span style="background:{}; color:#fff; padding:2px 6px; border-radius:4px; font-weight:600; font-size:11px;">{}</span>',
+            bg,
+            label,
+        )
+
+    @admin.action(description="👀 Mark selected feedback as Reviewed")
+    def mark_reviewed(self, request, queryset):
+        updated = queryset.update(status=QuestionFeedback.STATUS_REVIEWED)
+        self.message_user(request, f"{updated} feedback item(s) marked as Reviewed.")
+
+    @admin.action(description="✅ Mark selected feedback as Resolved")
+    def mark_resolved(self, request, queryset):
+        updated = queryset.update(status=QuestionFeedback.STATUS_RESOLVED)
+        self.message_user(request, f"{updated} feedback item(s) marked as Resolved.")
+
+    @admin.action(description="🚫 Dismiss selected feedback")
+    def mark_dismissed(self, request, queryset):
+        updated = queryset.update(status=QuestionFeedback.STATUS_DISMISSED)
+        self.message_user(request, f"{updated} feedback item(s) dismissed.")

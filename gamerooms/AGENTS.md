@@ -20,7 +20,8 @@ This document contains operational instructions, architecture invariants, and re
 
 | File | Purpose |
 | :--- | :--- |
-| `gamerooms/models.py` | `Room` (database room entity with 8-char uppercase code) and `GamePrompt` (trivia & party prompts). |
+| `gamerooms/models.py` | `Room`, `GamePrompt`, `QuestionUsage` (aggregate heat telemetry), and `QuestionFeedback` (anonymous item reports). |
+| `gamerooms/question_heat.py` | Global exponential-decay cooldown & weighted sampling (`effective_heat`, `heat_weight`, `pick_weighted_question`, `record_question_usage`). |
 | `gamerooms/player_colors.py` | `PLAYER_PALETTE` (12 accessible hex codes + contrast colors), initials generator, and color allocation logic. |
 | `gamerooms/qr.py` | `generate_qr_svg(url)` and `generate_qr_png_base64(url)` for join codes. |
 | `gamerooms/language_support.py` | Supported locales (`en`, `pt`, etc.), normalization, and fallback logic. |
@@ -49,6 +50,10 @@ This document contains operational instructions, architecture invariants, and re
    - `_pick_from_db()` filters `GamePrompt.objects.filter(game_type=...)` (default `"dontsay"`) so `rankit` rows are never dealt to Don't Say.
    - Respect `cardinality_bracket` (`broad` $N \ge 18$, `medium` $10 \le N \le 22$, `tight` $4 \le N \le 12$, `narrow` $N \le 8$) paired with `difficulty` (`easy`/`medium`/`hard`/`very_hard`) in `funnel` mode so early rounds stay accessible and late rounds (`round_num >= 7`) escalate to `hard`/`very_hard` sudden death.
    - `gamerooms/data/smartn_dontsay_prompts.json` stores verified prompts converted from non-Finnish SmartN `true_false`/`order` cards via `scripts/convert_smartn_to_dontsay.py`, seeded into `GamePrompt` (`source="smartn_converted"`) by `manage.py seed_prompt_deck`.
+
+5. **Anonymous Feedback & Non-PII Question Heat Invariant**:
+   - `QuestionUsage` stores only `(game_type, question_id, times_used, heat, last_used_at)` — zero user identifiers.
+   - `QuestionFeedback` is strictly anonymous: never add IP address, User-Agent, session key, room code, email, or player nickname fields. Submission via `POST /games/feedback/` validates strict allowlists, enforces CSRF + dual-window rate limits, strips control characters, and is write-only from clients (reviewed strictly in Django Admin).
 
 ---
 

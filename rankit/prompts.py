@@ -5,8 +5,9 @@ to 100 (the highest / strongest / most). Players receive secret numbers from 1 t
 and must give hints without saying numbers so the team can play them in ascending order.
 """
 
-import random
 from typing import Any
+
+from gamerooms.question_heat import pick_weighted_question
 
 PACK_CHOICES = (
     ("mix", "🎲 Mixed Variety (All Safe)"),
@@ -4093,7 +4094,8 @@ def get_random_prompt(
     used = set(used_ids or [])
 
     fresh = [p for p in pool if p["id"] not in used]
-    chosen = random.choice(fresh) if fresh else random.choice(pool)
+    candidates = fresh if fresh else pool
+    chosen = pick_weighted_question("rankit", candidates, lambda p: str(p.get("id", "")))
 
     # Resolve localized title and descriptions if present
     lang_code = (language or "en").split("-")[0].lower()

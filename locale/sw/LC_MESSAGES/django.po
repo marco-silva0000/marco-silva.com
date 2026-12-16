@@ -317,6 +317,9 @@ msgstr "500 — hitilafu imetokea"
 msgid "6. Contact"
 msgstr "6. Mawasiliano"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Ushindi:"
 
@@ -325,6 +328,9 @@ msgstr "Sekunde 60"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "Dakika 7 (Taratibu)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>pointi 13</strong> / <strong>pointi 11</strong> (pointi 10 kwa nafasi ya 4+)"
@@ -802,6 +808,9 @@ msgstr "Daima inaweza kupigwa simu (hakuna kitendo ikiwa Mdanga amefariki, Limbo
 
 msgid "Am I silenced?"
 msgstr "Je, nimekimizwa?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Risasi:"
@@ -1742,6 +1751,9 @@ msgstr "Toleo la Uwekaji"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Eleza filamu, nyimbo na misemo kwa emojis katika Round Robin, Collective Prep, au Judge's Pick."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Kitabu cha Maswali"
 
@@ -1810,6 +1822,9 @@ msgstr "Futa"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Futa arifa na endelea kucheza"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Jina la Kuonyesha"
@@ -2123,6 +2138,9 @@ msgstr "Rudi kwenye Orodha ya Vyumba"
 msgid "Expand notepad"
 msgstr "Panua daftari"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Maelezo"
 
@@ -2167,6 +2185,15 @@ msgstr "Kubashiri Haraka Zaidi:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Jibu la kipekee la haraka zaidi linaloanza na herufi hii linapata hadi pointi 15!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Jaza"
@@ -2513,6 +2540,9 @@ msgstr "Ushindi Mkuu!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Mchezo mzuri! Angalia aliyeushinda ubongo wa pamoja!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Mapenzi Yeyeyekayumia"
 
@@ -2783,6 +2813,9 @@ msgstr "Katika kila raundi, wachezaji wanapokea maelekezo maalum. Wasilisha jibu
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Katika instance hii ya Django pevere, hakuna kifurushi cha ndani kilichounganishwa kwa sasa."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Ugunduzi wa matukio, uchambuzi wa logi za SIEM, kudhibiti, utambuzi wa malware, na sayansi ya uchunguzi wa kidijitali."
 
@@ -2866,6 +2899,12 @@ msgstr "Kitu cha JSON kisichobainika."
 
 msgid "Invalid JSON payload."
 msgstr "Mzigo wa JSON usiobainika."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Tokeni ya kujiunganisha upya ya mchezaji si sahihi."
@@ -3149,6 +3188,9 @@ msgstr "Gumzo la Chumba cha Moja kwa Moja"
 msgid "Live grenade is primed on:"
 msgstr "Bomu hai limeshawishwa juu ya:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Wachezaji walio hai na walioanguka huwasilisha tetesi za asubuhi zinazosomwa kwa sauti alfajiri."
 
@@ -3431,6 +3473,9 @@ msgstr "Wanaoingia Mchezo Ukiwa Unaendelea:"
 msgid "Minority Evil"
 msgstr "Wachache Waovu"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Changanyiko (Hifadhi ya Maneno + Maswali ya kuvutia)"
 
@@ -3541,6 +3586,9 @@ msgstr "Inahitaji kupiga kura"
 
 msgid "Nervous"
 msgstr "Mwogopaji"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Hakupendelei"
@@ -4070,6 +4118,9 @@ msgstr "Sitisha Kipimamuda"
 msgid "Pause/Resume Timer"
 msgstr "Simamisha/Endelea Muda"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Tazama cheo wa siri"
 
@@ -4286,6 +4337,9 @@ msgstr "Unacheza kwa sauti mezani?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Tafadhali chagua anayeamini kuwa Malaika."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Tafadhali weka jina la mchezaji."
 
@@ -4300,6 +4354,9 @@ msgstr "Tafadhali ingiza angalau herufi 5 kwa swali lako au jamii."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Tafadhali jaza mada ya kipimo na nanga zote mbili za 1 & 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Tafadhali chagua mchezaji aliye hai kwa bomu la uisha."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Swali / Muktadha wa Jedwali (Si Lazima):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Somo la Swali"
@@ -4784,6 +4853,21 @@ msgstr "Weka jina lako jipya"
 msgid "Replay"
 msgstr "Cheza tena"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Weka Upya Kwa Chaguo-Msingi"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Suluhisha matendo ya usiku na wamke mjini?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Matokeo"
@@ -4867,6 +4954,9 @@ msgstr "Geuza mpangilio wa kuketi mezani (Saa ya Mzunguko <-> Saa ya Kinyume)?"
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Kagua vichwa vya vichekesho vya wachezaji &amp; soma habari za pekee alfajiri"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Inakagua mzunguko mzima wa Stop!, visa vya kando vya ugavi wa makundi na marudio ya wazo moja"
@@ -5381,6 +5471,9 @@ msgstr "Tuma"
 msgid "Send Clue"
 msgstr "Tuma Kidokezo"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Tuma kifurushi cha picha mfuatano za Instagram kwenye Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Tuma kwenye Gazette"
 
 msgid "Send to Limbo"
 msgstr "Tuma Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Msanidi Programu wa Usalama wa Mtandao wa Juu"
@@ -5849,6 +5945,9 @@ msgstr "Wasilisha kwa Ukaguzi"
 msgid "Submitted"
 msgstr "Imewasilishwa"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Inawasilishwa kwa Mkuu wa Mchezo…"
 
@@ -6101,6 +6200,9 @@ msgstr "Masharti ya Huduma - Boti ya Telegram ya Homelab"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Masharti ya Huduma - Boti ya Telegram ya Homelab - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Asante! Swali lako limewekwa na limefungwa kwa mapitio. Mara tu GM atakapokubali, litaonekana katika mizunguko ya mchezo inayoendelea!"
 
@@ -6299,6 +6401,9 @@ msgstr "Badilisha hali ya mgongano dhidi ya ya kipekee"
 msgid "Too many requests. Please slow down."
 msgstr "Maombi mengi sana. Tafadhali polepole."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Wabobezi 2 Bora"
 
@@ -6442,6 +6547,9 @@ msgstr "Andika kidokezo chako cha mzimu hapa..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Ulinzi wa Makosa ya Matini na Mchanganyiko"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "Jedvali U"
@@ -6955,6 +7063,9 @@ msgstr "Si sahihi"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Kubahatisha Kimakosa / Ruka (Wakazi Washinda)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "UNIHOJIWA KUHUKUMIWA!"

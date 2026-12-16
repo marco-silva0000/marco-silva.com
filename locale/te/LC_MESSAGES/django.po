@@ -317,6 +317,9 @@ msgstr "500 — ఏదో తప్పు జరిగింది"
 msgid "6. Contact"
 msgstr "6. సంప్రదించండి"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. విజయం:"
 
@@ -325,6 +328,9 @@ msgstr "60 సెకన్లు"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 నిమిషాలు (నిదానంగా)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 పాయింట్లు</strong> / <strong>11 పాయింట్లు</strong> (4వ స్థానానికి 10 పాయింట్లు)"
@@ -802,6 +808,9 @@ msgstr "ఎప్పుడూ పిలవవచ్చు (విచ్‌చి
 
 msgid "Am I silenced?"
 msgstr "నేను నిశ్శబ్దం అయ్యానా?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "ముందుపురుగులు:"
@@ -1742,6 +1751,9 @@ msgstr "విన్యాస సంస్కరణ"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Round Robin, Collective Prep, లేదా Judge's Pick లో emojis ద్వారా సినిమాలు, పాటలు మరియు వాక్యాలను వివరించండి."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "గుప్తుడు"
 
@@ -1810,6 +1822,9 @@ msgstr "తొలగించు"
 
 msgid "Dismiss alert and keep playing"
 msgstr "హెచ్చరికను తొలగించి ఆడటం కొనసాగించండి"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "ప్రదర్శన పేరు"
@@ -2123,6 +2138,9 @@ msgstr "గది జాబితాకు వెళ్ళు"
 msgid "Expand notepad"
 msgstr "నోట్‌పాడ్ విస్తరించు"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "వివరణ"
 
@@ -2167,6 +2185,15 @@ msgstr "వేగవంతమైన ఊహ:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "ఈ అక్షంతో మొదలయ్యే వేగవంతమైన అద్వితీయ సమాధానం 15 పాయింట్లు వరకు గెలుస్తుంది!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "నింపు"
@@ -2513,6 +2540,9 @@ msgstr "గొప్ప విజయం!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "గొప్ప మ్యాచ్! ఎవరు hivemind ను జయించారో చూడండి!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "శోకాకుల ప్రేమికుడు"
 
@@ -2783,6 +2813,9 @@ msgstr "ప్రతి రౌండ్‌లో, ఆటగాళ్లు ఒ�
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "ఈ స్త్యాంతర Django ఇన్‌స్టెన్స్‌లో, ప్రస్తుతం ఏ లోకల్ బండిల్‌ జతచేయబడలేదు."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "సంఘటన గుర్తింపు, SIEM లాగ్ విశ్లేషణ, నిరోధం, మాల్‌వేర్ ట్రయాజ్, మరియు డిజిటల్ ఫోరెన్సిక్స్."
 
@@ -2866,6 +2899,12 @@ msgstr "చెల్లని JSON ఆబ్జెక్ట్."
 
 msgid "Invalid JSON payload."
 msgstr "చెల్లని JSON పేలోడ్."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "చెల్లని ఆటగాడు తిరిగి అనుసంధాన టోకెన్."
@@ -3149,6 +3188,9 @@ msgstr "లైవ్ రూమ్ చాట్"
 msgid "Live grenade is primed on:"
 msgstr "లైవ్ గ్రెనేడ్ సిద్ధంగా ఉంది:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "సజీవంగా మరియు పడిపోయిన ఆటగాళ్ళు తెల్లవారుజామున బిగ్గరగా చదివే ఉదయం పుకార్లను సమర్పిస్తారు."
 
@@ -3431,6 +3473,9 @@ msgstr "ఆట మధ్యలో వచ్చినవారు:"
 msgid "Minority Evil"
 msgstr "మైనారిటీ ఈవిల్"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "మిక్స్ (Word DB + ఫన్ వెబ్ ప్రాంప్ట్‌లు)"
 
@@ -3541,6 +3586,9 @@ msgstr "ఓటింగ్ అవసరం"
 
 msgid "Nervous"
 msgstr "భయం"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "తటస్థం"
@@ -4070,6 +4118,9 @@ msgstr "టైమర్‌ను పాజ్ చేయి"
 msgid "Pause/Resume Timer"
 msgstr "టైమரை పాజ్/రెజ్యూమ్"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "రహస్య పాత్రను చూడు"
 
@@ -4286,6 +4337,9 @@ msgstr "టేబుల్ వద్ద గట్టిగా ఆడుతున
 msgid "Please choose who they guess is the Angel."
 msgstr "వారు దేవదూత ఎవరని ఊహిస్తున్నారో దయచేసి ఎంచుకోండి."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "దయచేసి ఆటగాడి పేరును నమోదు చేయండి."
 
@@ -4300,6 +4354,9 @@ msgstr "మీ ప్రశ్న లేదా వర్గానికి క�
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "స్కేల్ థీమ్ మరియు 1 & 100 లాంగర్‌లను రెండింటినీ పూరించండి."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "మార్టర్‌డమ్ లైవ్ గ్రెనేడ్ కోసం ఒక జీవించిన ఆటగాడిని ఎంచుకోండి."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "ప్రశ్న / టేబుల్ సందర్భం (ఐచ్ఛికం):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "ప్రశ్న ప్రాంప్ట్"
@@ -4784,6 +4853,21 @@ msgstr "మీ పేరును మార్చుకోండి"
 msgid "Replay"
 msgstr "మళ్లీ ప్లే చేయి"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "డిఫాల్ట్‌లకు రీసెట్ చేయి"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "రాత్రి చర్యలను పరిష్కరించి పట్టణాన్ని ఎబ్బెట్టుపెట్టాలా?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "ఫలితాలు"
@@ -4867,6 +4954,9 @@ msgstr "టేబుల్ సీటింగ్ క్రమాన్ని మ
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "ఆటగారల హెడ్‌లైన్‌లను సమీక్షించి, అరుణోదయంలో ఆమోదిత స్కూప్‌లను చదవండి"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "పూర్తి Stop! రౌండ్‌ను సమీక్షించడం, వర్గ అనుకూలత అంచు కేసులు, మరియు ఒకే ఆలోచన నకళ్ళు"
@@ -5381,6 +5471,9 @@ msgstr "పంపించు"
 msgid "Send Clue"
 msgstr "సూచనను పంపు"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Instagram రంగులరాట్నం ప్యాక్‌ని టెలిగ్రామ్‌కి పంపండి"
 
@@ -5395,6 +5488,9 @@ msgstr "గెజెట్‌కు పంపు"
 
 msgid "Send to Limbo"
 msgstr "లింబోకు పంపు"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "సీనియర్ సైబర్‌సెక్యూరిటీ సాఫ్ట్‌వేర్ డెవలపర్"
@@ -5849,6 +5945,9 @@ msgstr "సమీక్ష కోసం సమర్పించండి"
 msgid "Submitted"
 msgstr "సమర్పించబడింది"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "గేమ్ మాస్టర్‌కు సమర్పిస్తోంది..."
 
@@ -6101,6 +6200,9 @@ msgstr "సేవా నిబంధనలు - హోమ్‌ల్యాబ�
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "సేవా నిబంధనలు - హోమ్‌ల్యాబ్ టెలిగ్రామ్ బాట్ - మార్కో సిల్వా"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "ధన్యవాదాలు! మీ ప్రశ్న సమర్పించబడింది మరియు సమీక్ష కోసం క్యూలో ఉంచబడింది. Game Master ఆమోదిస్తే, ఇది యాక్టివ్ గేమ్ రొటేషన్‌లలో కనిపిస్తుంది!"
 
@@ -6299,6 +6401,9 @@ msgstr "ఢికవడం మరియు ప్రత్యేక స్థి
 msgid "Too many requests. Please slow down."
 msgstr "చాలా ఎక్కువ అభ్యర్థనలు. దయచేసి నెమ్మదిగా చేయండి."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "టాప్ 2 నామినీలు"
 
@@ -6442,6 +6547,9 @@ msgstr "আপনার ভৌতিক সংকেত এখানে টা�
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "টাইপো ও ফাজি ক্লাশ প্রোটেকশন"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-টেবিল"
@@ -6955,6 +7063,9 @@ msgstr "తప్పు"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "తప్పు ఊహ / పాస్ (పౌరులు గెలిచారు)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "మీరు విచారణలో ఉన్నారు!"

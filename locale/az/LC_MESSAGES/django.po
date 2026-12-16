@@ -317,6 +317,9 @@ msgstr "500 — xəta baş verdi"
 msgid "6. Contact"
 msgstr "6. Əlaqə"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Qələbə:"
 
@@ -325,6 +328,9 @@ msgstr "60 Saniyə"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 Dəqiqə (Ətraflı)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 xal</strong> / <strong>11 xal</strong> (4-cü+ üçün 10 xal)"
@@ -802,6 +808,9 @@ msgstr "Həmişə çağırıla bilər (Cadugər ölübsə, Limbo-dadısa və ya 
 
 msgid "Am I silenced?"
 msgstr "Mən susdurulmusam?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Mərmilər:"
@@ -1742,6 +1751,9 @@ msgstr "Yerləşdirmə Versiyası"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Filmləri, mahnıları və ifadələri Emoji ilə Round Robin, Collective Prep və ya Judge's Pick rejimlərində təsvir edin."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektiv"
 
@@ -1810,6 +1822,9 @@ msgstr "Bağla"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Xəbərdarlığı bağla və oynamağa davam et"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Görünən Ad"
@@ -2123,6 +2138,9 @@ msgstr "Otaq Siyahısına Qayıt"
 msgid "Expand notepad"
 msgstr "Notblkünü Genişlət"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "İzah"
 
@@ -2167,6 +2185,15 @@ msgstr "Ən Sürətli Tapma:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Bu hərf ilə başlayan ən sürətli unikal cavab 15 xal qazanır!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Doldur"
@@ -2513,6 +2540,9 @@ msgstr "Böyük Qələbə!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Əla oyun! Kimin hivemind-i fəth etdiyinə baxın!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Kədərdə Olan Sevgili"
 
@@ -2783,6 +2813,9 @@ msgstr "Hər raundda oyunçular xüsusi bir sual alırlar. Cavabınızı gizli �
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Bu müstəqil Django nümunəsində hazırda heç bir lokal paket bağlı deyil."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Hadisə aşkarlanması, SIEM jurnal analizi, karantin, zərərli proqram triajı və rəqəmsal forensika."
 
@@ -2866,6 +2899,12 @@ msgstr "Etibsiz JSON obyekti."
 
 msgid "Invalid JSON payload."
 msgstr "Etibsiz JSON yükü."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Etibsiz oyunçu yenidən qoşulma tokeni."
@@ -3149,6 +3188,9 @@ msgstr "Canlı Otaq Söhbəti"
 msgid "Live grenade is primed on:"
 msgstr "Canlı qranata hazırlanır:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Sağ və həlak olmuş oyunçular sübh çağı ucadan oxunan səhər şayiələrini göndərirlər."
 
@@ -3431,6 +3473,9 @@ msgstr "Oyuna sonradan qoşulanlar:"
 msgid "Minority Evil"
 msgstr "Azlıq Şər"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Qarışıq (Söz DB + Əyləncəli Web Sorğuları)"
 
@@ -3541,6 +3586,9 @@ msgstr "Səsvermə lazımdır"
 
 msgid "Nervous"
 msgstr "Narahat"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neytral"
@@ -4070,6 +4118,9 @@ msgstr "Taymeri dayandır"
 msgid "Pause/Resume Timer"
 msgstr "Vaxtı Fasilə/Davam et"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Gizli rolu gör"
 
@@ -4286,6 +4337,9 @@ msgstr "Səbədə ucadan oynayırsınız?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Kimin Melak olmasını istədiklərini seçin."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Zəhmət olmasa, oyunçu adı daxil edin."
 
@@ -4300,6 +4354,9 @@ msgstr "Suallarınız və ya kateqoriyanız üçün ən azı 5 simvol daxil edin
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Miqyas mövzusunu və hər iki 1 & 100 ankerini doldurun."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Şəhidlik canlı qranatası üçün sağ oyunçu seçin."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Sual / Masa Konteksti (İxtiyari):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Sual Promptu"
@@ -4784,6 +4853,21 @@ msgstr "Öz adını dəyiş"
 msgid "Replay"
 msgstr "Təkrar izlə"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Defaults-a Qayıt"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Gecə hərəkətləri həll olunsun və kənd oyansın?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Nəticələr"
@@ -4867,6 +4954,9 @@ msgstr "Masa oturuş sırasını tərs çevir (Saat əqrəbi istiqamətində <->
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Oyunçu başlıqlarını nəzərdən keçir &amp; sübh vaxtı təsdiqlənmiş ekklüzivləri oxu"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Tam Stop! raundunu, kateqoriya uyğunluğunun kənar hallarını və eyni fikir təkrarlarını nəzərdən keçirir"
@@ -5381,6 +5471,9 @@ msgstr "Göndər"
 msgid "Send Clue"
 msgstr "İpucu Göndər"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Instagram karusel paketini Telegram-a göndər"
 
@@ -5395,6 +5488,9 @@ msgstr "Qazetaya göndər"
 
 msgid "Send to Limbo"
 msgstr "Limboya göndər"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Bağlı Təhlükəsizlik Proqram Təminatı Mütəxəssisi Developer"
@@ -5849,6 +5945,9 @@ msgstr "Nəzər üçün göndər"
 msgid "Submitted"
 msgstr "Göndərildi"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Oyun Ustasına göndərilir..."
 
@@ -6101,6 +6200,9 @@ msgstr "Xidmət Şərtləri - Homelab Telegram Botu"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Xidmət Şərtləri - Homelab Telegram Botu - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Təşəkkürlər! Sualınız göndərildi və nəzərdən keçirmək üçün növbəyə alındı. Game Master tərəfindən təsdiqləndikdən sonra aktiv oyun rotasiyalarında görünəcək!"
 
@@ -6299,6 +6401,9 @@ msgstr "Toqquşma və unikal statusu dəyiş"
 msgid "Too many requests. Please slow down."
 msgstr "Çox sorğu göndərildi. Zəhmət olmasa yavaşladın."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 Namizəd"
 
@@ -6442,6 +6547,9 @@ msgstr "Spektral məlzənizi bura yazın..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Səhv Yazı & Qeyri-Dəqiq Toqquşma Qorunması"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "Yanlış"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Yanlış Təxmin / Keç (Vətəndaşlar Udur)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "SİZ MƏHKƏMƏDƏSİZ!"

@@ -249,3 +249,97 @@ class Room(models.Model):
         if not self.code:
             self.code = uuid.uuid4().hex[:8].upper()
         super().save(*args, **kwargs)
+
+
+class QuestionUsage(models.Model):
+    """Aggregate, non-personal question deal frequency & exponentially decaying heat."""
+
+    game_type = models.CharField(max_length=32, db_index=True)
+    question_id = models.CharField(max_length=120, db_index=True)
+    times_used = models.PositiveIntegerField(default=0, db_index=True)
+    heat = models.FloatField(default=0.0, db_index=True)
+    last_used_at = models.DateTimeField(null=True, blank=True, db_index=True)
+
+    class Meta:
+        unique_together = (("game_type", "question_id"),)
+        ordering = ["-heat", "-times_used"]
+        verbose_name = _("Question Heat / Usage")
+        verbose_name_plural = _("Question Heat & Usage")
+
+    def __str__(self):
+        return f"{self.game_type}:{self.question_id} (uses={self.times_used}, heat={self.heat:.2f})"
+
+
+class QuestionFeedback(models.Model):
+    """Strictly anonymous user-submitted feedback on game questions/prompts (zero PII)."""
+
+    GAME_SMARTN = "smartn"
+    GAME_RANKIT = "rankit"
+    GAME_DONTSAY = "dontsay"
+    GAME_STOP = "stop"
+    GAME_IMPOSTOR = "impostor"
+    GAME_EMOJINARY = "emojinary"
+    GAME_CODENAMES = "codenames"
+    GAME_OTHER = "other"
+
+    GAME_TYPE_CHOICES = [
+        (GAME_SMARTN, "SmartN"),
+        (GAME_RANKIT, "Rank It!"),
+        (GAME_DONTSAY, "Don't Say"),
+        (GAME_STOP, "Stop!"),
+        (GAME_IMPOSTOR, "Word Impostor"),
+        (GAME_EMOJINARY, "Emojinary"),
+        (GAME_CODENAMES, "Codenames"),
+        (GAME_OTHER, _("Other")),
+    ]
+    VALID_GAME_TYPES = frozenset(choice[0] for choice in GAME_TYPE_CHOICES)
+
+    REASON_WRONG_ANSWER = "wrong_answer"
+    REASON_TYPO_TRANSLATION = "typo_translation"
+    REASON_AMBIGUOUS = "ambiguous"
+    REASON_TOO_LOCAL = "too_local"
+    REASON_INAPPROPRIATE = "inappropriate"
+    REASON_GREAT_QUESTION = "great_question"
+    REASON_OTHER = "other"
+
+    REASON_CHOICES = [
+        (REASON_WRONG_ANSWER, _("Wrong or outdated answer")),
+        (REASON_TYPO_TRANSLATION, _("Typo or translation issue")),
+        (REASON_AMBIGUOUS, _("Ambiguous or confusing wording")),
+        (REASON_TOO_LOCAL, _("Too region-specific / obscure")),
+        (REASON_INAPPROPRIATE, _("Inappropriate content")),
+        (REASON_GREAT_QUESTION, _("Great question!")),
+        (REASON_OTHER, _("Other")),
+    ]
+    VALID_REASONS = frozenset(choice[0] for choice in REASON_CHOICES)
+
+    STATUS_OPEN = "open"
+    STATUS_REVIEWED = "reviewed"
+    STATUS_RESOLVED = "resolved"
+    STATUS_DISMISSED = "dismissed"
+
+    STATUS_CHOICES = [
+        (STATUS_OPEN, _("Open")),
+        (STATUS_REVIEWED, _("Reviewed")),
+        (STATUS_RESOLVED, _("Resolved")),
+        (STATUS_DISMISSED, _("Dismissed")),
+    ]
+
+    game_type = models.CharField(max_length=32, choices=GAME_TYPE_CHOICES, db_index=True)
+    question_id = models.CharField(max_length=120, blank=True, db_index=True)
+    question_snapshot = models.CharField(max_length=300, blank=True)
+    reason = models.CharField(max_length=32, choices=REASON_CHOICES, db_index=True)
+    comment = models.TextField(max_length=500, blank=True)
+    language = models.CharField(max_length=12, default="en", db_index=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_OPEN, db_index=True)
+    admin_notes = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = _("Question Feedback")
+        verbose_name_plural = _("Question Feedback")
+
+    def __str__(self):
+        return f"[{self.status.upper()}] {self.game_type} ({self.reason}): {self.question_snapshot[:50]}"

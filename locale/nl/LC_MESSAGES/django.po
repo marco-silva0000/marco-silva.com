@@ -317,6 +317,9 @@ msgstr "500 — Er is iets misgegaan"
 msgid "6. Contact"
 msgstr "6. Contact"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Overwinning:"
 
@@ -325,6 +328,9 @@ msgstr "60 seconden"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 minuten (Doordacht)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts voor 4e+)"
@@ -802,6 +808,9 @@ msgstr "Altijd aanroepbaar (noop als Heks dood is, in Limbo, of onderdrukt)"
 
 msgid "Am I silenced?"
 msgstr "Ben gestild?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Munitie:"
@@ -1742,6 +1751,9 @@ msgstr "Implementatieversie"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Beschrijf films, liedjes en zinnen met emoji's in Round Robin, Collective Prep of Judge's Pick."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detective"
 
@@ -1810,6 +1822,9 @@ msgstr "Sluiten"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Melding sluiten en blijven spelen"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Weergavenaam"
@@ -2123,6 +2138,9 @@ msgstr "Terug naar Kamerlijst"
 msgid "Expand notepad"
 msgstr "Notitieblok uitbreiden"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Uitleg"
 
@@ -2167,6 +2185,15 @@ msgstr "Snelste Raad:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Het snelste unieke antwoord met deze letter verdient tot 15 pts!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Vullen"
@@ -2513,6 +2540,9 @@ msgstr "Groot Overwinning!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Geweldige match! Bekijk wie de hive mind heeft veroverd!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Verdrietige Liefhebber"
 
@@ -2783,6 +2813,9 @@ msgstr "In elke ronde ontvangen spelers een specifieke prompt. Dien je antwoord 
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "In deze standalone Django-instantie is momenteel geen lokale bundle gekoppeld."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Incidentdetectie, SIEM-loganalyse, containment, malware-triage en digitale forensics."
 
@@ -2866,6 +2899,12 @@ msgstr "Ongeldig JSON-object."
 
 msgid "Invalid JSON payload."
 msgstr "Ongeldige JSON-payload."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Ongeldig speler-hertekentoken."
@@ -3149,6 +3188,9 @@ msgstr "Live kameragesprek"
 msgid "Live grenade is primed on:"
 msgstr "Live granaat is klaar op:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Levende en gevallen spelers dienen ochtendgeruchten in die bij zonsopgang hardop worden voorgelezen."
 
@@ -3431,6 +3473,9 @@ msgstr "Aankomsten tijdens het spel:"
 msgid "Minority Evil"
 msgstr "Kleinere Kwadraad"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Mix (Woord DB + Fun Web Prompts)"
 
@@ -3541,6 +3586,9 @@ msgstr "Stem nodig"
 
 msgid "Nervous"
 msgstr "Zenuwachtig"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutraal"
@@ -4070,6 +4118,9 @@ msgstr "Timer pauzeren"
 msgid "Pause/Resume Timer"
 msgstr "Timer pauzeren/hervatten"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Geheime rol bekijken"
 
@@ -4286,6 +4337,9 @@ msgstr "Hardop spelen aan de tafel?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Selecteer wie zij denken dat de Engelen is."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Voer een spelersnaam in."
 
@@ -4300,6 +4354,9 @@ msgstr "Voer minstens 5 tekens in voor je vraag of categorie."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Vul het schaalthema en beide ankers van 1 en 100 in."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Selecteer een levende speler voor de marteldom levende granaat."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Vraag / tafelcontext (optioneel):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Vraagprompt"
@@ -4784,6 +4853,21 @@ msgstr "Wijzig je eigen naam"
 msgid "Replay"
 msgstr "Herhaling"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Terugzetten naar Standaardinstellingen"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Nachtacties verwerken en het dorp wekken?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Resultaten"
@@ -4867,6 +4954,9 @@ msgstr "De zitordening omkeren (met de klok mee <-> tegen de klok in)?"
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Spelerkoppen beoordelen &amp; goedgekeurde scoops 's ochtends lezen"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "De volledige Stop!-ronde, randgevallen van categoriegeschiktheid en duplicaten van hetzelfde idee aan het beoordelen"
@@ -5381,6 +5471,9 @@ msgstr "Verzenden"
 msgid "Send Clue"
 msgstr "Stuur Aanwijzing"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Stuur Instagram-carrouselpakket naar Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Stuur naar Gazette"
 
 msgid "Send to Limbo"
 msgstr "Stuur naar Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Senior Cybersecurity Software Developer"
@@ -5849,6 +5945,9 @@ msgstr "Indienen voor beoordeling"
 msgid "Submitted"
 msgstr "Ingediend"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Naar Game Master verzenden..."
 
@@ -6101,6 +6200,9 @@ msgstr "Servicevoorwaarden - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Servicevoorwaarden - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Bedankt! Je vraag is ingediend en in de wachtrij geplaatst voor beoordeling. Zodra de Game Master goedkeurt, verschijnt deze in actieve game-rotaties!"
 
@@ -6299,6 +6401,9 @@ msgstr "Wissel tussen collision- en unique-status"
 msgid "Too many requests. Please slow down."
 msgstr "Te veel verzoeken. Verlaag alstublieft uw tempo."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 genomineerden"
 
@@ -6442,6 +6547,9 @@ msgstr "Typ hier je spectral clue..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Typefout & Fuzzy Clash Bescherming"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "Fout"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Verkeerde gok / Pass (inwoners winnen)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "U STAAT PROEF!"

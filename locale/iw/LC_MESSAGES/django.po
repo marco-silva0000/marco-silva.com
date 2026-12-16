@@ -317,6 +317,9 @@ msgstr "500 — משהו השתבש"
 msgid "6. Contact"
 msgstr "6. יצירת קשר"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. ניצחון:"
 
@@ -325,6 +328,9 @@ msgstr "60 שניות"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 דקות (שקול)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 נקודות</strong> / <strong>11 נקודות</strong> (10 נקודות למקום 4 ומעלה)"
@@ -802,6 +808,9 @@ msgstr "ניתן לקריאה תמיד (noop אם המכשפה מתה, בלימ�
 
 msgid "Am I silenced?"
 msgstr "האם אני מושתק?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "תחמושת:"
@@ -1742,6 +1751,9 @@ msgstr "גרסה פרוסה"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "תאר סרטים, שירים וביטויים עם אימוג'ים בסיבוב בתור, הכנה קבוצתית או בחירת השופט."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "בלש"
 
@@ -1810,6 +1822,9 @@ msgstr "דחה"
 
 msgid "Dismiss alert and keep playing"
 msgstr "דחה התראה המשך לשחק"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "שם תצוגה"
@@ -2123,6 +2138,9 @@ msgstr "מעבר לרשימת החדרים"
 msgid "Expand notepad"
 msgstr "הרחב פנקס רישומים"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "הסבר"
 
@@ -2167,6 +2185,15 @@ msgstr "הניחוש המהיר ביותר:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "התשובה הייחודית המהירה ביותר שמתחילה באות זו מזכה עד 15 נקודות!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "מלא"
@@ -2513,6 +2540,9 @@ msgstr "ניצחון גדול!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "משחק מדהים! בדוק מי כבש את המוח הקיבוצי!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "אהוב מוםק"
 
@@ -2783,6 +2813,9 @@ msgstr "בכל סיבוב, השחקנים מקבלים הנחיה ספציפית
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "-instance ה-Django העצמאי הזה, לא מצורף כרגע חבילה מקומית."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "זיהוי אירועים, ניתוח יומני SIEM, הכרה, תעדוף מאלוור, וחקירה דיגיטלית."
 
@@ -2866,6 +2899,12 @@ msgstr "אובייקט JSON לא תקף."
 
 msgid "Invalid JSON payload."
 msgstr "נטל JSON לא תקף."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "אסימון חיבור-מחדש שחקן לא תקף."
@@ -3149,6 +3188,9 @@ msgstr "צ'אט חדר חי"
 msgid "Live grenade is primed on:"
 msgstr "הרימון חי מוכן על:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "שחקנים חיים ונופלים שולחים שמועות בוקר שמוקראות בקול עם עלות השחר."
 
@@ -3431,6 +3473,9 @@ msgstr "הגעות באמצע המשחק:"
 msgid "Minority Evil"
 msgstr "מיעוט רשע"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "מעורב (מילון מילים + פרומפטים כיפיים מהאינטרנט)"
 
@@ -3541,6 +3586,9 @@ msgstr "זקוק להצבעה"
 
 msgid "Nervous"
 msgstr "עצבני"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "ניטרלי"
@@ -4070,6 +4118,9 @@ msgstr "השהה טיימר"
 msgid "Pause/Resume Timer"
 msgstr "השהה/המשך טיימר"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "הצץ תפקיד סודי"
 
@@ -4286,6 +4337,9 @@ msgstr "משחק בקול רם ליד השולחן?"
 msgid "Please choose who they guess is the Angel."
 msgstr "בחר נא מי לדעתם הוא המלאך."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "נא להזין שם שחקן."
 
@@ -4300,6 +4354,9 @@ msgstr "נא להזין לפחות 5 תווים לשאלה או לקטגוריה
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "נא למלא נושא סקלה ואת שני עוגנים 1 ו-100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "בחר נא שחקן חי עבור רימון החי של הקדושה."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "הקשר שאלה / שולחן (אופציונלי):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "פרומפט שאלה"
@@ -4784,6 +4853,21 @@ msgstr "שנה את שמך"
 msgid "Replay"
 msgstr "שחק שוב"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "איפוס לברירות מחדל"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "לפתור פעולות לילה ולהעיר את העיירה?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "תוצאות"
@@ -4867,6 +4954,9 @@ msgstr "להפוך את סדר הישיבה סביב השולחן (עם כיוו
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "סקור כותרות שחקנים &amp; קרא כתבות מאושרות בשחר"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "סקירת סיבוב Stop! מלא, מקרי קצה התאמת קטגוריה, ועותקים של אותה רעיון"
@@ -5381,6 +5471,9 @@ msgstr "שלח"
 msgid "Send Clue"
 msgstr "שלח רמז"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "שלח חבילת קרוסלה לאינסטגרם לטלגרם"
 
@@ -5395,6 +5488,9 @@ msgstr "שלח לעיתון"
 
 msgid "Send to Limbo"
 msgstr "שלח ללימו"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "מפתח תוכנות אבטחת סייבר בכיר"
@@ -5849,6 +5945,9 @@ msgstr "שלח לבדיקה"
 msgid "Submitted"
 msgstr "נשלח"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "שולח למנהל המשחק..."
 
@@ -6101,6 +6200,9 @@ msgstr "תנאי שימוש - בוט הטלגרם של Homelab"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "תנאי שימוש - בוט הטלגרם של Homelab - מרקו סילבה"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "תודה! השאלה שלך נשלחה ונכנסה לתור לבדיקה. לאחר אישור על ידי בעל המשחק, היא תופיע בסיבובי המשחק הפעילים!"
 
@@ -6299,6 +6401,9 @@ msgstr "החלף סטטוס התנגשות מול ייחודי"
 msgid "Too many requests. Please slow down."
 msgstr "יותר מדי בקשות. אנא האט."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "2 מועמדים מובילים"
 
@@ -6442,6 +6547,9 @@ msgstr "הקלד כאן את הרמז הפעם הרוחנית שלך..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "הגנת טפוסים והתנגשות עמומה"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "לא נכון"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "ניחוש שגוי / דילוג (תושבים מנצחים)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "אתה במשפט!"

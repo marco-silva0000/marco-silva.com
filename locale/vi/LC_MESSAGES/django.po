@@ -317,6 +317,9 @@ msgstr "500 — đã xảy ra sự cố"
 msgid "6. Contact"
 msgstr "6. Liên hệ"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Chiến thắng:"
 
@@ -325,6 +328,9 @@ msgstr "60 giây"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 phút (Cân nhắc kỹ)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 điểm</strong> / <strong>11 điểm</strong> (10 điểm cho hạng 4+)"
@@ -802,6 +808,9 @@ msgstr "Luôn gọi được (noop nếu Phù thủy đã chết, ở Limbo, ho�
 
 msgid "Am I silenced?"
 msgstr "Tôi có bị im lặng không?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Đạn:"
@@ -1742,6 +1751,9 @@ msgstr "Phiên bản triển khai"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Mô tả phim, bài hát và cụm từ bằng emoji ở chế độ Round Robin, Collective Prep hoặc Judge's Pick."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Thám tử"
 
@@ -1810,6 +1822,9 @@ msgstr "Bỏ qua"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Bỏ qua cảnh báo và tiếp tục chơi"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Tên hiển thị"
@@ -2123,6 +2138,9 @@ msgstr "Quay lại Danh sách Phòng"
 msgid "Expand notepad"
 msgstr "Mở rộng sổ ghi chú"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Giải thích"
 
@@ -2167,6 +2185,15 @@ msgstr "Đoán nhanh nhất:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Câu trả lời độc đáo nhanh nhất bắt đầu bằng chữ cái này sẽ nhận tới 15 điểm!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Điền"
@@ -2513,6 +2540,9 @@ msgstr "Chiến Thắng Vĩ Đại!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Trận đấu tuyệt vời! Xem ai đã chinh phục được tập thể não bầy đàn nào!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Tình Nhân Đau Khổ"
 
@@ -2783,6 +2813,9 @@ msgstr "Mỗi vòng, người chơi nhận một gợi ý cụ thể. Hãy gửi
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Trong phiên bản Django độc lập này, hiện không có gói cục bộ nào được đính kèm."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Phát hiện sự cố, phân tích nhật ký SIEM, kiểm soát, phân loại phần mềm độc hại và pháp số kỹ thuật số."
 
@@ -2866,6 +2899,12 @@ msgstr "Đối tượng JSON không hợp lệ."
 
 msgid "Invalid JSON payload."
 msgstr "Dữ liệu JSON không hợp lệ."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Mã token kết nối lại của người chơi không hợp lệ."
@@ -3149,6 +3188,9 @@ msgstr "Trò chuyện phòng trực tiếp"
 msgid "Live grenade is primed on:"
 msgstr "Lựu đạn đã được kích hoạt bởi:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Người chơi còn sống và đã ngã xuống gửi những tin đồn buổi sáng được đọc to vào lúc bình minh."
 
@@ -3431,6 +3473,9 @@ msgstr "Tham gia giữa chừng:"
 msgid "Minority Evil"
 msgstr "Thiểu số Ác"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Hỗn hợp (Cơ sở dữ liệu từ + Câu hỏi web vui)"
 
@@ -3541,6 +3586,9 @@ msgstr "Cần bỏ phiếu"
 
 msgid "Nervous"
 msgstr "Lo lắng"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Trung lập"
@@ -4070,6 +4118,9 @@ msgstr "Tạm dừng hẹn giờ"
 msgid "Pause/Resume Timer"
 msgstr "Tạm dừng/Tiếp tục đồng hồ"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Xem vai trò bí mật"
 
@@ -4286,6 +4337,9 @@ msgstr "Chơi to thành tiếng trên bàn à?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Vui lòng chọn người mà họ đoán là Thiên Thần."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Vui lòng nhập tên người chơi."
 
@@ -4300,6 +4354,9 @@ msgstr "Vui lòng nhập ít nhất 5 ký tự cho câu hỏi hoặc danh mục 
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Vui lòng điền chủ đề thang đo và cả hai mốc 1 & 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Vui lòng chọn một người chơi còn sống cho lựu đạn sống Martyrdom."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Câu hỏi / Ngữ cảnh bàn chơi (Tùy chọn):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Gợi ý câu hỏi"
@@ -4784,6 +4853,21 @@ msgstr "Đổi tên của bạn"
 msgid "Replay"
 msgstr "Xem lại"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Đặt lại về mặc định"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Thực hiện hành động ban đêm và đánh thức thị trấn?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Kết quả"
@@ -4867,6 +4954,9 @@ msgstr "Đảo ngược thứ tự chỗ ngồi quanh bàn (Theo chiều kim đ�
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Xem lại tiêu đề người chơi &amp; đọc các tin độc quyền được duyệt vào lúc bình minh"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Đang xem lại toàn bộ vòng Stop!, các trường hợp biên về thể loại và trùng lặp cùng ý tưởng"
@@ -5381,6 +5471,9 @@ msgstr "Gửi"
 msgid "Send Clue"
 msgstr "Gửi gợi ý"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Gửi gói băng chuyền ảnh Instagram tới Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Gửi lên Gazette"
 
 msgid "Send to Limbo"
 msgstr "Đẩy vào Luyệncaic"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Nhà phát triển phần mềm an ninh mạng cao cấp"
@@ -5849,6 +5945,9 @@ msgstr "Gửi để xem xét"
 msgid "Submitted"
 msgstr "Đã gửi"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Đang gửi cho Quản trò..."
 
@@ -6101,6 +6200,9 @@ msgstr "Điều khoản dịch vụ - Bot Telegram Homelab"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Điều khoản dịch vụ - Bot Telegram Homelab - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Cảm ơn! Câu hỏi của bạn đã được gửi và đưa vào hàng đợi chờ duyệt. Sau khi được Quản trò phê duyệt, nó sẽ xuất hiện trong các lượt chơi đang hoạt động!"
 
@@ -6299,6 +6401,9 @@ msgstr "Chuyển đổi trạng thái va chạm hoặc duy nhất"
 msgid "Too many requests. Please slow down."
 msgstr "Quá nhiều yêu cầu. Vui lòng chậm lại."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 ứng viên"
 
@@ -6442,6 +6547,9 @@ msgstr "Nhập gợi ý hồn ma của bạn ở đây..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Bảo vệ chống lỗi chính tả & xung đột mờ"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Table"
@@ -6955,6 +7063,9 @@ msgstr "Sai"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Đoán sai / Bỏ qua (Dân thường thắng)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "BẠN ĐANG BỊ XÉT XỬ!"

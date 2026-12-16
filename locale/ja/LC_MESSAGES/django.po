@@ -317,6 +317,9 @@ msgstr "500 — 問題が発生しました"
 msgid "6. Contact"
 msgstr "6. お問い合わせ"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. 승리："
 
@@ -325,6 +328,9 @@ msgstr "60秒"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7分（じっくり）"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13ポイント</strong> / <strong>11ポイント</strong>（4位以降は10ポイント）"
@@ -802,6 +808,9 @@ msgstr "常に呼び出し可能（魔女が死亡、リンボにいる、また
 
 msgid "Am I silenced?"
 msgstr "私はサイレンスされていますか？"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "弾薬："
@@ -1742,6 +1751,9 @@ msgstr "デプロイバージョン"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "映画、曲、フレーズを絵文字でRound Robin、Collective Prep、Judge's Pickモードで表現しましょう。"
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "探偵"
 
@@ -1810,6 +1822,9 @@ msgstr "却下"
 
 msgid "Dismiss alert and keep playing"
 msgstr "アラート.dismissしてプレイ続行"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "表示名"
@@ -2123,6 +2138,9 @@ msgstr "ルームリストに戻る"
 msgid "Expand notepad"
 msgstr "メモ帳を展開"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "説明"
 
@@ -2167,6 +2185,15 @@ msgstr "最速の当て方："
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "この文字で始まる最速のユニークな回答は最大15ポイント獲得！"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "入力"
@@ -2513,6 +2540,9 @@ msgstr "大勝利！"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "素晴らしい試合！誰が集合意識を制覇したか確認しよう！"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "悲しめる恋人"
 
@@ -2783,6 +2813,9 @@ msgstr "各ラウンドでプレイヤーに特定のお題が提示されます
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "このスタンドアロンのDjangoインスタンスには、現在ローカルバンドルが添付されていません。"
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "インシデント検出、SIEMログ分析、封じ込め、マルウェア・トリアージ、およびデジタルフォレンジック。"
 
@@ -2866,6 +2899,12 @@ msgstr "無効なJSONオブジェクトです。"
 
 msgid "Invalid JSON payload."
 msgstr "無効なJSONペイロードです。"
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "無効なプレイヤー再接続トークンです。"
@@ -3149,6 +3188,9 @@ msgstr "ライブルームチャット"
 msgid "Live grenade is primed on:"
 msgstr "ライブグレネードの準備完了："
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "生存者と脱落者が朝の噂を投稿し、夜明けに読み上げられます。"
 
@@ -3431,6 +3473,9 @@ msgstr "途中参加者:"
 msgid "Minority Evil"
 msgstr "少数派の悪"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "ミックス（ワードDB＋楽しいウェブプロンプト）"
 
@@ -3541,6 +3586,9 @@ msgstr "投票が必要です"
 
 msgid "Nervous"
 msgstr "緊張している"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "中立"
@@ -4070,6 +4118,9 @@ msgstr "タイマーを一時停止"
 msgid "Pause/Resume Timer"
 msgstr "タイマーの一時停止/再開"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "秘密のロールを確認"
 
@@ -4286,6 +4337,9 @@ msgstr "テーブルで声を出して遊んでいますか？"
 msgid "Please choose who they guess is the Angel."
 msgstr "天使だと思う相手を選んでください。"
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "プレイヤー名を入力してください。"
 
@@ -4300,6 +4354,9 @@ msgstr "質問またはカテゴリは最低5文字入力してください。"
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "スケールのテーマと両方のアンカー（1と100）を入力してください。"
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "殉教のライブグレネード用に生存プレイヤーを選択してください。"
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "質問/テーブルの文脈（任意）："
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "質問プロンプト"
@@ -4784,6 +4853,21 @@ msgstr "自分の名前を変更する"
 msgid "Replay"
 msgstr "リプレイ"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "デフォルトにリセット"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "夜のアクションを解決し、町を目覚めさせますか？"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "結果"
@@ -4867,6 +4954,9 @@ msgstr "テーブルの着席順序を反転しますか（時計回り ↔ 反�
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "プレイヤーの見出しを確認し、夜明けに承認済みスクープを読む"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Stop!の全ラウンド、カテゴリ適合のエッジケース、および同一アイデアの重複を確認中"
@@ -5381,6 +5471,9 @@ msgstr "送信"
 msgid "Send Clue"
 msgstr "ヒントを送る"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Instagram カルーセルパックを Telegram に送信"
 
@@ -5395,6 +5488,9 @@ msgstr "gazette に送る"
 
 msgid "Send to Limbo"
 msgstr "林boに送る"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "シニアサイバーセキュリティソフトウェア開発者"
@@ -5849,6 +5945,9 @@ msgstr "審査に提出"
 msgid "Submitted"
 msgstr "送信済み"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "ゲームマスターに送信中..."
 
@@ -6101,6 +6200,9 @@ msgstr "利用規約 - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "利用規約 - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "ありがとうございます！ご質問は送信され、レビュー待ちキューに入りました。ゲームマスターが承認すると、アクティブなゲームローテーションに表示されます！"
 
@@ -6299,6 +6401,9 @@ msgstr "衝突vsユニーク状態を切り替え"
 msgid "Too many requests. Please slow down."
 msgstr "リクエストが多すぎます。少し待ってから再試行してください。"
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "上位2名の候補者"
 
@@ -6442,6 +6547,9 @@ msgstr "スペクトラルなヒントをここに入力してください..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "タイプミス＆ファジークラッシュ保護"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-テーブル"
@@ -6955,6 +7063,9 @@ msgstr "誤り"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "誤った推測／パス（市民の勝利）"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "あなたは裁判中です！"

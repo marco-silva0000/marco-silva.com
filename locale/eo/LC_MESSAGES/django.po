@@ -317,6 +317,9 @@ msgstr "500 — io fiaskis"
 msgid "6. Contact"
 msgstr "6. Kontakto"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Venko:"
 
@@ -325,6 +328,9 @@ msgstr "60 sekundoj"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 minutoj (pripensita)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 poentoj</strong> / <strong>11 poentoj</strong> (10 poentoj por 4-a+)"
@@ -802,6 +808,9 @@ msgstr "Ĉiam vokebla (noop se la Sorĉistino mortis, en Limbo, aŭ premite)"
 
 msgid "Am I silenced?"
 msgstr "Ĉu mi estas silentigita?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Municio:"
@@ -1742,6 +1751,9 @@ msgstr "Deploja Versio"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Priskribu filmojn, kantojn kaj frazojn per emojioj en Vica Ĉirŭ, Kolektiva Preparo aŭ Ĵuristo-Elektado."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektivo"
 
@@ -1810,6 +1822,9 @@ msgstr "Forigi"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Ignori la averton kaj daŭri ludi"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Montrata Nomo"
@@ -2123,6 +2138,9 @@ msgstr "Reen al Ĉambro-Listo"
 msgid "Expand notepad"
 msgstr "Etendi Notlibron"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Klarigo"
 
@@ -2167,6 +2185,15 @@ msgstr "Plej rapida supozo:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "La plej rapida unika respondo komencanta per ĉi tiu litero gajnas ĝis 15 poentojn!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Plenigi"
@@ -2513,6 +2540,9 @@ msgstr "Granda Venko!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Mirinda ludo! Rigardu kiu konkeris la kolektivan menson!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Malĝoja Amanto"
 
@@ -2783,6 +2813,9 @@ msgstr "En ĉiu raŭndoj, la ludantoj ricevas specifikan peton. Sendu vian respo
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "En ĉi tiu sendependa Django-instanco, neniu loka pakaĵo estas nuntempe attachita."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Incident-detekto, SIEM-protokol-analizo, enhavigado, malware-triado kaj cifereca forensiko."
 
@@ -2866,6 +2899,12 @@ msgstr "Nevalida JSON objekto."
 
 msgid "Invalid JSON payload."
 msgstr "Nevalida JSON-pakaĵo."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Nevalida rekonekta ĵetono de ludanto."
@@ -3149,6 +3188,9 @@ msgstr "Viva Ĉambra Babilejo"
 msgid "Live grenade is primed on:"
 msgstr "Viva grenado estas pretigita sur:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Vivantaj kaj falintaj ludantoj sendas matenajn onidirojn voĉlegatajn ĉe tagiĝo."
 
@@ -3431,6 +3473,9 @@ msgstr "Mezludaj Alvenoj:"
 msgid "Minority Evil"
 msgstr "Minoritata Malbono"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Miĝo (Vortbazo + Amuzaj Retaj Promenoj)"
 
@@ -3541,6 +3586,9 @@ msgstr "Bezonas voĉdonon"
 
 msgid "Nervous"
 msgstr "Nerva"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neŭtrala"
@@ -4070,6 +4118,9 @@ msgstr "Paŭzi Tempomezurilon"
 msgid "Pause/Resume Timer"
 msgstr "Paŭzi/Daŭrigi kronometron"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Vidi sekreton rolon"
 
@@ -4286,6 +4337,9 @@ msgstr "Ĉu vi ludas laŭte ĉe la tablo?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Bonvolu elekti, kiun ili supozas esti la Anĝelo."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Bonvolu enigi nomon de ludanto."
 
@@ -4300,6 +4354,9 @@ msgstr "Bonvolu enigi almenaŭ 5 signojn por via demando aŭ kategorio."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Bonvolu plenigi la temon de la skalo kaj ambaŭ ankroj 1 kaj 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Bonvolu elekti vivantan ludanton por la viva granato de Martireco."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Demanda / Tabela Kunteksto (Nedeviga):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Demanda Prompto"
@@ -4784,6 +4853,21 @@ msgstr "Renomi vin mem"
 msgid "Replay"
 msgstr "Reludo"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Reagordi al Defaŭltoj"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Ĉu solvi noktaj agoj kaj veki la urbon?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Rezultoj"
@@ -4867,6 +4954,9 @@ msgstr "Ĉu inversigi la sidigan ordon de la tablo (Laŭhorloĝe <-> Kontraŭla�
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Recenzu la ludantajn ĉeftitolojn &amp; legu aprobitajn ekskluzivojn je aŭroro"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Recenszante la plenan rondon de Stop!, rando-okazoj de kategorio kongruo, kaj duobligoj de sama ideo"
@@ -5381,6 +5471,9 @@ msgstr "Sendi"
 msgid "Send Clue"
 msgstr "Sendi Indicon"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Sendi Instagram-karuselaron al Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Sendi al Gazeto"
 
 msgid "Send to Limbo"
 msgstr "Sendi al Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Spertula Programistaro pri Cibersekureco"
@@ -5849,6 +5945,9 @@ msgstr "Sendi por Revizio"
 msgid "Submitted"
 msgstr "Sendita"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Sendante al la Ludi-Mastro..."
 
@@ -6101,6 +6200,9 @@ msgstr "Uzkondiĉoj - Homelab Telegram-roboto"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Uzkondiĉoj - Homelab Telegram-roboto - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Dankon! Via demando estis sendita kaj metita en revizion. Post aprobo de la Luda Majstro, ĝi aperos en aktivaj ludaj rotacioj!"
 
@@ -6299,6 +6401,9 @@ msgstr "Ŝalti la staton kolizio aŭ unika"
 msgid "Too many requests. Please slow down."
 msgstr "Tro multaj petoj. Bonvolu malrapidiĝi."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Supraj 2 nomumitoj"
 
@@ -6442,6 +6547,9 @@ msgstr "Tajpu vian fantoman fadenon ĉi tie..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Protekto kontraŭ Tajpimo & Nebula Kolizio"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Tabelo"
@@ -6955,6 +7063,9 @@ msgstr "Malĝuste"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Malĝusta Etpreso / Prepasu (Urboj Venkas)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "VI ESTAS PROCEZITAJ!"

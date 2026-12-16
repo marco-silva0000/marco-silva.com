@@ -317,6 +317,9 @@ msgstr "500 — yon bagay pa mache"
 msgid "6. Contact"
 msgstr "6. Kontak"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Viktwa:"
 
@@ -325,6 +328,9 @@ msgstr "60 Segond"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 Minit (Pridan)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 pwen</strong> / <strong>11 pwen</strong> (10 pwen pou 4yèm+)"
@@ -802,6 +808,9 @@ msgstr "Toujou rele (noop si Witch mouri, nan Limbo, o siprime)"
 
 msgid "Am I silenced?"
 msgstr "Èske mwen fèmen?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Mònisyon:"
@@ -1742,6 +1751,9 @@ msgstr "Vèsyon Deplwa"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Dekri fim, chante, ak fraz ak emoji nan Round Robin, Preparasyon Kolektif, oswa Chwa Jij la."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektif"
 
@@ -1810,6 +1822,9 @@ msgstr "Rejte"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Rejte alèt la e kontinye jwe"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Non Afiche"
@@ -2123,6 +2138,9 @@ msgstr "Kite pou Lis Sal yo"
 msgid "Expand notepad"
 msgstr "Elaji nòt lapòs la"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Ekplikasyon"
 
@@ -2167,6 +2185,15 @@ msgstr "Devine ki pi Vit:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Repons inik ki pi vit kòmanse ak lèt sa a jwenn jiska 15 pwen!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Ranpli"
@@ -2513,6 +2540,9 @@ msgstr "Gwo Viktwa !"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Gwo match ! Gade ki moun ki te konkeri lespri kolektif la !"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Anmouri ki Fraze"
 
@@ -2783,6 +2813,9 @@ msgstr "Nan chak wòl, jwè yo resevwa yon sijesyon espesifik. Soumèt repons ou
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Nan ens tans dit Django sa a, okenn pak lokal pa atache kounye a."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Deteksyon ensidan, analiz log SIEM, kontement, triyaj malveyè, ak fyorans dijital."
 
@@ -2866,6 +2899,12 @@ msgstr "Objè JSON pa valab."
 
 msgid "Invalid JSON payload."
 msgstr "Chaj JSON pa valab."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Token rekoneksyon jwè pa valab."
@@ -3149,6 +3188,9 @@ msgstr "Chat Sal An Viv"
 msgid "Live grenade is primed on:"
 msgstr "Granad ki pare se sou:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Jwè vivan ak sa ki mouri soumèt rime maten ki li fò nan bajou kase."
 
@@ -3431,6 +3473,9 @@ msgstr "Moun ki Rive nan Mitan Jwèt la:"
 msgid "Minority Evil"
 msgstr "Majorite Move"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Melanje (Baz Done Mo + Prompt Wè Enteran)"
 
@@ -3541,6 +3586,9 @@ msgstr "Bezwen vòt"
 
 msgid "Nervous"
 msgstr "Nevè"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Netral"
@@ -4070,6 +4118,9 @@ msgstr "Pòz Revèy"
 msgid "Pause/Resume Timer"
 msgstr "Poze/Reprann Randevou a"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Gade wòl sekre a"
 
@@ -4286,6 +4337,9 @@ msgstr "Jwe a vwa wo sou tab la?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Tanpri chwisi yo panse ki moun se Lonj."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Tanpri antre yon non jwè."
 
@@ -4300,6 +4354,9 @@ msgstr "Tanpri antre omwen 5 karaktè pou kesyon oswa kategori ou a."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Tanpri ranpli tèm echèl la ak tou de pwen referans 1 ak 100."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Tanpri chwazi yon jwè vivan pou granad vivan Makò a."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Kesyon / Kontèks Tab (Opsyonèl):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Prompt Kesyon"
@@ -4784,6 +4853,21 @@ msgstr "Rejwenn non ou menm"
 msgid "Replay"
 msgstr "Rejwe"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Reinisyalize nan Valè Defo"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Rezoud aksyon nwit yo e reveye vil la?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Rezilta"
@@ -4867,6 +4954,9 @@ msgstr "Retounen lòd chak tab (Ore -> Anvòt ore)?"
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Revize tit jwè yo &amp; li scoops ki apwouve yo nan auro"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Ap revize wou Senp! konplè a, ka limit ajisteman kategori, ak doubl menm lide a"
@@ -5381,6 +5471,9 @@ msgstr "Voye"
 msgid "Send Clue"
 msgstr "Voye Endis"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Voye pake karousel Instagram bay Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Voye nan Gazèt"
 
 msgid "Send to Limbo"
 msgstr "Voye nan Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Devlopè Lojisyèl Sekirite SibèÈ Senior"
@@ -5849,6 +5945,9 @@ msgstr "Voye pou Revizyon"
 msgid "Submitted"
 msgstr "Voye"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Ap voye bay Mèt Jwèt la..."
 
@@ -6101,6 +6200,9 @@ msgstr "Kondisyon Itilizasyon - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Kondisyon Itilizasyon - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Mèsi! Kesyon ou te soumèt e li nan file pou revizyon. Yon fwa Mèt Jwèt la apwouve l, li ap parèt nan wotasyon jwèt aktif yo!"
 
@@ -6299,6 +6401,9 @@ msgstr "Chanje estati kolizyon vs inik"
 msgid "Too many requests. Please slow down."
 msgstr "Anpil demann. Tanpri ralanti."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 Nomine"
 
@@ -6442,6 +6547,9 @@ msgstr "Ekri endikasyon spectral ou isit la..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Pwoteksyon kont Erri Tapografik ak Konfli Bouye"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "Tablo U"
@@ -6955,6 +7063,9 @@ msgstr "Fo"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Erè Devan / Pase (Sitwayen Genyen)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "OU W JOJE!"

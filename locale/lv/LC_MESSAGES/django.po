@@ -317,6 +317,9 @@ msgstr "500 — kaut kas nogāja greizi"
 msgid "6. Contact"
 msgstr "6. Saziņa"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Uzvara:"
 
@@ -325,6 +328,9 @@ msgstr "60 sekundes"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 minūtes (pārdomāti)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 punkti</strong> / <strong>11 punkti</strong> (10 punkti 4.+ vietām)"
@@ -802,6 +808,9 @@ msgstr "Vienmēr zvanāms (noop, ja Ražotāja ir mirusi, Limbo vai apspiesta)"
 
 msgid "Am I silenced?"
 msgstr "Vai man ir liek klusēt?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Mūnīcija:"
@@ -1742,6 +1751,9 @@ msgstr "Izvietošanas versija"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Apraksti filmas, dziesmas un frāzes ar emocijzīmēm Round Robin, Collective Prep vai Tiesneša izvēlē."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektīvs"
 
@@ -1810,6 +1822,9 @@ msgstr "Noraidīt"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Noraidīt brīdinājumu un turpināt spēlēt"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Rādāmais vārds"
@@ -2123,6 +2138,9 @@ msgstr "Iziet uz Istabu sarakstu"
 msgid "Expand notepad"
 msgstr "Izvērst piezīmju bloku"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Skaidrojums"
 
@@ -2167,6 +2185,15 @@ msgstr "Ātrākā minējums:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Ātrākā unikālā atbilde, kas sākas ar šo burtu, saņem līdz 15 punktiem!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Aizpildīt"
@@ -2513,6 +2540,9 @@ msgstr "Lielā Uzvara!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Lieliska spēle! Skaties, kurš iekarojis prātu kolektīvu!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Sirds lauztās mīļākais"
 
@@ -2783,6 +2813,9 @@ msgstr "Katā kārtā spēlētāji saņem konkrētu uzvedni. Iesniedz savu atbil
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Šajā neatkarīgajā Django instancē pašlaik nav pievienots neviens lokāls bundlis."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Incidentu noteikšana, SIEM žurnālu analīze, ierobežošana, ļaunprogrammatūras triāža un digitālā forensika."
 
@@ -2866,6 +2899,12 @@ msgstr "Nederīgs JSON objekts."
 
 msgid "Invalid JSON payload."
 msgstr "Nederīgs JSON ielāde."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Nederīgs spēlētāja atjaunošanās marķieris."
@@ -3149,6 +3188,9 @@ msgstr "Tiešsaistes istabas tērzēšana"
 msgid "Live grenade is primed on:"
 msgstr "Tiešraides granāta ir aktivizēta pie:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Dzīvie un kritušie spēlētāji iesniedz rīta baumas, kuras nolasa rītausmā."
 
@@ -3431,6 +3473,9 @@ msgstr "Spēles gaitā atnākušie:"
 msgid "Minority Evil"
 msgstr "Mazākuma Ļaunums"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Jaukums (Vārdu DB + Jautras Tīmekļa Uzmavas)"
 
@@ -3541,6 +3586,9 @@ msgstr "Nepieciešams balsojums"
 
 msgid "Nervous"
 msgstr "Nervozs"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neitrāls"
@@ -4070,6 +4118,9 @@ msgstr "Pauzēt taimeri"
 msgid "Pause/Resume Timer"
 msgstr "Pauzēt/Turpināt Taimeri"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Apskatīt slepeno lomu"
 
@@ -4286,6 +4337,9 @@ msgstr "Spēlējat skaļi pie galda?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Lūdzu, izvēlieties, ko viņi uzskata par Eņģeli."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Lūdzu, ievadi spēlētāja vārdu."
 
@@ -4300,6 +4354,9 @@ msgstr "Lūdzu, ievadiet vismaz 5 rakstzīmes savam jautājumam vai kategorijai.
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Lūdzu, aizpildiet mēroga tēmu un abus 1 un 100 enkurus."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Lūdzu, izvēlieties dzīvu spēlētāju Martyrdom dzīvajai granātai."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Jautājuma / Galda konteksts (Neobligāts):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Jautājuma aicinājums"
@@ -4784,6 +4853,21 @@ msgstr "Pārdēvēt sevi"
 msgid "Replay"
 msgstr "Atkārtojums"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Atiestatīt uz noklusējumu"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Atrisināt nakts darbības un pamodināt pilsētu?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Rezultāti"
@@ -4867,6 +4954,9 @@ msgstr "Apgriezt galda sēdekļu kārtību (Pulksteņrādītāja virzienā <-> P
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Pārlūko spēlētāju virsrakstus un lasi apstiprinātās ekskluzīvas rītausmā"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Pārskata pilnu Stop! kārtu, kategorijas robežgadījumus un vienādu ideju dublikātus"
@@ -5381,6 +5471,9 @@ msgstr "Sūtīt"
 msgid "Send Clue"
 msgstr "Nosūtīt Norādi"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Nosūtīt Instagram karuseļa pakotni uz Telegram"
 
@@ -5395,6 +5488,9 @@ msgstr "Nosūtīt uz Gazeti"
 
 msgid "Send to Limbo"
 msgstr "Nosūtīt uz Limbu"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Vecākais Kyberdrošības Programmatūras Izstrādātājs"
@@ -5849,6 +5945,9 @@ msgstr "Iesniegt pārskatīšanai"
 msgid "Submitted"
 msgstr "Iesniegts"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Iesniedz Spēles meistaram..."
 
@@ -6101,6 +6200,9 @@ msgstr "Pakalpojuma sniegšanas noteikumi - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Pakalpojuma sniegšanas noteikumi - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Paldies! Jūsu jautājums ir iesniegts un iekļauts pārskatīšanai. Tiklīdz to apstiprinās Spēles meistars, tas parādīsies aktīvo spēļu rotācijās!"
 
@@ -6299,6 +6401,9 @@ msgstr "Pārslēgt sadursmes vai unikāla statusu"
 msgid "Too many requests. Please slow down."
 msgstr "Par daudz pieprasījumu. Lūdzu, palēnini."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Top 2 nominanti"
 
@@ -6442,6 +6547,9 @@ msgstr "Šeit ierakstiet savu spektrālo norādi..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Kļūdu un nekonkrētu vārdu dubultās saskares aizsardzība"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Tabula"
@@ -6955,6 +7063,9 @@ msgstr "Nepareizi"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Nepareiza minējuma / Izlaist (Pilsētas uzvar)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "TU ES TIRESIS!"

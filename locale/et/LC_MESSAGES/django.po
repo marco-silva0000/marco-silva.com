@@ -317,6 +317,9 @@ msgstr "500 — midagi läks valesti"
 msgid "6. Contact"
 msgstr "6. Kontakt"
 
+msgid "6. Party Games & Anonymous Question Feedback"
+msgstr ""
+
 msgid "6. Victory:"
 msgstr "6. Võit:"
 
@@ -325,6 +328,9 @@ msgstr "60 sekundit"
 
 msgid "7 Minutes (Deliberate)"
 msgstr "7 minutit (kaalutletud)"
+
+msgid "7. Contact"
+msgstr ""
 
 msgid "<strong>13 pts</strong> / <strong>11 pts</strong> (10 pts for 4th+)"
 msgstr "<strong>13 punkti</strong> / <strong>11 punkti</strong> (10 punkti 4.+ jaoks)"
@@ -802,6 +808,9 @@ msgstr "Alati kutsumine (noop kui Noiad on surnud, Limbos või maha surutud)"
 
 msgid "Am I silenced?"
 msgstr "Kas mind on vaigistatud?"
+
+msgid "Ambiguous or confusing wording"
+msgstr ""
 
 msgid "Ammunition:"
 msgstr "Kõdul:"
@@ -1742,6 +1751,9 @@ msgstr "Rakenduse Versioon"
 msgid "Describe movies, songs, and phrases with emojis in Round Robin, Collective Prep, or Judge's Pick."
 msgstr "Kirjelda filme, laule ja fraase emojidega Ringteatises, Ühises Ettevalmistuses või Kohtuniku Valikus."
 
+msgid "Details (optional, required for 'Other')"
+msgstr ""
+
 msgid "Detective"
 msgstr "Detektiiv"
 
@@ -1810,6 +1822,9 @@ msgstr "Loobu"
 
 msgid "Dismiss alert and keep playing"
 msgstr "Loobu hoiatusest ja jätkamine mängimist"
+
+msgid "Dismissed"
+msgstr ""
 
 msgid "Display Name"
 msgstr "Kuvatav nimi"
@@ -2123,6 +2138,9 @@ msgstr "Liige Tagasi Tubade Nimekirja"
 msgid "Expand notepad"
 msgstr "Laienda märkmikku"
 
+msgid "Explain briefly what looks wrong or how we can improve this item..."
+msgstr ""
+
 msgid "Explanation"
 msgstr "Selgitus"
 
@@ -2167,6 +2185,15 @@ msgstr "Kiireim arvamus:"
 
 msgid "Fastest unique answer starting with this letter earns up to 15 pts!"
 msgstr "Kiiaim ainulaadne vastus, mis algab selle tähega, teenib kuni 15 punkti!"
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Feedback Category"
+msgstr ""
+
+msgid "Feedback already received. Thank you!"
+msgstr ""
 
 msgid "Fill"
 msgstr "Täida"
@@ -2513,6 +2540,9 @@ msgstr "Suur võit!"
 msgid "Great match! Check out who conquered the hivemind!"
 msgstr "Suurepärane mäng! Vaata, kes vallutas parvmeele!"
 
+msgid "Great question!"
+msgstr ""
+
 msgid "Grief-Stricken Lover"
 msgstr "Leinust löödud armastatu"
 
@@ -2783,6 +2813,9 @@ msgstr "Iga vooruga saavad mängijad kindla vihje. Esita oma vastus salaja. Kui 
 msgid "In this standalone Django instance, no local bundle is currently attached."
 msgstr "Selles isoleeritud Django instantsis ei ole praegu ühtegi kohalikku plokki lisatud."
 
+msgid "Inappropriate content"
+msgstr ""
+
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Intsidendi tuvastamine, SIEM logide analüüs, sisaldamine, malware'i triaaž ja digitaalne forensika."
 
@@ -2866,6 +2899,12 @@ msgstr "Vale JSON objekt."
 
 msgid "Invalid JSON payload."
 msgstr "Vale JSON payload."
+
+msgid "Invalid feedback reason."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
 
 msgid "Invalid player reconnect token."
 msgstr "Vale mängija taasühendamise token."
@@ -3149,6 +3188,9 @@ msgstr "Otse ruumi vestlus"
 msgid "Live grenade is primed on:"
 msgstr "Live grenaad on:"
 
+msgid "Live party game sessions use ephemeral room states stored temporarily in memory. Question popularity and repeat-prevention counters track only aggregate item usage with zero personal identifiers. When you report or review a game question, the feedback is stored anonymously without IP addresses, browser fingerprints, or player account links; rate-limiting relies solely on short-lived cache entries. Please do not include personal information in free-text comments. To request removal of any voluntary text or prompt suggestion, contact mail@marco-silva.com."
+msgstr ""
+
 msgid "Living & fallen players submit morning rumors read aloud at dawn."
 msgstr "Elavad ja langenud mängijad esitavad hommikusi kuulujutte, mida loetakse koidikul ette."
 
@@ -3431,6 +3473,9 @@ msgstr "Mängu ajal liitujad:"
 msgid "Minority Evil"
 msgstr "Vähemuses kurjus"
 
+msgid "Missing question identifier or preview."
+msgstr ""
+
 msgid "Mix (Word DB + Fun Web Prompts)"
 msgstr "Segamiskiir (Sõnade andmebaas + Lõbusad veebi promptid)"
 
@@ -3541,6 +3586,9 @@ msgstr "Vajab hääletust"
 
 msgid "Nervous"
 msgstr "Närve"
+
+msgid "Network error submitting feedback."
+msgstr ""
 
 msgid "Neutral"
 msgstr "Neutraalne"
@@ -4070,6 +4118,9 @@ msgstr "Peata taimer"
 msgid "Pause/Resume Timer"
 msgstr "Pausi/Jätka taimerit"
 
+msgid "Payload too large."
+msgstr ""
+
 msgid "Peek secret role"
 msgstr "Vaata saladuslikku rolli"
 
@@ -4286,6 +4337,9 @@ msgstr "Mängite valjult laua taga?"
 msgid "Please choose who they guess is the Angel."
 msgstr "Palun vali, kes nende arvates on Ingel."
 
+msgid "Please enter a brief explanation when selecting Other."
+msgstr ""
+
 msgid "Please enter a player name."
 msgstr "Palun sisesta mängija nimi."
 
@@ -4300,6 +4354,9 @@ msgstr "Sisesta palun vähemalt 5 märkimist oma küsimusele või kategooriale."
 
 msgid "Please fill out the scale theme and both 1 & 100 anchors."
 msgstr "Palun täida skaala teema ja mõlemad 1 & 100 ankrud."
+
+msgid "Please include a short note when selecting Other."
+msgstr ""
 
 msgid "Please select a living player for the Martyrdom live grenade."
 msgstr "Palun vali elav mängija Martrüüsi elavaks grenaadiks."
@@ -4574,8 +4631,20 @@ msgstr "Q:"
 msgid "QA review summary / structural problems (context for the fixer)."
 msgstr ""
 
+msgid "Question / Prompt"
+msgstr ""
+
 msgid "Question / Table Context (Optional):"
 msgstr "Küsimus / Laua kontekst (valikuline):"
+
+msgid "Question Feedback"
+msgstr ""
+
+msgid "Question Heat & Usage"
+msgstr ""
+
+msgid "Question Heat / Usage"
+msgstr ""
 
 msgid "Question Prompt"
 msgstr "Küsimuse käsund"
@@ -4784,6 +4853,21 @@ msgstr "Nimeta end ümber"
 msgid "Replay"
 msgstr "Kordus"
 
+msgid "Report or Review Question"
+msgstr ""
+
+msgid "Report or review this category"
+msgstr ""
+
+msgid "Report or review this prompt"
+msgstr ""
+
+msgid "Report or review this question"
+msgstr ""
+
+msgid "Report or review this word/phrase"
+msgstr ""
+
 msgid "Requires Finland-specific cultural, geographic, or language knowledge."
 msgstr ""
 
@@ -4807,6 +4891,9 @@ msgstr "Lähtesta vaikeväärtustele"
 
 msgid "Resolve night actions and wake the town?"
 msgstr "Lahendada öise tegevused ja äratada linn?"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "Results"
 msgstr "Tulemused"
@@ -4867,6 +4954,9 @@ msgstr "Pööra laua istumisjärjekord (Paripäeva <-> Vastupäeva)?"
 
 msgid "Review player headlines &amp; read approved scoops at dawn"
 msgstr "Vaata mängijate pealkirju &amp; loo kinnitatud eksklusiive koiteloomisel"
+
+msgid "Reviewed"
+msgstr ""
 
 msgid "Reviewing the full Stop! round, category fit edge cases, and same-idea duplicates"
 msgstr "Täise Stop! vooruse ülevaatus, kategooria sobivuse äärmusjuhud ja sama idee duplikaadid"
@@ -5381,6 +5471,9 @@ msgstr "Saada"
 msgid "Send Clue"
 msgstr "Saada vihje"
 
+msgid "Send Feedback"
+msgstr ""
+
 msgid "Send Instagram carousel pack to Telegram"
 msgstr "Saada Instagrami karussellipakett Telegrami"
 
@@ -5395,6 +5488,9 @@ msgstr "Saada Gazette'i"
 
 msgid "Send to Limbo"
 msgstr "Saada Limbo"
+
+msgid "Sending..."
+msgstr ""
 
 msgid "Senior Cybersecurity Software Developer"
 msgstr "Vanem Cybersecurity Tarkvaraarendaja"
@@ -5849,6 +5945,9 @@ msgstr "Esita ülevaatamiseks"
 msgid "Submitted"
 msgstr "Esitatud"
 
+msgid "Submitted anonymously to improve game questions — please do not include personal information."
+msgstr ""
+
 msgid "Submitting to Game Master..."
 msgstr "Saadetakse Mängumeistrile..."
 
@@ -6101,6 +6200,9 @@ msgstr "Teenusetingimused - Homelab Telegram Bot"
 msgid "Terms of Service - Homelab Telegram Bot - Marco Silva"
 msgstr "Teenusetingimused - Homelab Telegram Bot - Marco Silva"
 
+msgid "Thank you! Your anonymous feedback has been queued for review."
+msgstr ""
+
 msgid "Thank you! Your question has been submitted and queued for review. Once approved by the Game Master, it will appear in active game rotations!"
 msgstr "Tänan! Sinu küsimus on esitatud ja ootab ülevaatamist. Pärvi mängu meistri heakskiidu ilmub see aktiivsete mänguroatsioonide juurde!"
 
@@ -6299,6 +6401,9 @@ msgstr "Vaheta kokkupõrge vs. unikaalne olek"
 msgid "Too many requests. Please slow down."
 msgstr "Liiga palju päringuid. Palun aeglusta."
 
+msgid "Too region-specific / obscure"
+msgstr ""
+
 msgid "Top 2 Nominees"
 msgstr "Tip 2 Nomineeritu"
 
@@ -6442,6 +6547,9 @@ msgstr "Kirjuta oma spiraalne vihje siia..."
 
 msgid "Typo & Fuzzy Clash Protection"
 msgstr "Tõrje trükiviiga ja uduse konflikti vastu"
+
+msgid "Typo or translation issue"
+msgstr ""
 
 msgid "U-Table"
 msgstr "U-Tabel"
@@ -6955,6 +7063,9 @@ msgstr "Vale"
 
 msgid "Wrong Guess / Pass (Citizens Win)"
 msgstr "Vale arvamus / Käi kinni (Kodanikud võidavad)"
+
+msgid "Wrong or outdated answer"
+msgstr ""
 
 msgid "YOU ARE ON TRIAL!"
 msgstr "SA OMSA KOHUTLE!"

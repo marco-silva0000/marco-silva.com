@@ -712,9 +712,14 @@
               ✨ {% trans "AI" %}
             </span>
           </div>
-          <span id="lbl-prompt-nsfw" class="rk-badge" style="display:none; background:#fee2e2; color:#b91c1c; font-size:0.75rem;">
-            🌶️ {% trans "18+ NSFW" %}
-          </span>
+          <div style="display:flex; align-items:center; gap:0.4rem;">
+            <span id="lbl-prompt-nsfw" class="rk-badge" style="display:none; background:#fee2e2; color:#b91c1c; font-size:0.75rem;">
+              🌶️ {% trans "18+ NSFW" %}
+            </span>
+            <button type="button" onclick="openRankitFeedback()" class="rk-btn rk-btn-secondary" style="padding:0.18rem 0.55rem; font-size:0.72rem; border-radius:999px;" title="{% trans 'Report or review this prompt' %}">
+              🚩 {% trans "Feedback" %}
+            </button>
+          </div>
         </div>
 
         <div id="lbl-prompt-title" class="rk-spectrum-title">
@@ -1157,6 +1162,7 @@
 
 <!-- Centralized Color Picker Modal Partial -->
 {% include "gamerooms/components/color_picker_modal.html" %}
+{% include "gamerooms/components/question_feedback_modal.html" %}
 
 {% trans "Show Numbers" as rk_t_show_numbers %}
 {% trans "Hide Numbers" as rk_t_hide_numbers %}
@@ -1423,6 +1429,17 @@
 
   function openRulesModal() { openModal("modal-rules"); }
   function openSuggestModal() { openModal("modal-suggest-prompt"); }
+
+  function openRankitFeedback() {
+    const p = (gameState && gameState.current_prompt) || {};
+    if (!p.id && !p.title) return;
+    openQuestionFeedbackModal({
+      gameType: "rankit",
+      questionId: p.id || "",
+      questionSnapshot: p.title || "",
+      language: (gameState && gameState.language) || "en"
+    });
+  }
 
   function openRoomQR() {
     const shareUrl = "{{ join_url }}";

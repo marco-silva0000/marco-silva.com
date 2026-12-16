@@ -75,7 +75,7 @@ class RoundRobinMixin:
             p["score"] = 0
 
         words = await self._rr_get_words(state)
-        state = next_round(state, words)
+        state = await database_sync_to_async(next_round)(state, words)
         state["phase"] = "emoji"
         s = state.get("settings", {})
         set_phase_timer(state, s.get("emoji_timer", 60))
@@ -123,7 +123,7 @@ class RoundRobinMixin:
                 await self.send_json({"type": "error", "msg": "No rerolls left for this round."})
                 return
             words = await self._rr_get_words(state)
-            w, cat = pick_unused_word(state, words)
+            w, cat = await database_sync_to_async(pick_unused_word)(state, words)
             q["word"] = w
             q["category"] = cat
             q["rerolls_used"] = q.get("rerolls_used", 0) + 1
@@ -139,7 +139,7 @@ class RoundRobinMixin:
             return
 
         words = await self._rr_get_words(state)
-        w, cat = pick_unused_word(state, words)
+        w, cat = await database_sync_to_async(pick_unused_word)(state, words)
         state["current_word"] = w
         state["current_category"] = cat
         state["rerolls_used"] = state.get("rerolls_used", 0) + 1
@@ -434,7 +434,7 @@ class RoundRobinMixin:
             return
 
         words = await self._rr_get_words(state)
-        state = next_round(state, words)
+        state = await database_sync_to_async(next_round)(state, words)
         state["phase"] = "emoji"
         set_phase_timer(state, s.get("emoji_timer", 60))
 
@@ -499,7 +499,7 @@ class RoundRobinMixin:
         words = await self._rr_get_words(state)
         queue = {}
         for pid in active_order:
-            w, cat = pick_unused_word(state, words)
+            w, cat = await database_sync_to_async(pick_unused_word)(state, words)
             queue[pid] = {
                 "word": w,
                 "category": cat,

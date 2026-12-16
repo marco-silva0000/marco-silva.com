@@ -18,5 +18,6 @@ urlpatterns = [
     path("lupus/", include(("lupus.urls", "lupus"))),
     path("pictionary/", include("tools.pictionary_urls")),
     path("prompts/suggest/", views.suggest_prompt, name="suggest-prompt"),
+    path("feedback/", views.submit_question_feedback, name="submit-feedback"),
     path("<str:code>/", views.room_join, name="room-join"),
 ]

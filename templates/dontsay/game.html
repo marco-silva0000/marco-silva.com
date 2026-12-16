@@ -426,9 +426,14 @@ body { max-width: 1080px !important; }
         </div>
 
         <div class="ds-prompt-box">
-          <div class="ds-prompt-badge">
-            <span id="prompt-pack-label">🎯 {% trans "Topic" %}</span>
-            <span id="prompt-ai-badge" style="display:none;">✨ {% trans "AI" %}</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+            <div class="ds-prompt-badge" style="margin-bottom:0;">
+              <span id="prompt-pack-label">🎯 {% trans "Topic" %}</span>
+              <span id="prompt-ai-badge" style="display:none;">✨ {% trans "AI" %}</span>
+            </div>
+            <button type="button" onclick="openDontsayFeedback()" style="background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.35); color:#ffffff; border-radius:999px; padding:0.16rem 0.55rem; font-size:0.72rem; font-weight:700; cursor:pointer;" title="{% trans 'Report or review this prompt' %}">
+              🚩 {% trans "Feedback" %}
+            </button>
           </div>
           <div id="prompt-display-text" class="ds-prompt-text">
             {% trans "Loading prompt..." %}
@@ -699,6 +704,7 @@ body { max-width: 1080px !important; }
 
 <!-- Centralized Color Picker Modal -->
 {% include "gamerooms/components/color_picker_modal.html" %}
+{% include "gamerooms/components/question_feedback_modal.html" %}
 
 <!-- Modal: Synchronized Round Start Countdown -->
 <div id="modal-round-countdown" class="ds-modal" style="background:rgba(15,23,42,0.92); z-index:9998; backdrop-filter:blur(6px);">
@@ -2367,6 +2373,18 @@ function submitPromptSuggestion() {
     closeModal("modal-suggest-prompt");
     if (fb) fb.style.display = "none";
   }, 2200);
+}
+
+function openDontsayFeedback() {
+  const p = (gameState && gameState.current_prompt) || {};
+  const txt = p.display_text || p.text || "";
+  if (!p.id && !txt) return;
+  openQuestionFeedbackModal({
+    gameType: "dontsay",
+    questionId: p.id || "",
+    questionSnapshot: txt,
+    language: (gameState && gameState.language) || "en"
+  });
 }
 
 window.addEventListener("DOMContentLoaded", () => {
