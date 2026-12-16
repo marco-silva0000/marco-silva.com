@@ -14,15 +14,15 @@
   - `harsh`: High stakes. Collisions lose -50 points.
   - `the_me`: One player is "The ME" and secretly sets the trap answer. Everyone else must avoid colliding with "The ME" or be eliminated.
 - **Pacing Modes**:
-  - `funnel`: Wide category $\rightarrow$ Medium category $\rightarrow$ Narrow category (Sudden Death).
-  - `narrow`: High-collision narrow categories only.
+  - `funnel`: Dual-axis progression across rounds — early rounds pair Wide categories (`broad`) with Accessible knowledge (`easy`/`medium`), mid rounds narrow to `medium`/`tight`, and late rounds (`round >= 7`) escalate to Sudden Death (`narrow`/`tight` + `hard`/`very_hard`).
+  - `narrow`: High-collision narrow categories (prioritizing `hard`/`very_hard`).
   - `random`: Unconstrained random category mix.
 
 ### Scoring Breakdown
 - **Unique Valid Answer**: `+100 points`
 - **Obscurity Bonus**: `+50 points` (awarded to answers not found in common top-10 lists)
 - **Collision / Clash**: `0 points` (in Classic mode) or `-50 points` (in Harsh mode)
-- **Invalid Answer**: `0 points`
+- **Invalid Answer**: `0 points` (verified trap answers from `invalid_answers` are deterministically rejected with `curated_reject` and a factual explanation before falling back to AI evaluation)
 
 ---
 

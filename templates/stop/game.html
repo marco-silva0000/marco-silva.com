@@ -158,6 +158,36 @@ body { max-width: 1080px !important; }
   background: #fff; border-radius: 14px; max-width: 480px; width: 100%; padding: 1.25rem;
   box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
 }
+.stp-pack-panel {
+  grid-column: 1 / -1; background: #ffffff; border: 1px solid #cbd5e1;
+  border-radius: 10px; padding: 0.7rem 0.85rem;
+}
+.stp-pack-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.5rem; margin-bottom: 0.5rem;
+}
+.stp-pack-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.stp-pack-mini-btn {
+  background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px;
+  padding: 0.16rem 0.55rem; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+}
+.stp-pack-mini-btn:hover:not(:disabled) { background: #eff6ff; color: #1d4ed8; border-color: #3b82f6; }
+.stp-pack-mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.stp-pack-grid { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+.stp-pack-chip {
+  display: inline-flex; align-items: center; gap: 0.36rem;
+  background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 9px;
+  padding: 0.32rem 0.58rem; font-size: 0.79rem; font-weight: 600; color: #334155;
+  cursor: pointer; user-select: none; transition: all 0.15s ease;
+}
+.stp-pack-chip input[type="checkbox"] { accent-color: #2563eb; cursor: pointer; margin: 0; }
+.stp-pack-chip:has(input:checked) { background: #eff6ff; border-color: #3b82f6; color: #1e40af; }
+.stp-pack-chip.is-spicy:has(input:checked) { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+.stp-pack-chip:has(input:disabled) { opacity: 0.6; cursor: not-allowed; }
+.stp-pack-count {
+  font-size: 0.7rem; font-weight: 700; color: #64748b; background: #f1f5f9;
+  padding: 0.08rem 0.4rem; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+}
 {% endblock %}
 
 {% block content %}
@@ -285,15 +315,42 @@ body { max-width: 1080px !important; }
         </div>
 
         <div id="lobby-settings-form" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.75rem; background:#f8fafc; padding:0.85rem; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:0.9rem;">
-          <div>
-            <label style="font-size:0.76rem; font-weight:700; color:#334155; display:block; margin-bottom:0.2rem;">{% trans "Category Source Pack" %}</label>
-            <select id="set-category-pack" onchange="pushSettings()" style="width:100%; padding:0.42rem; border-radius:7px; border:1px solid #cbd5e1; font-size:0.82rem;">
-              <option value="mix">🎲 {% trans "Mix (Word DB + Fun Web Prompts)" %}</option>
-              <option value="database">📚 {% trans "Word Database Categories" %} ({{ db_categories_count }})</option>
-              <option value="party">🎉 {% trans "Fun & Chaotic Web Prompts" %}</option>
-              <option value="spicy">🌶️ {% trans "Spicy / Adult Party Prompts (18+)" %}</option>
-              <option value="custom">✨ {% trans "Prioritize Custom Room Categories" %}</option>
-            </select>
+          <div class="stp-pack-panel" id="set-category-packs-panel">
+            <div class="stp-pack-header">
+              <div style="display:flex; align-items:center; gap:0.45rem;">
+                <span style="font-size:0.78rem; font-weight:700; color:#334155;">🎴 {% trans "Category Source Packs" %}</span>
+                <span id="set-category-packs-count" class="stp-pack-count" style="color:#1d4ed8; border:1px solid #bfdbfe;">2 / 4</span>
+              </div>
+              <div class="stp-pack-actions">
+                <button type="button" class="stp-pack-mini-btn" data-pack-ctrl onclick="selectStopPackPreset('safe')">{% trans "Safe Mix" %}</button>
+                <button type="button" class="stp-pack-mini-btn" data-pack-ctrl onclick="selectStopPackPreset('all')">{% trans "All" %}</button>
+                <button type="button" class="stp-pack-mini-btn" data-pack-ctrl onclick="selectStopPackPreset('clear')">{% trans "Clear" %}</button>
+              </div>
+            </div>
+            <div class="stp-pack-grid">
+              <label class="stp-pack-chip">
+                <input type="checkbox" name="set-category-packs" value="database" checked onchange="onStopPackCheckboxChange()">
+                <span>📚 {% trans "Word Database Categories" %}</span>
+                <span class="stp-pack-count">{{ db_categories_count }}</span>
+              </label>
+              <label class="stp-pack-chip">
+                <input type="checkbox" name="set-category-packs" value="party" checked onchange="onStopPackCheckboxChange()">
+                <span>🎉 {% trans "Fun & Chaotic Web Prompts" %}</span>
+                <span class="stp-pack-count">{{ party_categories_count }}</span>
+              </label>
+              <label class="stp-pack-chip is-spicy">
+                <input type="checkbox" name="set-category-packs" value="spicy" onchange="onStopPackCheckboxChange()">
+                <span>🌶️ {% trans "Spicy / Adult Party Prompts (18+)" %}</span>
+                <span class="stp-pack-count">{{ spicy_categories_count }}</span>
+              </label>
+              <label class="stp-pack-chip">
+                <input type="checkbox" name="set-category-packs" value="custom" onchange="onStopPackCheckboxChange()">
+                <span>✨ {% trans "Custom Room Categories" %}</span>
+              </label>
+            </div>
+            <div id="set-category-packs-empty-hint" style="display:none; font-size:0.74rem; color:#b45309; margin-top:0.38rem;">
+              ⚠️ {% trans "Select at least 1 pack (defaults to safe mix)." %}
+            </div>
           </div>
           <div>
             <label style="font-size:0.76rem; font-weight:700; color:#334155; display:block; margin-bottom:0.2rem;">{% trans "STOP! Trigger Rule" %}</label>
@@ -934,13 +991,60 @@ function wsSend(payload) {
   }
 }
 
+let stopPacksClearPending = false;
+
+function getSelectedStopPacks() {
+  return Array.from(document.querySelectorAll('input[name="set-category-packs"]:checked')).map(el => el.value);
+}
+
+function updateStopPacksBadge() {
+  const allBoxes = document.querySelectorAll('input[name="set-category-packs"]');
+  const checked = getSelectedStopPacks();
+  const badge = document.getElementById("set-category-packs-count");
+  if (badge) badge.textContent = `${checked.length} / ${allBoxes.length}`;
+  const hint = document.getElementById("set-category-packs-empty-hint");
+  if (hint) hint.style.display = checked.length === 0 ? "block" : "none";
+}
+
+function selectStopPackPreset(preset) {
+  if (!gameState.me || !gameState.me.is_admin) return;
+  document.querySelectorAll('input[name="set-category-packs"]').forEach(cb => {
+    if (preset === "safe") cb.checked = cb.value === "database" || cb.value === "party";
+    else if (preset === "all") cb.checked = true;
+    else if (preset === "clear") cb.checked = false;
+  });
+  updateStopPacksBadge();
+  if (preset === "clear") {
+    stopPacksClearPending = true;
+    return;
+  }
+  stopPacksClearPending = false;
+  pushSettings();
+}
+
+function onStopPackCheckboxChange() {
+  const selected = getSelectedStopPacks();
+  updateStopPacksBadge();
+  if (selected.length === 0) {
+    stopPacksClearPending = true;
+    return;
+  }
+  stopPacksClearPending = false;
+  pushSettings();
+}
+
 function pushSettings() {
   if (!gameState.me || !gameState.me.is_admin) return;
   const maxR = parseInt(document.getElementById("set-max-rounds").value || "8", 10);
+  const selectedPacks = getSelectedStopPacks();
+  const fallbackPacks = (gameState.settings && gameState.settings.category_packs) || ["database", "party"];
+  const effectivePacks = selectedPacks.length ? selectedPacks : fallbackPacks;
+  const legacyPack = effectivePacks.length === 1 ? effectivePacks[0] : "mix";
   wsSend({
     action: "update_settings",
     settings: {
-      category_pack: document.getElementById("set-category-pack").value,
+      category_packs: effectivePacks,
+      category_pack: legacyPack,
       stop_mode: document.getElementById("set-stop-mode").value,
       clash_rule: document.getElementById("set-clash-rule").value,
       max_rounds: isNaN(maxR) ? 8 : Math.max(0, maxR),
@@ -1216,7 +1320,17 @@ function renderState() {
   }
   if (s.settings) {
     const setVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; };
-    setVal("set-category-pack", s.settings.category_pack || "mix");
+    const packBoxes = Array.from(document.querySelectorAll('input[name="set-category-packs"]'));
+    if (packBoxes.length && !stopPacksClearPending) {
+      let activePacks = Array.isArray(s.settings.category_packs) && s.settings.category_packs.length ? s.settings.category_packs : null;
+      if (!activePacks) {
+        const legacy = s.settings.category_pack || "mix";
+        activePacks = legacy === "mix" ? ["database", "party"] : [legacy];
+      }
+      const activeSet = new Set(activePacks);
+      packBoxes.forEach(cb => { cb.checked = activeSet.has(cb.value); });
+      updateStopPacksBadge();
+    }
     setVal("set-stop-mode", s.settings.stop_mode || "countdown_on_first");
     setVal("set-clash-rule", s.settings.clash_rule || "shared");
     setVal("set-max-rounds", s.settings.max_rounds !== undefined ? s.settings.max_rounds : 8);
@@ -1236,7 +1350,7 @@ function renderState() {
     const aiCatEl = document.getElementById("set-ai-categories");
     if (aiCatEl) aiCatEl.checked = !!s.settings.ai_categories;
 
-    document.querySelectorAll("#lobby-settings-form select, #lobby-settings-form input").forEach(el => {
+    document.querySelectorAll("#lobby-settings-form select, #lobby-settings-form input, #lobby-settings-form button[data-pack-ctrl]").forEach(el => {
       el.disabled = !isAdmin;
     });
   }

@@ -23,7 +23,7 @@ from .game_state import (
     get_sanitized_player_view,
     save_game,
 )
-from .prompts import PACK_CHOICES
+from .prompts import PACK_CHOICES, get_pack_prompt_counts
 
 
 @never_cache
@@ -60,7 +60,7 @@ def game_play(request, code):
                 player["is_admin"] = True
             save_game(code, state)
         else:
-            state, player, _ = add_player(
+            state, player, _created = add_player(
                 state=state,
                 name=name,
                 token=token,
@@ -85,11 +85,24 @@ def game_play(request, code):
     sanitized_state = get_sanitized_player_view(state, viewer_id=player["id"])
     lang_support = get_game_language_support("rankit", getattr(room, "language", "en"))
 
+    pack_counts = get_pack_prompt_counts()
+    selectable_packs = [
+        {
+            "id": p_id,
+            "label": p_label,
+            "count": pack_counts.get(p_id, 0),
+            "is_nsfw": p_id == "nsfw",
+        }
+        for p_id, p_label in PACK_CHOICES
+        if p_id != "mix"
+    ]
+
     context = {
         "room": room,
         "player": player,
         "initial_state_json": safe_json_dumps(sanitized_state),
         "pack_choices": PACK_CHOICES,
+        "selectable_packs": selectable_packs,
         "player_palette": PLAYER_PALETTE,
         "default_settings": DEFAULT_SETTINGS,
         "language_support": lang_support,

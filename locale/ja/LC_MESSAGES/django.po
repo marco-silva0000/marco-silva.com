@@ -719,6 +719,9 @@ msgstr "エージェント＆スパイマスター"
 msgid "Alive"
 msgstr "生存"
 
+msgid "All"
+msgstr "すべて"
+
 msgid "All Active Rooms"
 msgstr "すべてのアクティブなルーム"
 
@@ -739,6 +742,9 @@ msgstr "全ロールカタログと戦略"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "全ロールガイド＆チートシート"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "すべてのテーマ（カテゴリヒントを表示）"
@@ -813,6 +819,9 @@ msgid "Angel Guess (GM):"
 msgstr "エンジェルゲス(GM)："
 
 msgid "Animal"
+msgstr "動物"
+
+msgid "Animals"
 msgstr "動物"
 
 msgid "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "カテゴリ／パック："
 msgid "Category Source Pack"
 msgstr "カテゴリソースパック"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "カテゴリまたはプロンプト："
 
@@ -1445,6 +1457,9 @@ msgstr "合意による選択：{name}を告発し、秘密のワードを公開
 msgid "Content + UI"
 msgstr "コンテンツ + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "協力的タイムラインパーティーゲーム：秘密の数字1〜100を書き、テーマ別のスペクトラムヒントを出し、カード交換を交渉し、ぶつからずにタイムラインを昇順で公開しよう！"
 
@@ -1544,6 +1559,9 @@ msgstr "Telegramで明示的なコマンドによりカレンダーイベント�
 msgid "Create the First Lupus Room"
 msgstr "最初の狼ルームを作成"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "暗号アルゴリズム、公開鍵基盤（PKI）、TLS/SSLプロトコル。"
 
@@ -1567,6 +1585,9 @@ msgstr "キュレーション"
 
 msgid "Curated Deck"
 msgstr "厳選されたデッキ"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "現在のデッキ一覧"
@@ -1603,6 +1624,9 @@ msgstr "カスタムデッキ"
 
 msgid "Custom Match"
 msgstr "カスタムマッチ"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "秒数カスタム"
@@ -2762,6 +2786,21 @@ msgstr "このスタンドアロンのDjangoインスタンスには、現在ロ
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "インシデント検出、SIEMログ分析、封じ込め、マルウェア・トリアージ、およびデジタルフォレンジック。"
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "公式400ワードCodenamesデッキに収録"
 
@@ -2944,6 +2983,9 @@ msgstr "プレイヤーをキック"
 
 msgid "Kick this player?"
 msgstr "このプレイヤーを追放しますか？"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "共通の単語を当てる最後のチャンス！"
@@ -3424,6 +3466,9 @@ msgstr "移動..."
 
 msgid "Movie"
 msgstr "映画"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "マルチデバイス"
@@ -3932,6 +3977,9 @@ msgstr "主催者コントロール"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "元のカメラRAWファイル（CR3、ARW、NEFなど）"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "その他"
 
@@ -4037,6 +4085,9 @@ msgstr "審査待ち"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "ペネトレーションテスト手法、ネットワークセキュリティ評価、脆弱性スキャン。"
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "人物＆キャラクター"
 
@@ -4120,6 +4171,9 @@ msgstr "#1位に配置（最下位）"
 
 msgid "Place on Timeline"
 msgstr "タイムラインに配置"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "プレーン・ビラージャー"
@@ -5114,6 +5168,9 @@ msgstr "サボタールウルフ（ミュート＆スティール）"
 msgid "Safe"
 msgstr "安全"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "有効な回答例："
 
@@ -5287,6 +5344,21 @@ msgstr "チャットするプレイヤーを選択してください"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "この参加者がギフトを渡してはいけない相手を選択してください（例：配偶者、ルームメイト、兄弟）。"
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "毒を使う生存プレイヤーを選択"
@@ -5498,6 +5570,12 @@ msgstr "埋め込むフォトログギャラリーのスラッグ。"
 msgid "Slug of the photologue photo to embed."
 msgstr "埋め込むフォトログ写真のスラッグ。"
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "演説した"
 
 msgid "Spoken word (optional)..."
 msgstr "スピーチ（任意）..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "スパイマスター"
@@ -6125,6 +6206,9 @@ msgstr "共通の単語を特定しました（インポスターの勝利）"
 msgid "Thing"
 msgstr "もの"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "早く考えてください：正解だが、他の誰も思いつかない答えを選んでください！"
 
@@ -6511,6 +6595,12 @@ msgstr "プレイヤーの誤字、外国語、または口頭での回答を覆
 
 msgid "Verb"
 msgstr "動詞"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "垂直フォーカルポイント: 0=上、50=中央、100=下。"

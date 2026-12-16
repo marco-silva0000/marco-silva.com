@@ -719,6 +719,9 @@ msgstr "Aģenti un spiegu meistari"
 msgid "Alive"
 msgstr "Dzīvs"
 
+msgid "All"
+msgstr "Visi"
+
 msgid "All Active Rooms"
 msgstr "Visas aktīvās istabas"
 
@@ -739,6 +742,9 @@ msgstr "Visu lomu katalogs un stratēģija"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Visu lomu cevedis un atsauču saraksts"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Visas tēmas (rādīt kategorijas padomju)"
@@ -814,6 +820,9 @@ msgstr "Eņģeļa minējums (GM):"
 
 msgid "Animal"
 msgstr "Dzīvnieks"
+
+msgid "Animals"
+msgstr "Dzīvnieki"
 
 msgid "Anonymous Informant"
 msgstr "Anonīmais informators"
@@ -1148,6 +1157,9 @@ msgstr "Kategorija / Paka:"
 msgid "Category Source Pack"
 msgstr "Kategorijas avota paka"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategorija vai uzvedne:"
 
@@ -1445,6 +1457,9 @@ msgstr "Vienprātības izvēle:vainot {name} un atklāt viņa slepeno vārdu?"
 msgid "Content + UI"
 msgstr "Saturs + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Kopdarba laika līnijas sadarbības spēle: izveido slēptus numurus 1–100, dod tematiskus spektra padomus, vienojies par kartju apmaiņu, un atklāj laika līniju augošā secībā bez konfliktiem!"
 
@@ -1544,6 +1559,9 @@ msgstr "Pēc jūsu skaidras komandas Telegram izveidojiet vai atjauniniet kalend
 msgid "Create the First Lupus Room"
 msgstr "Izveidot pirmo Lupus istabu"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Kriptogrāfijas algoritmi, publiskā atslēgu infrastruktūra (PKI), TLS/SSL protokoli."
 
@@ -1567,6 +1585,9 @@ msgstr "Atlasīts"
 
 msgid "Curated Deck"
 msgstr "Kurēts Kava"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Pašreizējā Kavas Saraksts"
@@ -1603,6 +1624,9 @@ msgstr "Pielāgota kava"
 
 msgid "Custom Match"
 msgstr "Pielāgota Spēle"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Pielāgotas sekundes"
@@ -2762,6 +2786,21 @@ msgstr "Šajā neatkarīgajā Django instancē pašlaik nav pievienots neviens l
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Incidentu noteikšana, SIEM žurnālu analīze, ierobežošana, ļaunprogrammatūras triāža un digitālā forensika."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Iekļauts oficiālajā 400 vārdu Codenames kalā"
 
@@ -2944,6 +2983,9 @@ msgstr "Izdzīt Spēlētāju"
 
 msgid "Kick this player?"
 msgstr "Izdzīt šo spēlētāju?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "PĒDĒJĀ IESPĒJA UZMINĒT KOPĪGO VĀRDU!"
@@ -3424,6 +3466,9 @@ msgstr "Pārvietot..."
 
 msgid "Movie"
 msgstr "Filma"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Vairākas ierīces"
@@ -3932,6 +3977,9 @@ msgstr "Rīkotāja vadība"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Sākotnējais kameras RAW fails (CR3, ARW, NEF utt.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Cits"
 
@@ -4037,6 +4085,9 @@ msgstr "Gaida Pārbaudi"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Iespiešanās testēšanas metodoloģija, tīkla drošības novērtējumi, ievainojamību skenēšana."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Cilvēke & Tēls"
 
@@ -4120,6 +4171,9 @@ msgstr "Ievieto #1 (Zemākais)"
 
 msgid "Place on Timeline"
 msgstr "Ievietot Laikajoslīnijā"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Parasts civinieks"
@@ -5114,6 +5168,9 @@ msgstr "Sabotiera Vilks (Apmiedzina &amp; Noņem)"
 msgid "Safe"
 msgstr "Drošs"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Derīgi Atbilžu Paraugi:"
 
@@ -5287,6 +5344,21 @@ msgstr "Izvēlieties spēlētāju, lai parunātu"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Norādiet cilvēku, kuram šim dalībniekam Nedrīkst piešķirt dāvanu (piem., laulātais, istababiedrs vai brālis/māsa)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Izvēlieties dzīvu spēlētāju, lai saindētu"
@@ -5498,6 +5570,12 @@ msgstr "Fotogalērijas sloga, ko iedarbināt."
 msgid "Slug of the photologue photo to embed."
 msgstr "Fotogrāfijas sloga, ko iedarbināt."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Runāja"
 
 msgid "Spoken word (optional)..."
 msgstr "Runāts vārds (pēc izvēles)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spiegu vadītājs"
@@ -6125,6 +6206,9 @@ msgstr "Viņi atrada kopīgo vārdu (Impostors uzvar)"
 msgid "Thing"
 msgstr "Lieta"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Domā ātri: izvēlies atbildi, kas ir derīga, bet ko neviena cita telpā neizdomās!"
 
@@ -6511,6 +6595,12 @@ msgstr "Apstipriniet spēlētāja drukas kļūdu, svešvārdu vai mutisku atbild
 
 msgid "Verb"
 msgstr "Darbības vārds"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Vertikālais fokusa punkts: 0=augšā, 50=centrā, 100=apakšā."

@@ -719,6 +719,9 @@ msgstr "Agenter och spionmästare"
 msgid "Alive"
 msgstr "Vid liv"
 
+msgid "All"
+msgstr "Alla"
+
 msgid "All Active Rooms"
 msgstr "Alla aktiva rum"
 
@@ -739,6 +742,9 @@ msgstr "Katalog och strategi för alla roller"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Guide och fuskblad för alla roller"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Alla teman (visa kategoriledning)"
@@ -813,6 +819,9 @@ msgid "Angel Guess (GM):"
 msgstr "Ängelgissning (Spelledare):"
 
 msgid "Animal"
+msgstr "Djur"
+
+msgid "Animals"
 msgstr "Djur"
 
 msgid "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "Kategori / Pack:"
 msgid "Category Source Pack"
 msgstr "Källpaket för kategori"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategori eller prompt:"
 
@@ -1445,6 +1457,9 @@ msgstr "Consensusval: Anklaga {name} och avslöja deras hemliga ord?"
 msgid "Content + UI"
 msgstr "Innehåll + Gränssnitt"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Samarbetsbaserat tidslinje-partspel: dra hemliga nummer 1–100, ge tematiska spektrumledtrådar, förhandla om kortbyten och avslöja tidslinjen i stigande ordning utan krockar!"
 
@@ -1544,6 +1559,9 @@ msgstr "Skapa eller uppdatera kalenderhändelser enligt ditt uttryckliga kommand
 msgid "Create the First Lupus Room"
 msgstr "Skapa det första Lupus-rummet"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Kryptografiska algoritmer, public key infrastructure (PKI), TLS/SSL-protokoll."
 
@@ -1567,6 +1585,9 @@ msgstr "Utvalda"
 
 msgid "Curated Deck"
 msgstr "Kuraterat kortlek"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Aktuell kortlekslista"
@@ -1603,6 +1624,9 @@ msgstr "Anpassad kortlek"
 
 msgid "Custom Match"
 msgstr "Anpassad match"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Anpassade sekunder"
@@ -2762,6 +2786,21 @@ msgstr "I den här fristående Django-instansen är det för närvarande inget l
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Incidentdetektering, SIEM-logganalys, innehållning, malwaretriage och digital forensik."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Ingår i det officiella 400-ords Codenames-spelset"
 
@@ -2944,6 +2983,9 @@ msgstr "Sparka spelare"
 
 msgid "Kick this player?"
 msgstr "Sparka bort den här spelaren?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "Sista chansen att gissa det gemensamma ordet!"
@@ -3424,6 +3466,9 @@ msgstr "Flytta..."
 
 msgid "Movie"
 msgstr "Film"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Multi-enhet"
@@ -3932,6 +3977,9 @@ msgstr "Arrangörskontroller"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Original RAW-fil från kameran (CR3, ARW, NEF, etc.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Övrigt"
 
@@ -4037,6 +4085,9 @@ msgstr "Väntar på granskning"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Penetrationstestmetodik, nätverks Säkerhetsbedömningar, sårbarhetsskanning."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Person & Karaktär"
 
@@ -4120,6 +4171,9 @@ msgstr "Placera på plats #1 (Lägst)"
 
 msgid "Place on Timeline"
 msgstr "Placera på tidslinjen"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Vanlig bybo"
@@ -5114,6 +5168,9 @@ msgstr "Sabotörvarulv (Tystar &amp; Stjäl)"
 msgid "Safe"
 msgstr "Säker"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Exempelp giltiga svar:"
 
@@ -5287,6 +5344,21 @@ msgstr "Välj en spelare att chatta med"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Välj någon som denna deltagare INTE ska tilldelas ge en present till (t.ex. make/maka, rumskamrat eller syskon)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Välj levande spelare att förgifta"
@@ -5498,6 +5570,12 @@ msgstr "Slugen för fotogalleriet som ska bäddas in."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slugen för fotot i fotogalleriet som ska bäddas in."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Eke"
 
 msgid "Spoken word (optional)..."
 msgstr "Talande ord (valfritt)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spionmästare"
@@ -6125,6 +6206,9 @@ msgstr "De listade ut det gemensamma ordet (Impostor vinner)"
 msgid "Thing"
 msgstr "Sak"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Tänk snabbt: välj ett svar som är giltigt, men som ingen annan i rummet skulle tänka på!"
 
@@ -6511,6 +6595,12 @@ msgstr "Validera en spelares stavfel, främmande ord eller muntliga svar direkt 
 
 msgid "Verb"
 msgstr "Verb"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Vertikal fokuspunkt: 0=topp, 50=mitten, 100=botten."

@@ -7,7 +7,12 @@ Every prompt is verified for:
 4. Rich sample answers and obscurity examples.
 """
 
+import json
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
+
+_SMARTN_DONTSAY_PATH = Path(__file__).resolve().parents[1] / "data" / "smartn_dontsay_prompts.json"
 
 GOLD_PROMPTS: tuple[dict[str, Any], ...] = (
     # =========================================================================
@@ -1495,8 +1500,23 @@ GOLD_PROMPTS: tuple[dict[str, Any], ...] = (
 )
 
 
-def get_curated_deck(pack: str = "mix") -> list[dict[str, Any]]:
-    """Return all curated gold prompts filtered by pack."""
+@lru_cache(maxsize=1)
+def load_smartn_dontsay_prompts() -> list[dict[str, Any]]:
+    """Load verified SmartN-converted Don't Say prompts from ``gamerooms/data/``."""
+    if not _SMARTN_DONTSAY_PATH.is_file():
+        return []
+    data = json.loads(_SMARTN_DONTSAY_PATH.read_text(encoding="utf-8"))
+    return list(data) if isinstance(data, list) else []
+
+
+def get_curated_deck(pack: str | list[str] | tuple[str, ...] | set[str] = "mix") -> list[dict[str, Any]]:
+    """Return all curated gold prompts plus SmartN-converted prompts filtered by pack."""
+    combined = list(GOLD_PROMPTS) + load_smartn_dontsay_prompts()
+    if isinstance(pack, (list, tuple, set)):
+        allowed = {str(p).strip().lower() for p in pack if str(p).strip()}
+        if not allowed or "mix" in allowed:
+            return combined
+        return [p for p in combined if p.get("pack") in allowed]
     if pack == "mix" or not pack:
-        return list(GOLD_PROMPTS)
-    return [p for p in GOLD_PROMPTS if p.get("pack") == pack]
+        return combined
+    return [p for p in combined if p.get("pack") == pack]

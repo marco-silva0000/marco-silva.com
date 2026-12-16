@@ -719,6 +719,9 @@ msgstr "Agen & Agen Rahasia"
 msgid "Alive"
 msgstr "Hidup"
 
+msgid "All"
+msgstr "Semua"
+
 msgid "All Active Rooms"
 msgstr "Semua Ruangan Aktif"
 
@@ -739,6 +742,9 @@ msgstr "Katalog & Strategi Semua Peran"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Panduan & Lem Contekan Semua Peran"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Semua Tema (Tampilkan Petunjuk Kategori)"
@@ -813,6 +819,9 @@ msgid "Angel Guess (GM):"
 msgstr "Tebakan Malaikat (GM):"
 
 msgid "Animal"
+msgstr "Hewan"
+
+msgid "Animals"
 msgstr "Hewan"
 
 msgid "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "Kategori / Paket:"
 msgid "Category Source Pack"
 msgstr "Paket Sumber Kategori"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategori atau Petunjuk:"
 
@@ -1445,6 +1457,9 @@ msgstr "Pilihan Konsensus: Tuduh {name} dan ungkapkan kata rahasianya?"
 msgid "Content + UI"
 msgstr "Konten + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Permainan pesta linimasa kooperatif: tulis nomor rahasia 1–100, berikan petunjuk spektrum tematik, negosiasikan pertukaran kartu, dan ungkapkan linimasa secara urut menaik tanpa bentrok!"
 
@@ -1544,6 +1559,9 @@ msgstr "Buat atau perbarui acara kalender atas perintah eksplisit Anda di Telegr
 msgid "Create the First Lupus Room"
 msgstr "Buat Ruangan Lupus Pertama"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Algoritma kriptografi, infrastruktur kunci publik (PKI), protokol TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Dikurasi"
 
 msgid "Curated Deck"
 msgstr "Dakurat Terpilih"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Daftar Dek Saat Ini"
@@ -1603,6 +1624,9 @@ msgstr "Dek Kustom"
 
 msgid "Custom Match"
 msgstr "Perlawanan Kustom"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Detik Kustom"
@@ -2762,6 +2786,21 @@ msgstr "Dalam instans Django mandiri ini, tidak ada bundel lokal yang saat ini d
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Deteksi insiden, analisis log SIEM, containment, triase malware, dan forensik digital."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Termasuk dalam dek Codenames resmi 400 kata"
 
@@ -2944,6 +2983,9 @@ msgstr "Tendang Pemain"
 
 msgid "Kick this player?"
 msgstr "Tendang pemain ini?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "KESEMPATAN TERAKHIR UNTUK MENEBAK KATA BERSAMA!"
@@ -3424,6 +3466,9 @@ msgstr "Pindah..."
 
 msgid "Movie"
 msgstr "Film"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Multi-Perangkat"
@@ -3932,6 +3977,9 @@ msgstr "Kontrol Penyelenggara"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "File RAW kamera asli (CR3, ARW, NEF, dll.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Lainnya"
 
@@ -4037,6 +4085,9 @@ msgstr "Menunggu Tinjauan"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Metodologi pengujian penetrasi, penilaian keamanan jaringan, pemindaian kerentanan."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Orang & Karakter"
 
@@ -4120,6 +4171,9 @@ msgstr "Tempatkan di #1 (Terendah)"
 
 msgid "Place on Timeline"
 msgstr "Tempatkan di Linimasa"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Warga Desa Biasa"
@@ -5114,6 +5168,9 @@ msgstr "Serigala Saboteur (Bisukan &amp; Curi)"
 msgid "Safe"
 msgstr "Aman"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Contoh Jawapan Sah:"
 
@@ -5287,6 +5344,21 @@ msgstr "Pilih pemain untuk mengobrol"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Pilih siapa pun yang TIDAK boleh diberikan hadiah oleh peserta ini (misalnya pasangan, teman sekamar, atau saudara)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Pilih pemain yang masih hidup untuk diracuni"
@@ -5498,6 +5570,12 @@ msgstr "Slug galeri photologue yang akan disematkan."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug foto photologue yang akan disematkan."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Berbicara"
 
 msgid "Spoken word (optional)..."
 msgstr "Kata yang diucapkan (opsional)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spymaster"
@@ -6125,6 +6206,9 @@ msgstr "Mereka Menemukan Kata Umum (Penipu Menang)"
 msgid "Thing"
 msgstr "Hal"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Berpikir cepat: pilih jawaban yang valid, tetapi tidak akan terpikirkan oleh orang lain di ruangan!"
 
@@ -6511,6 +6595,12 @@ msgstr "Validasi salah ketik, kata asing, atau jawaban lisan seorang pemain seca
 
 msgid "Verb"
 msgstr "Kata kerja"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Titik fokus vertikal: 0=atas, 50=tengah, 100=bawah."

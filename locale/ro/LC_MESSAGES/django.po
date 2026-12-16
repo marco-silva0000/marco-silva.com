@@ -719,6 +719,9 @@ msgstr "Agenți și Maeștri ai Spionilor"
 msgid "Alive"
 msgstr "În viață"
 
+msgid "All"
+msgstr "Toate"
+
 msgid "All Active Rooms"
 msgstr "Toate camerele active"
 
@@ -739,6 +742,9 @@ msgstr "Catalog și strategie pentru toate rolurile"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Ghid pentru toate rolurile și fișă de ajutoare"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Toate temele (Afișează indiciu categorie)"
@@ -814,6 +820,9 @@ msgstr "ghicire Înger (GM):"
 
 msgid "Animal"
 msgstr "Animal"
+
+msgid "Animals"
+msgstr "Animale"
 
 msgid "Anonymous Informant"
 msgstr "Informator anonim"
@@ -1148,6 +1157,9 @@ msgstr "Categorie / Pachet:"
 msgid "Category Source Pack"
 msgstr "Pachet surs de categorii"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Categorie sau prompt:"
 
@@ -1445,6 +1457,9 @@ msgstr "Selectare prin consens: Acuză-l pe {name} și dezvăluie cuvântul lor 
 msgid "Content + UI"
 msgstr "Conținut + Interfață"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Joc de timp cooperativ: scrie numere secrete 1–100, oferă indicii spectrale tematice, negociază schimburi de carduri și dezvăluie cronologia în ordine crescătoare fără coliziuni!"
 
@@ -1544,6 +1559,9 @@ msgstr "Creează sau actualizează evenimente de calendar la comanda ta' explici
 msgid "Create the First Lupus Room"
 msgstr "Creează prima cameră Lupus"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Algoritmi criptografici, infrastructură de chei publice (PKI), protocoale TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Selectat"
 
 msgid "Curated Deck"
 msgstr "Pachet de cărți curatoriat"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Lista pachetului de cărți actual"
@@ -1603,6 +1624,9 @@ msgstr "Pachet personalizat"
 
 msgid "Custom Match"
 msgstr "Meci personalizat"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Secunde personalizate"
@@ -2762,6 +2786,21 @@ msgstr "În această instanță standalone Django, nu există un pachet local at
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Detectarea incidentelor, analiza jurnalului SIEM, conținere, triaj malware și criminalistică digitală."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Inclus în pachetul oficial Codenames de 400 de cuvinte"
 
@@ -2944,6 +2983,9 @@ msgstr "Elimină jucătorul"
 
 msgid "Kick this player?"
 msgstr "Vrei să elimini acest jucător?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "ULTIMA ȘANSĂ DE A GHICI CUVÂNTUL COMUN!"
@@ -3424,6 +3466,9 @@ msgstr "Mută..."
 
 msgid "Movie"
 msgstr "Film"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Mai multe dispozitive"
@@ -3932,6 +3977,9 @@ msgstr "Controale organizator"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Fișier RAW original din cameră (CR3, ARW, NEF etc.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Altele"
 
@@ -4037,6 +4085,9 @@ msgstr "În așteptarea revizuirii"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Metodologie de testare a penetrării, evaluări ale securității rețelei, scanarea vulnerabilităților."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Persoană & Personaj"
 
@@ -4120,6 +4171,9 @@ msgstr "Plasează pe #1 (Cea mai joasă)"
 
 msgid "Place on Timeline"
 msgstr "Plasează pe Cronologie"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Simplu Locuitor"
@@ -5114,6 +5168,9 @@ msgstr "Lup Sabotor (Omuțește &amp; Furtează)"
 msgid "Safe"
 msgstr "Sigur"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Exemple de răspunsuri valide:"
 
@@ -5287,6 +5344,21 @@ msgstr "Selectează un jucător cu care să chat-ui"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Selectează persoana căreia acest participant NU ar trebui să îi acordeze un cadou (de exemplu, soț, coleg de cameră sau frate/soră)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Selectează jucătorul viu pentru a otrăvi"
@@ -5498,6 +5570,12 @@ msgstr "Slug-ul galeriei photologue de inclus."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug-ul fotografiei photologue de inclus."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "A vorbit"
 
 msgid "Spoken word (optional)..."
 msgstr "Cuvânt rostit (opțional)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spymaster"
@@ -6125,6 +6206,9 @@ msgstr "Au ghicit Cuvântul Comun (Impostorul câștigă)"
 msgid "Thing"
 msgstr "Lucru"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Gândește-te repede: alege un răspuns care este valid, dar nimeni altcineva din cameră se va gândi la el!"
 
@@ -6511,6 +6595,12 @@ msgstr "Validează o greșeală de tastare, un cuvânt străin sau un răspuns v
 
 msgid "Verb"
 msgstr "Verb"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Punct focal vertical: 0=sus, 50=centru, 100=jos."

@@ -149,6 +149,33 @@ body { max-width: 1080px !important; }
   background: #fff; border-radius: 14px; max-width: 480px; width: 100%; padding: 1.25rem;
   box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
 }
+.imp-pack-panel {
+  grid-column: 1 / -1; background: #f8fafc; border: 1px solid #cbd5e1;
+  border-radius: 9px; padding: 0.65rem 0.78rem;
+}
+.imp-pack-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.45rem; margin-bottom: 0.45rem;
+}
+.imp-pack-actions { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.imp-pack-mini-btn {
+  background: #ffffff; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px;
+  padding: 0.14rem 0.52rem; font-size: 0.71rem; font-weight: 700; cursor: pointer;
+}
+.imp-pack-mini-btn:hover { background: #eff6ff; color: #1d4ed8; border-color: #2563eb; }
+.imp-pack-grid { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+.imp-pack-chip {
+  display: inline-flex; align-items: center; gap: 0.34rem;
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px;
+  padding: 0.28rem 0.54rem; font-size: 0.78rem; font-weight: 600; color: #334155;
+  cursor: pointer; user-select: none; transition: all 0.15s ease;
+}
+.imp-pack-chip input[type="checkbox"] { accent-color: #2563eb; cursor: pointer; margin: 0; }
+.imp-pack-chip:has(input:checked) { background: #eff6ff; border-color: #2563eb; color: #1e40af; }
+.imp-pack-count {
+  font-size: 0.68rem; font-weight: 700; color: #64748b; background: #f1f5f9;
+  padding: 0.07rem 0.38rem; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+}
 {% endblock %}
 
 {% block content %}
@@ -243,6 +270,30 @@ body { max-width: 1080px !important; }
               <span id="ai-status-pill" class="imp-pill" style="display:none;"></span>
             </div>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.65rem;">
+              <div class="imp-pack-panel" id="set-categories-panel">
+                <div class="imp-pack-header">
+                  <div style="display:flex; align-items:center; gap:0.45rem;">
+                    <span style="font-size:0.78rem; font-weight:700;">🎴 {% trans "Included Themes / Categories" %}</span>
+                    <span id="set-categories-count" class="imp-pack-count" style="color:#1d4ed8; border:1px solid #bfdbfe;">8 / 8</span>
+                  </div>
+                  <div class="imp-pack-actions">
+                    <button type="button" class="imp-pack-mini-btn" onclick="selectImpostorCategoryPreset('all')">{% trans "All" %}</button>
+                    <button type="button" class="imp-pack-mini-btn" onclick="selectImpostorCategoryPreset('clear')">{% trans "Clear" %}</button>
+                  </div>
+                </div>
+                <div class="imp-pack-grid">
+                  {% for cat in theme_categories %}
+                  <label class="imp-pack-chip">
+                    <input type="checkbox" name="set-categories" value="{{ cat.id }}" checked onchange="onImpostorCategoryCheckboxChange()">
+                    <span>{{ cat.icon }} {{ cat.label }}</span>
+                    <span class="imp-pack-count">{{ cat.count }}</span>
+                  </label>
+                  {% endfor %}
+                </div>
+                <div id="set-categories-empty-hint" style="display:none; font-size:0.74rem; color:#b45309; margin-top:0.35rem;">
+                  ⚠️ {% trans "Select at least 1 theme (defaults to all)." %}
+                </div>
+              </div>
               <div>
                 <label style="font-size:0.78rem; font-weight:600;">{% trans "Poison Word Mode" %}</label>
                 <select id="set-poison-mode" onchange="saveSettings()" style="width:100%; padding:0.35rem; font-size:0.82rem; border-radius:6px; border:1px solid #cbd5e1;">
@@ -250,20 +301,6 @@ body { max-width: 1080px !important; }
                   <option value="undercover_informed">🎭 {% trans "Undercover Informed (Impostor knows Poison Word)" %}</option>
                   <option value="poisoned_citizen">🍷 {% trans 'Poisoned Citizen ("The Drunk" + Blank Impostor)' %}</option>
                   <option value="classic_blank">⬜ {% trans "Classic Blank (Impostor has no word)" %}</option>
-                </select>
-              </div>
-              <div>
-                <label style="font-size:0.78rem; font-weight:600;">{% trans "Theme / Category" %}</label>
-                <select id="set-category" onchange="onCategorySettingChange()" style="width:100%; padding:0.35rem; font-size:0.82rem; border-radius:6px; border:1px solid #cbd5e1;">
-                  {% for cat in categories %}
-                  {% if cat == "no_theme" %}
-                  <option value="no_theme">🚫 {% trans "No Theme (Hide Category Hint)" %}</option>
-                  {% elif cat == "all" %}
-                  <option value="all">🎲 {% trans "All Themes (Show Category Hint)" %}</option>
-                  {% else %}
-                  <option value="{{ cat }}">{{ cat|title }}</option>
-                  {% endif %}
-                  {% endfor %}
                 </select>
               </div>
               <div>
@@ -873,11 +910,42 @@ function parseTimerInput(id, fallback) {
   return Number.isNaN(n) ? fallback : Math.max(0, n);
 }
 
-function onCategorySettingChange() {
-  const cat = $('set-category') ? $('set-category').value : 'no_theme';
-  if ($('set-show-category')) {
-    $('set-show-category').checked = (cat !== 'no_theme');
+let impostorCatsClearPending = false;
+
+function getSelectedImpostorCategories() {
+  return Array.from(document.querySelectorAll('input[name="set-categories"]:checked')).map(el => el.value);
+}
+
+function updateImpostorCategoriesBadge() {
+  const allBoxes = document.querySelectorAll('input[name="set-categories"]');
+  const checked = getSelectedImpostorCategories();
+  const badge = document.getElementById('set-categories-count');
+  if (badge) badge.textContent = `${checked.length} / ${allBoxes.length}`;
+  const hint = document.getElementById('set-categories-empty-hint');
+  if (hint) hint.style.display = checked.length === 0 ? 'block' : 'none';
+}
+
+function selectImpostorCategoryPreset(preset) {
+  document.querySelectorAll('input[name="set-categories"]').forEach(cb => {
+    cb.checked = preset === 'all';
+  });
+  updateImpostorCategoriesBadge();
+  if (preset === 'clear') {
+    impostorCatsClearPending = true;
+    return;
   }
+  impostorCatsClearPending = false;
+  saveSettings();
+}
+
+function onImpostorCategoryCheckboxChange() {
+  const selected = getSelectedImpostorCategories();
+  updateImpostorCategoriesBadge();
+  if (selected.length === 0) {
+    impostorCatsClearPending = true;
+    return;
+  }
+  impostorCatsClearPending = false;
   saveSettings();
 }
 
@@ -904,13 +972,17 @@ function resolveOralSteal(success) {
 }
 
 function saveSettings() {
-  const cat = $('set-category') ? $('set-category').value : 'no_theme';
-  const showCat = $('set-show-category') ? Boolean($('set-show-category').checked && cat !== 'no_theme') : (cat !== 'no_theme');
+  const selectedCats = getSelectedImpostorCategories();
+  const allCats = Array.from(document.querySelectorAll('input[name="set-categories"]')).map(el => el.value);
+  const effectiveCats = selectedCats.length ? selectedCats : allCats;
+  const showCat = $('set-show-category') ? Boolean($('set-show-category').checked) : false;
+  const legacyCat = effectiveCats.length === 1 ? effectiveCats[0] : (showCat ? 'all' : 'no_theme');
   sendAction('update_settings', {
     settings: {
       poison_mode: $('set-poison-mode').value,
       voting_mode: $('set-voting-mode') ? $('set-voting-mode').value : 'consensus',
-      category: cat,
+      categories: effectiveCats,
+      category: legacyCat,
       show_category: showCat,
       clue_loops: Math.max(1, Math.min(10, parseInt($('set-clue-loops').value, 10) || 2)),
       turn_timer: parseTimerInput('set-turn-timer', 0),
@@ -1137,8 +1209,18 @@ function renderState() {
   if (s.settings) {
     if ($('set-poison-mode')) $('set-poison-mode').value = s.settings.poison_mode || 'undercover_blind';
     if ($('set-voting-mode')) $('set-voting-mode').value = s.settings.voting_mode || 'consensus';
-    if ($('set-category')) $('set-category').value = s.settings.category || 'no_theme';
-    if ($('set-show-category')) $('set-show-category').checked = Boolean(s.settings.show_category && s.settings.category !== 'no_theme');
+    const catBoxes = Array.from(document.querySelectorAll('input[name="set-categories"]'));
+    if (catBoxes.length && !impostorCatsClearPending) {
+      let activeCats = Array.isArray(s.settings.categories) && s.settings.categories.length ? s.settings.categories : null;
+      if (!activeCats) {
+        const legacy = s.settings.category || 'no_theme';
+        activeCats = (legacy === 'no_theme' || legacy === 'all') ? catBoxes.map(cb => cb.value) : [legacy];
+      }
+      const activeSet = new Set(activeCats);
+      catBoxes.forEach(cb => { cb.checked = activeSet.has(cb.value); });
+      updateImpostorCategoriesBadge();
+    }
+    if ($('set-show-category')) $('set-show-category').checked = Boolean(s.settings.show_category);
     if ($('set-clue-loops')) $('set-clue-loops').value = String(s.settings.clue_loops || 2);
     const tTurn = Number(s.settings.turn_timer ?? 0);
     const tVote = Number(s.settings.vote_timer ?? 0);

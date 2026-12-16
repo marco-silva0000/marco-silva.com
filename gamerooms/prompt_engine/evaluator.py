@@ -9,6 +9,7 @@ import difflib
 import json
 import logging
 import os
+import random
 import re
 import time
 import urllib.request
@@ -414,10 +415,12 @@ def validate_player_answer(
     timeout: float = 5.5,
     language: str = "en",
     force_ai: bool = False,
+    invalid_answers: Optional[list[Any]] = None,
 ) -> dict[str, Any]:
     """
     Arbitrate a player answer against a prompt.
-    1. Fast deterministic check against curated sample answers (instant <1ms) unless force_ai=True.
+    1. Fast deterministic check against curated sample answers (instant <1ms) and
+       verified trap/invalid answers unless force_ai=True.
     2. Cached or live AI arbitration via CT 104 (`qwen4:35b`) or Gemini fallback.
     3. Safe fallback marked for host review if unavailable.
     """
@@ -443,6 +446,22 @@ def validate_player_answer(
                     "is_obscure": is_obs,
                     "source": "curated_match",
                     "reason": "Matches verified sample answer",
+                    "pending_host_review": False,
+                }
+
+        for inv in invalid_answers or []:
+            if isinstance(inv, dict):
+                inv_ans = str(inv.get("answer") or "")
+                inv_reason = str(inv.get("reason") or "").strip()
+            else:
+                inv_ans = str(inv or "")
+                inv_reason = ""
+            if inv_ans and clean_answer_key(inv_ans) == clean_ans:
+                return {
+                    "valid": False,
+                    "is_obscure": False,
+                    "source": "curated_reject",
+                    "reason": inv_reason or "Verified invalid trap answer",
                     "pending_host_review": False,
                 }
 
@@ -516,6 +535,7 @@ def evaluate_round_with_ai(
     the_me_key: Optional[str] = None,
     the_me_raw: Optional[str] = None,
     timeout: float = 10.0,
+    invalid_answers: Optional[list[Any]] = None,
 ) -> Optional[dict[str, Any]]:
     """
     Single-call batched AI Judge for an entire round:
@@ -592,6 +612,11 @@ def evaluate_round_with_ai(
         user_payload["reference_common_answers"] = sample_answers[:8]
     if obscurity_examples:
         user_payload["reference_obscure_answers"] = obscurity_examples[:4]
+    if invalid_answers:
+        trap_strs = [inv.get("answer", "") if isinstance(inv, dict) else str(inv or "") for inv in invalid_answers[:6]]
+        trap_strs = [t for t in trap_strs if t]
+        if trap_strs:
+            user_payload["reference_invalid_trap_answers"] = trap_strs
     if the_me_aid:
         user_payload["the_me_answer_id"] = the_me_aid
 
@@ -875,7 +900,7 @@ def clarify_ruling_with_ai(
 
 
 def generate_ai_prompt(
-    pack: str = "mix",
+    pack: str | list[str] | tuple[str, ...] | set[str] = "mix",
     language: str = "en",
     pacing_mode: str = "funnel",
     round_num: int = 1,
@@ -898,10 +923,19 @@ def generate_ai_prompt(
         bracket = "broad"
         pacing_desc = "broad (20+ valid real-world answers)"
 
+    if isinstance(pack, (list, tuple, set)):
+        valid_packs = [str(p).strip().lower() for p in pack if str(p).strip()]
+        if not valid_packs or "mix" in valid_packs:
+            resolved_pack = "mix"
+        else:
+            resolved_pack = valid_packs[0] if len(valid_packs) == 1 else random.choice(valid_packs)
+    else:
+        resolved_pack = str(pack or "mix").strip().lower() or "mix"
+
     theme_desc = (
         custom_theme.strip()[:80]
         if custom_theme and custom_theme.strip()
-        else _PACK_DESCRIPTIONS.get(pack, _PACK_DESCRIPTIONS["mix"])
+        else _PACK_DESCRIPTIONS.get(resolved_pack, _PACK_DESCRIPTIONS["mix"])
     )
     recent_used = [str(t).strip() for t in (used_texts or [])[-15:] if str(t).strip()]
 
@@ -960,7 +994,7 @@ def generate_ai_prompt(
 
     return {
         "id": f"ai_{uuid.uuid4().hex[:8]}",
-        "pack": pack or "mix",
+        "pack": resolved_pack or "mix",
         "text": text,
         "display_text": text,
         "translations": {},

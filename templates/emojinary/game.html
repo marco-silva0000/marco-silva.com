@@ -210,6 +210,29 @@ body { max-width: 1180px !important; }
 #overlay .countdown { font-size: 5rem; color: #fff; font-weight: 800; animation: pop 0.5s ease; }
 #overlay .round-result, #overlay .final-scores { background: #fff; border-radius: 12px; padding: 1.5rem; text-align: center; max-width: 560px; width: 95%; max-height: 88vh; overflow-y: auto; }
 @keyframes pop { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
+.ej-cat-panel {
+  grid-column: 1 / -1; background: #f8fafc; border: 1px solid #cbd5e1;
+  border-radius: 9px; padding: 0.65rem 0.78rem;
+}
+.ej-cat-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.45rem; margin-bottom: 0.45rem;
+}
+.ej-cat-actions { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.ej-cat-mini-btn {
+  background: #ffffff; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px;
+  padding: 0.14rem 0.52rem; font-size: 0.71rem; font-weight: 700; cursor: pointer;
+}
+.ej-cat-mini-btn:hover { background: #eff6ff; color: #1d4ed8; border-color: #2563eb; }
+.ej-cat-grid { display: flex; flex-wrap: wrap; gap: 0.36rem; }
+.ej-cat-chip {
+  display: inline-flex; align-items: center; gap: 0.32rem;
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px;
+  padding: 0.25rem 0.52rem; font-size: 0.76rem; font-weight: 600; color: #334155;
+  cursor: pointer; user-select: none; transition: all 0.15s ease;
+}
+.ej-cat-chip input[type="checkbox"] { accent-color: #2563eb; cursor: pointer; margin: 0; }
+.ej-cat-chip:has(input:checked) { background: #eff6ff; border-color: #2563eb; color: #1e40af; }
 {% endblock %}
 
 {% block content %}
@@ -366,21 +389,33 @@ body { max-width: 1180px !important; }
                 <option value="3">{% trans "hard" %}</option>
               </select>
             </label>
-            <label>{% trans "category:" %}
-              <select id="set-category" onchange="updateSettings()" style="padding:0.25rem;border-radius:6px;border:1px solid #cbd5e1;">
-                <option value="all">{% trans "all categories" %}</option>
-                <option value="movie">🎬 {% trans "movies" %}</option>
-                <option value="tvshow">📺 {% trans "tv shows" %}</option>
-                <option value="song">🎵 {% trans "songs" %}</option>
-                <option value="phrase">💬 {% trans "phrases" %}</option>
-                <option value="thing">📦 {% trans "things" %}</option>
-                <option value="animal">🐾 {% trans "animals" %}</option>
-                <option value="food">🍔 {% trans "food & drink" %}</option>
-                <option value="person">🎭 {% trans "people & characters" %}</option>
-                <option value="place">🌍 {% trans "places & travel" %}</option>
-                <option value="action">🏃 {% trans "actions" %}</option>
-              </select>
-            </label>
+            <div class="ej-cat-panel" id="set-categories-panel">
+              <div class="ej-cat-header">
+                <div style="display:flex; align-items:center; gap:0.45rem;">
+                  <span style="font-size:0.78rem; font-weight:700; color:#334155;">🎴 {% trans "Included Categories" %}</span>
+                  <span id="set-categories-count" style="font-size:0.7rem; font-weight:700; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:0.06rem 0.38rem; border-radius:999px; white-space:nowrap; flex-shrink:0;">10 / 10</span>
+                </div>
+                <div class="ej-cat-actions">
+                  <button type="button" class="ej-cat-mini-btn" onclick="selectEmojinaryCatPreset('all')">{% trans "All" %}</button>
+                  <button type="button" class="ej-cat-mini-btn" onclick="selectEmojinaryCatPreset('clear')">{% trans "Clear" %}</button>
+                </div>
+              </div>
+              <div class="ej-cat-grid">
+                <label class="ej-cat-chip"><input type="checkbox" name="set-categories" value="movie" checked onchange="onEmojinaryCatCheckboxChange()"> <span>🎬 {% trans "movies" %}</span></label>
+                <label class="ej-cat-chip"><input type="checkbox" name="set-categories" value="tvshow" checked onchange="onEmojinaryCatCheckboxChange()"> <span>📺 {% trans "tv shows" %}</span></label>
+                <label class="ej-cat-chip"><input type="checkbox" name="set-categories" value="song" checked onchange="onEmojinaryCatCheckboxChange()"> <span>🎵 {% trans "songs" %}</span></label>
+                <label class="ej-cat-chip"><input type="checkbox" name="set-categories" value="phrase" checked onchange="onEmojinaryCatCheckboxChange()"> <span>💬 {% trans "phrases" %}</span></label>
+                <label class="ej-cat-chip"><input type="checkbox" name="set-categories" value="thing" checked onchange="onEmojinaryCatCheckboxChange()"> <span>📦 {% trans "things" %}</span></label>
+                <label class="ej-cat-chip"><input type="checkbox" name="set-categories" value="animal" checked onchange="onEmojinaryCatCheckboxChange()"> <span>🐾 {% trans "animals" %}</span></label>
+                <label class="ej-cat-chip"><input type="checkbox" name="set-categories" value="food" checked onchange="onEmojinaryCatCheckboxChange()"> <span>🍔 {% trans "food & drink" %}</span></label>
+                <label class="ej-cat-chip"><input type="checkbox" name="set-categories" value="person" checked onchange="onEmojinaryCatCheckboxChange()"> <span>🎭 {% trans "people & characters" %}</span></label>
+                <label class="ej-cat-chip"><input type="checkbox" name="set-categories" value="place" checked onchange="onEmojinaryCatCheckboxChange()"> <span>🌍 {% trans "places & travel" %}</span></label>
+                <label class="ej-cat-chip"><input type="checkbox" name="set-categories" value="action" checked onchange="onEmojinaryCatCheckboxChange()"> <span>🏃 {% trans "actions" %}</span></label>
+              </div>
+              <div id="set-categories-empty-hint" style="display:none; font-size:0.74rem; color:#b45309; margin-top:0.35rem;">
+                ⚠️ {% trans "Select at least 1 category (defaults to all)." %}
+              </div>
+            </div>
             <label>{% trans "rerolls:" %}
               <input type="number" id="set-rerolls" value="2" min="0" max="10" style="width:50px;padding:0.2rem;border-radius:6px;border:1px solid #cbd5e1;" onchange="updateSettings()">
             </label>
@@ -885,9 +920,13 @@ function renderFromState(s) {
     if ($('set-guess-timer') && document.activeElement !== $('set-guess-timer')) $('set-guess-timer').value = s.settings.guess_timer ?? 60;
     if ($('set-chat') && document.activeElement !== $('set-chat')) $('set-chat').value = s.settings.chat_mode || 'public';
     if ($('set-difficulty') && document.activeElement !== $('set-difficulty')) $('set-difficulty').value = s.settings.difficulty ?? 0;
-    if ($('set-category') && document.activeElement !== $('set-category')) {
+    const catBoxes = Array.from(document.querySelectorAll('input[name="set-categories"]'));
+    if (catBoxes.length && !emojinaryCatsClearPending) {
       const cats = s.settings.categories || ['all'];
-      $('set-category').value = cats[0] || 'all';
+      const useAll = !cats.length || cats.includes('all');
+      const catSet = new Set(cats);
+      catBoxes.forEach(cb => { cb.checked = useAll || catSet.has(cb.value); });
+      updateEmojinaryCatsBadge();
     }
     if ($('set-rerolls') && document.activeElement !== $('set-rerolls')) $('set-rerolls').value = s.settings.allow_rerolls ?? 2;
     if ($('set-first-guess')) $('set-first-guess').checked = Boolean(s.settings.end_on_first_guess);
@@ -1357,9 +1396,50 @@ function renderGameOverPodiumAndStats(s) {
   `;
 }
 
+let emojinaryCatsClearPending = false;
+
+function getSelectedEmojinaryCategories() {
+  return Array.from(document.querySelectorAll('input[name="set-categories"]:checked')).map(el => el.value);
+}
+
+function updateEmojinaryCatsBadge() {
+  const allBoxes = document.querySelectorAll('input[name="set-categories"]');
+  const checked = getSelectedEmojinaryCategories();
+  const badge = $('set-categories-count');
+  if (badge) badge.textContent = `${checked.length} / ${allBoxes.length}`;
+  const hint = $('set-categories-empty-hint');
+  if (hint) hint.style.display = checked.length === 0 ? 'block' : 'none';
+}
+
+function selectEmojinaryCatPreset(preset) {
+  document.querySelectorAll('input[name="set-categories"]').forEach(cb => {
+    cb.checked = preset === 'all';
+  });
+  updateEmojinaryCatsBadge();
+  if (preset === 'clear') {
+    emojinaryCatsClearPending = true;
+    return;
+  }
+  emojinaryCatsClearPending = false;
+  updateSettings();
+}
+
+function onEmojinaryCatCheckboxChange() {
+  const selected = getSelectedEmojinaryCategories();
+  updateEmojinaryCatsBadge();
+  if (selected.length === 0) {
+    emojinaryCatsClearPending = true;
+    return;
+  }
+  emojinaryCatsClearPending = false;
+  updateSettings();
+}
+
 function updateSettings() {
   settingsDirtyUntil = Date.now() + 800;
-  const catVal = $('set-category') ? $('set-category').value : 'all';
+  const allBoxes = document.querySelectorAll('input[name="set-categories"]');
+  const selectedCats = getSelectedEmojinaryCategories();
+  const categoriesPayload = (!selectedCats.length || selectedCats.length === allBoxes.length) ? ['all'] : selectedCats;
   ws.send(JSON.stringify({
     action: 'settings',
     mode: $('set-mode').value,
@@ -1368,7 +1448,7 @@ function updateSettings() {
     guess_timer: $('set-guess-timer').value,
     chat_mode: $('set-chat').value,
     difficulty: $('set-difficulty').value,
-    categories: [catVal],
+    categories: categoriesPayload,
     allow_rerolls: $('set-rerolls') ? $('set-rerolls').value : 2,
     end_on_first_guess: $('set-first-guess') ? $('set-first-guess').checked : false,
     allow_custom_words: $('set-custom-words') ? $('set-custom-words').checked : false

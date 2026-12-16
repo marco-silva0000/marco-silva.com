@@ -157,6 +157,29 @@ body { max-width: 1080px !important; }
   .ds-actions .ds-btn { font-size: 0.72rem; padding: 0.25rem 0.45rem; }
   .ds-pill { font-size: 0.7rem; padding: 0.12rem 0.45rem; }
 }
+.ds-pack-panel {
+  grid-column: 1 / -1; background: #ffffff; border: 1px solid #e2e8f0;
+  border-radius: 10px; padding: 0.7rem 0.85rem;
+}
+.ds-pack-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.5rem; margin-bottom: 0.5rem;
+}
+.ds-pack-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.ds-pack-mini-btn {
+  background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px;
+  padding: 0.18rem 0.58rem; font-size: 0.73rem; font-weight: 700; cursor: pointer;
+}
+.ds-pack-mini-btn:hover { background: #ede9fe; color: #5b21b6; border-color: #8b5cf6; }
+.ds-pack-grid { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+.ds-pack-chip {
+  display: inline-flex; align-items: center; gap: 0.36rem;
+  background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 9px;
+  padding: 0.32rem 0.58rem; font-size: 0.79rem; font-weight: 600; color: #334155;
+  cursor: pointer; user-select: none; transition: all 0.15s ease;
+}
+.ds-pack-chip input[type="checkbox"] { accent-color: #7c3aed; cursor: pointer; margin: 0; }
+.ds-pack-chip:has(input:checked) { background: #f5f3ff; border-color: #7c3aed; color: #5b21b6; }
 {% endblock %}
 
 {% block content %}
@@ -202,6 +225,29 @@ body { max-width: 1080px !important; }
             <span id="ai-status-pill" class="ds-pill" style="display:none;"></span>
           </div>
           <div class="ds-settings-grid">
+            <div class="ds-pack-panel" id="cfg-packs-panel">
+              <div class="ds-pack-header">
+                <div style="display:flex; align-items:center; gap:0.45rem;">
+                  <span style="font-size:0.78rem; font-weight:700; color:var(--ds-muted);">🎴 {% trans "Included Prompt Packs" %}</span>
+                  <span id="cfg-packs-count" class="ds-pill" style="background:#f5f3ff; color:#5b21b6; border:1px solid #ddd6fe; white-space:nowrap; flex-shrink:0;">6 / 6</span>
+                </div>
+                <div class="ds-pack-actions">
+                  <button type="button" class="ds-pack-mini-btn" onclick="selectDontsayPackPreset('all')">{% trans "All" %}</button>
+                  <button type="button" class="ds-pack-mini-btn" onclick="selectDontsayPackPreset('clear')">{% trans "Clear" %}</button>
+                </div>
+              </div>
+              <div class="ds-pack-grid">
+                <label class="ds-pack-chip"><input type="checkbox" name="cfg-packs" value="geo" checked onchange="onDontsayPackCheckboxChange()"> <span>🌍 {% trans "Geography & Places" %}</span></label>
+                <label class="ds-pack-chip"><input type="checkbox" name="cfg-packs" value="media" checked onchange="onDontsayPackCheckboxChange()"> <span>🎬 {% trans "Pop Culture & Movies" %}</span></label>
+                <label class="ds-pack-chip"><input type="checkbox" name="cfg-packs" value="food" checked onchange="onDontsayPackCheckboxChange()"> <span>🍕 {% trans "Culinary & Food" %}</span></label>
+                <label class="ds-pack-chip"><input type="checkbox" name="cfg-packs" value="nature" checked onchange="onDontsayPackCheckboxChange()"> <span>🐾 {% trans "Nature & Wildlife" %}</span></label>
+                <label class="ds-pack-chip"><input type="checkbox" name="cfg-packs" value="history" checked onchange="onDontsayPackCheckboxChange()"> <span>📜 {% trans "History & Inventions" %}</span></label>
+                <label class="ds-pack-chip"><input type="checkbox" name="cfg-packs" value="weird" checked onchange="onDontsayPackCheckboxChange()"> <span>🤪 {% trans "Quirky & Everyday" %}</span></label>
+              </div>
+              <div id="cfg-packs-empty-hint" style="display:none; font-size:0.74rem; color:#b45309; margin-top:0.38rem;">
+                ⚠️ {% trans "Select at least 1 pack (defaults to all)." %}
+              </div>
+            </div>
             <div>
               <label style="font-size:0.75rem; font-weight:600; color:var(--ds-muted); display:block; margin-bottom:0.25rem;">{% trans "Game Mode" %}</label>
               <select id="cfg-mode" class="ds-input-large" style="font-size:0.85rem; padding:0.4rem;" onchange="onGameModeChange()">
@@ -215,18 +261,6 @@ body { max-width: 1080px !important; }
               <select id="cfg-the-me-rot" class="ds-input-large" style="font-size:0.85rem; padding:0.4rem;">
                 <option value="rotate">🔄 {% trans "Rotate Player Each Round" %}</option>
                 <option value="host_fixed">👑 {% trans "Host is Always 'The ME'" %}</option>
-              </select>
-            </div>
-            <div>
-              <label style="font-size:0.75rem; font-weight:600; color:var(--ds-muted); display:block; margin-bottom:0.25rem;">{% trans "Prompt Pack" %}</label>
-              <select id="cfg-pack" class="ds-input-large" style="font-size:0.85rem; padding:0.4rem;">
-                <option value="mix">🎲 {% trans "Mixed Variety" %}</option>
-                <option value="geo">🌍 {% trans "Geography & Places" %}</option>
-                <option value="media">🎬 {% trans "Pop Culture & Movies" %}</option>
-                <option value="food">🍕 {% trans "Culinary & Food" %}</option>
-                <option value="nature">🐾 {% trans "Nature & Wildlife" %}</option>
-                <option value="history">📜 {% trans "History & Inventions" %}</option>
-                <option value="weird">🤪 {% trans "Quirky & Everyday" %}</option>
               </select>
             </div>
             <div>
@@ -1416,7 +1450,17 @@ function renderLobby(isHost) {
       onGameModeChange();
     }
     setFieldValue("cfg-the-me-rot", gameState.settings.the_me_rotation || "rotate");
-    setFieldValue("cfg-pack", gameState.settings.pack || "mix");
+    const packBoxes = Array.from(document.querySelectorAll('input[name="cfg-packs"]'));
+    if (packBoxes.length) {
+      let activePacks = Array.isArray(gameState.settings.packs) && gameState.settings.packs.length ? gameState.settings.packs : null;
+      if (!activePacks) {
+        const legacy = gameState.settings.pack || "mix";
+        activePacks = legacy === "mix" ? packBoxes.map(cb => cb.value) : [legacy];
+      }
+      const activeSet = new Set(activePacks);
+      packBoxes.forEach(cb => { cb.checked = activeSet.has(cb.value); });
+      updateDontsayPacksBadge();
+    }
     setFieldValue("cfg-rounds", gameState.settings.max_rounds !== undefined ? gameState.settings.max_rounds : 6);
     setFieldValue("cfg-timer", gameState.settings.round_timer !== undefined ? gameState.settings.round_timer : 45);
     setFieldValue("cfg-collision", gameState.settings.collision_mode || "classic");
@@ -2120,10 +2164,37 @@ function renderActivityLog() {
 }
 
 // User Actions
+function getSelectedDontsayPacks() {
+  return Array.from(document.querySelectorAll('input[name="cfg-packs"]:checked')).map(el => el.value);
+}
+
+function updateDontsayPacksBadge() {
+  const allBoxes = document.querySelectorAll('input[name="cfg-packs"]');
+  const checked = getSelectedDontsayPacks();
+  const badge = document.getElementById("cfg-packs-count");
+  if (badge) badge.textContent = `${checked.length} / ${allBoxes.length}`;
+  const hint = document.getElementById("cfg-packs-empty-hint");
+  if (hint) hint.style.display = checked.length === 0 ? "block" : "none";
+}
+
+function selectDontsayPackPreset(preset) {
+  document.querySelectorAll('input[name="cfg-packs"]').forEach(cb => {
+    cb.checked = preset === "all";
+  });
+  updateDontsayPacksBadge();
+}
+
+function onDontsayPackCheckboxChange() {
+  updateDontsayPacksBadge();
+}
+
 function saveSettings() {
   const mode = document.getElementById("cfg-mode")?.value || "classic";
   const theMeRot = document.getElementById("cfg-the-me-rot")?.value || "rotate";
-  const pack = document.getElementById("cfg-pack").value;
+  const selectedPacks = getSelectedDontsayPacks();
+  const allPacks = Array.from(document.querySelectorAll('input[name="cfg-packs"]')).map(el => el.value);
+  const packs = selectedPacks.length ? selectedPacks : allPacks;
+  const pack = packs.length === 1 ? packs[0] : "mix";
   const maxRounds = parseInt(document.getElementById("cfg-rounds").value, 10);
   const roundTimer = parseInt(document.getElementById("cfg-timer").value, 10);
   const collisionMode = document.getElementById("cfg-collision").value;
@@ -2140,6 +2211,7 @@ function saveSettings() {
     settings: {
       game_mode: mode,
       the_me_rotation: theMeRot,
+      packs: packs,
       pack: pack,
       max_rounds: maxRounds,
       round_timer: roundTimer,

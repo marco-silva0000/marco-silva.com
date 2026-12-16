@@ -719,6 +719,9 @@ msgstr "Агенти и шпијунски мајстори"
 msgid "Alive"
 msgstr "Жив"
 
+msgid "All"
+msgstr "Све"
+
 msgid "All Active Rooms"
 msgstr "Све активне собе"
 
@@ -739,6 +742,9 @@ msgstr "Katalog svih uloga i strategija"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Vodič za sve uloge i brzi list podataka"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Sve teme (Prikaži nagoveštaj kategorije)"
@@ -814,6 +820,9 @@ msgstr "Pogađanje Anđela (GM):"
 
 msgid "Animal"
 msgstr "Životinja"
+
+msgid "Animals"
+msgstr "Животиње"
 
 msgid "Anonymous Informant"
 msgstr "Anonimni Informator"
@@ -1148,6 +1157,9 @@ msgstr "Kategorija / Paket:"
 msgid "Category Source Pack"
 msgstr "Izvorni paket kategorije"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategorija ili prompt:"
 
@@ -1445,6 +1457,9 @@ msgstr "Izbor po konsenzusu: Optuži {name} i otkrij njihovu tajnu reč?"
 msgid "Content + UI"
 msgstr "Садржај + кориснички интерфејс"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Kooperativna zabavna igra vremenske linije: smislite tajne brojeve 1–100, dajte tematske tragove, pregovarajte o zameni karata i otkrijte vremensku liniju uzlaznim redosledom bez sudara!"
 
@@ -1544,6 +1559,9 @@ msgstr "Kreiraj ili ažuriraj kalendarske događaje po tvojoj eksplicitnoj koman
 msgid "Create the First Lupus Room"
 msgstr "Креирај прву Lupus собу"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Kriptografski algoritmi, javni ključni infrastruktura (PKI), TLS/SSL protokoli."
 
@@ -1567,6 +1585,9 @@ msgstr "Одабрано"
 
 msgid "Curated Deck"
 msgstr "Kurirana Špil"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Trenutni Sastav Špila"
@@ -1603,6 +1624,9 @@ msgstr "Прилагођени шпил"
 
 msgid "Custom Match"
 msgstr "Прилагођена утакмица"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Прилагођене секунде"
@@ -2762,6 +2786,21 @@ msgstr "U ovom standalone Django instanci, lokalni bundle trenutno nije attached
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Detekcija incidenata, SIEM analiza logova, sadržavanje, malver trijaža i digitalna forenzika."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Uključeno u zvanični Codenames špil od 400 reči"
 
@@ -2944,6 +2983,9 @@ msgstr "Ukloni igrača"
 
 msgid "Kick this player?"
 msgstr "Уклонити овог играча?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "ПОСЛЕДНЯ ШАНСА DA ПОГОДИТЕ ЗАЕДНИЧКУ РЕЧ!"
@@ -3424,6 +3466,9 @@ msgstr "Премести..."
 
 msgid "Movie"
 msgstr "Film"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Više uređaja"
@@ -3932,6 +3977,9 @@ msgstr "Kontrole organizatora"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Оригинална RAW датотека са камере (CR3, ARW, NEF, итд.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Остало"
 
@@ -4037,6 +4085,9 @@ msgstr "Na čekanju za pregled"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Metodologija penetracionog testiranja, procene bezbednosti mreže, skeniranje ranjivosti."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Osoba i lik"
 
@@ -4120,6 +4171,9 @@ msgstr "Постави на #1 (Најнижи)"
 
 msgid "Place on Timeline"
 msgstr "Постави на Тајмлајн"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Обичан сељак"
@@ -5114,6 +5168,9 @@ msgstr "Saboter vuk (Ućutava &amp; Krađe)"
 msgid "Safe"
 msgstr "Bezbedno"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Primeri validnih odgovora:"
 
@@ -5287,6 +5344,21 @@ msgstr "Изабери играча за ћаскање"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Изаберите кога ова учесник НЕ треба да додељује поклон (нпр. супружник, станар или брат/сестра)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Изабери живог играча за тровање"
@@ -5498,6 +5570,12 @@ msgstr "Slug fotološke galerije za ugrađivanje."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug fotografije u fotolozima za ugrađivanje."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Govorio/la"
 
 msgid "Spoken word (optional)..."
 msgstr "Izgovorena reč (opciono)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spymaster"
@@ -6125,6 +6206,9 @@ msgstr "Otkrili su Zajedničku Reč (Impostor Pobedjuje)"
 msgid "Thing"
 msgstr "Stvar"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Размишљајте брзо: изаберите одговор који је валидан, али који нико други у соби не би помислио!"
 
@@ -6511,6 +6595,12 @@ msgstr "Direktno potvrdite grešku u kucanju, stranu reč ili usmeni odgovor dir
 
 msgid "Verb"
 msgstr "Глагол"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Вертикална жижна тачка: 0=врх, 50=средина, 100=дно."

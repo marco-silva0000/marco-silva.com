@@ -22,7 +22,7 @@ from .game_state import (
     get_sanitized_player_view,
     save_game,
 )
-from .word_pairs import CATEGORIES
+from .word_pairs import CATEGORIES, THEME_CATEGORIES, get_category_pair_counts
 
 
 @never_cache
@@ -60,7 +60,7 @@ def game_play(request, code):
             save_game(code, state)
         else:
             grant_admin = session_admin and not query_token and not state.get("creator_id")
-            state, player, _ = add_player(
+            state, player, _created = add_player(
                 state,
                 name=name,
                 token=token,
@@ -82,6 +82,37 @@ def game_play(request, code):
     initial_state = get_sanitized_player_view(state, player["id"])
     language_support = get_game_language_support("impostor", state.get("language", "en"))
 
+    pair_counts = get_category_pair_counts()
+    theme_labels = {
+        "no_theme": _("Cross-Domain / Mixed"),
+        "food": _("Food & Drink"),
+        "animal": _("Animals"),
+        "thing": _("Things & Objects"),
+        "place": _("Places"),
+        "person": _("People & Roles"),
+        "movie": _("Movies & Pop Culture"),
+        "sport": _("Sports & Activities"),
+    }
+    theme_icons = {
+        "no_theme": "🔀",
+        "food": "🍕",
+        "animal": "🐾",
+        "thing": "📦",
+        "place": "🌍",
+        "person": "🧑",
+        "movie": "🎬",
+        "sport": "⚽",
+    }
+    theme_categories = [
+        {
+            "id": cid,
+            "icon": theme_icons.get(cid, "🏷️"),
+            "label": theme_labels.get(cid, cid.title()),
+            "count": pair_counts.get(cid, 0),
+        }
+        for cid in THEME_CATEGORIES
+    ]
+
     return render(
         request,
         "impostor/game.html",
@@ -94,6 +125,7 @@ def game_play(request, code):
             "admin_token": state.get("admin_token", "") if player.get("is_admin") else "",
             "poison_modes": POISON_MODES,
             "categories": CATEGORIES,
+            "theme_categories": theme_categories,
             "default_settings": DEFAULT_SETTINGS,
             "language_support": language_support,
             "initial_state_json": safe_json_dumps(initial_state),

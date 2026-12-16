@@ -29,6 +29,22 @@ def _lang_code(language: Optional[str]) -> str:
     return (language or "en").split("-")[0].lower() or "en"
 
 
+def _resolve_pack_for_ai(
+    pack_or_packs: str | list[str] | tuple[str, ...] | set[str] | None,
+    desc_map: dict[str, str],
+    default_key: str = "mix",
+) -> tuple[str, str]:
+    """Resolve a single pack string or sequence of packs into (chosen_pack, description)."""
+    if isinstance(pack_or_packs, (list, tuple, set)):
+        valid = [str(p).strip().lower() for p in pack_or_packs if str(p).strip()]
+        if not valid or default_key in valid:
+            return default_key, desc_map.get(default_key, "")
+        chosen = valid[0] if len(valid) == 1 else random.choice(valid)
+        return chosen, desc_map.get(chosen, desc_map.get(default_key, ""))
+    key = str(pack_or_packs or default_key).strip().lower() or default_key
+    return key, desc_map.get(key, desc_map.get(default_key, ""))
+
+
 # ---------------------------------------------------------------------------
 # Stop! (Categories & Letter Speed Race)
 # ---------------------------------------------------------------------------
@@ -168,7 +184,7 @@ def evaluate_stop_round_with_ai(
 
 
 def generate_stop_ai_category(
-    pack: str = "mix",
+    pack: str | list[str] | tuple[str, ...] | set[str] = "mix",
     language: str = "en",
     used_titles: Optional[list[str]] = None,
     custom_theme: str = "",
@@ -177,10 +193,16 @@ def generate_stop_ai_category(
     """Generate a crisp, wide-letter Stop! category title in the room language."""
     lang = _lang_code(language)
     theme_clean = str(custom_theme or "").strip()[:80]
-    theme_desc = theme_clean or _STOP_PACK_DESCRIPTIONS.get(pack, _STOP_PACK_DESCRIPTIONS["mix"])
+    resolved_pack, resolved_desc = _resolve_pack_for_ai(pack, _STOP_PACK_DESCRIPTIONS, default_key="mix")
+    theme_desc = theme_clean or resolved_desc
+    has_spicy = (
+        any(str(p).strip().lower() == "spicy" for p in pack)
+        if isinstance(pack, (list, tuple, set))
+        else str(pack or "").strip().lower() == "spicy"
+    )
     safety_rule = (
         "Keep it playful and adult-party themed (18+) without explicit slurs."
-        if pack == "spicy"
+        if has_spicy and resolved_pack == "spicy"
         else "Keep it strictly family-friendly and safe for all ages."
     )
     recent_used = [str(t).strip() for t in (used_titles or [])[-20:] if str(t).strip()]
@@ -221,7 +243,7 @@ def generate_stop_ai_category(
         "title": f"✨ {title}",
         "raw_title": title,
         "source": "ai_generated",
-        "pack": pack or "mix",
+        "pack": resolved_pack or "mix",
         "is_ai_generated": True,
         "custom_theme": theme_clean,
     }
@@ -244,7 +266,7 @@ _RANKIT_PACK_DESCRIPTIONS: dict[str, str] = {
 
 
 def generate_rankit_ai_prompt(
-    pack: str = "mix",
+    pack: str | list[str] | tuple[str, ...] | set[str] = "mix",
     language: str = "en",
     allow_nsfw: bool = False,
     used_titles: Optional[list[str]] = None,
@@ -254,8 +276,18 @@ def generate_rankit_ai_prompt(
     """Generate a 1-100 subjective spectrum prompt for Rank It!, enforcing allow_nsfw safety."""
     lang = _lang_code(language)
     theme_clean = str(custom_theme or "").strip()[:80]
-    effective_pack = pack if (allow_nsfw or pack != "nsfw") else "mix"
-    theme_desc = theme_clean or _RANKIT_PACK_DESCRIPTIONS.get(effective_pack, _RANKIT_PACK_DESCRIPTIONS["mix"])
+    if isinstance(pack, (list, tuple, set)):
+        filtered_packs = [
+            str(p).strip().lower() for p in pack if str(p).strip() and (allow_nsfw or str(p).strip().lower() != "nsfw")
+        ]
+        effective_pack, resolved_desc = _resolve_pack_for_ai(
+            filtered_packs, _RANKIT_PACK_DESCRIPTIONS, default_key="mix"
+        )
+    else:
+        raw_pack = str(pack or "mix").strip().lower()
+        safe_pack = raw_pack if (allow_nsfw or raw_pack != "nsfw") else "mix"
+        effective_pack, resolved_desc = _resolve_pack_for_ai(safe_pack, _RANKIT_PACK_DESCRIPTIONS, default_key="mix")
+    theme_desc = theme_clean or resolved_desc
     safety_rule = (
         "18+ spicy/adult humor is allowed if appropriate for the pack/theme."
         if allow_nsfw
@@ -305,7 +337,7 @@ def generate_rankit_ai_prompt(
         "title": title,
         "low_desc": low_desc[:120],
         "high_desc": high_desc[:120],
-        "is_nsfw": bool(allow_nsfw and pack == "nsfw"),
+        "is_nsfw": bool(allow_nsfw and effective_pack == "nsfw"),
         "is_ai_generated": True,
         "custom_theme": theme_clean,
     }
@@ -365,16 +397,22 @@ _IMPOSTOR_CAT_DESCRIPTIONS: dict[str, str] = {
     "all": "Any fun everyday category (food, places, objects, animals, hobbies, pop culture)",
     "no_theme": "Any clever word pair with subtle overlap",
     "food": "Food, drinks, desserts, ingredients, dishes",
-    "objects": "Everyday tools, household items, gadgets, clothing",
-    "places": "Locations, landmarks, venues, types of buildings",
+    "animal": "Animals, birds, sea creatures, insects",
     "animals": "Animals, birds, sea creatures, insects",
+    "thing": "Everyday tools, household items, gadgets, clothing, instruments",
+    "objects": "Everyday tools, household items, gadgets, clothing",
+    "place": "Locations, landmarks, venues, types of buildings",
+    "places": "Locations, landmarks, venues, types of buildings",
+    "person": "Professions, characters, heroes, roles, historical archetypes",
+    "movie": "Movies, TV series, blockbusters, pop culture franchises",
+    "sport": "Sports, games, athletic competitions, outdoor activities",
     "nature": "Weather, landscapes, space, plants, natural elements",
     "pop_culture": "Movies, music, games, fictional tropes, celebrities",
 }
 
 
 def generate_impostor_ai_pair(
-    category: str = "all",
+    category: str | list[str] | tuple[str, ...] | set[str] = "all",
     language: str = "en",
     used_pairs: Optional[list[str]] = None,
     custom_theme: str = "",
@@ -383,7 +421,8 @@ def generate_impostor_ai_pair(
     """Generate a calibrated Citizen / Poison / Lethal word triplet for Word Impostor."""
     lang = _lang_code(language)
     theme_clean = str(custom_theme or "").strip()[:80]
-    cat_desc = theme_clean or _IMPOSTOR_CAT_DESCRIPTIONS.get(category, _IMPOSTOR_CAT_DESCRIPTIONS["all"])
+    resolved_cat, resolved_desc = _resolve_pack_for_ai(category, _IMPOSTOR_CAT_DESCRIPTIONS, default_key="all")
+    cat_desc = theme_clean or resolved_desc
     used_set = set(used_pairs or [])
 
     system_prompt = (
@@ -440,7 +479,7 @@ def generate_impostor_ai_pair(
     raw_aliases = parsed.get("citizen_aliases")
     aliases = [str(a).strip() for a in raw_aliases if str(a).strip()][:4] if isinstance(raw_aliases, list) else []
     citizen_matches = list(dict.fromkeys([citizen, *aliases]))
-    cat_label = theme_clean or str(parsed.get("category_label") or category or "custom").strip()[:32]
+    cat_label = theme_clean or str(parsed.get("category_label") or resolved_cat or "custom").strip()[:32]
 
     return {
         "pair_key": pair_key,
@@ -550,11 +589,16 @@ _SMARTN_PACK_DESCRIPTIONS: dict[str, str] = {
     "history": "World history, civilizations, inventions, historical figures",
     "food": "World cuisine, ingredients, drinks, culinary trivia",
     "sports": "Sports, rules, Olympics, legendary athletes, records",
+    "historia": "Finnish and world history, historical eras, figures, and events",
+    "internetkulture": "Internet culture, memes, gaming, tech history, digital pop culture",
+    "luonto": "Nature, wildlife, flora, fauna, ecology, and Nordic/world biology",
+    "sciencefi": "Science, physics, chemistry, medicine, astronomy, and inventions",
+    "kysymykset": "General knowledge trivia across culture, society, geography, and everyday facts",
 }
 
 
 def generate_smartn_ai_card(
-    pack: str = "mix",
+    pack: str | list[str] | tuple[str, ...] | set[str] = "mix",
     type_filter: str = "all",
     custom_theme: str = "",
     language: str = "en",
@@ -564,7 +608,8 @@ def generate_smartn_ai_card(
     """Generate and validate a factually accurate 10-capsule SmartN trivia card."""
     lang = _lang_code(language)
     theme_clean = str(custom_theme or "").strip()[:80]
-    theme_desc = theme_clean or _SMARTN_PACK_DESCRIPTIONS.get(pack, _SMARTN_PACK_DESCRIPTIONS["mix"])
+    resolved_pack, resolved_desc = _resolve_pack_for_ai(pack, _SMARTN_PACK_DESCRIPTIONS, default_key="mix")
+    theme_desc = theme_clean or resolved_desc
     recent_used = [str(p).strip() for p in (used_prompts or [])[-15:] if str(p).strip()]
 
     if type_filter in ("true_false", "order", "number", "match"):
@@ -695,7 +740,7 @@ def generate_smartn_ai_card(
 
     return {
         "id": f"sn_ai_{uuid.uuid4().hex[:8]}",
-        "pack": pack or "mix",
+        "pack": resolved_pack or "mix",
         "prompt": prompt_text,
         "type": card_type,
         "n": len(validated_items),

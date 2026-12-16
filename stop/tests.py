@@ -595,3 +595,34 @@ class TestStopAIIntegration:
                 proc = subprocess.run(["node", "--check", tf_path], capture_output=True, text=True)
                 assert proc.returncode == 0, f"JS syntax error in stop/game.html: {proc.stderr}"
         delete_game(room.code)
+
+
+@pytest.mark.django_db
+def test_stop_multi_category_pack_selection_and_ui(client):
+    from stop.categories import get_all_preset_categories, pick_category_and_letter
+    from stop.game_state import get_sanitized_player_view, update_settings
+
+    combined = get_all_preset_categories(["database", "spicy"])
+    assert any(c["pack"] == "database" for c in combined)
+    assert any(c["pack"] == "spicy" for c in combined)
+    assert not any(c["pack"] == "party" for c in combined)
+
+    cat, _letter = pick_category_and_letter(pack=["party", "spicy"], lang_code="en")
+    assert cat["pack"] in ("party", "spicy")
+
+    state = create_initial_state(code="STPMULTI")
+    update_settings(state, {"category_packs": ["database", "spicy"]})
+    assert state["settings"]["category_packs"] == ["database", "spicy"]
+    assert state["settings"]["category_pack"] == "mix"
+
+    update_settings(state, {"category_pack": "party"})
+    assert state["settings"]["category_packs"] == ["party"]
+    view = get_sanitized_player_view(state, viewer_id=None)
+    assert view["settings"]["category_packs"] == ["party"]
+
+    room = Room.objects.create(code="STPMULUI", title="Stop Multi", game_type="stop")
+    html = client.get(reverse("gamerooms:stop:play", kwargs={"code": room.code}) + "?name=Host").content.decode()
+    assert 'name="set-category-packs"' in html
+    assert "selectStopPackPreset(" in html
+    delete_game("STPMULTI")
+    delete_game(room.code)

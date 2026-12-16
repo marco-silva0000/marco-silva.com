@@ -719,6 +719,9 @@ msgstr "এজেন্ট ও স্পাইমাস্টার"
 msgid "Alive"
 msgstr "জীবিত"
 
+msgid "All"
+msgstr "সব"
+
 msgid "All Active Rooms"
 msgstr "সকল সক্রিয় রুম"
 
@@ -739,6 +742,9 @@ msgstr "সব ভূমিকার ক্যাটালগ ও কৌশল"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "সব ভূমিকার গাইড ও চিট শিট"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "সব থিম (ক্যাটাগরি হিন্ট দেখান)"
@@ -813,6 +819,9 @@ msgid "Angel Guess (GM):"
 msgstr "দূত অনুমান (GM):"
 
 msgid "Animal"
+msgstr "প্রাণী"
+
+msgid "Animals"
 msgstr "প্রাণী"
 
 msgid "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "বিভাগ / প্যাক:"
 msgid "Category Source Pack"
 msgstr "বিভাগ উৎস প্যাক"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "বিভাগ বা প্রম্পট:"
 
@@ -1445,6 +1457,9 @@ msgstr "ঐকমত্য নির্বাচন: {name}-কে অভিয�
 msgid "Content + UI"
 msgstr "বিষয়বস্তু + ইউআই"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "সহযোগিতামূলক টাইমলাইন পার্টি গেম: গোপন সংখ্যা ১–১০০ ড্রাফট করুন, থিমের পরিসর সংকেত দিন, কার্ড বিনিময়ের আলোচনা করুন, এবং সংঘর্ষ ছাড়াই ঊর্ধ্বক্রমে টাইমলাইন প্রকাশ করুন!"
 
@@ -1544,6 +1559,9 @@ msgstr "টেলিগ্রামে আপনার সুস্পষ্ট 
 msgid "Create the First Lupus Room"
 msgstr "প্রথম লুপাস রুম তৈরি করুন"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "ক্রিপ্টোগ্রাফিক অ্যালগরিদম, পাবলিক কী ইনফ্রাস্ট্রাকচার (PKI), TLS/SSL প্রোটোকল।"
 
@@ -1567,6 +1585,9 @@ msgstr "বাছাইকৃত"
 
 msgid "Curated Deck"
 msgstr "নির্বাচিত ডেক"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "বর্তমান ডেক তালিকা"
@@ -1603,6 +1624,9 @@ msgstr "কাস্টম ডেক"
 
 msgid "Custom Match"
 msgstr "কাস্টম ম্যাচ"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "কাস্টম সেকেন্ড"
@@ -2762,6 +2786,21 @@ msgstr "এই স্বাধীন Django ইনস্ট্যান্সে
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "ঘটনা সনাক্তকরণ, SIEM লগ বিশ্লেষণ, নিয়ন্ত্রণ, ম্যালওয়্যার ট্রায়াজ এবং ডিজিটাল ফরেনসিক্স।"
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "অফিসিয়াল ৪০০-শব্দের Codenames ডেকে অন্তর্ভুক্ত"
 
@@ -2944,6 +2983,9 @@ msgstr "প্লেয়ারকে বহিস্কার করুন"
 
 msgid "Kick this player?"
 msgstr "এই খেলোয়াড়কে বহিষ্কার করবেন?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "শেষ সুযোগ — সাধারণ শব্দ অনুমান করুন!"
@@ -3424,6 +3466,9 @@ msgstr "স্থানান্তর..."
 
 msgid "Movie"
 msgstr "সিনেমা"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "মাল্টি-ডিভাইস"
@@ -3932,6 +3977,9 @@ msgstr "আয়োজকের নিয়ন্ত্রণ"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "আসল ক্যামেরা RAW ফাইল (CR3, ARW, NEF, ইত্যাদি)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "অন্যান্য"
 
@@ -4037,6 +4085,9 @@ msgstr "পর্যালোচনার অপেক্ষায়"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "পেনিট্রেশন পরীক্ষা পদ্ধতি, নেটওয়ার্ক নিরাপত্তা মূল্যায়ন, দুর্বলতা স্ক্যানিং।"
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "ব্যক্তি ও চরিত্র"
 
@@ -4120,6 +4171,9 @@ msgstr "#১ নম্বরে রাখুন (সর্বনিম্ন)"
 
 msgid "Place on Timeline"
 msgstr "টাইমলাইনে যোগ করুন"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "সাধারণ গ্রামবাসী"
@@ -5114,6 +5168,9 @@ msgstr "সাবোতেজ উলফ (নীরব করে ও চুরি
 msgid "Safe"
 msgstr "নিরাপদ"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "বৈধ উত্তরের নমুনা:"
 
@@ -5287,6 +5344,21 @@ msgstr "একজন খেলোয়াড়কে চ্যাট করা
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "কোন কাউকে এই অংশগ্রহণকারী উপহার দেবে না তা নির্বাচন করুন (যেমন স্বামী/স্ত্রী, রুমমেট বা ভাই/বোন)।"
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "জীবিত খেলোয়াড়কে বিষ দিতে নির্বাচন করুন"
@@ -5498,6 +5570,12 @@ msgstr "এমবেড করার জন্য ফটোলোগ গ্য�
 msgid "Slug of the photologue photo to embed."
 msgstr "এমবেড করার জন্য ফটোলোগ ফটোর স্লাগ।"
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "বলেছিলেন"
 
 msgid "Spoken word (optional)..."
 msgstr "কথ্য শব্দ (ঐচ্ছিক)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "স্পাইমাস্টার"
@@ -6125,6 +6206,9 @@ msgstr "ওরা সাধারণ শব্দটি বুঝে ফেল�
 msgid "Thing"
 msgstr "জিনিস"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "দ্রুত ভাবুন: এমন একটি উত্তর বেছে নিন যা সঠিক, কিন্তু ঘরে থাকা অন্য কেউ ভাববে না!"
 
@@ -6511,6 +6595,12 @@ msgstr "একজন খেলোয়াড়ের টাইপো, বি�
 
 msgid "Verb"
 msgstr "ক্রিয়া"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "উল্লম্ব ফোকাল পয়েন্ট: 0=উপরে, 50=মাঝখানে, 100=নিচে।"

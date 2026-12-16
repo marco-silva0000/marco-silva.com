@@ -1287,3 +1287,49 @@ class TestSmartNAIIntegration:
         assert 'id="smartn-clarifications-box"' in html
         delete_game(code)
         delete_game(room.code)
+
+
+@pytest.mark.django_db
+def test_smartn_multi_pack_selection_and_ui(client):
+    from smartn.game_state import (
+        _deal_next_card,
+        add_player,
+        create_game,
+        delete_game,
+        get_sanitized_player_view,
+        update_settings,
+    )
+    from smartn.questions import get_deck
+
+    deck = get_deck(pack_filter=["geo", "historia"])
+    assert deck
+    assert {c["pack"] for c in deck}.issubset({"geo", "historia"})
+    assert "geo" in {c["pack"] for c in deck}
+    assert "historia" in {c["pack"] for c in deck}
+
+    code = "SNMULTI1"
+    delete_game(code)
+    state = create_game(code, host_name="Alice")
+    add_player(code, name="Alice", is_admin=True)
+    ok, _, state = update_settings(code, {"packs": ["historia", "luonto"]})
+    assert ok is True
+    assert state["settings"]["packs"] == ["historia", "luonto"]
+    assert state["settings"]["pack"] == "mix"
+
+    dealt = _deal_next_card(state)
+    assert dealt is not None
+    assert dealt["pack"] in ("historia", "luonto")
+
+    # Legacy single pack compatibility
+    ok, _, state = update_settings(code, {"pack": "sciencefi"})
+    assert ok is True
+    assert state["settings"]["packs"] == ["sciencefi"]
+    view = get_sanitized_player_view(state)
+    assert view["settings"]["packs"] == ["sciencefi"]
+
+    room = Room.objects.create(title="SmartN MultiPack", game_type="smartn")
+    html = client.get(reverse("gamerooms:smartn:play", kwargs={"code": room.code}) + "?name=Host").content.decode()
+    assert 'name="cfg-packs"' in html
+    assert "selectSmartnPackPreset('fi')" in html
+    delete_game(code)
+    delete_game(room.code)

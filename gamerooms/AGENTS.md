@@ -45,12 +45,10 @@ This document contains operational instructions, architecture invariants, and re
    - `Room` model in SQLite/PostgreSQL is for room registration, discovery, and HTTP entry routing.
    - Live game state (turns, scores, secrets, timer) is strictly stored in **Redis** (or fallback in-memory dictionary) within the specific game engine (`<game>/game_state.py`). Never save transient per-second game state to the Django database!
 
-4. **Prompt Engine Cardinality Brackets**:
-   - When handling `GamePrompt`, respect `cardinality_bracket`:
-     - `broad` ($N \ge 18$)
-     - `medium` ($10 \le N \le 22$)
-     - `tight` ($4 \le N \le 12$)
-     - `narrow` ($N \le 8$ - Sudden death / high collision)
+4. **Prompt Engine Cardinality Brackets, Difficulty & Game Isolation**:
+   - `_pick_from_db()` filters `GamePrompt.objects.filter(game_type=...)` (default `"dontsay"`) so `rankit` rows are never dealt to Don't Say.
+   - Respect `cardinality_bracket` (`broad` $N \ge 18$, `medium` $10 \le N \le 22$, `tight` $4 \le N \le 12$, `narrow` $N \le 8$) paired with `difficulty` (`easy`/`medium`/`hard`/`very_hard`) in `funnel` mode so early rounds stay accessible and late rounds (`round_num >= 7`) escalate to `hard`/`very_hard` sudden death.
+   - `gamerooms/data/smartn_dontsay_prompts.json` stores verified prompts converted from non-Finnish SmartN `true_false`/`order` cards via `scripts/convert_smartn_to_dontsay.py`, seeded into `GamePrompt` (`source="smartn_converted"`) by `manage.py seed_prompt_deck`.
 
 ---
 

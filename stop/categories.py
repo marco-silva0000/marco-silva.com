@@ -16,6 +16,8 @@ _WORDLISTS_PATH = Path(__file__).resolve().parent.parent / "emojinary" / "data" 
 _LEXICON_PATH = Path(__file__).resolve().parent.parent / "emojinary" / "data" / "wiktionary_lexicon.json"
 
 CATEGORY_PACKS = ("mix", "database", "party", "spicy", "custom")
+SELECTABLE_CATEGORY_PACKS = ("database", "party", "spicy", "custom")
+DEFAULT_CATEGORY_PACKS = ("database", "party")
 
 EASY_LETTERS = tuple("ABCDEFGHIJKLMNOPRSTUVW")
 ALL_LETTERS = tuple("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
@@ -534,8 +536,33 @@ def is_word_in_db(candidate_text: str | None, cat_id: Optional[str] = None, lang
     return norm_ans in global_set or raw_norm in global_set
 
 
-def get_all_preset_categories(pack: str = "mix") -> list[dict[str, Any]]:
-    """Return preset category definitions for the requested `pack`."""
+def get_all_preset_categories(pack: str | list[str] | tuple[str, ...] | set[str] = "mix") -> list[dict[str, Any]]:
+    """Return preset category definitions for the requested `pack` or list of packs."""
+    if isinstance(pack, (list, tuple, set)):
+        selected = {str(x).strip().lower() for x in pack if str(x).strip()}
+        if not selected or "mix" in selected:
+            return [dict(c) for c in DB_CATEGORIES] + [dict(c) for c in WEB_PARTY_CATEGORIES if c["pack"] == "party"]
+        seen_ids: set[str] = set()
+        combined: list[dict[str, Any]] = []
+        if "database" in selected:
+            for c in DB_CATEGORIES:
+                if c["id"] not in seen_ids:
+                    seen_ids.add(c["id"])
+                    combined.append(dict(c))
+        if "party" in selected:
+            for c in WEB_PARTY_CATEGORIES:
+                if c["pack"] == "party" and c["id"] not in seen_ids:
+                    seen_ids.add(c["id"])
+                    combined.append(dict(c))
+        if "spicy" in selected:
+            for c in WEB_PARTY_CATEGORIES:
+                if c["pack"] == "spicy" and c["id"] not in seen_ids:
+                    seen_ids.add(c["id"])
+                    combined.append(dict(c))
+        if combined:
+            return combined
+        return [dict(c) for c in DB_CATEGORIES] + [dict(c) for c in WEB_PARTY_CATEGORIES if c["pack"] == "party"]
+
     p = (pack or "mix").strip().lower()
     if p == "database":
         return [dict(c) for c in DB_CATEGORIES]
@@ -572,7 +599,7 @@ def pick_letter_for_category(
 
 
 def pick_category_and_letter(
-    pack: str = "mix",
+    pack: str | list[str] | tuple[str, ...] | set[str] = "mix",
     lang_code: str = "en",
     used_categories: Optional[list[str]] = None,
     custom_categories: Optional[list[dict[str, Any]]] = None,
@@ -603,8 +630,15 @@ def pick_category_and_letter(
             }
 
     if not chosen_cat and custom_list:
+        if isinstance(pack, (list, tuple, set)):
+            selected_packs = {str(x).strip().lower() for x in pack if str(x).strip()}
+            only_custom = selected_packs == {"custom"}
+            include_custom = ("custom" in selected_packs) or ("mix" in selected_packs) or not selected_packs
+        else:
+            only_custom = pack == "custom"
+            include_custom = True
         unused_custom = [c for c in custom_list if c.get("id") not in used_set]
-        if unused_custom and (pack == "custom" or _sys_rng.random() < 0.65):
+        if unused_custom and include_custom and (only_custom or _sys_rng.random() < 0.65):
             chosen_cat = dict(_sys_rng.choice(unused_custom))
 
     if not chosen_cat:

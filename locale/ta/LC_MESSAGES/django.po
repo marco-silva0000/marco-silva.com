@@ -719,6 +719,9 @@ msgstr "உளவாளிகள் & உளவாளித் தலைவர�
 msgid "Alive"
 msgstr "உயிருடன்"
 
+msgid "All"
+msgstr "அனைத்தும்"
+
 msgid "All Active Rooms"
 msgstr "அனைத்து செயலில் உள்ள அறைகள்"
 
@@ -739,6 +742,9 @@ msgstr "அனைத்து பங்குகளின் பட்டிய�
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "அனைத்து பங்குகளின் வழிகாட்டி & குறிப்புப் பட்டியல்"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "அனைத்து கருப்பொருட்கள் (வகை குறிப்பைக் காட்டு)"
@@ -814,6 +820,9 @@ msgstr "தூதர் ஊகம் (ஜிஎம்):"
 
 msgid "Animal"
 msgstr "விலங்கு"
+
+msgid "Animals"
+msgstr "விலங்குகள்"
 
 msgid "Anonymous Informant"
 msgstr "அநாமதேய தகவலறிந்தவர்"
@@ -1148,6 +1157,9 @@ msgstr "வகை / தொகுப்பு:"
 msgid "Category Source Pack"
 msgstr "வகை மூலத் தொகுப்பு"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "வகை அல்லது உnder்மானம்:"
 
@@ -1445,6 +1457,9 @@ msgstr "ஒப்புதல் தேர்வு: {name} ஐ குற்ற�
 msgid "Content + UI"
 msgstr "உள்ளடக்கம் + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "ஒத்துழைப்பு காலவரிசை கட்சி ஆட்டம்: ரகசிய எண்கள் 1–100 வரை வரையுங்கள், தீம் நிறமாலை குறிப்புகளை கொடுங்கள், அட்டை மாற்றங்களை பேரம் பேசுங்கள், மற்றும் மோதலில்லாமல் காலவரிசையை ஏறுவரிசையில் வெளிப்படுத்துங்கள்!"
 
@@ -1544,6 +1559,9 @@ msgstr "டெலிகிராமில் உங்கள் தெளிவ�
 msgid "Create the First Lupus Room"
 msgstr "முதல் Lupus அறையை உருவாக்கு"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "குறியீட்டியல் கணித முறைகள், பொது விசை உள்கட்டமைப்பு (PKI), TLS/SSL நெறிமுறைகள்."
 
@@ -1567,6 +1585,9 @@ msgstr "தொகுக்கப்பட்டது"
 
 msgid "Curated Deck"
 msgstr "தேர்ந்தெடுக்கப்பட்ட டெக்"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "தற்போதைய டெக் பட்டியல்"
@@ -1603,6 +1624,9 @@ msgstr "தனிப்பயன் டெக்"
 
 msgid "Custom Match"
 msgstr "தனிப்பயன் போட்டி"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "தனிப்பயன் விநாடிகள்"
@@ -2762,6 +2786,21 @@ msgstr "இந்த தனி Django சூழலில், தற்போத�
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "நிகழ்வு கண்டறிதல், SIEM பதிவு பகுப்பாய்வு, கட்டுப்பாடு, நுண்ணுயிர் வகைப்பாடு, மற்றும் டிஜிட்டல் மருத்துவவியல்."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "அதிகாரப்பூர்வ 400-சொல் Codenames தொகுப்பில் சேர்க்கப்பட்டுள்ளது"
 
@@ -2944,6 +2983,9 @@ msgstr "வீரரை உதை"
 
 msgid "Kick this player?"
 msgstr "இந்த வீரரை உதைக்க வேண்டுமா?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "பொதுவான சொல்லை ஊகிக்க கடைசி வாய்ப்பு!"
@@ -3424,6 +3466,9 @@ msgstr "நகர்த்து..."
 
 msgid "Movie"
 msgstr "திரைப்படம்"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "பல சாதனம்"
@@ -3932,6 +3977,9 @@ msgstr "ஒழுங்கமைப்பவர் கட்டுப்பா�
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "அசல் கேமரா RAW கோப்பு (CR3, ARW, NEF, போன்றவை)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "மற்றவை"
 
@@ -4037,6 +4085,9 @@ msgstr "விமர்சனத்திற்கு நிலுவையி�
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "உள்ளீட்டு சோதனை முறை, வலைப்பின்னல் பாதுகாப்பு மதிப்பீடுகள், குறைபாட்டு ஸ்கேனிங்."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "நபர் & பாத்திரம்"
 
@@ -4120,6 +4171,9 @@ msgstr "#1 இல் வைக்கவும் (மிகக்குறைவ
 
 msgid "Place on Timeline"
 msgstr "காலவரிசையில் வைக்கவும்"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "சாதாரண கிராமவாசி"
@@ -5114,6 +5168,9 @@ msgstr "சபோதீர் கரடி (மௌனமாக்கு &amp; �
 msgid "Safe"
 msgstr "பாதுகாப்பு"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "மாதிரி சரியான பதில்கள்:"
 
@@ -5287,6 +5344,21 @@ msgstr "அரட்டையிட ஒரு வீரரைத் தேர்
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "இந்த பங்கேற்பாளர் பரிசு தர வேண்டாம் என விரும்பும் நபரைத் தேர்ந்தெடு (எ.கா. வாழ்க்கை துணை, roommate, அல்லது சகோதர/சகோதரி)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "விஷம் இட জন্য உயிருள்ள வீரரைத் தேர்ந்தெடு"
@@ -5498,6 +5570,12 @@ msgstr "உள்ளிடப்படும் ஃபோட்டோலாக�
 msgid "Slug of the photologue photo to embed."
 msgstr "உள்ளிடப்படும் ஃபோட்டோலாக் புகைப்படத்தின் ஸ்லக்."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "பேசினார்"
 
 msgid "Spoken word (optional)..."
 msgstr "பேசிய வார்த்தை (விருப்பம்)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spymaster"
@@ -6125,6 +6206,9 @@ msgstr "அவர்கள் பொதுவான சொல்லைக் க
 msgid "Thing"
 msgstr "பொருள்"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "விரைவாக யோசியுங்கள்: சரியான ஒரு பதிலைத் தேர்ந்தெடுங்கள், ஆனால் அறையில் வேறு எவரும் யோசிக்காத ஒன்றை!"
 
@@ -6511,6 +6595,12 @@ msgstr "ஒரு வீரரின் எழுத்துப்பிழை,
 
 msgid "Verb"
 msgstr "வினைச்சொல்"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "செங்குத்து மையப்புள்ளி: 0=மேல், 50=மையம், 100=கீழ்."

@@ -719,6 +719,9 @@ msgstr "Ajanlar ve Spymaster'lar"
 msgid "Alive"
 msgstr "Hayatta"
 
+msgid "All"
+msgstr "Tümü"
+
 msgid "All Active Rooms"
 msgstr "Tüm Aktif Odalar"
 
@@ -739,6 +742,9 @@ msgstr "Tüm Roller Kataloğu ve Strateji"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Tüm Roller Rehberi ve Hile Sayfası"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Tüm Temalar (Kategori İpucunu Göster)"
@@ -814,6 +820,9 @@ msgstr "Melek Tahmini (GM):"
 
 msgid "Animal"
 msgstr "Hayvan"
+
+msgid "Animals"
+msgstr "Hayvanlar"
 
 msgid "Anonymous Informant"
 msgstr "Anonim Bilgi Sahibi"
@@ -1148,6 +1157,9 @@ msgstr "Kategori / Paket:"
 msgid "Category Source Pack"
 msgstr "Kategori Kaynak Paketi"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategori veya Komut:"
 
@@ -1445,6 +1457,9 @@ msgstr "Konsensüs Seçimi: {name}'i suçlayıp gizli kelimesini ortaya çıkara
 msgid "Content + UI"
 msgstr "İçerik + Arayüz"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "İşbirlikçi zaman çizelgesi parti oyunu: Gizli sayıları 1–100 arasında taslak yapın, temalı spektrum ipuçları verin, kart takası pazarlığı yapın ve çakışmadan zaman çizelgesini artan sırada açıklayın!"
 
@@ -1544,6 +1559,9 @@ msgstr "Telegram'da açık komutunuzla takvim etkinlikleri oluşturun veya günc
 msgid "Create the First Lupus Room"
 msgstr "İlk Lupus Odasını Oluştur"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Kriptografik algoritmalar, altyapı (PKI), TLS/SSL protokolleri."
 
@@ -1567,6 +1585,9 @@ msgstr "Küratörlü"
 
 msgid "Curated Deck"
 msgstr "Seçilmiş Deste"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Mevcut Deste Kadrosu"
@@ -1603,6 +1624,9 @@ msgstr "Özel Deste"
 
 msgid "Custom Match"
 msgstr "Özel Maç"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Özel Saniye"
@@ -2762,6 +2786,21 @@ msgstr "Bu bağımsız Django örneğinde, şu anda hiçbir yerel paket eklenmem
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Olay algılama, SIEM log analizi, içeride tutma, malware triyajı ve adli bilişim."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Resmi 400 kelimelik Codenames destesine dahil edilmiştir"
 
@@ -2944,6 +2983,9 @@ msgstr "Oyuncuyu At"
 
 msgid "Kick this player?"
 msgstr "Bu oyuncuyu atmak istiyor musunuz?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "ORTAK KELİMEYİ TAHMİN ETMEK İÇİN SON FIRSAT!"
@@ -3424,6 +3466,9 @@ msgstr "Hamle..."
 
 msgid "Movie"
 msgstr "Film"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Çok Cihazlı"
@@ -3932,6 +3977,9 @@ msgstr "Düzenleyici Kontrolleri"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Orijinal kamera RAW dosyası (CR3, ARW, NEF vb.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Diğer"
 
@@ -4037,6 +4085,9 @@ msgstr "İnceleme Bekliyor"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Sızma testi metodolojisi, ağ güvenliği değerlendirmeleri, zafiyet taraması."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Kişi & Karakter"
 
@@ -4120,6 +4171,9 @@ msgstr "#1'e yerleştir (En düşük)"
 
 msgid "Place on Timeline"
 msgstr "Zaman Çizelgesine Ekle"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Sade Köylü"
@@ -5114,6 +5168,9 @@ msgstr "Sabotajcı Kurt (Susturur &amp; Çalar)"
 msgid "Safe"
 msgstr "Güvenli"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Örnek Geçerli Cevaplar:"
 
@@ -5287,6 +5344,21 @@ msgstr "Sohbet etmek için bir oyuncu seçin"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Bu katılımcının hediye verilmemesi gereken kişiyi seçin (örn. eş, oda arkadaşı veya kardeş)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Zehirlemek için yaşayan oyuncuyu seçin"
@@ -5498,6 +5570,12 @@ msgstr "Gömülecek photologue galerisi slug'ı."
 msgid "Slug of the photologue photo to embed."
 msgstr "Gömülecek photologue fotoğrafının slug'ı."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Konuştu"
 
 msgid "Spoken word (optional)..."
 msgstr "Söylenen kelime (isteğe bağlı)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Casus Başı"
@@ -6125,6 +6206,9 @@ msgstr "Ortak Kelimeyi Buldular (Impostor Kazanır)"
 msgid "Thing"
 msgstr "Ney"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Hızlı düşün: geçerli bir cevap seç ama odadaki kimsenin aklına gelmeyecek bir şey olsun!"
 
@@ -6511,6 +6595,12 @@ msgstr "Bir oyuncunun yazım hatasını, yabancı kelimeyi veya sözlü cevabın
 
 msgid "Verb"
 msgstr "Fiil"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Dikey odak noktası: 0=üst, 50=orta, 100=alt."

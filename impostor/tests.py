@@ -858,3 +858,28 @@ class TestImpostorAIIntegration:
                 tf_path = tf.name
             proc = subprocess.run(["node", "--check", tf_path], capture_output=True, text=True)
             assert proc.returncode == 0, f"JS syntax error in impostor/game.html: {proc.stderr}"
+
+
+@pytest.mark.django_db
+def test_impostor_multi_category_selection_and_ui(client):
+    from impostor.word_pairs import pick_impostor_pair
+
+    pair = pick_impostor_pair(category=["food", "animal"], lang_code="en")
+    assert pair["category"] in ("food", "animal")
+
+    state, _players = _build_4p_room(poison_mode="undercover_blind")
+    update_settings(state, {"categories": ["food", "animal"], "show_category": True})
+    assert state["settings"]["categories"] == ["food", "animal"]
+    assert state["settings"]["show_category"] is True
+    assert state["settings"]["category"] == "all"
+
+    start_round(state)
+    assert state["current_pair"]["category"] in ("food", "animal")
+    view = get_sanitized_player_view(state)
+    assert view["current_category"] in ("food", "animal")
+    assert view["settings"]["categories"] == ["food", "animal"]
+
+    room = Room.objects.create(code="IMPMUL1", title="Impostor Multi", game_type="impostor")
+    html = client.get(reverse("gamerooms:impostor:play", kwargs={"code": room.code}) + "?name=Host").content.decode()
+    assert 'name="set-categories"' in html
+    assert "selectImpostorCategoryPreset(" in html

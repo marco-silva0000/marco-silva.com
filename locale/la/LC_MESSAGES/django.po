@@ -719,6 +719,9 @@ msgstr "Operarii et Magistri Exploratorum"
 msgid "Alive"
 msgstr "Vivus"
 
+msgid "All"
+msgstr "Omnia"
+
 msgid "All Active Rooms"
 msgstr "Omnia Conclavia Activa"
 
@@ -739,6 +742,9 @@ msgstr "Index et Stratagemma Omnium Officiorum"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Ductus et Tabula Memorialis Omnium Officiorum"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Omnia Tzemata (Indicium Categorias Ostende)"
@@ -814,6 +820,9 @@ msgstr "Coniectus Angelica (Magister Ludorum):"
 
 msgid "Animal"
 msgstr "Animal"
+
+msgid "Animals"
+msgstr "Animalia"
 
 msgid "Anonymous Informant"
 msgstr "Informator Anonymous"
@@ -1148,6 +1157,9 @@ msgstr "Categoria / Fasciculus:"
 msgid "Category Source Pack"
 msgstr "Categoria Source Fasciculus"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Categoria vel Promtio:"
 
@@ -1445,6 +1457,9 @@ msgstr "Electio Consensus: Accusa {name} et arcanum verbum eius revelare?"
 msgid "Content + UI"
 msgstr "Materia + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Ludus socialis temporis linearis cooperative: numeros secretos 1–100 conscribe, indicia thematic spectra da, permutationes cartae colloquere, et lineam temporis ordine ascendenti sine collisione revele!"
 
@@ -1544,6 +1559,9 @@ msgstr "Eventa calendaria crea vel innova secundum mandatum expresse in Telegram
 msgid "Create the First Lupus Room"
 msgstr "Creare Primum Conclave Lupi"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Algorithmi cryptographici, structura clavium publicarum (PKI), protokolla TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Curatum"
 
 msgid "Curated Deck"
 msgstr "Pactus Selectus"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Ordo Praesentis Pacti"
@@ -1603,6 +1624,9 @@ msgstr "Pectus Chartarum Proprium"
 
 msgid "Custom Match"
 msgstr "Certamen Personalizatum"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Secunda Propria"
@@ -2762,6 +2786,21 @@ msgstr "In hac singulari instance Django, nullum fasciculum locale nunc adhaeret
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Detectio incidentium, analysis logs SIEM, continmentum, triage malarum, et forensia digitalis."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "In officialibus quadringentorum verborum codices Codenames inclusum"
 
@@ -2944,6 +2983,9 @@ msgstr "Lusorem Expelle"
 
 msgid "Kick this player?"
 msgstr "Hunc ludentem expellere?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "NOVA OCCASIO VERBUM COMMUNE CONJECTARE!"
@@ -3424,6 +3466,9 @@ msgstr "Move..."
 
 msgid "Movie"
 msgstr "Pellicula"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Multi-Device"
@@ -3932,6 +3977,9 @@ msgstr "Controles Ordinantium"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Fasciculus RAW originalis machinae photographicae (CR3, ARW, NEF, etc.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Alia"
 
@@ -4037,6 +4085,9 @@ msgstr "Ad reviewum pendens"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Methodologia penetrationis testandi, aestimationes securitatis retis, scansiones vulnerabilitatum."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Persona et Persona Dramatis"
 
@@ -4120,6 +4171,9 @@ msgstr "Loca in #1 (Minime)"
 
 msgid "Place on Timeline"
 msgstr "In Tempore Lineam Delineare"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Simplex Incola"
@@ -5114,6 +5168,9 @@ msgstr "Lupus Sabotor (Obtundet &amp; Furatur)"
 msgid "Safe"
 msgstr "Tutus"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Exempla Responsionum Validorum:"
 
@@ -5287,6 +5344,21 @@ msgstr "Elige ludentem ad colloquium"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Elige quemquam huic participanti munus dare non debere (exempli gratia coniux, contubernalis, vel frater)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Elige viventem ludentem ad venenum"
@@ -5498,6 +5570,12 @@ msgstr "Clupea photologae galeriae inserendae."
 msgid "Slug of the photologue photo to embed."
 msgstr "Clupea photologi intra photologam inserendae."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Locutus Est"
 
 msgid "Spoken word (optional)..."
 msgstr "Oratio (optionale)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spymaster"
@@ -6125,6 +6206,9 @@ msgstr "Commune Verbum Intellexerunt (Impostor Vincit)"
 msgid "Thing"
 msgstr "Res"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Citò cogita: responde eligito quod validum est, sed quod nemo alius in camera excogitabit!"
 
@@ -6511,6 +6595,12 @@ msgstr "Typographiam ludentis, verbum externum, vel responsum orale directe in c
 
 msgid "Verb"
 msgstr "Verbum"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Punctum ardens perpendiculare: 0=summum, 50=medium, 100=imum."

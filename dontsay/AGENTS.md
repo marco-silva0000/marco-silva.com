@@ -42,6 +42,8 @@ In `get_sanitized_player_view`:
 
 ### 3. Fuzzy Clustering & AI Semantic Evaluation
 - Use `cluster_answer_keys` and `are_similar_answers` from `gamerooms.prompt_engine.evaluator` for deterministic typo/plural clustering.
+- `validate_player_answer()` deterministically accepts `sample_answers` (`curated_match`) AND deterministically rejects `invalid_answers` trap entries (`curated_reject`) with verified reasons before querying CT 104 AI. `evaluate_and_reveal_round()` passes `invalid_answers` to both `validate_player_answer()` and `evaluate_round_with_ai()` and keeps `curated_reject` over batch AI when `not force_ai`.
+- `get_next_prompt()` (both DB via `_pick_from_db(game_type="dontsay")` and static `GOLD_PROMPTS` + `smartn_dontsay_prompts.json` fallback) applies dual-axis `funnel` pacing: broad + `easy`/`medium` in early rounds, ramping to narrow/tight + `hard`/`very_hard` in late rounds (`round_num >= 7`).
 - When `ai_validation` is enabled, `evaluate_and_reveal_round` runs a single batched `evaluate_round_with_ai` call against CT 104 (`qwen4:35b` via `/v1/chat/completions` with `reasoning_effort="none"`, falling back to `/api/generate` and optional `GEMINI_API_KEY`) to validate answers, calibrate obscurity, detect semantic collisions (synonyms/abbreviations/cross-language equivalents when `ai_semantic_clash` is enabled), and produce a 1-line `ai_commentary`.
 - `ai_rejudge_round` rolls back `pre_round_scores` / `pre_round_eliminated` (stripped from `get_sanitized_player_view`) before recomputing, and returns `False` untouched if AI is offline.
 - `generate_ai_prompt` powers `ai_prompts` and `custom_theme` with automatic fallback to `get_next_prompt`.

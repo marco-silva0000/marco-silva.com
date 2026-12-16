@@ -63,10 +63,13 @@ THE_ME_ROTATIONS = (
     ("host_fixed", "Host is Always 'The ME'"),
 )
 
+ALL_PACK_IDS = tuple(pid for pid, _ in PACK_CHOICES if pid != "mix")
+
 DEFAULT_SETTINGS: dict[str, Any] = {
     "game_mode": "classic",  # "classic", "the_me", "oral_table"
     "the_me_rotation": "rotate",  # "rotate", "host_fixed"
-    "pack": "mix",  # "mix", "geo", "media", "food", "nature", "history", "weird"
+    "pack": "mix",  # Legacy single-pack key kept in sync with "packs"
+    "packs": list(ALL_PACK_IDS),  # Multi-pack selection: geo, media, food, nature, history, weird
     "max_rounds": 6,  # 0 = infinite / until 1 survivor or host ends
     "round_timer": 45,  # 30, 45, 60, 0 (untimed)
     "collision_mode": "classic",
@@ -79,6 +82,23 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "obscurity_bonus": True,
     "allow_generative_prompts": True,
 }
+
+
+def normalize_packs(raw_packs: Any = None, fallback_pack: str = "mix") -> list[str]:
+    """Normalize a pack list or legacy pack string to canonical Don't Say pack IDs."""
+    if isinstance(raw_packs, (list, tuple, set)):
+        cleaned = {str(p).strip().lower() for p in raw_packs if str(p).strip()}
+        if "mix" in cleaned:
+            return list(ALL_PACK_IDS)
+        ordered = [pid for pid in ALL_PACK_IDS if pid in cleaned]
+        if ordered:
+            return ordered
+        return list(ALL_PACK_IDS)
+
+    fb = str(fallback_pack or "mix").strip().lower()
+    if fb in ALL_PACK_IDS:
+        return [fb]
+    return list(ALL_PACK_IDS)
 
 
 def get_redis_client():
@@ -344,8 +364,13 @@ def update_settings(state: dict[str, Any], new_settings: dict[str, Any]) -> None
         cur["game_mode"] = str(new_settings["game_mode"])
     if "the_me_rotation" in new_settings and new_settings["the_me_rotation"] in dict(THE_ME_ROTATIONS):
         cur["the_me_rotation"] = str(new_settings["the_me_rotation"])
-    if "pack" in new_settings:
+    if "packs" in new_settings and isinstance(new_settings["packs"], (list, tuple, set)):
+        resolved = normalize_packs(new_settings["packs"])
+        cur["packs"] = resolved
+        cur["pack"] = resolved[0] if len(resolved) == 1 else "mix"
+    elif "pack" in new_settings:
         cur["pack"] = str(new_settings["pack"])
+        cur["packs"] = normalize_packs(None, cur["pack"])
     if "max_rounds" in new_settings:
         try:
             cur["max_rounds"] = max(0, min(30, int(new_settings["max_rounds"])))
@@ -398,7 +423,7 @@ def start_game(state: dict[str, Any]) -> bool:
 def _select_round_prompt(state: dict[str, Any], prefer_ai: bool = False) -> dict[str, Any]:
     """Select next round prompt, generating via AI when enabled or themed, with curated fallback."""
     settings = state.get("settings", DEFAULT_SETTINGS)
-    pack = settings.get("pack", "mix")
+    packs = normalize_packs(settings.get("packs"), settings.get("pack", "mix"))
     language = state.get("language", "en")
     allow_gen = settings.get("allow_generative_prompts", True)
     pacing_mode = settings.get("pacing_mode", "funnel")
@@ -410,7 +435,7 @@ def _select_round_prompt(state: dict[str, Any], prefer_ai: bool = False) -> dict
     prompt: Optional[dict[str, Any]] = None
     if prefer_ai or settings.get("ai_prompts") or custom_theme:
         prompt = generate_ai_prompt(
-            pack=pack,
+            pack=packs,
             language=language,
             pacing_mode=pacing_mode,
             round_num=round_num,
@@ -420,7 +445,7 @@ def _select_round_prompt(state: dict[str, Any], prefer_ai: bool = False) -> dict
 
     if prompt is None:
         prompt = get_next_prompt(
-            pack=pack,
+            pack=packs,
             language=language,
             used_ids=used_ids,
             allow_generative=allow_gen,
@@ -655,6 +680,7 @@ def _compute_round_results(
     prompt_text = prompt.get("display_text") or prompt.get("text", "")
     sample_answers = prompt.get("sample_answers", [])
     obscurity_examples = prompt.get("obscurity_examples", [])
+    invalid_answers = prompt.get("invalid_answers", [])
     settings = state.get("settings", DEFAULT_SETTINGS)
     language = state.get("language", "en")
     allow_obs = bool(settings.get("obscurity_bonus", True))
@@ -707,9 +733,10 @@ def _compute_round_results(
             obscurity_examples=obscurity_examples,
             use_ai=False,
             language=language,
+            invalid_answers=invalid_answers,
         )
         fast_evaluated[ckey] = fast_val
-        if force_ai or (use_ai and fast_val.get("source") not in ("empty", "curated_match")):
+        if force_ai or (use_ai and fast_val.get("source") not in ("empty", "curated_match", "curated_reject")):
             keys_to_ai.append((ckey, sample_rep))
 
     # 3. Single-call batched AI Judge (evaluations + semantic collisions + witty commentary)
@@ -737,6 +764,7 @@ def _compute_round_results(
                 detect_semantic_clashes=ai_semantic_clash,
                 the_me_key=the_me_key or None,
                 the_me_raw=the_me_raw or None,
+                invalid_answers=invalid_answers,
             )
 
     if batch_res is not None:
@@ -773,7 +801,7 @@ def _compute_round_results(
         batch_evals = batch_res.get("evaluations") or {}
         for ckey in grouped_by_key:
             fast_val = fast_evaluated.get(ckey)
-            if not force_ai and fast_val and fast_val.get("source") == "curated_match":
+            if not force_ai and fast_val and fast_val.get("source") in ("curated_match", "curated_reject"):
                 evaluated_keys[ckey] = fast_val
             elif ckey in batch_evals:
                 evaluated_keys[ckey] = batch_evals[ckey]
@@ -796,6 +824,7 @@ def _compute_round_results(
                     timeout=3.0,
                     language=language,
                     force_ai=force_ai,
+                    invalid_answers=invalid_answers,
                 )
 
             with ThreadPoolExecutor(max_workers=min(4, len(keys_to_ai))) as executor:
@@ -1326,6 +1355,7 @@ def ai_arbitrate_answer(state: dict[str, Any], player_id: str) -> bool:
         timeout=8.0,
         language=language,
         force_ai=True,
+        invalid_answers=prompt.get("invalid_answers", []),
     )
 
     old_pts = p_res.get("points_awarded", 0)
@@ -1431,6 +1461,7 @@ def ai_rejudge_round(state: dict[str, Any]) -> bool:
         the_me_key=the_me_key or None,
         the_me_raw=the_me_raw or None,
         timeout=10.0,
+        invalid_answers=prompt.get("invalid_answers", []),
     )
     if batch_res is None:
         return False
@@ -1725,6 +1756,7 @@ def ai_check_oral_answers(state: dict[str, Any], spoken_answers: dict[str, str])
     prompt_text = prompt.get("display_text") or prompt.get("text", "")
     sample_answers = prompt.get("sample_answers", [])
     obscurity_examples = prompt.get("obscurity_examples", [])
+    invalid_answers = prompt.get("invalid_answers", [])
     settings = state.get("settings", DEFAULT_SETTINGS)
     fuzzy_clash = bool(settings.get("fuzzy_clash", True))
     ai_semantic_clash = bool(settings.get("ai_semantic_clash", True))
@@ -1755,6 +1787,7 @@ def ai_check_oral_answers(state: dict[str, Any], spoken_answers: dict[str, str])
         obscurity_examples=obscurity_examples,
         detect_semantic_clashes=ai_semantic_clash,
         timeout=8.0,
+        invalid_answers=invalid_answers,
     )
 
     ai_used = batch_res is not None
@@ -1786,6 +1819,7 @@ def ai_check_oral_answers(state: dict[str, Any], spoken_answers: dict[str, str])
             obscurity_examples=obscurity_examples,
             use_ai=False,
             language=language,
+            invalid_answers=invalid_answers,
         )
         is_valid = bool(val_info.get("valid", True))
         is_obs = bool(val_info.get("is_obscure", False))
@@ -1938,6 +1972,11 @@ def get_sanitized_player_view(state: dict[str, Any], viewer: Optional[str] = Non
     }
 
     # Available prompt packs metadata for host lobby
+    if isinstance(view.get("settings"), dict):
+        view["settings"]["packs"] = normalize_packs(
+            view["settings"].get("packs"),
+            view["settings"].get("pack", "mix"),
+        )
     view["available_packs"] = [{"id": pid, "label": label} for pid, label in PACK_CHOICES]
     view["available_game_modes"] = [{"id": gid, "label": glbl} for gid, glbl in GAME_MODES]
     view["available_the_me_rotations"] = [{"id": rid, "label": rlbl} for rid, rlbl in THE_ME_ROTATIONS]

@@ -129,7 +129,17 @@ CURATED_IMPOSTOR_PAIRS: list[tuple[str, str, str, str]] = [
     ("Wrestling", "Sprint", "Medal", "sport"),
 ]
 
+THEME_CATEGORIES = ("no_theme", "food", "animal", "thing", "place", "person", "movie", "sport")
 CATEGORIES = ("no_theme", "all", "food", "animal", "thing", "place", "person", "movie", "sport")
+
+
+def get_category_pair_counts() -> dict[str, int]:
+    """Return pair counts per theme category in CURATED_IMPOSTOR_PAIRS."""
+    counts: dict[str, int] = {}
+    for _c, _p, _l, cat in CURATED_IMPOSTOR_PAIRS:
+        counts[cat] = counts.get(cat, 0) + 1
+    return counts
+
 
 _LEXICON_PATH = Path(__file__).resolve().parent.parent / "emojinary" / "data" / "wiktionary_lexicon.json"
 
@@ -242,7 +252,7 @@ def localize_impostor_pair(
 
 
 def pick_impostor_pair(
-    category: str = "all",
+    category: str | list[str] | tuple[str, ...] | set[str] = "all",
     lang_code: str = "en",
     used_pairs: Optional[list[str]] = None,
     custom_deck: Optional[list[dict[str, Any]]] = None,
@@ -260,12 +270,19 @@ def pick_impostor_pair(
             author_name=card.get("author_name"),
         )
 
-    cat = (category or "no_theme").strip().lower()
     used_set = set(used_pairs or [])
-    if cat in ("no_theme", "all"):
-        pool = list(CURATED_IMPOSTOR_PAIRS)
+    if isinstance(category, (list, tuple, set)):
+        selected = {str(c).strip().lower() for c in category if str(c).strip()}
+        if not selected or "all" in selected:
+            pool = list(CURATED_IMPOSTOR_PAIRS)
+        else:
+            pool = [p for p in CURATED_IMPOSTOR_PAIRS if p[3] in selected]
     else:
-        pool = [p for p in CURATED_IMPOSTOR_PAIRS if p[3] == cat]
+        cat = (category or "no_theme").strip().lower()
+        if cat in ("no_theme", "all"):
+            pool = list(CURATED_IMPOSTOR_PAIRS)
+        else:
+            pool = [p for p in CURATED_IMPOSTOR_PAIRS if p[3] == cat]
     if not pool:
         pool = list(CURATED_IMPOSTOR_PAIRS)
 

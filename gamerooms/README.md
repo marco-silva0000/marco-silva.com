@@ -25,7 +25,11 @@ Centralized question and prompt deck.
 - `translations` (*JSONField*): Keyed dictionary `{lang_code: translated_text}`.
 - `domain` (*CharField*): `mix`, `geo`, `media`, `food`, `nature`, `history`, `weird`, `custom`.
 - `cardinality_bracket` (*CharField*): `broad` ($N \ge 18$), `medium` ($10 \le N \le 22$), `tight` ($4 \le N \le 12$), `narrow` ($N \le 8$).
-- `sample_answers` (*JSONField*): Canonical answer list for automated evaluation.
+- `difficulty` (*CharField*): `easy`, `medium`, `hard`, `very_hard` — paired with `cardinality_bracket` for dual-axis `funnel` escalation.
+- `sample_answers` (*JSONField*): Canonical valid answer list for automated evaluation (`curated_match`).
+- `obscurity_examples` (*JSONField*): Verified uncommon valid answers for obscurity bonus calibration.
+- `invalid_answers` (*JSONField*): Verified trap/invalid answers (`[{answer, reason}]`) for deterministic rejection (`curated_reject`).
+- `source_smartn_id` (*CharField*): Originating SmartN card identifier for prompts converted via `scripts/convert_smartn_to_dontsay.py`.
 - `status` (*CharField*): `approved`, `pending_review`, `rejected`, `archived`.
 - `times_used` (*PositiveIntegerField*): Frequency counter for deck balancing.
 

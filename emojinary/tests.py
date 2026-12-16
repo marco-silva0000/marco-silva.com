@@ -595,3 +595,34 @@ def test_game_template_editable_emoji_field_and_complete_categories(clean_room):
     assert "emoji-macro-feedback" in html
     for cat in ('"👑":', '"🔣":', '"🏳️":'):
         assert cat in html
+
+
+def test_game_template_multi_category_checkboxes_and_ws_sync(clean_room):
+    client = Client()
+    play_url = reverse("gamerooms:emojinary:play", kwargs={"code": clean_room.code})
+    html = client.get(f"{play_url}?name=Marco").content.decode()
+    assert 'name="set-categories"' in html
+    assert "selectEmojinaryCatPreset(" in html
+    for cat in ("movie", "tvshow", "song", "phrase", "thing", "animal", "food", "person", "place", "action"):
+        assert f'value="{cat}"' in html
+
+    delete_game(clean_room.code)
+
+    async def _run():
+        host = WebsocketCommunicator(application, f"/ws/emojinary/{clean_room.code}/")
+        assert (await host.connect())[0]
+        await host.send_json_to({"action": "join", "name": "Alice"})
+        join_msg = await host.receive_json_from(timeout=3)
+        while join_msg.get("settings") is None or not await host.receive_nothing(timeout=0.05):
+            if await host.receive_nothing(timeout=0.05):
+                break
+            join_msg = await host.receive_json_from(timeout=3)
+
+        await host.send_json_to({"action": "settings", "categories": ["food", "animal"]})
+        msg = await host.receive_json_from(timeout=3)
+        while (msg.get("settings") or {}).get("categories") != ["food", "animal"]:
+            msg = await host.receive_json_from(timeout=3)
+        assert msg["settings"]["categories"] == ["food", "animal"]
+        await host.disconnect()
+
+    async_to_sync(_run)()

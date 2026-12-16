@@ -719,6 +719,9 @@ msgstr "აგენტები და Spymaster-ები"
 msgid "Alive"
 msgstr "Ცოცხალი"
 
+msgid "All"
+msgstr "Ყველა"
+
 msgid "All Active Rooms"
 msgstr "ყველა აქტიური ოთახი"
 
@@ -739,6 +742,9 @@ msgstr "ყველა როლის კატალოგი და სტ�
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "ყველა როლის გზამკვლევი და შპარგალკა"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "ყველა თემა (კატეგორიის მინიშნების ჩვენება)"
@@ -814,6 +820,9 @@ msgstr "ანგელის ვარაუდი (GM):"
 
 msgid "Animal"
 msgstr "ცხოველი"
+
+msgid "Animals"
+msgstr "Ცხოველები"
 
 msgid "Anonymous Informant"
 msgstr "ანონიმური ინფორმატორი"
@@ -1148,6 +1157,9 @@ msgstr "კატეგორია / პაკეტი:"
 msgid "Category Source Pack"
 msgstr "კატეგორიის წყარო პაკეტი"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "კატეგორია ან მოწოდება:"
 
@@ -1445,6 +1457,9 @@ msgstr "კონსენსუსის არჩევანი: დაად
 msgid "Content + UI"
 msgstr "შინაარსი + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "კოოპერატიული დროის ღერძის პარტიული თამაში: შეადგინეთ ფარული ნომრები 1–100, მიეცით თემატური სპექტრალური სიგნალები, მოლაპარაკება ბარათების გაცვლაზე და გამოავლინეთ დროის ღერძი ზრდადობით შეჯახების გარეშე!"
 
@@ -1544,6 +1559,9 @@ msgstr "კალენდარული事件ების შექმნა �
 msgid "Create the First Lupus Room"
 msgstr "პირველი Lupus ოთახის შექმნა"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "კრიპტოგრაფიული ალგორითმები, საზოგადო საკვანძო ინფრასტრუქტურა (PKI), TLS/SSL პროტოკოლები."
 
@@ -1567,6 +1585,9 @@ msgstr "შერჩეული"
 
 msgid "Curated Deck"
 msgstr "შერჩეული თარგი"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "მიმდინარე თარგის სია"
@@ -1603,6 +1624,9 @@ msgstr "მორგებული დასტა"
 
 msgid "Custom Match"
 msgstr "მომწოდებული მატჩი"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "მორგებული წამები"
@@ -2762,6 +2786,21 @@ msgstr "ამ დამოუკიდებელ Django ინსტანც
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "ინციდენტების აღმოჩენა, SIEM ლოგების ანალიზი, იზოლაცია, მალვერის ტრიაჟი და ციფრული ფორენსიკა."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "ჩართულია ოფიციალურ 400-სიტყვიან Codenames თარგში"
 
@@ -2944,6 +2983,9 @@ msgstr "მოთამაშის გამორიცხვა"
 
 msgid "Kick this player?"
 msgstr "ამ მოთამაშის გავარვანება?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "ბოლო შანსი გამოიცნოთ საერთო სიტყვა!"
@@ -3424,6 +3466,9 @@ msgstr "გადაადგილება..."
 
 msgid "Movie"
 msgstr "ფილმი"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "მრავალი მოწყობილობა"
@@ -3932,6 +3977,9 @@ msgstr "ორგანიზატორის კონტროლები"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "კამერის ორიგინალი RAW ფაილი (CR3, ARW, NEF, ა.შ.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "სხვა"
 
@@ -4037,6 +4085,9 @@ msgstr "განხილვის მოლოდინში"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "პენეტრაციული ტესტირების მეთოდოლოგია, ქსელური უსაფრთხოების შეფასება, სისუსტეების სკანირება."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "პერსონაჟი და სიმბოლო"
 
@@ -4120,6 +4171,9 @@ msgstr "განთავსება #1-ზე (უმნიშვნელო
 
 msgid "Place on Timeline"
 msgstr "მოთავსება დროის სკალაზე"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "მარტივი სოფლელი"
@@ -5114,6 +5168,9 @@ msgstr "საბოტაჟის მგელი (დუმებს &amp; �
 msgid "Safe"
 msgstr "უსაფრთხო"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "მოქმედი პასუხების ნიმუშები:"
 
@@ -5287,6 +5344,21 @@ msgstr "აირჩიეთ მოთამაშე ჩატისთვი�
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "აირჩიეთ ნებისმიერი პირი, ვისაც ეს მონაწილე წვლილს არ უნდა აძლევდეს (მაგ. მეუღლე, თანამცხოვრე ან დამ/და)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "აირჩიეთ ცოცხალი მოთამაშე შხამისთვის"
@@ -5498,6 +5570,12 @@ msgstr "Photologue გალერეის slug ჩასასმელად.
 msgid "Slug of the photologue photo to embed."
 msgstr "Photologue ფოტოს slug ჩასასმელად."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "თქვა"
 
 msgid "Spoken word (optional)..."
 msgstr "თქმული სიტყვა (სურვილისამებრ)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spymaster"
@@ -6125,6 +6206,9 @@ msgstr "მათ იპოვეს საერთო სიტყვა (ი�
 msgid "Thing"
 msgstr "რამე"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "ფრქვიანად იფიქრეთ: აირჩიეთ პასუხი, რომელიც სწორია, მაგრამ ოთახში დანარჩენი ვერავინ იფიქრებს!"
 
@@ -6511,6 +6595,12 @@ msgstr "დაადასტურეთ მოთამაშის შეც�
 
 msgid "Verb"
 msgstr "Ზმნა"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "ვერტიკალური ფოკუსური წერტილი: 0=ზემოთ, 50=ცენტრი, 100=ქვემოთ."

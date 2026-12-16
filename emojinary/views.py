@@ -60,7 +60,7 @@ def game_play(request, code):
             player["connected"] = True
             save_game(code, state)
         else:
-            state, player, _ = add_player(
+            state, player, _created = add_player(
                 state,
                 name=name,
                 token=token,

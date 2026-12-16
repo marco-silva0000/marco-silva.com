@@ -23,6 +23,8 @@ from website.version import VERSION_COUNTER
 
 from .categories import (
     CATEGORY_PACKS,
+    DEFAULT_CATEGORY_PACKS,
+    SELECTABLE_CATEGORY_PACKS,
     get_sample_db_words,
     is_word_in_db,
     normalize_answer,
@@ -49,7 +51,8 @@ CLASH_RULES = (
 DEFAULT_SETTINGS: dict[str, Any] = {
     "max_rounds": 8,  # 0 = infinite (until host ends)
     "round_timer": 30,
-    "category_pack": "mix",
+    "category_pack": "mix",  # Legacy single-pack key kept in sync with "category_packs"
+    "category_packs": list(DEFAULT_CATEGORY_PACKS),  # Multi-pack: database, party, spicy, custom
     "stop_mode": "countdown_on_first",
     "stop_countdown": 10,
     "clash_rule": "shared",
@@ -61,6 +64,23 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "ai_categories": False,
     "custom_theme": "",
 }
+
+
+def normalize_category_packs(raw_packs: Any = None, fallback_pack: str = "mix") -> list[str]:
+    """Normalize multi-select category_packs or legacy category_pack string."""
+    if isinstance(raw_packs, (list, tuple, set)):
+        cleaned = {str(p).strip().lower() for p in raw_packs if str(p).strip()}
+        if "mix" in cleaned:
+            return list(DEFAULT_CATEGORY_PACKS)
+        ordered = [pid for pid in SELECTABLE_CATEGORY_PACKS if pid in cleaned]
+        if ordered:
+            return ordered
+        return list(DEFAULT_CATEGORY_PACKS)
+
+    fb = str(fallback_pack or "mix").strip().lower()
+    if fb in SELECTABLE_CATEGORY_PACKS:
+        return [fb]
+    return list(DEFAULT_CATEGORY_PACKS)
 
 
 def _get_redis():
@@ -395,8 +415,13 @@ def update_settings(state: dict[str, Any], raw: dict[str, Any]) -> dict[str, Any
             s["round_timer"] = max(0, min(180, int(raw["round_timer"])))
         except (ValueError, TypeError):
             pass
-    if "category_pack" in raw and raw["category_pack"] in CATEGORY_PACKS:
+    if "category_packs" in raw and isinstance(raw["category_packs"], (list, tuple, set)):
+        resolved = normalize_category_packs(raw["category_packs"])
+        s["category_packs"] = resolved
+        s["category_pack"] = resolved[0] if len(resolved) == 1 else "mix"
+    elif "category_pack" in raw and raw["category_pack"] in CATEGORY_PACKS:
         s["category_pack"] = raw["category_pack"]
+        s["category_packs"] = normalize_category_packs(None, s["category_pack"])
     if "stop_mode" in raw and raw["stop_mode"] in STOP_MODES:
         s["stop_mode"] = raw["stop_mode"]
     if "stop_countdown" in raw:
@@ -493,8 +518,9 @@ def start_round(
 
     s = state.get("settings", DEFAULT_SETTINGS)
     lang = state.get("language", "en")
+    packs = normalize_category_packs(s.get("category_packs"), s.get("category_pack", "mix"))
     cat, letter = pick_category_and_letter(
-        pack=s.get("category_pack", "mix"),
+        pack=packs,
         lang_code=lang,
         used_categories=state.get("used_categories", []),
         custom_categories=state.get("custom_categories", []),
@@ -507,7 +533,7 @@ def start_round(
     custom_theme = str(s.get("custom_theme") or "").strip()
     if not forced_category and (s.get("ai_categories") or custom_theme):
         ai_cat = generate_stop_ai_category(
-            pack=s.get("category_pack", "mix"),
+            pack=packs,
             language=lang,
             used_titles=list(state.get("used_category_titles", [])),
             custom_theme=custom_theme,
@@ -1434,6 +1460,12 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: Optional[str]) -
     timer_ends_at = state.get("timer_ends_at")
     remaining = max(0, int(round(timer_ends_at - now))) if timer_ends_at else None
 
+    cfg_out = copy.deepcopy(state.get("settings", DEFAULT_SETTINGS))
+    cfg_out["category_packs"] = normalize_category_packs(
+        cfg_out.get("category_packs"),
+        cfg_out.get("category_pack", "mix"),
+    )
+
     return {
         "type": "state_sync",
         "version": VERSION_COUNTER,
@@ -1445,7 +1477,7 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: Optional[str]) -
         "phase": phase,
         "started": bool(state.get("started")),
         "round_num": int(state.get("round_num", 0)),
-        "settings": state.get("settings", DEFAULT_SETTINGS),
+        "settings": cfg_out,
         "me": {
             "id": viewer["id"] if viewer else None,
             "name": viewer["name"] if viewer else None,

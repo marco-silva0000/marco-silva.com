@@ -719,6 +719,9 @@ msgstr "Agenci i Szefowie wywiadu"
 msgid "Alive"
 msgstr "Przy życiu"
 
+msgid "All"
+msgstr "Wszystko"
+
 msgid "All Active Rooms"
 msgstr "Wszystkie aktywne pokoje"
 
@@ -739,6 +742,9 @@ msgstr "Katalog wszystkich ról i strategia"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Przewodnik po wszystkich rolach i ściąga"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Wszystkie tematy (pokaż podpowiedź kategorii)"
@@ -814,6 +820,9 @@ msgstr "Zgadnięcie anioła (Mistrz gry):"
 
 msgid "Animal"
 msgstr "Zwierzę"
+
+msgid "Animals"
+msgstr "Zwierzęta"
 
 msgid "Anonymous Informant"
 msgstr "Anonimowy informator"
@@ -1148,6 +1157,9 @@ msgstr "Kategoria / Paczka:"
 msgid "Category Source Pack"
 msgstr "Pakiet źródłowy kategorii"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategoria lub prompt:"
 
@@ -1445,6 +1457,9 @@ msgstr "Wybór konsensusu: Oskarżyć {name} i ujawnić jego tajne słowo?"
 msgid "Content + UI"
 msgstr "Treść + Interfejs"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Kooperacyjna gra imprezowa osadzona w czasie: tworzcie potajemnie liczby 1–100, dawajcie tematyczne wskazania ze spektrum, negocjujcie wymiany kart i odkryjcie oś czasu rosnąco bez kolizji!"
 
@@ -1544,6 +1559,9 @@ msgstr "Twórz lub aktualizuj wydarzenia w kalendarzu na Twoje wyraźne poleceni
 msgid "Create the First Lupus Room"
 msgstr "Utwórz pierwszy pokój Lupus"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Algorytmy kryptograficzne, infrastruktura klucza publicznego (PKI), protokoły TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Wyselekcjonowane"
 
 msgid "Curated Deck"
 msgstr "Wyselekcjonowana talia"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Obecny skład talii"
@@ -1603,6 +1624,9 @@ msgstr "Talia niestandardowa"
 
 msgid "Custom Match"
 msgstr "Niestandardowy mecz"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Niestandardowe sekundy"
@@ -2762,6 +2786,21 @@ msgstr "W tej samodzielnej instancji Django nie jest obecnie dołączony żadny 
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Wykrywanie incydentów, analiza logów SIEM, contained, triage malware i cyfrowa forensyka."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Zawarty w oficjalnej talii Codenames ze 400 słowami"
 
@@ -2944,6 +2983,9 @@ msgstr "Wyrzuć gracza"
 
 msgid "Kick this player?"
 msgstr "Wyrzucić tego gracza?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "OSTATNIA SZANSA, ABY ZGADNĄĆ WSPÓLNE SŁOWO!"
@@ -3424,6 +3466,9 @@ msgstr "Przenieś..."
 
 msgid "Movie"
 msgstr "Film"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Wiele urządzeń"
@@ -3932,6 +3977,9 @@ msgstr "Kontrolki organizatora"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Oryginalny plik RAW z aparatu (CR3, ARW, NEF itp.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Inne"
 
@@ -4037,6 +4085,9 @@ msgstr "Oczekuje na przegląd"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Metodyka testów penetracyjnych, oceny bezpieczeństwa sieci, skanowanie podatności."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Postać i postać fikcyjna"
 
@@ -4120,6 +4171,9 @@ msgstr "Miejsce #1 (najniższe)"
 
 msgid "Place on Timeline"
 msgstr "Umieść na osi czasu"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Zwykły mieszkaniec"
@@ -5114,6 +5168,9 @@ msgstr "Sabotażowy Wilk (Wycisza &amp; Kradnie)"
 msgid "Safe"
 msgstr "Bezpieczny"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Przykłady poprawnych odpowiedzi:"
 
@@ -5287,6 +5344,21 @@ msgstr "Wybierz gracza, z którym chcesz czatować"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Wskaż osobę, której ten uczestnik NIE może zostać przypisany do obdarowania (np. małżonek, współlokator lub rodzeństwo)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Wybierz żywego gracza do zatrucia"
@@ -5498,6 +5570,12 @@ msgstr "Slug galerii photologue do osadzenia."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug zdjęcia photologue do osadzenia."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Mówca"
 
 msgid "Spoken word (optional)..."
 msgstr "Utwór mówiony (opcjonalnie)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spymaster"
@@ -6125,6 +6206,9 @@ msgstr "Zgadli wspólne słowo (Impostor wygrywa)"
 msgid "Thing"
 msgstr "Rzecz"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Myśl szybko: wybierz poprawną odpowiedź, na którą nikt inny w pokoju nie wpadnie!"
 
@@ -6511,6 +6595,12 @@ msgstr "Zatwierdź bezpośrednio literówkę, obce słowo lub ustną odpowiedź 
 
 msgid "Verb"
 msgstr "Czasownik"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Pionowy punkt ostrości: 0=góra, 50=środek, 100=dół."

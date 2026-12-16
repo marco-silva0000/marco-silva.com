@@ -719,6 +719,9 @@ msgstr "Агенти та Капітани"
 msgid "Alive"
 msgstr "Живий"
 
+msgid "All"
+msgstr "Всі"
+
 msgid "All Active Rooms"
 msgstr "Усі активні кімнати"
 
@@ -739,6 +742,9 @@ msgstr "Каталог усіх ролей та стратегія"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Посібник із усіма ролями та довідкова таблиця"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Усі теми (показати підказку категорії)"
@@ -814,6 +820,9 @@ msgstr "Вгадка Янгола (ГМ):"
 
 msgid "Animal"
 msgstr "Тварина"
+
+msgid "Animals"
+msgstr "Тварини"
 
 msgid "Anonymous Informant"
 msgstr "Анонімний інформатор"
@@ -1148,6 +1157,9 @@ msgstr "Категорія / Набір:"
 msgid "Category Source Pack"
 msgstr "Набір джерела категорій"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Категорія або підказка:"
 
@@ -1445,6 +1457,9 @@ msgstr "Вибір консенсусу: Звинуватити {name} та ро
 msgid "Content + UI"
 msgstr "Вміст + інтерфейс"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Кооперативна вечірній гра на час: пишіть секретні числа 1–100, давайте тематичні підказки-спектри, домовляйтеся про обмін картками та розкривайте часову шкалу в порядку зростання без конфліктів!"
 
@@ -1544,6 +1559,9 @@ msgstr "Створювати або оновлювати події календ
 msgid "Create the First Lupus Room"
 msgstr "Створити першу кімнату Lupus"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Криптографічні алгоритми, інфраструктура відкритих ключів (PKI), протоколи TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Кураторське"
 
 msgid "Curated Deck"
 msgstr "Отібрана колода"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Поточний склад колоди"
@@ -1603,6 +1624,9 @@ msgstr "Власна колода"
 
 msgid "Custom Match"
 msgstr "Користувацький матч"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Власні секунди"
@@ -2762,6 +2786,21 @@ msgstr "У цьому окремому екземплярі Django наразі 
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Виявлення інцидентів, аналіз журналів SIEM, локалізація загрози, сортування шкідливого ПЗ та цифрова криміналістика."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Включено до офіційної колоди Codenames на 400 слів"
 
@@ -2944,6 +2983,9 @@ msgstr "Вигнати гравця"
 
 msgid "Kick this player?"
 msgstr "Вигнати цього гравця?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "ОСТАННІЙ ШАНС ВГАДАТИ СПІЛЬНЕ СЛОВО!"
@@ -3424,6 +3466,9 @@ msgstr "Хід..."
 
 msgid "Movie"
 msgstr "Фільм"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Кілька пристроїв"
@@ -3932,6 +3977,9 @@ msgstr "Керування організатора"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Оригінальний RAW-файл камери (CR3, ARW, NEF тощо)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Інше"
 
@@ -4037,6 +4085,9 @@ msgstr "Очікує перевірки"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Методологія тестування на вразливість, оцінка мережевої безпеки, сканування вразливостей."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Особа та персонаж"
 
@@ -4120,6 +4171,9 @@ msgstr "Місце #1 (найнижче)"
 
 msgid "Place on Timeline"
 msgstr "Розмістити на шкалі часу"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Звичайний селянин"
@@ -5114,6 +5168,9 @@ msgstr "Вовк-саботажник (заглушає та краде)"
 msgid "Safe"
 msgstr "Безпечно"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Приклади допустимих відповідей:"
 
@@ -5287,6 +5344,21 @@ msgstr "Виберіть гравця для чату"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Виберіть будь-кого, кому цей учасник НЕ повинен дарувати подарунок (наприклад, подружжя, співмешканець чи брат/сестра)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Виберіть живого гравця для отруєння"
@@ -5498,6 +5570,12 @@ msgstr "Slug галереї фото blog для вбудовування."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug фото photo blog для вбудовування."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Промовив"
 
 msgid "Spoken word (optional)..."
 msgstr "Усне рід (необов'язково)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Капітан шпигунів"
@@ -6125,6 +6206,9 @@ msgstr "Вони вгадали спільне слово (Шахрай пере
 msgid "Thing"
 msgstr "Річ"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Думай швидко: обери відповідь, яка є правильною, але її не згадає ніхто інший у кімнаті!"
 
@@ -6511,6 +6595,12 @@ msgstr "Перевірте друкарську помилку гравця, і�
 
 msgid "Verb"
 msgstr "Дієслово"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Вертикальна точка фокусу: 0=верх, 50=центр, 100=низ."

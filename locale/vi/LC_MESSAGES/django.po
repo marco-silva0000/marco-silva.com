@@ -719,6 +719,9 @@ msgstr "Điệp viên & Đội trưởng mật vụ"
 msgid "Alive"
 msgstr "Sống"
 
+msgid "All"
+msgstr "Tất cả"
+
 msgid "All Active Rooms"
 msgstr "Tất cả phòng đang hoạt động"
 
@@ -739,6 +742,9 @@ msgstr "Danh mục tất cả vai trò & chiến lược"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Hướng dẫn tất cả vai trò & bảng tra cứu"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Tất cả chủ đề (hiện gợi ý danh mục)"
@@ -813,6 +819,9 @@ msgid "Angel Guess (GM):"
 msgstr "Đoán của Thiên thần (GM):"
 
 msgid "Animal"
+msgstr "Động vật"
+
+msgid "Animals"
 msgstr "Động vật"
 
 msgid "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "Danh mục / Gói:"
 msgid "Category Source Pack"
 msgstr "Gói nguồn danh mục"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Danh mục hoặc gợi ý:"
 
@@ -1445,6 +1457,9 @@ msgstr "Chọn theo đồng thuận: Buộc tội {name} và tiết lộ từ b�
 msgid "Content + UI"
 msgstr "Nội dung + Giao diện"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Trò chơi tiệc hợp tác về dòng thời gian: soạn số bí mật 1–100, đưa gợi ý phổ chủ đề, đàm phán đổi thẻ và công bố dòng thời gian theo thứ tự tăng dần mà không xung đột!"
 
@@ -1544,6 +1559,9 @@ msgstr "Tạo hoặc cập nhật sự kiện lịch theo yêu cầu rõ ràng c
 msgid "Create the First Lupus Room"
 msgstr "Tạo phòng Lupus đầu tiên"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Thuật toán mật mã, hạ tầng khóa công khai (PKI), giao thức TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Tuyển chọn"
 
 msgid "Curated Deck"
 msgstr "Bộ bài được tuyển chọn"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Danh sách bộ bài hiện tại"
@@ -1603,6 +1624,9 @@ msgstr "Bộ bài tùy chỉnh"
 
 msgid "Custom Match"
 msgstr "Trận đấu tùy chỉnh"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Số giây tùy chỉnh"
@@ -2762,6 +2786,21 @@ msgstr "Trong phiên bản Django độc lập này, hiện không có gói cụ
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Phát hiện sự cố, phân tích nhật ký SIEM, kiểm soát, phân loại phần mềm độc hại và pháp số kỹ thuật số."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Có trong bộ bài Codenames chính thức 400 từ"
 
@@ -2944,6 +2983,9 @@ msgstr "Đá người chơi"
 
 msgid "Kick this player?"
 msgstr "Đuổi người chơi này?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "CƠ HỘI CUỐI CÙNG ĐỂ ĐOÁN TỪ CHUNG!"
@@ -3424,6 +3466,9 @@ msgstr "Di chuyển..."
 
 msgid "Movie"
 msgstr "Phim"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Nhiều thiết bị"
@@ -3932,6 +3977,9 @@ msgstr "Điều khiển Tổ chức"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Tệp ảnh RAW gốc từ máy ảnh (CR3, ARW, NEF, v.v.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Khác"
 
@@ -4037,6 +4085,9 @@ msgstr "Đang chờ xem xét"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Phương pháp kiểm tra xâm nhập, đánh giá bảo mật mạng, quét lỗ hổng."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Người & Nhân vật"
 
@@ -4120,6 +4171,9 @@ msgstr "Vị trí #1 (Thấp nhất)"
 
 msgid "Place on Timeline"
 msgstr "Đặt trên dòng thời gian"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Dân thường"
@@ -5114,6 +5168,9 @@ msgstr "Sói phá hoại (Vô hiệu &amp; Đánh cắp)"
 msgid "Safe"
 msgstr "An toàn"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Ví dụ câu trả lời hợp lệ:"
 
@@ -5287,6 +5344,21 @@ msgstr "Chọn một người chơi để trò chuyện"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Chọn bất kỳ ai mà người tham gia này KHÔNG nên được gán tặng quà (ví dụ: vợ/chồng, người ở cùng hoặc anh chị em)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Chọn người chơi còn sống để hạ độc"
@@ -5498,6 +5570,12 @@ msgstr "Slug của thư viện ảnh photologue để nhúng."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug của ảnh photologue để nhúng."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Đã phát biểu"
 
 msgid "Spoken word (optional)..."
 msgstr "Nói theo lời (tùy chọn)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Chỉ huy điệp viên"
@@ -6125,6 +6206,9 @@ msgstr "Họ đã đoán ra từ chung (Kẻ Giả Mạo thắng)"
 msgid "Thing"
 msgstr "Vật"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Suy nghĩ nhanh: chọn một câu trả lời hợp lệ nhưng không ai khác trong phòng nghĩ ra được!"
 
@@ -6511,6 +6595,12 @@ msgstr "Xác nhận lỗi chính tả, từ nước ngoài hoặc câu trả l�
 
 msgid "Verb"
 msgstr "Động từ"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Tiêu điểm dọc: 0=trên cùng, 50=giữa, 100=dưới cùng."

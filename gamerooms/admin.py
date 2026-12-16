@@ -9,7 +9,9 @@ class GamePromptAdmin(admin.ModelAdmin):
     list_display = (
         "prompt_id",
         "text_preview",
+        "game_type",
         "domain",
+        "difficulty",
         "status_badge",
         "bracket_badge",
         "source",
@@ -20,7 +22,9 @@ class GamePromptAdmin(admin.ModelAdmin):
     )
     list_filter = (
         "status",
+        "game_type",
         "domain",
+        "difficulty",
         "cardinality_bracket",
         "source",
         "is_active",
@@ -28,6 +32,7 @@ class GamePromptAdmin(admin.ModelAdmin):
     )
     search_fields = (
         "prompt_id",
+        "source_smartn_id",
         "text",
         "submitter_name",
         "submitter_room",
@@ -42,6 +47,7 @@ class GamePromptAdmin(admin.ModelAdmin):
             {
                 "fields": (
                     "prompt_id",
+                    "source_smartn_id",
                     "text",
                     "domain",
                     "game_type",
@@ -53,11 +59,14 @@ class GamePromptAdmin(admin.ModelAdmin):
             "Cardinality & Validation",
             {
                 "fields": (
+                    "difficulty",
                     "cardinality_bracket",
                     "estimated_cardinality",
                     "sample_answers",
+                    "obscurity_examples",
+                    "invalid_answers",
                 ),
-                "description": "Cardinality bracket determines when this prompt appears in Goldilocks pacing mode.",
+                "description": "Difficulty and cardinality bracket determine when this prompt appears in Goldilocks pacing mode.",
             },
         ),
         (

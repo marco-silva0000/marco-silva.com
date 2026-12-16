@@ -29,7 +29,7 @@ from gamerooms.player_colors import (
 from gamerooms.prompt_engine.evaluator import get_ai_status
 from website.version import VERSION_COUNTER
 
-from .prompts import get_random_prompt
+from .prompts import ALL_PACK_IDS, SAFE_PACK_IDS, get_random_prompt
 
 _redis = None
 _fallback_store: dict[str, str] = {}
@@ -38,13 +38,43 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "cards_per_player": "level_based",  # "level_based" (1 card at lvl 1, 2 at lvl 2, etc.) or "1", "2", "3"
     "starting_lives": 3,
     "target_levels": 3,  # 0 = endless / until defeat
-    "pack": "mix",  # "mix", "classic", "everyday", "superpowers", "food", "scary", "deep", "nsfw"
+    "pack": "mix",  # Legacy single-pack key kept in sync with "packs"
+    "packs": list(SAFE_PACK_IDS),  # Multi-pack selection across themed scales
     "allow_nsfw": False,  # Opt-in toggle for adult / spicy 18+ cards
     "round_timer": 0,  # 0 = untimed discussion, or 60, 90, 120s
     "ai_prompts": False,
     "custom_theme": "",
     "ai_commentary": True,
 }
+
+
+def normalize_packs(
+    raw_packs: Any = None,
+    fallback_pack: str = "mix",
+    allow_nsfw: bool = False,
+) -> list[str]:
+    """Normalize multi-pack list or legacy pack string, respecting allow_nsfw."""
+    if isinstance(raw_packs, (list, tuple, set)):
+        cleaned = {str(p).strip().lower() for p in raw_packs if str(p).strip()}
+        if "mix" in cleaned:
+            base = list(SAFE_PACK_IDS)
+            if allow_nsfw:
+                base.append("nsfw")
+            return base
+        ordered = [pid for pid in ALL_PACK_IDS if pid in cleaned and (allow_nsfw or pid != "nsfw")]
+        if ordered:
+            return ordered
+        return list(SAFE_PACK_IDS)
+
+    fb = str(fallback_pack or "mix").strip().lower()
+    if fb == "nsfw":
+        return ["nsfw"] if allow_nsfw else list(SAFE_PACK_IDS)
+    if fb in SAFE_PACK_IDS:
+        return [fb]
+    base = list(SAFE_PACK_IDS)
+    if allow_nsfw:
+        base.append("nsfw")
+    return base
 
 
 def get_redis_client():
@@ -265,14 +295,35 @@ def update_settings(state: dict[str, Any], new_settings: dict[str, Any]) -> None
         "cards_per_player",
         "starting_lives",
         "target_levels",
-        "pack",
         "allow_nsfw",
         "round_timer",
         "ai_prompts",
         "ai_commentary",
     ):
         if k in new_settings:
-            settings[k] = new_settings[k]
+            settings[k] = (
+                bool(new_settings[k]) if k in ("allow_nsfw", "ai_prompts", "ai_commentary") else new_settings[k]
+            )
+
+    allow_nsfw = bool(settings.get("allow_nsfw", False))
+    if "packs" in new_settings and isinstance(new_settings["packs"], (list, tuple, set)):
+        raw_list = [str(p).strip().lower() for p in new_settings["packs"] if str(p).strip()]
+        if "nsfw" in raw_list and "allow_nsfw" not in new_settings:
+            allow_nsfw = True
+            settings["allow_nsfw"] = True
+        resolved = normalize_packs(raw_list, allow_nsfw=allow_nsfw)
+        settings["packs"] = resolved
+        settings["pack"] = resolved[0] if len(resolved) == 1 else "mix"
+    elif "pack" in new_settings:
+        settings["pack"] = str(new_settings["pack"])
+        if settings["pack"] == "nsfw" and "allow_nsfw" not in new_settings:
+            allow_nsfw = True
+            settings["allow_nsfw"] = True
+        settings["packs"] = normalize_packs(None, settings["pack"], allow_nsfw=allow_nsfw)
+    else:
+        existing_packs = settings.get("packs")
+        settings["packs"] = normalize_packs(existing_packs, settings.get("pack", "mix"), allow_nsfw=allow_nsfw)
+
     if "custom_theme" in new_settings:
         settings["custom_theme"] = str(new_settings["custom_theme"] or "").strip()[:80]
 
@@ -365,8 +416,8 @@ def deal_cards_to_player(state: dict[str, Any], player: dict[str, Any]) -> bool:
 def _select_level_prompt(state: dict[str, Any], prefer_ai: bool = False) -> dict[str, Any]:
     """Select next spectrum prompt, using AI when enabled or themed, with curated fallback."""
     settings = state.get("settings", {})
-    pack = settings.get("pack", "mix")
     allow_nsfw = bool(settings.get("allow_nsfw", False))
+    packs = normalize_packs(settings.get("packs"), settings.get("pack", "mix"), allow_nsfw=allow_nsfw)
     language = state.get("language", "en")
     custom_theme = str(settings.get("custom_theme") or "").strip()
     used_ids = state.get("used_prompt_ids", [])
@@ -375,7 +426,7 @@ def _select_level_prompt(state: dict[str, Any], prefer_ai: bool = False) -> dict
     prompt: Optional[dict[str, Any]] = None
     if prefer_ai or settings.get("ai_prompts") or custom_theme:
         prompt = generate_rankit_ai_prompt(
-            pack=pack,
+            pack=packs,
             language=language,
             allow_nsfw=allow_nsfw,
             used_titles=used_titles,
@@ -384,7 +435,7 @@ def _select_level_prompt(state: dict[str, Any], prefer_ai: bool = False) -> dict
 
     if prompt is None:
         prompt = get_random_prompt(
-            pack=pack,
+            pack=packs,
             allow_nsfw=allow_nsfw,
             used_ids=used_ids,
             language=language,
@@ -966,4 +1017,11 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: Optional[str] = 
     view["pending_swap"] = view.get("pending_swap")
     view["players"] = sanitized_players
     view["viewer"] = viewer
+    if isinstance(view.get("settings"), dict):
+        s_cfg = view["settings"]
+        s_cfg["packs"] = normalize_packs(
+            s_cfg.get("packs"),
+            s_cfg.get("pack", "mix"),
+            allow_nsfw=bool(s_cfg.get("allow_nsfw", False)),
+        )
     return view

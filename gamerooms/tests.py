@@ -501,6 +501,10 @@ class TestGamePromptModelAndSeeding:
 
         call_command("seed_prompt_deck")
         assert GamePrompt.objects.filter(status=GamePrompt.STATUS_APPROVED).count() > 0
+        smartn_qs = GamePrompt.objects.filter(source=GamePrompt.SOURCE_SMARTN, game_type="dontsay")
+        assert smartn_qs.count() >= 80
+        assert smartn_qs.filter(difficulty__in=["hard", "very_hard"]).exists()
+        assert any(bool(p.invalid_answers) for p in smartn_qs[:50])
 
         prompt = GamePrompt.objects.first()
         assert prompt.cardinality_bracket in (
@@ -592,6 +596,55 @@ class TestPromptDeckVarietyEngine:
             pacing_mode="funnel",
         )
         assert picked_2["id"] == p_frequent.prompt_id
+
+    def test_db_selection_ignores_rankit_and_ramps_difficulty(self, db):
+        from gamerooms.models import GamePrompt
+        from gamerooms.prompt_engine.generator import get_next_prompt
+
+        # A zero-usage Rank It prompt in the same domain must never be dealt to Don't Say
+        GamePrompt.objects.create(
+            prompt_id="rankit_scale_leak_test",
+            text="Spiciest peppers 1 to 100",
+            game_type="rankit",
+            domain="food",
+            cardinality_bracket="broad",
+            estimated_cardinality=100,
+            difficulty=GamePrompt.DIFFICULTY_EASY,
+            status=GamePrompt.STATUS_APPROVED,
+            times_used=0,
+        )
+        GamePrompt.objects.create(
+            prompt_id="ds_food_easy_early",
+            text="Common pizza toppings",
+            game_type="dontsay",
+            domain="food",
+            cardinality_bracket="broad",
+            estimated_cardinality=30,
+            difficulty=GamePrompt.DIFFICULTY_EASY,
+            status=GamePrompt.STATUS_APPROVED,
+            times_used=1,
+        )
+        GamePrompt.objects.create(
+            prompt_id="ds_food_hard_late",
+            text="Mother sauces of French cuisine",
+            game_type="dontsay",
+            domain="food",
+            cardinality_bracket="narrow",
+            estimated_cardinality=5,
+            difficulty=GamePrompt.DIFFICULTY_HARD,
+            invalid_answers=[{"answer": "Béarnaise", "reason": "Derived daughter sauce, not a Mother Sauce"}],
+            status=GamePrompt.STATUS_APPROVED,
+            times_used=1,
+        )
+
+        early = get_next_prompt(pack="food", round_num=1, pacing_mode="funnel")
+        assert early["id"] == "ds_food_easy_early"
+        assert early["difficulty"] == "easy"
+
+        late = get_next_prompt(pack="food", round_num=8, pacing_mode="funnel")
+        assert late["id"] == "ds_food_hard_late"
+        assert late["difficulty"] == "hard"
+        assert late["invalid_answers"][0]["answer"] == "Béarnaise"
 
 
 class TestGamePromptAdmin:

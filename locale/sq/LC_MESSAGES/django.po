@@ -719,6 +719,9 @@ msgstr "Agjentë & Kryespiunë"
 msgid "Alive"
 msgstr "Gjallë"
 
+msgid "All"
+msgstr "Të gjitha"
+
 msgid "All Active Rooms"
 msgstr "Të Gjitha Dhomat Aktive"
 
@@ -739,6 +742,9 @@ msgstr "Katalogu i të gjitha roleve & strategjia"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Udhëzues i të gjitha roleve & fleta e referimit"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Të gjitha temat (Shfaq indikacionin e kategorisë)"
@@ -813,6 +819,9 @@ msgid "Angel Guess (GM):"
 msgstr "Hamendësia e Engjëllit (GM):"
 
 msgid "Animal"
+msgstr "Kafshë"
+
+msgid "Animals"
 msgstr "Kafshë"
 
 msgid "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "Kategoria / Paketa:"
 msgid "Category Source Pack"
 msgstr "Burimi i Kategorisë së Paketës"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategoria ose Udhëzimi:"
 
@@ -1445,6 +1457,9 @@ msgstr "Zgjedhje e Konsensusit: Akuzoje {name} dhe zbuloni fjalën e tij/e saj s
 msgid "Content + UI"
 msgstr "Përmbajtja + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Lojë partie me linjë kohore bashkëpunuese: shkruani numra sekretë 1–100, jepni sugjerione tematike të spektrit, negocioni shkëmbime kartash dhe zbuloni linjën kohore në renditje rritëse pa u përplasur!"
 
@@ -1544,6 +1559,9 @@ msgstr "Krijo ose përditëso evente të kalendarit me urdhrin tënd të shprehu
 msgid "Create the First Lupus Room"
 msgstr "Krijo dhomën e parë Lupus"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Algoritme kriptografike, infrastrukturë e çelësave publikë (PKI), protokolle TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Të kuruara"
 
 msgid "Curated Deck"
 msgstr "Dhekë e Kuruar"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Listës aktuale e Dhekës"
@@ -1603,6 +1624,9 @@ msgstr "Paketë e personalizuar letrash"
 
 msgid "Custom Match"
 msgstr "Ndeshje e personalizuar"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Sekonda të personalizuara"
@@ -2762,6 +2786,21 @@ msgstr "Në këtë instancë të veçantë Django, aktualisht nuk është lidhur
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Zbulimi i incidenteve, analiza e log-eve SIEM, përmbajtja, triage i malware-it dhe forenzika digjitale."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Përfshirë në deck-un zyrtar 400-fjalësh Codenames"
 
@@ -2944,6 +2983,9 @@ msgstr "Huaj Lojtarin"
 
 msgid "Kick this player?"
 msgstr "T'ileshkoni këtë lojtar?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "SHANSE E PËRFUNDTARE PËR TË MËSJES FJALIN E PËRBASHKËT!"
@@ -3424,6 +3466,9 @@ msgstr "Lëviz..."
 
 msgid "Movie"
 msgstr "Film"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Shumë pajisje"
@@ -3932,6 +3977,9 @@ msgstr "Kontrollet e Organizatorit"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Skedari origjinal RAW i kamerës (CR3, ARW, NEF, etj.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Të tjera"
 
@@ -4037,6 +4085,9 @@ msgstr "Në Pritje për Rishikim"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Metodologji e testimit të depërtimit, vlerësime të sigurisë së rrjetit, skanim i cenueshmërive."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Personazh & Karakter"
 
@@ -4120,6 +4171,9 @@ msgstr "Vendos në #1 (Më i Ulët)"
 
 msgid "Place on Timeline"
 msgstr "Vendos në Timeline"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Fshatar i Thjeshtë"
@@ -5114,6 +5168,9 @@ msgstr "Ujë Sabotues (Çfytyen &amp; Vjedhin)"
 msgid "Safe"
 msgstr "I sigurt"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Përgjigje Shembull të Vlefshme:"
 
@@ -5287,6 +5344,21 @@ msgstr "Zgjidh një lojtar për të biseduar"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Zgjidh personat me të cilët ky pjesëmarrës NUK duhet t'i caktohet t'u dhurojë një dhuratë (p.sh. bashkëshorti, shoku shtëpie ose vëllai/motra)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Zgjidh një lojtar gjallë për ta helmuar"
@@ -5498,6 +5570,12 @@ msgstr "Slug e galerisë së fotologut për t'u vendosur."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug e fotos së fotologut për t'u vendosur."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Foli"
 
 msgid "Spoken word (optional)..."
 msgstr "Fjalë e shpërfaqur (opsionale)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Mjeshtër spiun"
@@ -6125,6 +6206,9 @@ msgstr "Ata e gjetën Fjalën e Përbashkët (Impostori Fiton)"
 msgid "Thing"
 msgstr "Gjë"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Mendo shpejt: zgjidh një përgjigje që është e vlefshme, por që askush tjetër në dhomë nuk do të mendojë!"
 
@@ -6511,6 +6595,12 @@ msgstr "Validoni një gabim shtypi, fjalë të huaj ose përgjigje verbale të l
 
 msgid "Verb"
 msgstr "Folje"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Pika e fokusit vertikal: 0=lart, 50=qendër, 100=poshtë."

@@ -32,12 +32,32 @@ def _clean_str(text: str) -> str:
     return s[0].upper() + s[1:] if s else ""
 
 
+def _inferred_prompt_difficulty(prompt: dict[str, Any]) -> str:
+    """Return explicit difficulty or infer it cleanly from cardinality bracket."""
+    explicit = str(prompt.get("difficulty") or "").strip().lower()
+    if explicit in ("easy", "medium", "hard", "very_hard"):
+        return explicit
+    bracket = str(prompt.get("cardinality_bracket") or "").strip().lower()
+    if not bracket:
+        card = int(prompt.get("cardinality", 15) or 15)
+        if card <= 8:
+            bracket = "narrow"
+        elif card <= 14:
+            bracket = "tight"
+        elif card <= 22:
+            bracket = "medium"
+        else:
+            bracket = "broad"
+    return {"narrow": "hard", "tight": "medium", "medium": "medium", "broad": "easy"}.get(bracket, "medium")
+
+
 def _pick_from_db(
-    pack: str = "mix",
+    pack: str | list[str] | tuple[str, ...] | set[str] = "mix",
     language: str = "en",
     used_ids: Optional[set[str]] = None,
     round_num: int = 1,
     pacing_mode: str = "funnel",
+    game_type: str = "dontsay",
 ) -> Optional[dict[str, Any]]:
     """Query curated and approved GamePrompt models, prioritizing least-used prompts for variety."""
     try:
@@ -45,12 +65,22 @@ def _pick_from_db(
 
         from gamerooms.models import GamePrompt
 
-        qs = GamePrompt.objects.filter(status=GamePrompt.STATUS_APPROVED, is_active=True)
+        qs = GamePrompt.objects.filter(
+            status=GamePrompt.STATUS_APPROVED,
+            is_active=True,
+            game_type=game_type,
+        )
         if not qs.exists():
             return None
 
         # 1. Filter pack/domain if not generic mix
-        if pack and pack != "mix":
+        if isinstance(pack, (list, tuple, set)):
+            allowed = [str(p).strip().lower() for p in pack if str(p).strip()]
+            if allowed and "mix" not in allowed:
+                domain_qs = qs.filter(domain__in=allowed)
+                if domain_qs.exists():
+                    qs = domain_qs
+        elif pack and pack != "mix":
             domain_qs = qs.filter(domain=pack)
             if domain_qs.exists():
                 qs = domain_qs
@@ -59,35 +89,44 @@ def _pick_from_db(
         unused_qs = qs.exclude(prompt_id__in=used_ids or set())
         candidates_qs = unused_qs if unused_qs.exists() else qs
 
-        # 3. Apply Goldilocks Pacing
+        # 3. Apply Dual-Axis Goldilocks Pacing (cardinality bracket + knowledge difficulty)
         paced_qs = candidates_qs
         if pacing_mode in ("funnel", "narrowing"):
             if round_num <= 2:
-                filtered = candidates_qs.filter(
-                    models.Q(cardinality_bracket="broad") | models.Q(estimated_cardinality__gte=18)
-                )
+                card_q = models.Q(cardinality_bracket="broad") | models.Q(estimated_cardinality__gte=18)
+                diff_tiers = [card_q & models.Q(difficulty__in=["easy", "medium"]), card_q]
             elif round_num in (3, 4):
-                filtered = candidates_qs.filter(
-                    models.Q(cardinality_bracket="medium")
-                    | models.Q(estimated_cardinality__gte=10, estimated_cardinality__lte=22)
+                card_q = models.Q(cardinality_bracket="medium") | models.Q(
+                    estimated_cardinality__gte=10, estimated_cardinality__lte=22
                 )
+                diff_tiers = [card_q & models.Q(difficulty__in=["easy", "medium"]), card_q]
             elif round_num in (5, 6):
-                filtered = candidates_qs.filter(
-                    models.Q(cardinality_bracket="tight")
-                    | models.Q(estimated_cardinality__gte=4, estimated_cardinality__lte=12)
+                card_q = models.Q(cardinality_bracket="tight") | models.Q(
+                    estimated_cardinality__gte=4, estimated_cardinality__lte=12
                 )
+                diff_tiers = [card_q & models.Q(difficulty__in=["medium", "hard", "very_hard"]), card_q]
             else:
-                filtered = candidates_qs.filter(
-                    models.Q(cardinality_bracket="narrow") | models.Q(estimated_cardinality__lte=8)
+                narrow_q = models.Q(cardinality_bracket="narrow") | models.Q(estimated_cardinality__lte=8)
+                tight_or_narrow_q = models.Q(cardinality_bracket__in=["tight", "narrow"]) | models.Q(
+                    estimated_cardinality__lte=12
                 )
-            if filtered.exists():
-                paced_qs = filtered
+                diff_tiers = [
+                    narrow_q & models.Q(difficulty__in=["hard", "very_hard"]),
+                    tight_or_narrow_q & models.Q(difficulty__in=["hard", "very_hard"]),
+                    narrow_q,
+                ]
+            for tier_q in diff_tiers:
+                filtered = candidates_qs.filter(tier_q)
+                if filtered.exists():
+                    paced_qs = filtered
+                    break
         elif pacing_mode in ("narrow", "sudden_death"):
-            filtered = candidates_qs.filter(
-                models.Q(cardinality_bracket="narrow") | models.Q(estimated_cardinality__lte=8)
-            )
-            if filtered.exists():
-                paced_qs = filtered
+            narrow_q = models.Q(cardinality_bracket="narrow") | models.Q(estimated_cardinality__lte=8)
+            for tier_q in (narrow_q & models.Q(difficulty__in=["hard", "very_hard"]), narrow_q):
+                filtered = candidates_qs.filter(tier_q)
+                if filtered.exists():
+                    paced_qs = filtered
+                    break
 
         # 4. Sprinkle variety: select from the least-used bracket
         min_usage = paced_qs.aggregate(min_u=models.Min("times_used"))["min_u"] or 0
@@ -206,7 +245,7 @@ def synthesize_prompt_from_frame(
 
 
 def get_next_prompt(
-    pack: str = "mix",
+    pack: str | list[str] | tuple[str, ...] | set[str] = "mix",
     language: str = "en",
     used_ids: Optional[set[str]] = None,
     allow_generative: bool = True,
@@ -241,15 +280,27 @@ def get_next_prompt(
         candidates = []
         if pacing_mode in ("funnel", "narrowing"):
             if round_num <= 2:
-                candidates = [p for p in unused_curated if p.get("cardinality", 15) >= 18]
+                broad = [p for p in unused_curated if p.get("cardinality", 15) >= 18]
+                candidates = [p for p in broad if _inferred_prompt_difficulty(p) in ("easy", "medium")] or broad
             elif round_num in (3, 4):
-                candidates = [p for p in unused_curated if 10 <= p.get("cardinality", 15) <= 22]
+                med = [p for p in unused_curated if 10 <= p.get("cardinality", 15) <= 22]
+                candidates = [p for p in med if _inferred_prompt_difficulty(p) in ("easy", "medium")] or med
             elif round_num in (5, 6):
-                candidates = [p for p in unused_curated if 4 <= p.get("cardinality", 15) <= 12]
+                tight = [p for p in unused_curated if 4 <= p.get("cardinality", 15) <= 12]
+                candidates = [
+                    p for p in tight if _inferred_prompt_difficulty(p) in ("medium", "hard", "very_hard")
+                ] or tight
             else:
-                candidates = [p for p in unused_curated if p.get("cardinality", 15) <= 8]
+                narrow = [p for p in unused_curated if p.get("cardinality", 15) <= 8]
+                tight_or_narrow = [p for p in unused_curated if p.get("cardinality", 15) <= 12]
+                candidates = (
+                    [p for p in narrow if _inferred_prompt_difficulty(p) in ("hard", "very_hard")]
+                    or [p for p in tight_or_narrow if _inferred_prompt_difficulty(p) in ("hard", "very_hard")]
+                    or narrow
+                )
         elif pacing_mode in ("narrow", "sudden_death"):
-            candidates = [p for p in unused_curated if p.get("cardinality", 15) <= 8]
+            narrow = [p for p in unused_curated if p.get("cardinality", 15) <= 8]
+            candidates = [p for p in narrow if _inferred_prompt_difficulty(p) in ("hard", "very_hard")] or narrow
 
         pool_to_pick = candidates if candidates else unused_curated
 
@@ -257,6 +308,7 @@ def get_next_prompt(
         min_u = min((_STATIC_DECK_USAGE.get(p.get("id", ""), 0) for p in pool_to_pick), default=0)
         least_used_pool = [p for p in pool_to_pick if _STATIC_DECK_USAGE.get(p.get("id", ""), 0) <= min_u + 1]
         chosen = dict(_rng.choice(least_used_pool or pool_to_pick))
+        chosen.setdefault("difficulty", _inferred_prompt_difficulty(chosen))
 
         p_id = chosen.get("id", "")
         _STATIC_DECK_USAGE[p_id] = _STATIC_DECK_USAGE.get(p_id, 0) + 1
@@ -282,9 +334,13 @@ def get_next_prompt(
 
     # If deck is exhausted or generative mode requested, use semantic frames
     if allow_generative:
-        target_pack = pack
-        if target_pack == "mix" or target_pack not in ALL_FRAMES:
-            target_pack = _rng.choice(list(ALL_FRAMES.keys()))
+        if isinstance(pack, (list, tuple, set)):
+            valid_frames = [str(p).strip().lower() for p in pack if str(p).strip().lower() in ALL_FRAMES]
+            target_pack = _rng.choice(valid_frames or list(ALL_FRAMES.keys()))
+        else:
+            target_pack = pack
+            if target_pack == "mix" or target_pack not in ALL_FRAMES:
+                target_pack = _rng.choice(list(ALL_FRAMES.keys()))
 
         frame = ALL_FRAMES[target_pack]
         need_strict_limiter = (round_num >= 4) or (pacing_mode in ("narrow", "sudden_death"))

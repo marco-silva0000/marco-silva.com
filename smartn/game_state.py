@@ -34,9 +34,14 @@ logger = logging.getLogger(__name__)
 REDIS_PREFIX = "smartn:game:"
 ROOM_EXPIRY_SECONDS = 86400  # 24 hours
 
+CURATED_PACK_IDS = ("geo", "media", "science", "history", "food", "sports")
+SMART10_FI_PACK_IDS = ("historia", "internetkulture", "luonto", "sciencefi", "kysymykset")
+ALL_PACK_IDS = CURATED_PACK_IDS + SMART10_FI_PACK_IDS
+
 DEFAULT_SETTINGS = {
     "mode": "multi_device",  # "multi_device" | "single_device"
-    "pack": "mix",  # "mix", curated topic packs, or the digitized physical Smart10 packs (historia, internetkulture, luonto, sciencefi, kysymykset)
+    "pack": "mix",  # Legacy single-pack key kept in sync with "packs"
+    "packs": list(ALL_PACK_IDS),  # Multi-pack selection across curated + digitized Smart10 FI decks
     "type_filter": "all",  # "all" | "order" | "true_false" | "number" | "match"
     "yes_no_scoring": "standard",  # "standard" (true only) | "prediction" (predict true/false)
     "count_filter": "all",  # "all" | "exactly_10"
@@ -47,6 +52,24 @@ DEFAULT_SETTINGS = {
     "ai_chat_matching": True,
     "ai_commentary": True,
 }
+
+
+def normalize_packs(raw_packs: Any = None, fallback_pack: str = "mix") -> list[str]:
+    """Normalize a pack selection (list or legacy single pack string) to canonical pack IDs."""
+    if isinstance(raw_packs, (list, tuple, set)):
+        cleaned = {str(p).strip().lower() for p in raw_packs if str(p).strip()}
+        if "mix" in cleaned:
+            return list(ALL_PACK_IDS)
+        ordered = [pid for pid in ALL_PACK_IDS if pid in cleaned]
+        if ordered:
+            return ordered
+        return list(ALL_PACK_IDS)
+
+    fb = str(fallback_pack or "mix").strip().lower()
+    if fb in ALL_PACK_IDS:
+        return [fb]
+    return list(ALL_PACK_IDS)
+
 
 PACK_CHOICES = [
     ("mix", "🎲 All Topics (Mixed)"),
@@ -143,9 +166,14 @@ def find_player_by_id(state: dict[str, Any], pid: str | None) -> dict[str, Any] 
 
 
 def create_game(code: str, host_name: str = "Host", settings: dict[str, Any] | None = None) -> dict[str, Any]:
-    cfg = DEFAULT_SETTINGS.copy()
+    cfg = copy.deepcopy(DEFAULT_SETTINGS)
     if settings:
         cfg.update(settings)
+        if "packs" in settings and isinstance(settings["packs"], (list, tuple, set)):
+            cfg["packs"] = normalize_packs(settings["packs"])
+            cfg["pack"] = cfg["packs"][0] if len(cfg["packs"]) == 1 else "mix"
+        elif "pack" in settings:
+            cfg["packs"] = normalize_packs(None, str(settings["pack"]))
 
     state: dict[str, Any] = {
         "code": code.upper(),
@@ -393,8 +421,13 @@ def update_settings(code: str, new_settings: dict[str, Any]) -> tuple[bool, str,
     if state["phase"] != "lobby":
         save_game(code, state)
         return True, "Settings updated.", state
-    if "pack" in new_settings:
+    if "packs" in new_settings and isinstance(new_settings["packs"], (list, tuple, set)):
+        resolved = normalize_packs(new_settings["packs"])
+        cfg["packs"] = resolved
+        cfg["pack"] = resolved[0] if len(resolved) == 1 else "mix"
+    elif "pack" in new_settings:
         cfg["pack"] = str(new_settings["pack"])
+        cfg["packs"] = normalize_packs(None, cfg["pack"])
     if "yes_no_scoring" in new_settings and new_settings["yes_no_scoring"] in ("standard", "prediction"):
         cfg["yes_no_scoring"] = new_settings["yes_no_scoring"]
     if "count_filter" in new_settings and new_settings["count_filter"] in ("all", "exactly_10"):
@@ -437,7 +470,7 @@ def change_player_color(code: str, player_id: str, new_hex: str) -> bool:
 
 def _deal_next_card(state: dict[str, Any], prefer_ai: bool = False) -> dict[str, Any] | None:
     cfg = state.get("settings", {})
-    pack = cfg.get("pack", "mix")
+    packs = normalize_packs(cfg.get("packs"), cfg.get("pack", "mix"))
     count_filter = cfg.get("count_filter", "all")
     type_filter = cfg.get("type_filter", "all")
     custom_theme = str(cfg.get("custom_theme", "") or "").strip()
@@ -446,7 +479,7 @@ def _deal_next_card(state: dict[str, Any], prefer_ai: bool = False) -> dict[str,
     selected: dict[str, Any] | None = None
     if use_ai:
         ai_card = generate_smartn_ai_card(
-            pack=pack,
+            pack=packs,
             type_filter=type_filter,
             custom_theme=custom_theme,
             language=state.get("language", "en") or "en",
@@ -457,7 +490,7 @@ def _deal_next_card(state: dict[str, Any], prefer_ai: bool = False) -> dict[str,
 
     if selected is None:
         deck = get_deck(
-            pack_filter=pack,
+            pack_filter=packs,
             count_filter=count_filter,
             type_filter=type_filter,
             lang=state.get("language", "en") or "en",
@@ -1190,10 +1223,12 @@ def ai_clarify_capsule(
 
 def get_sanitized_player_view(state: dict[str, Any], viewer_id: str | None = None) -> dict[str, Any]:
     """Sanitizes game state to prevent cheating via DevTools inspection."""
+    cfg = dict(state.get("settings", {}))
+    cfg["packs"] = normalize_packs(cfg.get("packs"), cfg.get("pack", "mix"))
     view = {
         "code": state.get("code"),
         "phase": state.get("phase"),
-        "settings": state.get("settings", {}),
+        "settings": cfg,
         "round_num": state.get("round_num", 0),
         "players": state.get("players", []),
         "current_player_id": state.get("current_player_id"),

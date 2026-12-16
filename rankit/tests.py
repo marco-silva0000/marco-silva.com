@@ -828,3 +828,32 @@ class TestRankItAIIntegration:
                     tf_path = tf.name
                 proc = subprocess.run(["node", "--check", tf_path], capture_output=True, text=True)
                 assert proc.returncode == 0, f"JS syntax error in rankit/game.html: {proc.stderr}"
+
+
+@pytest.mark.django_db
+def test_rankit_multi_pack_selection_and_nsfw_guard(client):
+    from rankit.prompts import get_prompt_pool
+
+    combo = get_prompt_pool(pack=["food", "scary"], allow_nsfw=False)
+    assert combo
+    assert {p["pack"] for p in combo}.issubset({"food", "scary"})
+    assert all(not p.get("is_nsfw") for p in combo)
+
+    # Mixed with nsfw strips NSFW unless allow_nsfw=True
+    guarded = get_prompt_pool(pack=["classic", "nsfw"], allow_nsfw=False)
+    assert guarded
+    assert all(not p.get("is_nsfw") for p in guarded)
+
+    state = create_game("RKMULTI1")
+    update_settings(state, {"packs": ["food", "deep"], "allow_nsfw": False})
+    assert state["settings"]["packs"] == ["food", "deep"]
+    assert state["settings"]["pack"] == "mix"
+
+    update_settings(state, {"packs": ["food", "nsfw"]})
+    assert state["settings"]["allow_nsfw"] is True
+    assert state["settings"]["packs"] == ["food", "nsfw"]
+
+    room = Room.objects.create(code="RKMULUI", title="RankIt Multi", game_type="rankit")
+    html = client.get(reverse("gamerooms:rankit:play", kwargs={"code": room.code}) + "?name=Host").content.decode()
+    assert 'name="cfg-packs"' in html
+    assert "selectRankitPackPreset(" in html

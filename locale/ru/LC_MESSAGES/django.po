@@ -719,6 +719,9 @@ msgstr "Агенты и капитаны"
 msgid "Alive"
 msgstr "Жив"
 
+msgid "All"
+msgstr "Все"
+
 msgid "All Active Rooms"
 msgstr "Все активные комнаты"
 
@@ -739,6 +742,9 @@ msgstr "Каталог всех ролей и стратегия"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Руководство по всем ролям и шпаргалка"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Все темы (показать подсказку категории)"
@@ -814,6 +820,9 @@ msgstr "Угадка ангела (ГМ):"
 
 msgid "Animal"
 msgstr "Животное"
+
+msgid "Animals"
+msgstr "Животные"
 
 msgid "Anonymous Informant"
 msgstr "Анонимный информатор"
@@ -1148,6 +1157,9 @@ msgstr "Категория / Набор:"
 msgid "Category Source Pack"
 msgstr "Пакет источников категорий"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Категория или запрос:"
 
@@ -1445,6 +1457,9 @@ msgstr "Выбор по консенсусу: Обвинить {name} и рас�
 msgid "Content + UI"
 msgstr "Контент + Интерфейс"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Кооперативная вечеринка-игра с временной шкалой: пишите секретные числа от 1 до 100, давайте тематические подсказки-спектр, договаривайтесь об обмене картами и раскрывайте хронологию по возрастанию без конфликтов!"
 
@@ -1544,6 +1559,9 @@ msgstr "Создание или обновление событий календ
 msgid "Create the First Lupus Room"
 msgstr "Создать первую комнату Lupus"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Криптографические алгоритмы, инфраструктура открытых ключей (PKI), протоколы TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Выбрано вручную"
 
 msgid "Curated Deck"
 msgstr "Отобранная колода"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Текущий состав колоды"
@@ -1603,6 +1624,9 @@ msgstr "Своя колода"
 
 msgid "Custom Match"
 msgstr "Пользовательский матч"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Своё время (сек)"
@@ -2762,6 +2786,21 @@ msgstr "В этом автономном экземпляре Django в наст
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Обнаружение инцидентов, анализ логов SIEM, локализация, сортировка вредоносного ПО и цифровая криминалистика."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Включено в официальную колоду Codenames из 400 слов"
 
@@ -2944,6 +2983,9 @@ msgstr "Исключить игрока"
 
 msgid "Kick this player?"
 msgstr "Исключить этого игрока?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "ПОСЛЕДНИЙ ШАНС УГАДАТЬ ОБЩЕЕ СЛОВО!"
@@ -3424,6 +3466,9 @@ msgstr "Переместить..."
 
 msgid "Movie"
 msgstr "Фильм"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Несколько устройств"
@@ -3932,6 +3977,9 @@ msgstr "Элементы управления организатора"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Исходный RAW-файл с камеры (CR3, ARW, NEF и т. д.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Другое"
 
@@ -4037,6 +4085,9 @@ msgstr "Ожидает проверки"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Методология тестирования на проникновение, оценка сетевой безопасности, сканирование уязвимостей."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Персона и характер"
 
@@ -4120,6 +4171,9 @@ msgstr "Место №1 (нижайшее)"
 
 msgid "Place on Timeline"
 msgstr "Разместить на временной шкале"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Обычный житель"
@@ -5114,6 +5168,9 @@ msgstr "Волк-саботёр (Заглушает и крадёт)"
 msgid "Safe"
 msgstr "Безопасно"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Примеры допустимых ответов:"
 
@@ -5287,6 +5344,21 @@ msgstr "Выберите игрока для чата"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Выберите любого, кому этот участник НЕ должен дарить подарок (например, супругу, соседу по комнате или брату/сестре)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Выберите живого игрока для отравления"
@@ -5498,6 +5570,12 @@ msgstr "Slug галереи фотологов для встраивания."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug фотографии фотолога для встраивания."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Сказал(а)"
 
 msgid "Spoken word (optional)..."
 msgstr "Устное слово (по желанию)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spymaster"
@@ -6125,6 +6206,9 @@ msgstr "Они угадали общее слово (Импостор побеж
 msgid "Thing"
 msgstr "Вещь"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Думай быстро: выбери ответ, который верен, но никто другой в комнате не додумается!"
 
@@ -6511,6 +6595,12 @@ msgstr "Подтвердите опечатку, иностранное слов
 
 msgid "Verb"
 msgstr "Глагол"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Вертикальная точка фокуса: 0=сверху, 50=по центру, 100=снизу."

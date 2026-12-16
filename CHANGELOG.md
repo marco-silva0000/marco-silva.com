@@ -4,6 +4,25 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v191] - 2026-12-16
+
+### Changed
+- **Multi-Pack / Multi-Category Checkbox Selection Across Party Games**:
+  - Replaced single-select pack/category dropdowns with multi-select checkbox pill grids, live count badges, and quick preset controls (`All`, `Clear`, plus game-specific presets) across 6 games while keeping full backwards compatibility with legacy single-string `pack`/`category`/`category_pack` settings:
+    - **SmartN (`smartn/`)**: Grouped **Curated Topic Packs** (6 decks) and **Smart10 Physical Packs (FI)** (5 decks) with live per-pack card counts, quick presets (`All`, `Curated`, `Smart10 FI`, `Clear`), `smartn.questions.get_deck(pack_filter=[...])`, and `settings["packs"]` syncing.
+    - **Rank It! (`rankit/`)**: Multi-pack checkboxes across all 7 spectrum packs with prompt counts, `All Safe` / `Clear` presets, and bidirectional sync with `allow_nsfw`.
+    - **Don't Say (`dontsay/` + `gamerooms/prompt_engine/`)**: Multi-pack checkboxes across all 6 packs (`geo`, `media`, `food`, `nature`, `history`, `weird`) with curated deck, DB `GamePrompt`, generative frame, and AI prompt support.
+    - **Stop! (`stop/`)**: Multi-pack checkboxes across `database`, `party`, `spicy`, and `custom` sources with category counts and `Safe Mix` / `All` / `Clear` presets.
+    - **Word Impostor (`impostor/`)**: Multi-theme checkboxes across all 8 theme categories with pair counts, decoupled cleanly from `show_category`.
+    - **Emojinary (`emojinary/`)**: Replaced the single-value category dropdown with multi-select checkboxes across all 10 categories wired directly into existing `settings.categories` filtering.
+  - Updated shared AI helpers (`gamerooms/ai_helpers.py`, `gamerooms/prompt_engine/evaluator.py`) to accept single packs or lists across all 5 AI-enabled deck generators (including Finnish Smart10 pack descriptions).
+- **Don't Say & GamePrompt Engine: 243 SmartN-Converted Prompts, Verified Trap Rejection & Dual-Axis Difficulty Ramping**:
+  - Added `scripts/convert_smartn_to_dontsay.py` using CT 104 local LLM (`qwen4:35b`, zero cloud tokens) to convert verified international SmartN cards (`is_finnish_specific=False`) into standalone multilingual (`en`, `pt`, `es`, `it`, `fr`, `de`) Don't Say prompts saved in `gamerooms/data/smartn_dontsay_prompts.json`: **243 prompts** (`media`: 63, `history`: 57, `geo`: 42, `nature`: 36, `weird`: 26, `food`: 19) carrying **1,514 verified valid answers** and **668 verified trap/invalid answers** across `52 easy / 128 medium / 60 hard / 3 very_hard` (`91 broad / 78 medium / 36 tight / 38 narrow`).
+  - Added `difficulty`, `invalid_answers`, `obscurity_examples`, `source_smartn_id`, and `SOURCE_SMARTN = "smartn_converted"` to `GamePrompt` (`gamerooms/models.py`, migration `0006_gameprompt_difficulty_and_verified_answers`), exposed them in `GamePromptAdmin`, and seeded them via `manage.py seed_prompt_deck` + `load_smartn_dontsay_prompts()`.
+  - Added deterministic trap rejection (`source="curated_reject"`) in `validate_player_answer()`, `evaluate_round_with_ai()`, and `dontsay/game_state.py` so known false items from SmartN's `is_correct=False` pool are immediately rejected with factual explanations.
+  - Upgraded `funnel` and `narrow` pacing in `gamerooms/prompt_engine/generator.py` to escalate jointly across **cardinality** (`broad` -> `medium` -> `tight` -> `narrow`) and **knowledge difficulty** (`easy`/`medium` -> `hard`/`very_hard` in late rounds `round_num >= 7`).
+  - Fixed `_pick_from_db()` in `gamerooms/prompt_engine/generator.py` to filter `game_type=game_type` (`"dontsay"`), preventing `game_type="rankit"` `GamePrompt` rows from being dealt into Don't Say rooms.
+
 ## [v190] - 2026-12-16
 
 ### Added

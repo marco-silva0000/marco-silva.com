@@ -719,6 +719,9 @@ msgstr "Agentit ja vakoojamestarit"
 msgid "Alive"
 msgstr "Elossa"
 
+msgid "All"
+msgstr "Kaikki"
+
 msgid "All Active Rooms"
 msgstr "Kaikki aktiiviset huoneet"
 
@@ -739,6 +742,9 @@ msgstr "Kaikkien roolien luettelo & strategia"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Oppaat kaikki roolit & huijauslehdistö"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Kaikki teemat (näytä kategorian vihje)"
@@ -814,6 +820,9 @@ msgstr "Enkelin arvaus (Pelinvetäjä):"
 
 msgid "Animal"
 msgstr "Eläin"
+
+msgid "Animals"
+msgstr "Eläimet"
 
 msgid "Anonymous Informant"
 msgstr "Anonyymi tiedustelija"
@@ -1148,6 +1157,9 @@ msgstr "Kategoria / Paketti:"
 msgid "Category Source Pack"
 msgstr "Kategorian lähdepaketti"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategoria tai kehote:"
 
@@ -1445,6 +1457,9 @@ msgstr "Konsensusvalinta: Syytä {name} ja paljasta hänen salasanansa?"
 msgid "Content + UI"
 msgstr "Sisältö + Käyttöliittymä"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Yhteistyöpohjainen aikajana -pelialue: laatikaa salaiset luvut 1–100, antakaa teemaan perustuvia vihjeitä, neuvotelkaa kortinvaidoista ja paljastakaa aikajana nousevassa järjestyksessä törmäämättä!"
 
@@ -1544,6 +1559,9 @@ msgstr "Luo tai päivitä kalenteritapahtumia nimenomaisesta käskystä Telegram
 msgid "Create the First Lupus Room"
 msgstr "Luo ensimmäinen Lupus-huone"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Kryptografiset algoritmit, julkisen avaimen infrastruktuuri (PKI), TLS/SSL-protokollat."
 
@@ -1567,6 +1585,9 @@ msgstr "Kuratoitu"
 
 msgid "Curated Deck"
 msgstr "Kurooitu pakka"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Nykyinen pakankokoelma"
@@ -1603,6 +1624,9 @@ msgstr "Mukautettu pakka"
 
 msgid "Custom Match"
 msgstr "Mukautettu ottelu"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Mukautetut sekunnit"
@@ -2762,6 +2786,21 @@ msgstr "Tässä itsenäisessä Django-instanssissa ei ole tällä hetkellä liit
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Tapahtumantunnistus, SIEM-lokanalyysi, containment, malvariatriage ja digitaalinen forensiikka."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Mukana virallisessa 400-sanassa Codenames-pakassa"
 
@@ -2944,6 +2983,9 @@ msgstr "Potkaise pelaaja"
 
 msgid "Kick this player?"
 msgstr "Potkikaa tämä pelaaja?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "VIIMEINEN MAHDOLLISUUS ARVATA YHTEISTÄ SANAA!"
@@ -3424,6 +3466,9 @@ msgstr "Siirrä..."
 
 msgid "Movie"
 msgstr "Elokuva"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Monilaite"
@@ -3932,6 +3977,9 @@ msgstr "Järjestäjän hallinta"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Kameran alkuperäinen RAW-tiedosto (CR3, ARW, NEF jne.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Muut"
 
@@ -4037,6 +4085,9 @@ msgstr "Odottaa tarkastusta"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Koordinaatiotestauksen menetelmät, verkon turvallisuusarviointi, haavoittuvuuskenttäscanning."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Henkilö & hahmo"
 
@@ -4120,6 +4171,9 @@ msgstr "Sija #1 (alin)"
 
 msgid "Place on Timeline"
 msgstr "Aseta aikajanalle"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Tavallinen kyläläinen"
@@ -5114,6 +5168,9 @@ msgstr "Sabotööri-susi (Mykistää &amp; Varastaa)"
 msgid "Safe"
 msgstr "Turvallinen"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Esimerkkejä validista vastauksista:"
 
@@ -5287,6 +5344,21 @@ msgstr "Valitse pelaaja keskusteluun"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Valitse henkilö, jolle tämän osallistujan EI tule varaamaan lahjaa (esim. puoliso, huonekaveri tai sisarus)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Valitse elävä pelaaja myrkytettäväksi"
@@ -5498,6 +5570,12 @@ msgstr "Photologue-gallerian slug upotettavaksi."
 msgid "Slug of the photologue photo to embed."
 msgstr "Photologue-kuvan slug upotettavaksi."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Puhuja"
 
 msgid "Spoken word (optional)..."
 msgstr "Puhuttu sana (valinnainen)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Vakoilumestari"
@@ -6125,6 +6206,9 @@ msgstr "He arvauksi yhteisen sanan (Valehtelija voittaa)"
 msgid "Thing"
 msgstr "Asia"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Ajattele nopeasti: valitse vastaus, joka on pätevä, mutta jota kukaan muu huoneessa ajattelisikaan!"
 
@@ -6511,6 +6595,12 @@ msgstr "Vahvista pelaajan kirjoitusvirhe, vieras sana tai suullinen vastaus suor
 
 msgid "Verb"
 msgstr "Verbi"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Pystysuuntainen polttopiste: 0=ylhäällä, 50=keskellä, 100=alhaalla."

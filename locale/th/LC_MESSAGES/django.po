@@ -719,6 +719,9 @@ msgstr "สายลับ & หัวหน้าสายลับ"
 msgid "Alive"
 msgstr "มีชีวิตอยู่"
 
+msgid "All"
+msgstr "ทั้งหมด"
+
 msgid "All Active Rooms"
 msgstr "ห้องที่เปิดอยู่ทั้งหมด"
 
@@ -739,6 +742,9 @@ msgstr "รายการบทบาททั้งหมด & กลยุท
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "คู่มือบทบาททั้งหมด & ใบcheat"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "ทุกธีม (แสดงคำใบ้หมวดหมู่)"
@@ -813,6 +819,9 @@ msgid "Angel Guess (GM):"
 msgstr "การเดาของเทวทูต (GM):"
 
 msgid "Animal"
+msgstr "สัตว์"
+
+msgid "Animals"
 msgstr "สัตว์"
 
 msgid "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "หมวดหมู่ / แพ็ก:"
 msgid "Category Source Pack"
 msgstr "แพ็กเกจแหล่งที่มาของหมวดหมู่"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "หมวดหมู่หรือคำสั่ง:"
 
@@ -1445,6 +1457,9 @@ msgstr "ฉันทามติเลือก: กล่าวหา {name} �
 msgid "Content + UI"
 msgstr "เนื้อหา + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "เกมปาร์ตี้ไทม์ไลน์ความร่วมมือ: ร่างตัวเลขลับ 1–100 ให้คำใบ้สเปกตรัมตามธีม เจรจาแลกเปลี่ยนการ์ด และเปิดเผยไทม์ไลน์เรียงจากน้อยไปมากโดยไม่ชนกัน!"
 
@@ -1544,6 +1559,9 @@ msgstr "สร้างหรืออัปเดตกิจกรรมปฏ
 msgid "Create the First Lupus Room"
 msgstr "สร้างห้อง Lupus แรก"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "อัลกอริทึมการเข้ารหัส โครงสร้างกุญแจสาธารณะ (PKI) โปรโตคอล TLS/SSL"
 
@@ -1567,6 +1585,9 @@ msgstr "คัดสรรแล้ว"
 
 msgid "Curated Deck"
 msgstr "ชุดการ์ดที่คัดเลือกมา"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "รายชื่อชุดการ์ดปัจจุบัน"
@@ -1603,6 +1624,9 @@ msgstr "สำรับที่กำหนดเอง"
 
 msgid "Custom Match"
 msgstr "จับคู่แบบกำหนดเอง"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "กำหนดวินาทีเอง"
@@ -2762,6 +2786,21 @@ msgstr "ใน Django instance แยกส่วนนี้ ยังไม่
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "การตรวจจับเหตุการณ์ การวิเคราะห์ log SIEM การcontainment การจัดประเภทมัลแวร์ และการพิสูจน์หลักฐานดิจิทัล"
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "รวมอยู่ในชุด Codenames 400 คำอย่างเป็นทางการ"
 
@@ -2944,6 +2983,9 @@ msgstr "เตะผู้เล่นออก"
 
 msgid "Kick this player?"
 msgstr "เตะผู้เล่นคนนี้?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "โอกาสสุดท้ายที่จะเดาคำร่วม!"
@@ -3424,6 +3466,9 @@ msgstr "ย้าย..."
 
 msgid "Movie"
 msgstr "ภาพยนตร์"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "หลายอุปกรณ์"
@@ -3932,6 +3977,9 @@ msgstr "การควบคุมผู้จัด"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "ไฟล์ RAW ดั้งเดิมจากกล้อง (CR3, ARW, NEF ฯลฯ)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "อื่นๆ"
 
@@ -4037,6 +4085,9 @@ msgstr "รอการตรวจสอบ"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "ระเบียบวิธีทดสอบการเจาะระบบ การประเมินความปลอดภัยของเครือข่าย การสแกนช่องโหว่"
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "บุคคล & ตัวละคร"
 
@@ -4120,6 +4171,9 @@ msgstr "จัดไว้ที่ #1 (น้อยที่สุด)"
 
 msgid "Place on Timeline"
 msgstr "วางบนไทม์ไลน์"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "ชาวบ้านธรรมดา"
@@ -5114,6 +5168,9 @@ msgstr "หมาป่าทำลายล้าง (ปิดปาก &amp; 
 msgid "Safe"
 msgstr "ปลอดภัย"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "ตัวอย่างคำตอบที่ถูกต้อง:"
 
@@ -5287,6 +5344,21 @@ msgstr "เลือกผู้เล่นเพื่อแชท"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "เลือกบุคคลที่ผู้เข้าร่วมนี้ไม่ควรมอบของขวัญให้ (เช่น คู่สมรส เพื่อนร่วมห้อง หรือพี่น้อง)"
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "เลือกผู้เล่นที่ยังมีชีวิตเพื่อวางยาพิษ"
@@ -5498,6 +5570,12 @@ msgstr "Slug ของแกลเลอรี photologue ที่ต้อง�
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug ของรูปถ่าย photologue ที่ต้องการฝัง"
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "พูดแล้ว"
 
 msgid "Spoken word (optional)..."
 msgstr "คำที่พูด (ไม่บังคับ)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "หัวหน้าสายลับ"
@@ -6125,6 +6206,9 @@ msgstr "พวกเขาหาพบคำร่วมได้แล้ว (I
 msgid "Thing"
 msgstr "สิ่งของ"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "คิดเร็ว ๆ: เลือกคำตอบที่ถูกต้อง แต่ไม่มีใครในห้องอื่นจะคิดถึงมัน!"
 
@@ -6511,6 +6595,12 @@ msgstr "ตรวจสอบการสะกดผิด คำต่าง�
 
 msgid "Verb"
 msgstr "คำกริยา"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "จุดโฟกัสแนวตั้ง: 0=บนสุด, 50=ตรงกลาง, 100=ล่างสุด"

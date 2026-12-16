@@ -719,6 +719,9 @@ msgstr "요원 및 스파이마스터"
 msgid "Alive"
 msgstr "생존"
 
+msgid "All"
+msgstr "모두"
+
 msgid "All Active Rooms"
 msgstr "모든 활성 방"
 
@@ -739,6 +742,9 @@ msgstr "모든 역할 카탈로그와 전략"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "모든 역할 가이드 및 치트 시트"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "모든 테마 (카테고리 힌트 표시)"
@@ -813,6 +819,9 @@ msgid "Angel Guess (GM):"
 msgstr "엔젤 게스(GM):"
 
 msgid "Animal"
+msgstr "동물"
+
+msgid "Animals"
 msgstr "동물"
 
 msgid "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "카테고리 / 팩:"
 msgid "Category Source Pack"
 msgstr "카테고리 소스 팩"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "카테고리 또는 프롬프트:"
 
@@ -1445,6 +1457,9 @@ msgstr "합의 선택: {name}을(를) 지목하고 비밀 단어를 공개하시
 msgid "Content + UI"
 msgstr "콘텐츠 + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "협업 타임라인 파티 게임: 비밀 숫자 1~100을 쓰고, 주제별 스펙트럼 단서를 주고받고, 카드 교환을 협상하여, 충돌 없이 타임라인을 오름차순으로 공개하세요!"
 
@@ -1544,6 +1559,9 @@ msgstr "텔레그램에서 명시적 명령에 따라 캘린더 이벤트를 생
 msgid "Create the First Lupus Room"
 msgstr "첫 번째 늑대인간 방 만들기"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "암호화 알고리즘, 공개 키 인프라(PKI), TLS/SSL 프로토콜."
 
@@ -1567,6 +1585,9 @@ msgstr "큐레이션됨"
 
 msgid "Curated Deck"
 msgstr "큐레이션된 덱"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "현재 덱 목록"
@@ -1603,6 +1624,9 @@ msgstr "커스텀 덱"
 
 msgid "Custom Match"
 msgstr "사용자 정의 매치"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "사용자 지정 초"
@@ -2762,6 +2786,21 @@ msgstr "이 독립형 Django 인스턴스에는 현재 로컬 번들이 연결�
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "인시던트 탐지, SIEM 로그 분석, 격리, 악성코드 분류 및 디지털 포렌식."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "공식 400단어 Codenames 덱에 포함"
 
@@ -2944,6 +2983,9 @@ msgstr "플레이어 추방"
 
 msgid "Kick this player?"
 msgstr "이 플레이어를 추방하시겠습니까?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "공통 단어를 맞힐 마지막 기회!"
@@ -3424,6 +3466,9 @@ msgstr "이동..."
 
 msgid "Movie"
 msgstr "영화"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "멀티 디바이스"
@@ -3932,6 +3977,9 @@ msgstr "진행자 컨트롤"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "원본 카메라 RAW 파일 (CR3, ARW, NEF 등)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "기타"
 
@@ -4037,6 +4085,9 @@ msgstr "검토 대기 중"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "침투 테스트 방법론, 네트워크 보안 평가, 취약점 스캐닝."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "인물 & 캐릭터"
 
@@ -4120,6 +4171,9 @@ msgstr "1위에 배치 (가장 낮음)"
 
 msgid "Place on Timeline"
 msgstr "타임라인에 배치"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "평범한 마을 사람"
@@ -5114,6 +5168,9 @@ msgstr "사보타주 우울프 (침묵 & 훔치기)"
 msgid "Safe"
 msgstr "안전"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "유효한 답 예시:"
 
@@ -5287,6 +5344,21 @@ msgstr "채팅할 플레이어를 선택하세요"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "이 참가자가 선물을 주면 안 되는 사람을 선택하세요 (예: 배우자, 룸메이트, 형제자매)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "중독시킬 살아있는 플레이어 선택"
@@ -5498,6 +5570,12 @@ msgstr "임베드할 포토로그 갤러리의 슬러그."
 msgid "Slug of the photologue photo to embed."
 msgstr "임베드할 포토로그 사진의 슬러그."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "연설했음"
 
 msgid "Spoken word (optional)..."
 msgstr "연설어 (선택사항)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "스파이마스터"
@@ -6125,6 +6206,9 @@ msgstr "공통 단어를 알아냈습니다 (스머저 승리)"
 msgid "Thing"
 msgstr "물건"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "빠르게 생각하세요: 유효하지만 방의 다른 아무도 생각하지 못할 답을 고르세요!"
 
@@ -6511,6 +6595,12 @@ msgstr "플레이어의 오타, 외래어나 구두 답변을 덮개 캡슐에 �
 
 msgid "Verb"
 msgstr "동사"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "수직 초점: 0=상단, 50=중앙, 100=하단."

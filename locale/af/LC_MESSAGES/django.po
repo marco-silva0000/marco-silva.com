@@ -719,6 +719,9 @@ msgstr "Agente en spioenmeesters"
 msgid "Alive"
 msgstr "Lewendig"
 
+msgid "All"
+msgstr "Alles"
+
 msgid "All Active Rooms"
 msgstr "Alle Aktiewe Kamers"
 
@@ -739,6 +742,9 @@ msgstr "Katalogus van Alle Rolle & Strategie"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Gids van Alle Rolle & Spiekbrief"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Alle Temes (Wys Kategorie-wenk)"
@@ -814,6 +820,9 @@ msgstr "Engel-raai (GM):"
 
 msgid "Animal"
 msgstr "Dier"
+
+msgid "Animals"
+msgstr "Diere"
 
 msgid "Anonymous Informant"
 msgstr "Anonieme Inligter"
@@ -1148,6 +1157,9 @@ msgstr "Kategorie / Pak:"
 msgid "Category Source Pack"
 msgstr "Kategorie Bronpak"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategorie of Opdrag:"
 
@@ -1445,6 +1457,9 @@ msgstr "Konsensus-Keuse: Beskuldig {name} en onthul hul geheime woord?"
 msgid "Content + UI"
 msgstr "Inhoud + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Samewerkende tydlyn-partyspel: skep geheime nommers 1–100, gee tematiese spektrums-wysigers, onderhandel kaartruilinge, en onthul die tydlyn in stygende volgorde sonder botsings!"
 
@@ -1544,6 +1559,9 @@ msgstr "Skep of dateer kalendergebeure op jou uitdruklike bevel in Telegram."
 msgid "Create the First Lupus Room"
 msgstr "Skep die eerste Lupus-kamer"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Kriptografiese algoritmes, openbare sleutelinfrastuktuur (PKI), TLS/SSL protokolle."
 
@@ -1567,6 +1585,9 @@ msgstr "Saamgestel"
 
 msgid "Curated Deck"
 msgstr "Gekureerde Pak"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Huidige Pak-rooster"
@@ -1603,6 +1624,9 @@ msgstr "Pasgemaakte dek"
 
 msgid "Custom Match"
 msgstr "Gepasmaak Mededinging"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Pasgemaakte sekondes"
@@ -2762,6 +2786,21 @@ msgstr "In hierdie standalone Django-instansie is daar tans geen plaaslike bonde
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Voorvalopsporing, SIEM-logontleding, insperking, malware-triage en digitale forensiese navorsing."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Inbegrepe in die amptelike 400-woord Codenames-dek"
 
@@ -2944,6 +2983,9 @@ msgstr "Skop speler"
 
 msgid "Kick this player?"
 msgstr "Stoot hierdie speler?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "LAATSTE GELEENTHEID OM DIE GEMENE WOORD RAAD TE GAAI!"
@@ -3424,6 +3466,9 @@ msgstr "Beweeg..."
 
 msgid "Movie"
 msgstr "Film"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Multi-toestel"
@@ -3932,6 +3977,9 @@ msgstr "Organiseerder-beheer"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Oorspronklike kamera RAW-lêer (CR3, ARW, NEF, ens.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Ander"
 
@@ -4037,6 +4085,9 @@ msgstr "Wagende Oorsig"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Penetrasietoetsingmetodologie, netwerksekerheidsbeoordelings, kwesbaarheidsskandering."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Persoon & Karakter"
 
@@ -4120,6 +4171,9 @@ msgstr "Plek by #1 (Laagste)"
 
 msgid "Place on Timeline"
 msgstr "Plek op Timeline"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Gewone Dorpsbewoner"
@@ -5114,6 +5168,9 @@ msgstr "Saboteur Wolf (Demp &amp; Steel)"
 msgid "Safe"
 msgstr "Veilig"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Geldige Voorbeelde van Antwoorde:"
 
@@ -5287,6 +5344,21 @@ msgstr "Kies 'n speler om te gesels"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Kies wie deze deelnemer NIE 'n geskenk aan moet gee nie (bv. eggenoot, huisgenoot of broer/suster)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Kies 'n lewendige speler om te vergif"
@@ -5498,6 +5570,12 @@ msgstr "Slug van die fotoloog-galery wat ingebed moet word."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug van die fotoloog-foto wat ingebed moet word."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Gepraat"
 
 msgid "Spoken word (optional)..."
 msgstr "Gesproke woord (opsioneel)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spioenmeester"
@@ -6125,6 +6206,9 @@ msgstr "Hulle het die Gemene Woord uitgevind (Impostor Wen)"
 msgid "Thing"
 msgstr "Ding"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Dink vinnig: kies 'n antwoord wat geldig is, maar niemand anders in die kamer aan sal dink nie!"
 
@@ -6511,6 +6595,12 @@ msgstr "Valideer 'n speler se tikfout, vreemde woord, of mondelinge antwoord dir
 
 msgid "Verb"
 msgstr "Werkwoord"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Vertikale fokuspunt: 0=bo, 50=middel, 100=onder."

@@ -719,6 +719,9 @@ msgstr "ಏಜೆಂಟರು ಮತ್ತು ಸ್ಪೈಮಾಸ್ಟರ್�
 msgid "Alive"
 msgstr "ಜೀವಂತ"
 
+msgid "All"
+msgstr "ಎಲ್ಲವೂ"
+
 msgid "All Active Rooms"
 msgstr "ಎಲ್ಲಾ ಸಕ್ರಿಯ ಕೊಠಡಿಗಳು"
 
@@ -739,6 +742,9 @@ msgstr "ಎಲ್ಲಾ ಪಾತ್ರಗಳ ಕ್ಯಾಟಲಾಗ್ ಮತ
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "ಎಲ್ಲಾ ಪಾತ್ರಗಳ ಮಾರ್ಗದರ್ಶಿ ಮತ್ತು ಚೀಟ್ ಶೀಟ್"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "ಎಲ್ಲಾ ಥೀಮ್‌ಗಳು (ವರ್ಗ ಸೂಚನೆ ತೋರಿಸಿ)"
@@ -814,6 +820,9 @@ msgstr "ದೂತ ಊಹೆ (ಜಿಎಂ):"
 
 msgid "Animal"
 msgstr "ಜಾನುವಾರು"
+
+msgid "Animals"
+msgstr "ಪ್ರಾಣಿಗಳು"
 
 msgid "Anonymous Informant"
 msgstr "ಅನಾಮಧೇಯ ಮಾಹಿತಿದಾತ"
@@ -1148,6 +1157,9 @@ msgstr "ವರ್ಗ / ಪ್ಯಾಕ್:"
 msgid "Category Source Pack"
 msgstr "ವರ್ಗ ಮೂಲ ಪ್ಯಾಕ್"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "ವರ್ಗ ಅಥವಾ ಪ್ರಾಂಪ್ಟ್:"
 
@@ -1445,6 +1457,9 @@ msgstr "ಒಪ್ಪಂದ ಆಯ್ಕೆ: {name} ಮೇಲೆ ಆರೋಪ ಹ
 msgid "Content + UI"
 msgstr "ವಿಷಯ + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "ಸಹಕಾರಿ ಕಾಲರೇಖಾ ಪಾರ್ಟಿ ಆಟ: ಗುಪ್ತ ಸಂಖ್ಯೆಗಳು 1–100 ಬರೆಯಿರಿ, ವಿಷಯಾಧಾರಿತ ಸೂಚನೆಗಳನ್ನು ನೀಡಿ, ಕಾರ್ಡ್ ವಿನಿಮಯದ ಬಗ್ಗೆ ಮಾತುಕತೆ ನಡೆಸಿ, ಮತ್ತು ಡಿಕ್ಕಿ ಇಲ್ಲದೆ ಏರುಕ್ರಮದಲ್ಲಿ ಕಾಲರೇಖೆಯನ್ನು ಬಹಿರಂಗಪಡಿಸಿ!"
 
@@ -1544,6 +1559,9 @@ msgstr "Telegramನಲ್ಲಿ ನಿಮ್ಮ ಸ್ಪಷ್ಟ ಆದೇಶ�
 msgid "Create the First Lupus Room"
 msgstr "ಮೊದಲ ಲೂಪಸ್ ಕೊಠಡಿ ರಚಿಸಿ"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "ಕ್ರಿಪ್ಟೋಗ್ರಾಫಿಕ್ ಅಲ್ಗಾರಿದಮ್‌ಗಳು, ಪಬ್ಲಿಕ್ ಕೀ ಇನ್‌ಫ್ರಾಸ್ಟ್ರಕ್ಚರ್ (PKI), TLS/SSL ಪ್ರೋಟೋಕಾಲ್‌ಗಳು."
 
@@ -1567,6 +1585,9 @@ msgstr "ಆಯ್ದ"
 
 msgid "Curated Deck"
 msgstr "ಕ್ಯೂರೇಟ್ಡ್ ಡೆಕ್"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "ಪ್ರಸ್ತುತ ಡೆಕ್ ರೋಸ್ಟರ್"
@@ -1603,6 +1624,9 @@ msgstr "ಕಸ್ಟಮ್ ಡೆಕ್"
 
 msgid "Custom Match"
 msgstr "ಕಸ್ಟಮ್ ಮ್ಯಾಚ್"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "ಕಸ್ಟಮ್ ಸೆಕೆಂಡುಗಳು"
@@ -2762,6 +2786,21 @@ msgstr "ಈ ಸ್ವತಂತ್ರ Django ಇನ್‌ಸ್ಟೆನ್ಸ್
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "ಘಟನೆ ಪತ್ತೆ, SIEM ಲಾಗ್ ವಿಶ್ಲೇಷಣೆ, ನಿಯಂತ್ರಣ, ಮಾಲ್‌ವೇರ್ ಟ್ರಯಾಜ್, ಮತ್ತು ಡಿಜಿಟಲ್ ಫೊರೆನ್ಸಿಕ್ಸ್."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "ಅಧಿಕೃತ 400-ಪದ Codenames ಡೆಕ್‌ನಲ್ಲಿ ಸೇರಿಸಲಾಗಿದೆ"
 
@@ -2944,6 +2983,9 @@ msgstr "ಆಟಗಾರನನ್ನು ಹೊರಹಾಕಿ"
 
 msgid "Kick this player?"
 msgstr "ಈ ಆಟಗಾರನನ್ನು ಹೊರಹಾಕುವುದೇ?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "ಸಾಮಾನ್ಯ ಶಬ್ದ ಊಹಿಸುವ ಕೊನೆಯ ಅವಕಾಶ!"
@@ -3424,6 +3466,9 @@ msgstr "ಸ್ಥಳಾಂತರಿಸಿ..."
 
 msgid "Movie"
 msgstr "ಚಲನಚಿತ್ರ"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "ಬಹು-ಸಾಧನ"
@@ -3932,6 +3977,9 @@ msgstr "ಆಯೋಜಕ ನಿಯಂತ್ರಣಗಳು"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "ಮೂಲ ಕ್ಯಾಮೆರಾ RAW ಫೈಲ್ (CR3, ARW, NEF, ಇತ್ಯಾದಿ)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "ಇತರೆ"
 
@@ -4037,6 +4085,9 @@ msgstr "ಪರಿಶೀಲನೆ ಬಾಕಿ"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "ಪೆನೆಟ್ರೇಶನ್ ಟೆಸ್ಟಿಂಗ್ ಪದ್ಧತಿ, ನೆಟ್‌ವರ್ಕ್ ಸುರಕ್ಷತಾ ಮೌಲ್ಯಮಾಪನ, ಭೇದ್ಯತೆ ಸ್ಕ್ಯಾನಿಂಗ್."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "ವ್ಯಕ್ತಿ ಮತ್ತು ಪಾತ್ರ"
 
@@ -4120,6 +4171,9 @@ msgstr "#1 ಸ್ಥಾನದಲ್ಲಿ ಇಡಿ (ಕನಿಷ್ಠ)"
 
 msgid "Place on Timeline"
 msgstr "ಕಾಲರೇಖೆಯಲ್ಲಿ ಇಡಿ"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "ಸಾಮಾನ್ಯ ಗ್ರಾಮವಾಸಿ"
@@ -5114,6 +5168,9 @@ msgstr "ಸಬೋಟರ್ ವುಲ್ಫ್ (ಮ್ಯೂಟ್ &amp; ಕದ�
 msgid "Safe"
 msgstr "ಸುರಕ್ಷಿತ"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "ಮಾನ್ಯ ಉತ್ತರಗಳ ಉದಾಹರಣೆಗಳು:"
 
@@ -5287,6 +5344,21 @@ msgstr "ಚಾಟ್ ಮಾಡಲು ಒಬ್ಬ ಆಟಗಾರನನ್ನು
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "ಈ ಪಾಲ್ಗೊಳ್ಳುವವರು ಯಾರಿಗೆ ಉಡುಗೊರೆ ನೀಡಬಾರದು ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಉದಾ: ಜೀವಸಂಗಾತಿ, ರೂಮ್‌ಮೇಟ್, ಅಥವಾ ಸಹೋದರ/ಸಹೋದರಿ)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "ಬದುಕಿರುವ ಆಟಗಾರನನ್ನು ವಿಷ ಕೊಡಲು ಆಯ್ಕೆಮಾಡಿ"
@@ -5498,6 +5570,12 @@ msgstr "ಎಂಬೆಡ್ ಮಾಡಲು ಫೋಟೊಲಾಗ ಗ್ಯಾಲ
 msgid "Slug of the photologue photo to embed."
 msgstr "ಎಂಬೆಡ್ ಮಾಡಲು ಫೋಟೊಲಾಗ ಫೋಟೋದ ಸ್ಲಗ್."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "ಮಾಡಿತು"
 
 msgid "Spoken word (optional)..."
 msgstr "ಮೌಖಿಕ ಶಬ್ದ (ಐಚ್ಛಿಕ)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "ಸ್ಪೈಮಾಸ್ಟರ್"
@@ -6125,6 +6206,9 @@ msgstr "ಅವರು ಸಾಮಾನ್ಯ ಶಬ್ದ ಕಂಡುಹಿಡಿ
 msgid "Thing"
 msgstr "ವಸ್ತು"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "ಬೇಗ ಯೋಚಿಸಿ: ಸರಿ ಆದರೆ ಬೇರೆ ಯಾರೂ ಯೋಚಿಸದ ಉತ್ತರ ಆಯ್ಕೆ ಮಾಡಿ!"
 
@@ -6511,6 +6595,12 @@ msgstr "ಆಟಗಾರನ ಟೈಪೋ, ವಿদেশ ಶಬ್ದ, ಅಥವ
 
 msgid "Verb"
 msgstr "ಕ್ರಿಯಾಪದ"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "ಲಂಬ ಫೋಕಸ್ ಬಿಂದು: 0=ಮೇಲೆ, 50=ಮಧ್ಯ, 100=ಕೆಳಗೆ."

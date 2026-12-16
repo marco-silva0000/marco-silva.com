@@ -70,8 +70,18 @@ def _base_deck() -> list[dict[str, Any]]:
     return load_seed_questions()
 
 
+def get_pack_card_counts() -> dict[str, int]:
+    """Return the count of playable cards per pack in the active catalog."""
+    counts: dict[str, int] = {}
+    for card in _base_deck():
+        pack = str(card.get("pack") or "").strip().lower()
+        if pack:
+            counts[pack] = counts.get(pack, 0) + 1
+    return counts
+
+
 def get_deck(
-    pack_filter: str = "mix",
+    pack_filter: str | list[str] | tuple[str, ...] | set[str] = "mix",
     count_filter: str = "all",
     type_filter: str = "all",
     lang: str | None = None,
@@ -87,7 +97,13 @@ def get_deck(
     """
     base = _base_deck()
     deck = base
-    if pack_filter and pack_filter != "mix":
+    if isinstance(pack_filter, (list, tuple, set)):
+        allowed = {str(p).strip().lower() for p in pack_filter if str(p).strip()}
+        if allowed and "mix" not in allowed:
+            deck = [q for q in deck if q.get("pack") in allowed]
+            if not deck:
+                deck = base
+    elif pack_filter and pack_filter != "mix":
         deck = [q for q in deck if q.get("pack") == pack_filter]
         if not deck:
             deck = base

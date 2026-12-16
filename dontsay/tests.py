@@ -1481,3 +1481,99 @@ class TestDontSayGameplayFixes:
             await g.disconnect()
 
         async_to_sync(_run)()
+
+
+@pytest.mark.django_db
+def test_dontsay_multi_pack_selection_and_ui(client):
+    from gamerooms.prompt_engine import get_curated_deck, get_next_prompt
+
+    deck = get_curated_deck(["geo", "food"])
+    assert deck
+    assert {p["pack"] for p in deck}.issubset({"geo", "food"})
+
+    prompt = get_next_prompt(pack=["history", "weird"], language="en")
+    assert prompt["pack"] in ("history", "weird")
+
+    state = create_game("DSMULTI1")
+    update_settings(state, {"packs": ["geo", "nature"]})
+    assert state["settings"]["packs"] == ["geo", "nature"]
+    assert state["settings"]["pack"] == "mix"
+
+    update_settings(state, {"pack": "media"})
+    assert state["settings"]["packs"] == ["media"]
+    view = get_sanitized_player_view(state)
+    assert view["settings"]["packs"] == ["media"]
+
+    room = Room.objects.create(code="DSMULUI", title="DontSay Multi", game_type="dontsay")
+    html = client.get(reverse("gamerooms:dontsay:play", kwargs={"code": room.code}) + "?name=Host").content.decode()
+    assert 'name="cfg-packs"' in html
+    assert "selectDontsayPackPreset(" in html
+
+
+@pytest.mark.django_db
+def test_smartn_converted_prompts_and_trap_rejection(monkeypatch):
+    from gamerooms.prompt_engine import (
+        clean_answer_key,
+        get_next_prompt,
+        load_smartn_dontsay_prompts,
+        validate_player_answer,
+    )
+    from smartn.models import VALID_CARD_DIFFICULTIES
+
+    monkeypatch.setattr("dontsay.game_state.validate_player_answer", validate_player_answer)
+
+    prompts = load_smartn_dontsay_prompts()
+    assert len(prompts) >= 80
+    seen_ids = set()
+    for p in prompts:
+        assert p["id"].startswith("sn_ds_") and p["id"] not in seen_ids
+        seen_ids.add(p["id"])
+        assert p["pack"] in ("geo", "media", "food", "nature", "history", "weird")
+        assert p["difficulty"] in VALID_CARD_DIFFICULTIES
+        assert p["cardinality_bracket"] in ("broad", "medium", "tight", "narrow")
+        assert len(p["sample_answers"]) >= 4
+        low = p["text"].lower()
+        assert "which of these" not in low and "true or false" not in low
+        valid_keys = {clean_answer_key(s) for s in p["sample_answers"]}
+        for inv in p.get("invalid_answers", []):
+            assert isinstance(inv, dict) and inv.get("answer") and inv.get("reason")
+            assert clean_answer_key(inv["answer"]) not in valid_keys
+
+    # Verified invalid trap answer is deterministically rejected without AI
+    prompt_with_trap = next(p for p in prompts if p.get("invalid_answers"))
+    trap = prompt_with_trap["invalid_answers"][0]
+    res_trap = validate_player_answer(
+        prompt_text=prompt_with_trap["text"],
+        answer=trap["answer"],
+        sample_answers=prompt_with_trap["sample_answers"],
+        obscurity_examples=prompt_with_trap.get("obscurity_examples", []),
+        invalid_answers=prompt_with_trap["invalid_answers"],
+        use_ai=False,
+    )
+    assert res_trap["valid"] is False
+    assert res_trap["source"] == "curated_reject"
+    assert res_trap["pending_host_review"] is False
+    assert trap["reason"] in res_trap["reason"]
+
+    # End-to-end round evaluation rejects verified trap without AI
+    state = create_game("DSTRAP1")
+    update_settings(state, {"ai_validation": False})
+    _, host, _ = add_player(state, "Host", is_admin=True)
+    _, guest, _ = add_player(state, "Guest")
+    state["phase"] = "answering"
+    state["current_prompt"] = prompt_with_trap
+    state["round_answers"] = {
+        host["id"]: {"raw": prompt_with_trap["sample_answers"][0], "submitted_at": 1.0},
+        guest["id"]: {"raw": trap["answer"], "submitted_at": 1.0},
+    }
+    rr = evaluate_and_reveal_round(state)
+    assert rr["player_results"][host["id"]]["is_valid"] is True
+    assert rr["player_results"][guest["id"]]["is_valid"] is False
+    assert rr["player_results"][guest["id"]]["source"] == "curated_reject"
+    assert rr["player_results"][guest["id"]]["points_awarded"] == 0
+    reset_game(state)
+
+    # Late funnel round prefers hard/very_hard tight/narrow prompts
+    p_late = get_next_prompt(pack="mix", round_num=8, pacing_mode="funnel")
+    assert p_late.get("cardinality_bracket") in ("tight", "narrow")
+    assert p_late.get("difficulty") in ("hard", "very_hard")

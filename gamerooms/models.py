@@ -24,11 +24,24 @@ class GamePrompt(models.Model):
     SOURCE_SYNTHETIC = "synthetic_frame"
     SOURCE_USER = "user_submission"
     SOURCE_AI = "ai_generated"
+    SOURCE_SMARTN = "smartn_converted"
     SOURCE_CHOICES = [
         (SOURCE_CURATED, _("Curated Deck")),
+        (SOURCE_SMARTN, _("Converted from SmartN")),
         (SOURCE_SYNTHETIC, _("Linguistic Synthesizer")),
         (SOURCE_USER, _("User Submission")),
         (SOURCE_AI, _("AI Generated")),
+    ]
+
+    DIFFICULTY_EASY = "easy"
+    DIFFICULTY_MEDIUM = "medium"
+    DIFFICULTY_HARD = "hard"
+    DIFFICULTY_VERY_HARD = "very_hard"
+    DIFFICULTY_CHOICES = [
+        (DIFFICULTY_EASY, _("Easy")),
+        (DIFFICULTY_MEDIUM, _("Medium")),
+        (DIFFICULTY_HARD, _("Hard")),
+        (DIFFICULTY_VERY_HARD, _("Very Hard")),
     ]
 
     CARDINALITY_BROAD = "broad"
@@ -65,7 +78,30 @@ class GamePrompt(models.Model):
         db_index=True,
     )
     estimated_cardinality = models.PositiveIntegerField(default=15, help_text=_("Estimated count of valid answers"))
+    difficulty = models.CharField(
+        max_length=16,
+        default=DIFFICULTY_MEDIUM,
+        choices=DIFFICULTY_CHOICES,
+        db_index=True,
+        help_text=_("Knowledge difficulty level used to ramp harder prompts in later rounds"),
+    )
     sample_answers = models.JSONField(default=list, blank=True, help_text=_("List of canonical answers for validation"))
+    obscurity_examples = models.JSONField(
+        default=list,
+        blank=True,
+        help_text=_("Verified uncommon valid answers for obscurity bonus calibration"),
+    )
+    invalid_answers = models.JSONField(
+        default=list,
+        blank=True,
+        help_text=_("Verified trap or invalid answers [{answer, reason}] for deterministic rejection"),
+    )
+    source_smartn_id = models.CharField(
+        max_length=48,
+        blank=True,
+        db_index=True,
+        help_text=_("Originating SmartN card id for provenance"),
+    )
     status = models.CharField(
         max_length=20,
         default=STATUS_PENDING,
@@ -109,8 +145,12 @@ class GamePrompt(models.Model):
             "translations": self.translations or {},
             "cardinality": self.estimated_cardinality,
             "cardinality_bracket": self.cardinality_bracket,
+            "difficulty": self.difficulty,
             "sample_answers": self.sample_answers or [],
+            "obscurity_examples": self.obscurity_examples or [],
+            "invalid_answers": self.invalid_answers or [],
             "source": self.source,
+            "source_smartn_id": self.source_smartn_id,
             "times_used": self.times_used,
         }
 

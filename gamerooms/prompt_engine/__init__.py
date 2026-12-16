@@ -1,6 +1,6 @@
 """Reusable Linguistic Semantic Frame and Prompt Generation Engine."""
 
-from .deck import GOLD_PROMPTS, get_curated_deck
+from .deck import GOLD_PROMPTS, get_curated_deck, load_smartn_dontsay_prompts
 from .evaluator import (
     check_semantic_duplicates_with_ai,
     clarify_ruling_with_ai,
@@ -29,6 +29,7 @@ __all__ = [
     "get_ai_status",
     "get_curated_deck",
     "get_next_prompt",
+    "load_smartn_dontsay_prompts",
     "query_llm_json",
     "synthesize_prompt_from_frame",
     "validate_player_answer",

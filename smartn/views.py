@@ -14,8 +14,10 @@ from gamerooms.security import safe_json_dumps
 from gamerooms.views import legacy_game_redirect
 
 from .game_state import (
+    CURATED_PACK_IDS,
     DEFAULT_SETTINGS,
     PACK_CHOICES,
+    SMART10_FI_PACK_IDS,
     add_player,
     find_player_by_id,
     find_player_by_name,
@@ -24,6 +26,7 @@ from .game_state import (
     get_sanitized_player_view,
     save_game,
 )
+from .questions import get_pack_card_counts
 
 
 @never_cache
@@ -57,7 +60,7 @@ def game_play(request, code):
                 player["is_admin"] = True
             save_game(code, state)
         else:
-            state, player, _ = add_player(
+            state, player, _created = add_player(
                 code_or_state=state or code,
                 name=name,
                 token=token,
@@ -84,11 +87,24 @@ def game_play(request, code):
     sanitized_state = get_sanitized_player_view(state, viewer_id=player["id"])
     lang_support = get_game_language_support("smartn", getattr(room, "language", "en"))
 
+    pack_counts = get_pack_card_counts()
+    pack_labels = dict(PACK_CHOICES)
+    curated_packs = [
+        {"code": code, "label": pack_labels.get(code, code), "count": pack_counts.get(code, 0)}
+        for code in CURATED_PACK_IDS
+    ]
+    finnish_packs = [
+        {"code": code, "label": pack_labels.get(code, code), "count": pack_counts.get(code, 0)}
+        for code in SMART10_FI_PACK_IDS
+    ]
+
     context = {
         "room": room,
         "player": player,
         "initial_state_json": safe_json_dumps(sanitized_state),
         "pack_choices": PACK_CHOICES,
+        "curated_packs": curated_packs,
+        "finnish_packs": finnish_packs,
         "player_palette": PLAYER_PALETTE,
         "default_settings": DEFAULT_SETTINGS,
         "language_support": lang_support,

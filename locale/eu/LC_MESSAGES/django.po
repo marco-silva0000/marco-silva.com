@@ -719,6 +719,9 @@ msgstr "Agenteak eta espioi-maisuak"
 msgid "Alive"
 msgstr "Bizirik"
 
+msgid "All"
+msgstr "Guztiak"
+
 msgid "All Active Rooms"
 msgstr "Gela aktibo guztiak"
 
@@ -739,6 +742,9 @@ msgstr "Rol Guztien Katalogoa & Estrategia"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Rol Guztien Gida & Txantxerra"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Gai Guztiak (Kategoria Pista Erakutsi)"
@@ -814,6 +820,9 @@ msgstr "Angelu Guess (GM):"
 
 msgid "Animal"
 msgstr "Animalia"
+
+msgid "Animals"
+msgstr "Animaliak"
 
 msgid "Anonymous Informant"
 msgstr "Iturburu Anonimoa"
@@ -1148,6 +1157,9 @@ msgstr "Kategoria / Sorta:"
 msgid "Category Source Pack"
 msgstr "Kategoria Iturburu Sorta"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategoria edo Pista:"
 
@@ -1445,6 +1457,9 @@ msgstr "Adostasun Aukeraketan: {name} akusatu eta haren hitzo sekretua agerian j
 msgid "Content + UI"
 msgstr "Edukia + EI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Lankidetzako denbora-lerroa joko-alderdi ospetsua: 1–100 zenbaki sekretuak idatzi, gai-espektroaren pistak eman, txartel-trukeetan negoziatu eta denbora-lerroa gorantz ordenan erakutsi talkarik gabe!"
 
@@ -1544,6 +1559,9 @@ msgstr "Sortu edo eguneratu egutegi-gertaerak zure agindu esplizituaren arabera 
 msgid "Create the First Lupus Room"
 msgstr "Sortu lehen Lupus gela"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Kriptografia-algoritmoak, gakaren azpiegitura publikoa (PKI), TLS/SSL protokoloak."
 
@@ -1567,6 +1585,9 @@ msgstr "Hautatua"
 
 msgid "Curated Deck"
 msgstr "Kartela Hautatua"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Oraingo Kartela Zerrenda"
@@ -1603,6 +1624,9 @@ msgstr "Karta-sorta pertsonalizatua"
 
 msgid "Custom Match"
 msgstr "Partida Pertsonalizatua"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Segundo pertsonalizatuak"
@@ -2762,6 +2786,21 @@ msgstr "Django instantzia autonomo honetan, ez dago unean lotutako bundle lokali
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Gertakarien detekzioa, SIEM log-analisia, edukiera, malware triagea eta forentzia digitala."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Ofizialerako Codenames 400-hituzko mahaian barne"
 
@@ -2944,6 +2983,9 @@ msgstr "Kanporatu Jokalaria"
 
 msgid "Kick this player?"
 msgstr "Jokalari hau kanporatu?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "AZKEN AUKERA HITZAKO SAIHESTURRAN!"
@@ -3424,6 +3466,9 @@ msgstr "Mugitu..."
 
 msgid "Movie"
 msgstr "Film-a"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Gailu anitzeko"
@@ -3932,6 +3977,9 @@ msgstr "Antolatzailearen Kontrolak"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Kameraren jatorrizko RAW fitxategia (CR3, ARW, NEF, etab.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Bestelakoak"
 
@@ -4037,6 +4085,9 @@ msgstr "Berrikuspen bat zain"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Saratasun proben metodologia, sare-segurtasun ebaluazioak, hauskortasun eskaneatzea."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Pertsona & Pertsonaia"
 
@@ -4120,6 +4171,9 @@ msgstr "Kokatu #1. postuan (Baxuena)"
 
 msgid "Place on Timeline"
 msgstr "Gehitu Denbora Lerrora"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Herri Arrunta"
@@ -5114,6 +5168,9 @@ msgstr "Saboteur Wolf (Isilarazi &amp; Lapur)"
 msgid "Safe"
 msgstr "Seguru"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Adibide baliodun erantzunak:"
 
@@ -5287,6 +5344,21 @@ msgstr "Hautatu jokalari bat txateatzeko"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Hautatu nor NORK ez eman beharko liekeen oparia (adib. senidea, gelakide edana anaia/sistera)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Bizirik dagoen jokalari bat pozoiatzeko hautatu"
@@ -5498,6 +5570,12 @@ msgstr "Txerta txandakatuko galeriako slug-a murgiltzeko."
 msgid "Slug of the photologue photo to embed."
 msgstr "Txerta txandakatuko argazkiaren slug-a murgiltzeko."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Hitz egin zuen"
 
 msgid "Spoken word (optional)..."
 msgstr "Hitzezko lana (aukerakoa)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Espioi-maisua"
@@ -6125,6 +6206,9 @@ msgstr "Partekako hitza aurkitu zuten (Impostorea irabazten du)"
 msgid "Thing"
 msgstr "Gauza"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Pentsatu azkar: aukeratu erantzun bat baliozkoa dena, baina gela berean dagoen beste inork ez duena pentsatuko!"
 
@@ -6511,6 +6595,12 @@ msgstr "Balidatu joklari baten akatsa, hitz estraterra edo ahozko erantzuna zuze
 
 msgid "Verb"
 msgstr "Aditza"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Foku-puntu bertikala: 0=goian, 50=erdian, 100=behean."

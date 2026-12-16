@@ -719,6 +719,9 @@ msgstr "ایجنٹس اور اسپائی ماسٹرز"
 msgid "Alive"
 msgstr "زندہ"
 
+msgid "All"
+msgstr "سب"
+
 msgid "All Active Rooms"
 msgstr "تمام فعال کمرے"
 
@@ -739,6 +742,9 @@ msgstr "تمام کرداروں کی کیٹلاگ اور حکمت عملی"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "تمام کرداروں کی گائیڈ اور چیٹ شیٹ"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "تمام تھیمز (کیٹیگری ہنٹ دکھائیں)"
@@ -813,6 +819,9 @@ msgid "Angel Guess (GM):"
 msgstr "فرشتے کا اندازہ (GM):"
 
 msgid "Animal"
+msgstr "جانور"
+
+msgid "Animals"
 msgstr "جانور"
 
 msgid "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "زمرہ / پیک:"
 msgid "Category Source Pack"
 msgstr "زمرہ ماخذ پیک"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "زمرہ یا ہدایت:"
 
@@ -1445,6 +1457,9 @@ msgstr "اتفاق سے انتخاب: {name} پر الزام لگائیں اور
 msgid "Content + UI"
 msgstr "مواد + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Cooperative timeline party game: 1–100 کے درمیان خفیہ نمبر منتخب کریں، تھیمٹک کلوز دیں، کارڈز کی تبدیلی پر بات چیت کریں، اور timeline کو ascending order میں بغیر ٹکراؤ کے ظاہر کریں!"
 
@@ -1544,6 +1559,9 @@ msgstr "ٹیلیگرام میں اپنے واضح حکم پر کیلینڈر ا�
 msgid "Create the First Lupus Room"
 msgstr "پہلا لوپس روم بنائیں"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "کرپٹوگرافک الگورتھمز، پبلک کی انفراسٹرکچر (PKI)، TLS/SSL پروٹوکولز۔"
 
@@ -1567,6 +1585,9 @@ msgstr "منتخب کردہ"
 
 msgid "Curated Deck"
 msgstr "انتخابی ڈیک"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "موجودہ ڈیک فہرست"
@@ -1603,6 +1624,9 @@ msgstr "کسٹم ڈیک"
 
 msgid "Custom Match"
 msgstr "اپنی match"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "کسٹم سیکنڈز"
@@ -2762,6 +2786,21 @@ msgstr "اس آزاد Django انسٹینس میں، فی الحال کوئی م
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "واقعے کی تشخیص، SIEM لاگ تجزیہ، قابو پانا، مائل ویئر ٹریج، اور ڈیجیٹل فورنسکس۔"
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Codenames کے سرکاری 400 لفظوں والے ڈیک میں شامل"
 
@@ -2944,6 +2983,9 @@ msgstr "کھلاڑی کو نکالیں"
 
 msgid "Kick this player?"
 msgstr "کیا آپ اس کھلاڑی کو نکالنا چاہتے ہیں؟"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "مشترک لفظ کا اندازہ لگانے کے لیے آخری موقع!"
@@ -3424,6 +3466,9 @@ msgstr "منتقل کریں..."
 
 msgid "Movie"
 msgstr "مووی"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "ملٹی ڈیوائس"
@@ -3932,6 +3977,9 @@ msgstr "آرگنائزر کنٹرولز"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "اصل کیمرہ RAW فائل (CR3، ARW، NEF، وغیرہ)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "دیگر"
 
@@ -4037,6 +4085,9 @@ msgstr "جائزہ زیرِ غور"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "پنیٹریشن ٹیسٹنگ کا طریقہ کار، نیٹ ورک سیکیورٹی کے جائزے، ولسنریبلٹی اسکیننگ۔"
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "شخصیت و کردار"
 
@@ -4120,6 +4171,9 @@ msgstr "درجہ #1 (سب سے کم)"
 
 msgid "Place on Timeline"
 msgstr "ٹائم لائن پر رکھیں"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "سادہ دیہاتی"
@@ -5114,6 +5168,9 @@ msgstr "saboteur بھیڑیا (چپ اور چوری)"
 msgid "Safe"
 msgstr "محفوظ"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "درست جوابوں کی مثالیں:"
 
@@ -5287,6 +5344,21 @@ msgstr "چیٹ کرنے کے لیے کھلاڑی منتخب کریں"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "منتخب کریں کہ اس حصہ دار کو کس کو تحفہ نہیں دینا چاہیے (مثلاً شریک حیات، ہم گھر، یا بھائی/بہن)۔"
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "زندہ کھلاڑی کو زہر دینے کے لیے منتخب کریں"
@@ -5498,6 +5570,12 @@ msgstr "فوٹو گیلری کا سلسلہ شامل کرنے کے لیے۔"
 msgid "Slug of the photologue photo to embed."
 msgstr "فوٹو گیلری کی فوٹو کا سلسلہ شامل کرنے کے لیے۔"
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "بولنا"
 
 msgid "Spoken word (optional)..."
 msgstr "زبانی کلام (اختیاری)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "جاسوس سربراہ"
@@ -6125,6 +6206,9 @@ msgstr "انہوں نے مشترکہ لفظ پہچان لیا (Impostor جیت �
 msgid "Thing"
 msgstr "چیز"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "جلدی سوچو: ایسا جواب چنو جو درست ہو لیکن کمرے میں کوئی اور اس کے بارے میں نہ سوچے!"
 
@@ -6511,6 +6595,12 @@ msgstr "کھلاڑی کی ٹائپنگ کی غلطی، غیر ملکی لفظ، 
 
 msgid "Verb"
 msgstr "فعل"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "عمودی فوکل پوائنٹ: 0=اوپر، 50=درمیان، 100=نیچے۔"

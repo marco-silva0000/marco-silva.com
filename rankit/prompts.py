@@ -19,6 +19,20 @@ PACK_CHOICES = (
     ("nsfw", "🌶️ Spicy & NSFW (18+)"),
 )
 
+SAFE_PACK_IDS = ("classic", "everyday", "superpowers", "food", "scary", "deep")
+ALL_PACK_IDS = SAFE_PACK_IDS + ("nsfw",)
+
+
+def get_pack_prompt_counts() -> dict[str, int]:
+    """Return the count of prompts per pack in the curated Rank It! deck."""
+    counts: dict[str, int] = {}
+    for p in RANKIT_PROMPTS:
+        pid = str(p.get("pack") or "").strip().lower()
+        if pid:
+            counts[pid] = counts.get(pid, 0) + 1
+    return counts
+
+
 RANKIT_PROMPTS: tuple[dict[str, Any], ...] = (
     # =========================================================================
     # 100 CURATED SAFE COMMUNITY SCALES
@@ -4029,10 +4043,28 @@ RANKIT_PROMPTS: tuple[dict[str, Any], ...] = (
 )
 
 
-def get_prompt_pool(pack: str = "mix", allow_nsfw: bool = False) -> list[dict[str, Any]]:
-    """Filter prompts according to chosen pack and 18+ spicy/NSFW settings."""
+def get_prompt_pool(
+    pack: str | list[str] | tuple[str, ...] | set[str] = "mix",
+    allow_nsfw: bool = False,
+) -> list[dict[str, Any]]:
+    """Filter prompts according to chosen pack(s) and 18+ spicy/NSFW settings."""
+    if isinstance(pack, (list, tuple, set)):
+        selected = {str(x).strip().lower() for x in pack if str(x).strip()}
+        if not selected or "mix" in selected:
+            return get_prompt_pool("mix", allow_nsfw=allow_nsfw)
+        pool: list[dict[str, Any]] = []
+        only_nsfw = selected == {"nsfw"}
+        for p in RANKIT_PROMPTS:
+            is_nsfw = bool(p.get("is_nsfw", False))
+            if is_nsfw:
+                if "nsfw" in selected and (allow_nsfw or only_nsfw):
+                    pool.append(p)
+            elif p.get("pack") in selected:
+                pool.append(p)
+        return pool or [p for p in RANKIT_PROMPTS if not p.get("is_nsfw", False)]
+
     pack_norm = (pack or "mix").lower()
-    pool: list[dict[str, Any]] = []
+    pool = []
 
     for p in RANKIT_PROMPTS:
         if p.get("is_nsfw", False) and not allow_nsfw and pack_norm != "nsfw":
@@ -4051,7 +4083,7 @@ def get_prompt_pool(pack: str = "mix", allow_nsfw: bool = False) -> list[dict[st
 
 
 def get_random_prompt(
-    pack: str = "mix",
+    pack: str | list[str] | tuple[str, ...] | set[str] = "mix",
     allow_nsfw: bool = False,
     used_ids: list[str] | set[str] | None = None,
     language: str = "en",

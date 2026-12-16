@@ -719,6 +719,9 @@ msgstr "Asiantau a Phen-ysbïwyr"
 msgid "Alive"
 msgstr "Yn fyw"
 
+msgid "All"
+msgstr "Pob"
+
 msgid "All Active Rooms"
 msgstr "Pob Ystafell Weithredol"
 
@@ -739,6 +742,9 @@ msgstr "Catalog Pob Rôl & Strategaeth"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Canllaw Pob Rôl & Daflun Cwipo"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Pob Themas (Dangos Awgrym Categorï)"
@@ -814,6 +820,9 @@ msgstr "Dybriad yr Angel (GM):"
 
 msgid "Animal"
 msgstr "Anifail"
+
+msgid "Animals"
+msgstr "Anifeiliaid"
 
 msgid "Anonymous Informant"
 msgstr "Gwybodydd Anhionawg"
@@ -1148,6 +1157,9 @@ msgstr "Cathegori / Pecyn:"
 msgid "Category Source Pack"
 msgstr "Pecyn Ffynhonnell Categorïau"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Cathegori neu Awgrym:"
 
@@ -1445,6 +1457,9 @@ msgstr "Dewis Cysondeb: Cyhuddo {name} a datgelu eu geir cyfrinachol?"
 msgid "Content + UI"
 msgstr "Cynnwys + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Gêm gwyliau amserlin lletchwith: drafod rhifau cyfrinachol 1–100, rhoi awgrymiad sbectrwm thematig, trafod cyfnewidiadau cardiau, a datgelu'r amserlin mewn trefn esgynnol heb wrthdaro!"
 
@@ -1544,6 +1559,9 @@ msgstr "Creu neu ddiweddaru digwyddiadau calendr ar ôl eich gorchymyn clir yn T
 msgid "Create the First Lupus Room"
 msgstr "Creu'r Ystafell Lupus Gyntaf"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Algorithmau criptograffig, seilwaith allwedd gyhoeddus (PKI), protocolau TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Curadiedig"
 
 msgid "Curated Deck"
 msgstr "Dec Curedig"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Roster y Dec Cyfredol"
@@ -1603,6 +1624,9 @@ msgstr "Dec Personol"
 
 msgid "Custom Match"
 msgstr "Gêm Personol"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Eiliadau Personol"
@@ -2762,6 +2786,21 @@ msgstr "Yn yr enghraifft Django annibynnol hon, nid oes pecyn lleol wedi'i gysyl
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Canfudd incidentau, dadansoddi logiau SIEM, cynhwysiant, triage maleisedd, a ffreneg digidol."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Cynnwysydd yn dec Codenames swyddogol 400 o eiriau"
 
@@ -2944,6 +2983,9 @@ msgstr "Cicio Chwaraewr"
 
 msgid "Kick this player?"
 msgstr "Cau'r chwaraewr hwn?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "CYFLESIAD OLAF I DdYSGU'R WORD CYFFIN!"
@@ -3424,6 +3466,9 @@ msgstr "Symud..."
 
 msgid "Movie"
 msgstr "Ffilm"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Aml-Dyfais"
@@ -3932,6 +3977,9 @@ msgstr "Rheolaethau Trefnydd"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Ffeil RAW wreiddiol y camera (CR3, ARW, NEF, ac ati)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Arall"
 
@@ -4037,6 +4085,9 @@ msgstr "Ar Aros am Adolygiad"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Dullioetheg prawf treiddiad, asesiadau diogelwch rhwydwaith, sganio bregusrwydd."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Person & Cymeriad"
 
@@ -4120,6 +4171,9 @@ msgstr "Lle #1 (Isaf)"
 
 msgid "Place on Timeline"
 msgstr "Gosod ar yr Llinell Amser"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Talgyddwr Cyffredin"
@@ -5114,6 +5168,9 @@ msgstr "Blaidd Saboteur (Mutes &amp; Steals)"
 msgid "Safe"
 msgstr "Diogel"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Enghreifftiau o Atebau Dilys:"
 
@@ -5287,6 +5344,21 @@ msgstr "Dewiswch chwaraewr i sgyrsio"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Dewiswch unrhyw un na ddylai'r cyfranogwr hwn ei neilltuo i roi roddi (e.e. priod, cyd-drigwr, neu froder)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Dewiswch chwaraewr byw i wenthu"
@@ -5498,6 +5570,12 @@ msgstr "Slug o oriel delweddau'r photologue i fewnosod."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug o ffotograff y photologue i fewnosod."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Siaradodd"
 
 msgid "Spoken word (optional)..."
 msgstr "Geirfa wedi'u siarad (dewisol)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Ysbïfeistr"
@@ -6125,6 +6206,9 @@ msgstr "Fe wenant hwy allan o'r gair cyffredin (Mae'r Ffugwr yn Enni)"
 msgid "Thing"
 msgstr "Peth"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Meddla'n gyflym: dewisa ateb sy'n ddilys, ond na feddyliodd neb arall yn y ystafell amdano!"
 
@@ -6511,6 +6595,12 @@ msgstr "Gadarnhau camsillafiad chwaraewr, gair estron, neu ateb llafar yn syth a
 
 msgid "Verb"
 msgstr "Berf"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Pwynt ffocal fertigol: 0=top, 50=canol, 100=gwaelod."

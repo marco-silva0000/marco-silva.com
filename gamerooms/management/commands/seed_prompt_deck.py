@@ -1,8 +1,23 @@
 from django.core.management.base import BaseCommand
 
 from gamerooms.models import GamePrompt
-from gamerooms.prompt_engine.deck import GOLD_PROMPTS
+from gamerooms.prompt_engine.deck import GOLD_PROMPTS, load_smartn_dontsay_prompts
+from gamerooms.prompt_engine.generator import _inferred_prompt_difficulty
 from rankit.prompts import RANKIT_PROMPTS
+
+
+def _upsert_prompt(prompt_id: str, defaults: dict, *, reset_usage: bool) -> bool:
+    """Create or update a GamePrompt without wiping usage metrics unless requested. Return True if created."""
+    obj, created = GamePrompt.objects.get_or_create(prompt_id=prompt_id, defaults=defaults)
+    if created:
+        return True
+    for field, val in defaults.items():
+        setattr(obj, field, val)
+    if reset_usage:
+        obj.times_used = 0
+        obj.last_used_at = None
+    obj.save()
+    return False
 
 
 class Command(BaseCommand):
@@ -39,30 +54,58 @@ class Command(BaseCommand):
             defaults = {
                 "text": p.get("text", ""),
                 "translations": p.get("translations", {}),
+                "game_type": "dontsay",
                 "domain": p.get("pack", "mix"),
                 "cardinality_bracket": bracket,
                 "estimated_cardinality": cardinality,
+                "difficulty": _inferred_prompt_difficulty({**p, "cardinality_bracket": bracket}),
                 "sample_answers": p.get("sample_answers", []),
+                "obscurity_examples": p.get("obscurity_examples", []),
+                "invalid_answers": p.get("invalid_answers", []),
+                "source_smartn_id": "",
                 "status": GamePrompt.STATUS_APPROVED,
                 "source": GamePrompt.SOURCE_CURATED,
                 "is_active": True,
             }
-
-            obj, created = GamePrompt.objects.get_or_create(
-                prompt_id=prompt_id,
-                defaults=defaults,
-            )
-
-            if created:
+            if _upsert_prompt(prompt_id, defaults, reset_usage=reset_usage):
                 created_count += 1
             else:
-                # Update content fields without wiping usage metrics unless requested
-                for field, val in defaults.items():
-                    setattr(obj, field, val)
-                if reset_usage:
-                    obj.times_used = 0
-                    obj.last_used_at = None
-                obj.save()
+                updated_count += 1
+
+        for p in load_smartn_dontsay_prompts():
+            prompt_id = p.get("id")
+            if not prompt_id:
+                continue
+
+            cardinality = int(p.get("cardinality", len(p.get("sample_answers", [])) or 12))
+            bracket = p.get("cardinality_bracket") or (
+                GamePrompt.CARDINALITY_BROAD
+                if cardinality >= 18
+                else GamePrompt.CARDINALITY_MEDIUM
+                if cardinality >= 10
+                else GamePrompt.CARDINALITY_TIGHT
+                if cardinality >= 5
+                else GamePrompt.CARDINALITY_NARROW
+            )
+            defaults = {
+                "text": p.get("text", ""),
+                "translations": p.get("translations", {}),
+                "game_type": "dontsay",
+                "domain": p.get("pack", "mix"),
+                "cardinality_bracket": bracket,
+                "estimated_cardinality": cardinality,
+                "difficulty": p.get("difficulty") or GamePrompt.DIFFICULTY_MEDIUM,
+                "sample_answers": p.get("sample_answers", []),
+                "obscurity_examples": p.get("obscurity_examples", []),
+                "invalid_answers": p.get("invalid_answers", []),
+                "source_smartn_id": p.get("source_smartn_id", ""),
+                "status": GamePrompt.STATUS_APPROVED,
+                "source": GamePrompt.SOURCE_SMARTN,
+                "is_active": True,
+            }
+            if _upsert_prompt(prompt_id, defaults, reset_usage=reset_usage):
+                created_count += 1
+            else:
                 updated_count += 1
 
         for rk in RANKIT_PROMPTS:
@@ -86,21 +129,9 @@ class Command(BaseCommand):
                 "source": GamePrompt.SOURCE_CURATED,
                 "is_active": True,
             }
-
-            obj, created = GamePrompt.objects.get_or_create(
-                prompt_id=prompt_id,
-                defaults=defaults,
-            )
-
-            if created:
+            if _upsert_prompt(prompt_id, defaults, reset_usage=reset_usage):
                 created_count += 1
             else:
-                for field, val in defaults.items():
-                    setattr(obj, field, val)
-                if reset_usage:
-                    obj.times_used = 0
-                    obj.last_used_at = None
-                obj.save()
                 updated_count += 1
 
         if reset_usage:

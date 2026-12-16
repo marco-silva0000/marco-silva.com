@@ -719,6 +719,9 @@ msgstr "Agendid ja spioonijuhid"
 msgid "Alive"
 msgstr "Elus"
 
+msgid "All"
+msgstr "Kõik"
+
 msgid "All Active Rooms"
 msgstr "Kõik aktiivsed toad"
 
@@ -739,6 +742,9 @@ msgstr "Kõikide rollide kataloog ja strateegia"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Kõikide rollide juhend ja pettisleht"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Kõik teemad (Näita kategooria vihjet)"
@@ -814,6 +820,9 @@ msgstr "Ingeli arvamus (GM):"
 
 msgid "Animal"
 msgstr "Loom"
+
+msgid "Animals"
+msgstr "Loomad"
 
 msgid "Anonymous Informant"
 msgstr "Anonüümne teavitaja"
@@ -1148,6 +1157,9 @@ msgstr "Kategooria / Pakk:"
 msgid "Category Source Pack"
 msgstr "Kategooria allika pakk"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategooria või vihje:"
 
@@ -1445,6 +1457,9 @@ msgstr "Konsensuse valik: süüdistada {name} ja paljastada nende salajane sõna
 msgid "Content + UI"
 msgstr "Sisu + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Kooperatiivse ajajooneline pidumäng: kirjuta saladused numbrid 1–100, anna teemalisi spektrivihte, räägi kaardivahetustest ja paljasta ajajoon kasvavas järjekorras ilma kokkupõrgeteta!"
 
@@ -1544,6 +1559,9 @@ msgstr "Loo või värskenda kalendrisündmusi vastavalt sinu selgele korraldusel
 msgid "Create the First Lupus Room"
 msgstr "Loo esimene Lupus tuba"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Krüptograafilised algoritmid, avaliku võtme infrastruktuur (PKI), TLS/SSL protokolli."
 
@@ -1567,6 +1585,9 @@ msgstr "Kureeritud"
 
 msgid "Curated Deck"
 msgstr "Kureeritud Dekk"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Praeguse Deki Nimekiri"
@@ -1603,6 +1624,9 @@ msgstr "Kohandatud kaardipakk"
 
 msgid "Custom Match"
 msgstr "Kohandatud mäng"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Kohandatud sekundid"
@@ -2762,6 +2786,21 @@ msgstr "Selles isoleeritud Django instantsis ei ole praegu ühtegi kohalikku plo
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Intsidendi tuvastamine, SIEM logide analüüs, sisaldamine, malware'i triaaž ja digitaalne forensika."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Hõlmatud ametlikku 400-sõnalisse Codenames kaardipakki"
 
@@ -2944,6 +2983,9 @@ msgstr "Kostita Mängija"
 
 msgid "Kick this player?"
 msgstr "Kostitada see mängija?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "VIIMANE VÕIMALUS ARVATA ÜHIST SÕNA!"
@@ -3424,6 +3466,9 @@ msgstr "Liiguta..."
 
 msgid "Movie"
 msgstr "Film"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Mitme seadme režiim"
@@ -3932,6 +3977,9 @@ msgstr "korraldaja juhtimised"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Algne kaamera RAW-fail (CR3, ARW, NEF jne)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Muu"
 
@@ -4037,6 +4085,9 @@ msgstr "Ootel ülevaatamist"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Sissetungimistestide metoodika,võrgustiku turva hindamine,nõrkuste skaneerimine."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Isik & Tegelane"
 
@@ -4120,6 +4171,9 @@ msgstr "Aseta kohale #1 (kõige madalam)"
 
 msgid "Place on Timeline"
 msgstr "Aseta ajajoonel"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Tavaline külaline"
@@ -5114,6 +5168,9 @@ msgstr "Sabotöör hunt (Summutab &amp; Varastab)"
 msgid "Safe"
 msgstr "Turvaline"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Näited kehtestatest vastustest:"
 
@@ -5287,6 +5344,21 @@ msgstr "Vali mängija vestlemiseks"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Vali keegi, keda sellele osalejale kingituse andmiseks EI tohiks määrata (nt abikaasa, kaaselanene või vend)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Vali elus mängija mürgitamiseks"
@@ -5498,6 +5570,12 @@ msgstr "Pehmetatava photologue galerii slug."
 msgid "Slug of the photologue photo to embed."
 msgstr "Pehmetatava photologue foto slug."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Rääkinud"
 
 msgid "Spoken word (optional)..."
 msgstr "Räägitud sõna (valikuline)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spioonijuht"
@@ -6125,6 +6206,9 @@ msgstr "nadisid ühise sõna (Petja võidab)"
 msgid "Thing"
 msgstr "Asi"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Mõtle kiiresti: vali vastus, mis on kehtiv, kuid mida keegi teine ruumis ei mõtleks!"
 
@@ -6511,6 +6595,12 @@ msgstr "Kinnita mängija trükiviga, võõrsõna või suuline vastus otse kaetud
 
 msgid "Verb"
 msgstr "Tegusõna"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Vertikaalne fookuspunkt: 0=ülal, 50=keskel, 100=all."

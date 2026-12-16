@@ -719,6 +719,9 @@ msgstr "Πράκτορες & Αρχικατάσκοποι"
 msgid "Alive"
 msgstr "Ζωντανός"
 
+msgid "All"
+msgstr "Όλα"
+
 msgid "All Active Rooms"
 msgstr "Όλες οι Ενεργές Αίθουσες"
 
@@ -739,6 +742,9 @@ msgstr "Κατάλογος Όλων των Ρόλων & Στρατηγική"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Οδηγός Όλων των Ρόλων & Συνοπτικός Πίνακας"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Θέματα (Εμφάνιση Υποδείξεης Κατηγορίας)"
@@ -814,6 +820,9 @@ msgstr "Μαντεψιά Αγγέλου (GM):"
 
 msgid "Animal"
 msgstr "Ζώο"
+
+msgid "Animals"
+msgstr "Ζώα"
 
 msgid "Anonymous Informant"
 msgstr "Ανώνυμος Καταδότης"
@@ -1148,6 +1157,9 @@ msgstr "Κατηγορία / Πακέτο:"
 msgid "Category Source Pack"
 msgstr "Πακέτο Πηγής Κατηγοριών"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Κατηγορία ή Ερώτημα:"
 
@@ -1445,6 +1457,9 @@ msgstr "Επιλογή Συμφώνησης: Κατηγόρησε τον/ην {n
 msgid "Content + UI"
 msgstr "Περιεχόμενο + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Παιχνίδι πάρτι χρονολογίου σε συνεργασία: συντάξτε μυστικούς αριθμούς 1–100, δώστε θεματικές ενδείξεις φάσματος, διαπραγματευτείτε ανταλλαγές καρτών και αποκαλύψτε τη χρονολογία σε αύξουσα σειρά χωρίς συγκρούσεις!"
 
@@ -1544,6 +1559,9 @@ msgstr "Δημιουργία ή ενημέρωση ημερολογιακών γ
 msgid "Create the First Lupus Room"
 msgstr "Δημιουργήστε την Πρώτη Αίθουσα Lupus"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Κρυπτογραφικοί αλγόριθμοι, υποδομή δημόσιου κλειδιού (PKI), πρωτόκολλα TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Επιλεγμένα"
 
 msgid "Curated Deck"
 msgstr "Επιμελημένη Συλλογή"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Τρέχουσα Σύνθεση Συλλογής"
@@ -1603,6 +1624,9 @@ msgstr "Προσαρμοσμένη Τράπουλα"
 
 msgid "Custom Match"
 msgstr "Προσαρμοσμένος Αγώνας"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Προσαρμοσμένα Δευτερόλεπτα"
@@ -2762,6 +2786,21 @@ msgstr "Σε αυτή την αυτόνομη έκδοση Django, δεν έχε
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Εντοπισμός συμβάντων, ανάλυση SIEM αρχείων καταγραφής, περιορισμός, ταξινόμηση κακόβουλου λογισμικού και ψηφιακή εγκληματολογική."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Συμπεριλαμβάνεται στο επίσημο πακέτο 400 λέξεων Codenames"
 
@@ -2944,6 +2983,9 @@ msgstr "Αποβολή Παίκτη"
 
 msgid "Kick this player?"
 msgstr "Θέλεις να αποβάλεις αυτόν τον παίκτη;"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "ΤΕΛΕΥΤΑΙΑ ΕΥΚΑΙΡΙΑ ΓΙΑ ΜΑΝΤΕΨΕ ΤΗΝ ΚΟΙΝΗ ΛΕΞΗ!"
@@ -3424,6 +3466,9 @@ msgstr "Μετακίνηση..."
 
 msgid "Movie"
 msgstr "Ταινία"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Πολλαπλές Συσκευές"
@@ -3932,6 +3977,9 @@ msgstr "Έλεγχοι Διοργανωτή"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Αρχικό αρχείο RAW κάμερας (CR3, ARW, NEF, κ.λπ.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Άλλα"
 
@@ -4037,6 +4085,9 @@ msgstr "Εκκρεμεί Έλεγχος"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Μεθοδολογία δοκιμών διείσδυσης, αξιολογήσεις δικτυακής ασφάλειας, σάρωση ευπαθειών."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Πρόσωπο & Χαρακτήρας"
 
@@ -4120,6 +4171,9 @@ msgstr "Θέση στο #1 (Χαμηλότερη)"
 
 msgid "Place on Timeline"
 msgstr "Τοποθέτηση σε Χρονογραμμή"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Απλός Χωρικός"
@@ -5114,6 +5168,9 @@ msgstr "Λύκος Σαμποτέρ (Σίγαση &amp; Κλοπή)"
 msgid "Safe"
 msgstr "Ασφαλής"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Παραδείγματα έγκυρων απαντήσεων:"
 
@@ -5287,6 +5344,21 @@ msgstr "Επιλέξτε έναν παίκτη για συνομιλία"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Επιλέξτε οποιονδήποτε αυτός ο συμμετέχων ΔΕΝ πρέπει να ανατεθεί να δώσει δώρο (π.χ. σύζυγος, συγγενής κατοικίας ή αδελφός/αδελφή)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Επιλέξτε ζωντανό παίκτη για δηλητηρίαση"
@@ -5498,6 +5570,12 @@ msgstr "Όνομα slug της συλλογής φωτολογίων για εν
 msgid "Slug of the photologue photo to embed."
 msgstr "Όνομα slug της φωτογραφίας του photologue για ενσωμάτωση."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Μίλησε"
 
 msgid "Spoken word (optional)..."
 msgstr "Προφορικός λόγος (προαιρετικό)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Αρχικατάσκοπος"
@@ -6125,6 +6206,9 @@ msgstr "Βρήκαν την Κοινή Λέξη (Ο_impostor_ Κερδίζει)"
 msgid "Thing"
 msgstr "Πράγμα"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Σκέψου γρήγορα: διάλεξε μια απάντηση που είναι έγκυρη, αλλά κανένας άλλος στο δωμάτιο δεν θα σκεφτεί!"
 
@@ -6511,6 +6595,12 @@ msgstr "Επικυρώστε απευθείας ένα τυπογραφικό λ
 
 msgid "Verb"
 msgstr "Ρήμα"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Κάθετο σημείο εστίασης: 0=πάνω, 50=κέντρο, 100=κάτω."

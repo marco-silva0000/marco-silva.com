@@ -719,6 +719,9 @@ msgstr "Agenti a špiónski majstri"
 msgid "Alive"
 msgstr "Nažive"
 
+msgid "All"
+msgstr "Všetko"
+
 msgid "All Active Rooms"
 msgstr "Všetky aktívne izby"
 
@@ -739,6 +742,9 @@ msgstr "Katalóg všetkých rolí a stratégia"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Sprievodca všetkými rolami a ťahák"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Všetky témy (Zobraziť nápovedu kategórie)"
@@ -814,6 +820,9 @@ msgstr "Uhádnutie anjela (GM):"
 
 msgid "Animal"
 msgstr "Zviera"
+
+msgid "Animals"
+msgstr "Zvieratá"
 
 msgid "Anonymous Informant"
 msgstr "Anonymný Informátor"
@@ -1148,6 +1157,9 @@ msgstr "Kategória / Balíček:"
 msgid "Category Source Pack"
 msgstr "Zdrojový balíček kategórie"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategória alebo prompt:"
 
@@ -1445,6 +1457,9 @@ msgstr "Výber konsenzom: Obviň {name} a odhaľ ich tajné slovo?"
 msgid "Content + UI"
 msgstr "Obsah + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Kooperatívna stranová hra časovej osi: vymyslite tajné čísla 1–100, dajte tematické námetovky, rokujte o výmene kariet a odhaľte časovú os vzostupne bez zrážok!"
 
@@ -1544,6 +1559,9 @@ msgstr "Vytvárať alebo aktualizovať kalendárové udalosti podľa tvojho expl
 msgid "Create the First Lupus Room"
 msgstr "Vytvoriť prvú Lupus miestnosť"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Kryptografické algoritmy, verejná kľúčová infraštruktúra (PKI), TLS/SSL protokoly."
 
@@ -1567,6 +1585,9 @@ msgstr "Vybrané"
 
 msgid "Curated Deck"
 msgstr "Vybraná Balíček"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Aktuálny Zoznam Balíčka"
@@ -1603,6 +1624,9 @@ msgstr "Vlastný balíček"
 
 msgid "Custom Match"
 msgstr "Vlastný zápas"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Vlastné sekundy"
@@ -2762,6 +2786,21 @@ msgstr "V tejto samostatnej inštancii Django nie je momentálne pripojený žia
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Detekcia incidentov, analýza SIEM logov, obsahnutie, malvér triage a digitálna forenzika."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Zahrnuté v oficiálnej Codenames balíčku 400 slov"
 
@@ -2944,6 +2983,9 @@ msgstr "Vyhodiť hráča"
 
 msgid "Kick this player?"
 msgstr "Vyhodiť tohto hráča?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "POSLEDNÁ PRÍLEŽITOSŤ UHÁDNUŤ SPOLOČNÉ SLOVO!"
@@ -3424,6 +3466,9 @@ msgstr "Presunúť..."
 
 msgid "Movie"
 msgstr "Film"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Viaczariadenové"
@@ -3932,6 +3977,9 @@ msgstr "Ovládanie organizátora"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Pôvodný RAW súbor z fotoaparátu (CR3, ARW, NEF atď.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Iné"
 
@@ -4037,6 +4085,9 @@ msgstr "Čaká na preskúmanie"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Metodika penetration testingu, posudzovanie bezpečnosti siete, skenovanie zraniteľností."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Osoba a postava"
 
@@ -4120,6 +4171,9 @@ msgstr "Umiestniť na #1 (Najnižšie)"
 
 msgid "Place on Timeline"
 msgstr "Umiestniť na časovú os"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Zvyčajný dedinčan"
@@ -5114,6 +5168,9 @@ msgstr "Sabotujúci vlk (Stlmuje &amp; Kradne)"
 msgid "Safe"
 msgstr "Bezpečné"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Ukážky platných odpovedí:"
 
@@ -5287,6 +5344,21 @@ msgstr "Vybrať hráča na chatovanie"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Vyberte niekoho, komu tento účastník NESMÁ priradiť dar (napr. manžel, spolubývajúci alebo súrodenec)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Vybrať živého hráča na jed"
@@ -5498,6 +5570,12 @@ msgstr "Slug galérie fotologov pre vloženie."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug fotografie vo fotologoch pre vloženie."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Hovoril/a"
 
 msgid "Spoken word (optional)..."
 msgstr "Hovorené slovo (voliteľné)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Kryptonóm"
@@ -6125,6 +6206,9 @@ msgstr "Zistili Spoločné Slovo (Podvodník Vyhráva)"
 msgid "Thing"
 msgstr "Vec"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Rýchlo: vyberte odpoveď, ktorá je platná, ale ktorú si nikto iný v miestnosti nevymyslí!"
 
@@ -6511,6 +6595,12 @@ msgstr "Priamo overte preklep, cudzí výraz alebo ústnu odpoveď priamo na zak
 
 msgid "Verb"
 msgstr "Sloveso"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Vertikálne ohnisko: 0=hore, 50=stred, 100=dole."

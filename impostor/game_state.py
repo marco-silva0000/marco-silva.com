@@ -21,6 +21,7 @@ from website.version import VERSION_COUNTER
 
 from .word_pairs import (
     CATEGORIES,
+    THEME_CATEGORIES,
     normalize_text,
     pick_impostor_pair,
     text_matches_term,
@@ -52,7 +53,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "turn_timer": 0,
     "vote_timer": 0,
     "steal_timer": 0,
-    "category": "no_theme",
+    "category": "no_theme",  # Legacy single-category key kept in sync with "categories"
+    "categories": list(THEME_CATEGORIES),
     "show_category": False,
     "allow_custom_deck": True,
     "ai_pairs": False,
@@ -60,6 +62,25 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "ai_steal_check": True,
     "ai_commentary": True,
 }
+
+
+def normalize_categories(raw_categories: Any = None, fallback_category: str = "no_theme") -> list[str]:
+    """Normalize multi-select theme categories or legacy category string."""
+    if isinstance(raw_categories, (list, tuple, set)):
+        cleaned = {str(c).strip().lower() for c in raw_categories if str(c).strip()}
+        if "all" in cleaned:
+            return list(THEME_CATEGORIES)
+        ordered = [cid for cid in THEME_CATEGORIES if cid in cleaned]
+        if ordered:
+            return ordered
+        return list(THEME_CATEGORIES)
+
+    fb = str(fallback_category or "no_theme").strip().lower()
+    if fb in ("no_theme", "all"):
+        return list(THEME_CATEGORIES)
+    if fb in THEME_CATEGORIES:
+        return [fb]
+    return list(THEME_CATEGORIES)
 
 
 def _get_redis():
@@ -399,12 +420,20 @@ def update_settings(state: dict[str, Any], patch: dict[str, Any]) -> dict[str, A
         s["steal_timer"] = max(0, min(60, int(0 if val is None or val == "" else val)))
     if "max_rounds" in patch:
         s["max_rounds"] = max(1, min(20, int(patch["max_rounds"] or 5)))
-    if "category" in patch and str(patch["category"]).lower() in CATEGORIES:
-        s["category"] = str(patch["category"]).lower()
-        if "show_category" not in patch:
-            s["show_category"] = s["category"] != "no_theme"
     if "show_category" in patch:
         s["show_category"] = bool(patch["show_category"])
+    if "categories" in patch and isinstance(patch["categories"], (list, tuple, set)):
+        resolved = normalize_categories(patch["categories"])
+        s["categories"] = resolved
+        if len(resolved) == 1:
+            s["category"] = resolved[0]
+        else:
+            s["category"] = "all" if s.get("show_category") else "no_theme"
+    elif "category" in patch and str(patch["category"]).lower() in CATEGORIES:
+        s["category"] = str(patch["category"]).lower()
+        s["categories"] = normalize_categories(None, s["category"])
+        if "show_category" not in patch:
+            s["show_category"] = s["category"] != "no_theme"
     if "allow_custom_deck" in patch:
         s["allow_custom_deck"] = bool(patch["allow_custom_deck"])
     if "ai_pairs" in patch:
@@ -473,9 +502,10 @@ def start_round(state: dict[str, Any], is_redraw: bool = False) -> tuple[bool, s
 
     pair = None
     custom_theme = str(s.get("custom_theme") or "").strip()
+    selected_cats = normalize_categories(s.get("categories"), s.get("category", "no_theme"))
     if not (custom_deck and not is_redraw) and (s.get("ai_pairs") or custom_theme):
         pair = generate_impostor_ai_pair(
-            category=s.get("category", "all"),
+            category=selected_cats,
             language=lang,
             used_pairs=state.get("used_pairs", []),
             custom_theme=custom_theme,
@@ -483,7 +513,7 @@ def start_round(state: dict[str, Any], is_redraw: bool = False) -> tuple[bool, s
 
     if pair is None:
         pair = pick_impostor_pair(
-            category=s.get("category", "all"),
+            category=selected_cats,
             lang_code=lang,
             used_pairs=state.get("used_pairs", []),
             custom_deck=custom_deck if not is_redraw else None,
@@ -552,11 +582,7 @@ def start_round(state: dict[str, Any], is_redraw: bool = False) -> tuple[bool, s
             if director_id and director_id in state["players"]
             else ""
         )
-        show_theme = bool(
-            s.get("show_category", False)
-            and s.get("category", "no_theme") != "no_theme"
-            and pair.get("category") != "no_theme"
-        )
+        show_theme = bool(s.get("show_category", False) and pair.get("category") != "no_theme")
         if show_theme:
             cat_label = str(pair.get("category", "all")).replace("_", " ").title()
             theme_str = f"Category: {cat_label}"
@@ -1141,11 +1167,7 @@ def _build_player_card(state: dict[str, Any], viewer_id: Optional[str]) -> Optio
     poison_mode = s.get("poison_mode", "undercover_blind")
     impostor_id = state.get("impostor_id")
     poisoned_citizen_id = state.get("poisoned_citizen_id")
-    show_theme = bool(
-        s.get("show_category", False)
-        and s.get("category", "no_theme") != "no_theme"
-        and pair.get("category") != "no_theme"
-    )
+    show_theme = bool(s.get("show_category", False) and pair.get("category") != "no_theme")
     visible_cat = pair.get("category") if (show_theme or state.get("phase") == "reveal") else None
 
     if viewer_id == state.get("round_director_id"):
@@ -1331,12 +1353,14 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: Optional[str] = 
         phase != "lobby"
         and (
             phase in ("reveal", "gameover")
-            or (
-                s_cfg.get("show_category", False)
-                and s_cfg.get("category", "no_theme") != "no_theme"
-                and cur_pair.get("category") != "no_theme"
-            )
+            or (s_cfg.get("show_category", False) and cur_pair.get("category") != "no_theme")
         )
+    )
+
+    cfg_out = copy.deepcopy(state.get("settings", DEFAULT_SETTINGS))
+    cfg_out["categories"] = normalize_categories(
+        cfg_out.get("categories"),
+        cfg_out.get("category", "no_theme"),
     )
 
     return {
@@ -1382,7 +1406,7 @@ def get_sanitized_player_view(state: dict[str, Any], viewer_id: Optional[str] = 
             "token": viewer.get("token") if viewer else None,
         },
         "players": player_list(state),
-        "settings": state.get("settings", DEFAULT_SETTINGS),
+        "settings": cfg_out,
         "rounds_history": state.get("rounds_history", []),
         "chat_log": list(state.get("chat_log", []))[-100:],
         "timer": {

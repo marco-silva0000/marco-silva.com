@@ -719,6 +719,9 @@ msgstr "特務與情報頭子"
 msgid "Alive"
 msgstr "存活"
 
+msgid "All"
+msgstr "全部"
+
 msgid "All Active Rooms"
 msgstr "所有進行中房間"
 
@@ -739,6 +742,9 @@ msgstr "所有陣營一覽與策略"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "所有陣營指南與速查表"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "所有主題（顯示類別提示）"
@@ -813,6 +819,9 @@ msgid "Angel Guess (GM):"
 msgstr "天使猜測（法官）："
 
 msgid "Animal"
+msgstr "動物"
+
+msgid "Animals"
 msgstr "動物"
 
 msgid "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "類別 / 卡組："
 msgid "Category Source Pack"
 msgstr "類別來源卡組"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "類別或提示詞："
 
@@ -1445,6 +1457,9 @@ msgstr "共識選擇：指控 {name} 並揭示其秘密詞語？"
 msgid "Content + UI"
 msgstr "內容 + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "合作時間線派對遊戲：祕密擬定數字1–100，給出主題光譜線索，協商交換卡牌，按升序揭示時間線且不衝突！"
 
@@ -1544,6 +1559,9 @@ msgstr "根據您在Telegram中的明確指令建立或更新行事曆事件。"
 msgid "Create the First Lupus Room"
 msgstr "建立第一個狼人殺房間"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "加密演算法、公開金鑰基礎設施（PKI）、TLS/SSL通訊協定。"
 
@@ -1567,6 +1585,9 @@ msgstr "精選"
 
 msgid "Curated Deck"
 msgstr "精選牌組"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "目前牌組清單"
@@ -1603,6 +1624,9 @@ msgstr "自訂牌組"
 
 msgid "Custom Match"
 msgstr "自訂比賽"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "自訂秒數"
@@ -2762,6 +2786,21 @@ msgstr "在此獨立的 Django 實例中，當前未附加本地套件。"
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "事件偵測、SIEM 日誌分析、遏制處置、惡意軟體分類以及數位取證。"
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "包含在官方 400 詞 Codenames 牌組中"
 
@@ -2944,6 +2983,9 @@ msgstr "踢出玩家"
 
 msgid "Kick this player?"
 msgstr "踢出這位玩家？"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "最後機會猜出共同詞語！"
@@ -3424,6 +3466,9 @@ msgstr "移動..."
 
 msgid "Movie"
 msgstr "電影"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "多裝置"
@@ -3932,6 +3977,9 @@ msgstr "組織者控制"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "原始相機 RAW 檔案（CR3、ARW、NEF 等）"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "其他"
 
@@ -4037,6 +4085,9 @@ msgstr "待審核"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "滲透測試方法、網路安全評估、漏洞掃描。"
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "人物與角色"
 
@@ -4120,6 +4171,9 @@ msgstr "排在第 #1 位（最低）"
 
 msgid "Place on Timeline"
 msgstr "新增至時間軸"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "普通村民"
@@ -5114,6 +5168,9 @@ msgstr "破壞者狼人（禁言&amp;偷取）"
 msgid "Safe"
 msgstr "安全"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "有效答案示例："
 
@@ -5287,6 +5344,21 @@ msgstr "選擇一名玩家聊天"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "選擇此參與者不應被分配送禮對象的人（例如配偶、室友或兄弟姐妹）。"
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "選擇要下毒的存活玩家"
@@ -5498,6 +5570,12 @@ msgstr "要嵌入的相簿縮寫路徑。"
 msgid "Slug of the photologue photo to embed."
 msgstr "要嵌入的照片縮寫路徑。"
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "輻條"
 
 msgid "Spoken word (optional)..."
 msgstr "Muntlig beskrivning (valfritt)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "間諜隊長"
@@ -6125,6 +6206,9 @@ msgstr "他們猜出了共同詞語（冒名者獲勝）"
 msgid "Thing"
 msgstr "事物"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "快速搶答：選一個合理的答案，但房間裡其他人絕對想不到！"
 
@@ -6511,6 +6595,12 @@ msgstr "直接在已被覆蓋的膠囊上驗證玩家的拼寫錯誤、外來詞
 
 msgid "Verb"
 msgstr "動詞"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "垂直焦點：0=頂部，50=置中，100=底部。"

@@ -247,6 +247,90 @@
     box-shadow: none;
   }
 
+  /* Multi-Pack Checkbox Chip Selector */
+  .rk-pack-panel {
+    grid-column: 1 / -1;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0.75rem 0.85rem;
+  }
+  .rk-pack-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+  .rk-pack-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  .rk-pack-mini-btn {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 0.18rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .rk-pack-mini-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #6366f1;
+  }
+  .rk-pack-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+  }
+  .rk-pack-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 0.34rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+  }
+  .rk-pack-chip input[type="checkbox"] {
+    accent-color: #6366f1;
+    cursor: pointer;
+    margin: 0;
+  }
+  .rk-pack-chip:has(input:checked) {
+    background: #eef2ff;
+    border-color: #6366f1;
+    color: #3730a3;
+  }
+  .rk-pack-chip.is-nsfw:has(input:checked) {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+  }
+  .rk-pack-count {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 0.08rem 0.4rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
   .rk-hand-num {
     font-size: 2.75rem;
     font-weight: 900;
@@ -743,17 +827,6 @@
             </div>
 
             <div>
-              <label for="cfg-pack" style="font-size:0.8rem; font-weight:700; color:#475569; display:block; margin-bottom:0.25rem;">
-                {% trans "Theme Pack:" %}
-              </label>
-              <select id="cfg-pack" class="rk-btn rk-btn-secondary" style="width:100%;" onchange="submitSettings()">
-                {% for p_id, p_label in pack_choices %}
-                <option value="{{ p_id }}">{{ p_label }}</option>
-                {% endfor %}
-              </select>
-            </div>
-
-            <div>
               <label for="cfg-levels" style="font-size:0.8rem; font-weight:700; color:#475569; display:block; margin-bottom:0.25rem;">
                 {% trans "Target Levels:" %}
               </label>
@@ -763,11 +836,38 @@
                 <option value="0">{% trans "Endless / Until Defeat" %}</option>
               </select>
             </div>
+
+            <div class="rk-pack-panel" id="cfg-packs-panel">
+              <div class="rk-pack-header">
+                <div style="display:flex; align-items:center; gap:0.45rem;">
+                  <span style="font-size:0.82rem; font-weight:800; color:#334155;">
+                    🎴 {% trans "Included Theme Packs:" %}
+                  </span>
+                  <span id="cfg-packs-count" class="rk-pack-count" style="color:#4f46e5; border:1px solid #c7d2fe;">6 / 7</span>
+                </div>
+                <div class="rk-pack-actions">
+                  <button type="button" class="rk-pack-mini-btn" onclick="selectRankitPackPreset('safe')">{% trans "All Safe" %}</button>
+                  <button type="button" class="rk-pack-mini-btn" onclick="selectRankitPackPreset('clear')">{% trans "Clear" %}</button>
+                </div>
+              </div>
+              <div class="rk-pack-grid">
+                {% for p in selectable_packs %}
+                <label class="rk-pack-chip {% if p.is_nsfw %}is-nsfw{% endif %}">
+                  <input type="checkbox" name="cfg-packs" value="{{ p.id }}" {% if not p.is_nsfw %}checked{% endif %} onchange="onRankitPackCheckboxChange(this)">
+                  <span>{{ p.label }}</span>
+                  <span class="rk-pack-count">{{ p.count }}</span>
+                </label>
+                {% endfor %}
+              </div>
+              <div id="cfg-packs-empty-hint" style="display:none; font-size:0.75rem; color:#b45309; margin-top:0.4rem;">
+                ⚠️ {% trans "Select at least 1 pack (defaults to all safe packs)." %}
+              </div>
+            </div>
           </div>
 
           <div style="margin-bottom:0.9rem; display:flex; gap:1rem; flex-wrap:wrap;">
             <label style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.85rem; font-weight:600; cursor:pointer;">
-              <input type="checkbox" id="cfg-nsfw" onchange="submitSettings()">
+              <input type="checkbox" id="cfg-nsfw" onchange="onRankitNsfwToggleChange()">
               <span>🌶️ {% trans "Enable 18+ Spicy / NSFW Prompts (Adults Only)" %}</span>
             </label>
             <label style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.85rem; font-weight:600; cursor:pointer;">
@@ -2180,10 +2280,74 @@
     wsSend({ action: "reroll_prompt", prefer_ai: true });
   }
 
+  let rankitPacksClearPending = false;
+
+  function getSelectedRankitPacks() {
+    return Array.from(document.querySelectorAll('input[name="cfg-packs"]:checked')).map(el => el.value);
+  }
+
+  function updateRankitPacksBadge() {
+    const allBoxes = document.querySelectorAll('input[name="cfg-packs"]');
+    const checked = getSelectedRankitPacks();
+    const badge = document.getElementById("cfg-packs-count");
+    if (badge) badge.textContent = `${checked.length} / ${allBoxes.length}`;
+    const hint = document.getElementById("cfg-packs-empty-hint");
+    if (hint) hint.style.display = checked.length === 0 ? "block" : "none";
+  }
+
+  function selectRankitPackPreset(preset) {
+    const boxes = Array.from(document.querySelectorAll('input[name="cfg-packs"]'));
+    boxes.forEach(cb => {
+      if (preset === "safe") cb.checked = cb.value !== "nsfw";
+      else if (preset === "clear") cb.checked = false;
+    });
+    if (preset === "clear") {
+      updateRankitPacksBadge();
+      rankitPacksClearPending = true;
+      return;
+    }
+    const nsfwBox = document.getElementById("cfg-nsfw");
+    if (nsfwBox && preset === "safe") nsfwBox.checked = false;
+    rankitPacksClearPending = false;
+    updateRankitPacksBadge();
+    submitSettings();
+  }
+
+  function onRankitPackCheckboxChange(cbEl) {
+    if (cbEl && cbEl.value === "nsfw") {
+      const nsfwEl = document.getElementById("cfg-nsfw");
+      if (nsfwEl) nsfwEl.checked = cbEl.checked;
+    }
+    const selected = getSelectedRankitPacks();
+    updateRankitPacksBadge();
+    if (selected.length === 0) {
+      rankitPacksClearPending = true;
+      return;
+    }
+    rankitPacksClearPending = false;
+    submitSettings();
+  }
+
+  function onRankitNsfwToggleChange() {
+    const nsfwEl = document.getElementById("cfg-nsfw");
+    const nsfwChip = document.querySelector('input[name="cfg-packs"][value="nsfw"]');
+    if (nsfwEl && nsfwChip) {
+      nsfwChip.checked = Boolean(nsfwEl.checked);
+    }
+    if (getSelectedRankitPacks().length > 0) {
+      rankitPacksClearPending = false;
+    }
+    updateRankitPacksBadge();
+    submitSettings();
+  }
+
   function submitSettings() {
     const cardsMode = document.getElementById("cfg-cards-mode").value;
     const lives = parseInt(document.getElementById("cfg-lives").value, 10);
-    const pack = document.getElementById("cfg-pack").value;
+    const selectedPacks = getSelectedRankitPacks();
+    const fallbackPacks = (gameState.settings && gameState.settings.packs) || ["classic", "everyday", "superpowers", "food", "scary", "deep"];
+    const effectivePacks = selectedPacks.length ? selectedPacks : fallbackPacks;
+    const legacyPack = effectivePacks.length === 1 ? effectivePacks[0] : "mix";
     const targetLevels = parseInt(document.getElementById("cfg-levels").value, 10);
     const allowNsfw = document.getElementById("cfg-nsfw").checked;
     const aiPrompts = document.getElementById("cfg-ai-prompts") ? document.getElementById("cfg-ai-prompts").checked : false;
@@ -2195,7 +2359,8 @@
       settings: {
         cards_per_player: cardsMode,
         starting_lives: lives,
-        pack: pack,
+        packs: effectivePacks,
+        pack: legacyPack,
         target_levels: targetLevels,
         allow_nsfw: allowNsfw,
         ai_prompts: aiPrompts,
@@ -2227,7 +2392,21 @@
     const s = gameState.settings || {};
     if (s.cards_per_player) document.getElementById("cfg-cards-mode").value = s.cards_per_player;
     if (s.starting_lives) document.getElementById("cfg-lives").value = s.starting_lives;
-    if (s.pack) document.getElementById("cfg-pack").value = s.pack;
+    const packBoxes = Array.from(document.querySelectorAll('input[name="cfg-packs"]'));
+    if (packBoxes.length && !rankitPacksClearPending) {
+      let activePacks = Array.isArray(s.packs) && s.packs.length ? s.packs : null;
+      if (!activePacks) {
+        const legacy = s.pack || "mix";
+        if (legacy === "mix") {
+          activePacks = packBoxes.map(cb => cb.value).filter(v => Boolean(s.allow_nsfw) || v !== "nsfw");
+        } else {
+          activePacks = [legacy];
+        }
+      }
+      const activeSet = new Set(activePacks);
+      packBoxes.forEach(cb => { cb.checked = activeSet.has(cb.value); });
+      updateRankitPacksBadge();
+    }
     if (s.target_levels !== undefined) document.getElementById("cfg-levels").value = s.target_levels;
     if (s.allow_nsfw !== undefined) document.getElementById("cfg-nsfw").checked = Boolean(s.allow_nsfw);
     if (document.getElementById("cfg-ai-prompts")) document.getElementById("cfg-ai-prompts").checked = Boolean(s.ai_prompts);

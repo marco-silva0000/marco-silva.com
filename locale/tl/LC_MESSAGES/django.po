@@ -719,6 +719,9 @@ msgstr "Mga Ahente at Spymaster"
 msgid "Alive"
 msgstr "Buhay"
 
+msgid "All"
+msgstr "Lahat"
+
 msgid "All Active Rooms"
 msgstr "Lahat ng Aktibong Kwarto"
 
@@ -739,6 +742,9 @@ msgstr "Catalog at Strategy ng Lahat ng Role"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Guide at Cheat Sheet ng Lahat ng Role"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Lahat ng Theme (Ipakita ang Category Hint)"
@@ -814,6 +820,9 @@ msgstr "Angel Guess (GM):"
 
 msgid "Animal"
 msgstr "Hayop"
+
+msgid "Animals"
+msgstr "Mga hayop"
 
 msgid "Anonymous Informant"
 msgstr "Anonymous Informant"
@@ -1148,6 +1157,9 @@ msgstr "Kategorya / Pack:"
 msgid "Category Source Pack"
 msgstr "Source Pack ng Kategorya"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Kategorya o Prompt:"
 
@@ -1445,6 +1457,9 @@ msgstr "Consensus Pick: Akusahan si {name} at ibunyag ang kanilang secret word?"
 msgid "Content + UI"
 msgstr "Nilalaman + UI"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Cooperative timeline party game: sumulat ng secret numbers 1–100, magbigay ng thematic spectrum clues, makipagnegotiate ng card swaps, at ibunyag ang timeline sa ascending order nang walang banggaan!"
 
@@ -1544,6 +1559,9 @@ msgstr "Gumawa o i-update ang mga calendar event ayon sa iyong eksplisitong comm
 msgid "Create the First Lupus Room"
 msgstr "Gawin ang Unang Kwarto ng Lupus"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Mga cryptographic algorithm, public key infrastructure (PKI), TLS/SSL protocols."
 
@@ -1567,6 +1585,9 @@ msgstr "Na-curate"
 
 msgid "Curated Deck"
 msgstr "Piniling Deck"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Kasalukuyang Deck Roster"
@@ -1603,6 +1624,9 @@ msgstr "Pasadyang Deck"
 
 msgid "Custom Match"
 msgstr "Pasadyang Laro"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Pasadyang Segundo"
@@ -2762,6 +2786,21 @@ msgstr "Sa standalone Django instance na ito, walya kasalukuyang lokal na bundle
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Detection ng insidente, pagsusuri ng SIEM log, pagkontrol, malware triage, at digital forensics."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "Kasama sa opisyal na 400-word Codenames deck"
 
@@ -2944,6 +2983,9 @@ msgstr "Kick Player"
 
 msgid "Kick this player?"
 msgstr "I-kick ang player na ito?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "HULING PAGKAKATAON NA HULAAN ANG COMMON WORD!"
@@ -3424,6 +3466,9 @@ msgstr "Ilipat..."
 
 msgid "Movie"
 msgstr "Pelikula"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Multi-Device"
@@ -3932,6 +3977,9 @@ msgstr "Mga Kontrol ng Organizer"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Orihinal na RAW file ng camera (CR3, ARW, NEF, atbp.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Iba pa"
 
@@ -4037,6 +4085,9 @@ msgstr "Naghihintay ng Pagsusuri"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Paggamot ng penetration testing,pagsusuri sa network security,pagscan ng vulnerability."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Tao at Karakter"
 
@@ -4120,6 +4171,9 @@ msgstr "Ilagay sa #1 (Pinakamababa)"
 
 msgid "Place on Timeline"
 msgstr "Ilagay sa Timeline"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Plain Villager"
@@ -5114,6 +5168,9 @@ msgstr "Saboteur Wolf (Nakakawawa ng Boses &amp; Nagnanakaw)"
 msgid "Safe"
 msgstr "Ligtas"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Mga Halimbawang Walang Says na Sagot:"
 
@@ -5287,6 +5344,21 @@ msgstr "Pumili ng manlalaro upang makipag-chat"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Pumiliin ang sinuman na HINDI dapat ikatalaga sa participant na magbigay ng regalo (hal. asawa, kaklase sa bahay, o kapatid)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Pumili ng buhay na manlalaro upang lasonan"
@@ -5498,6 +5570,12 @@ msgstr "Slug ng photologue gallery na isasama."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug ng photologue photo na isasama."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Nagsalita"
 
 msgid "Spoken word (optional)..."
 msgstr "Sinabing salita (opsyonal)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spymaster"
@@ -6125,6 +6206,9 @@ msgstr "Nalaman nila ang common na salita (Manloloko ang nanalo)"
 msgid "Thing"
 msgstr "Bagay"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Mag-isip: pumili ng sagot na wasto, pero walang mag-iisip nito sa kwarto!"
 
@@ -6511,6 +6595,12 @@ msgstr "I-validate ang typo, dayalong salita, o binibisangang sagot ng manlalaro
 
 msgid "Verb"
 msgstr "Pandiwa"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Vertical na focal point: 0=itaas, 50=gitna, 100=ibaba."

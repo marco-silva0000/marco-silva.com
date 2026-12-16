@@ -185,6 +185,107 @@
     box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
   }
 
+  /* Multi-Pack Checkbox Chip Selector */
+  .sn-pack-panel {
+    grid-column: 1 / -1;
+    background: #131f33;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 0.85rem;
+  }
+  .sn-pack-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+  .sn-pack-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  .sn-pack-mini-btn {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .sn-pack-mini-btn:hover:not(:disabled) {
+    background: #334155;
+    color: #f8fafc;
+    border-color: #38bdf8;
+  }
+  .sn-pack-mini-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .sn-pack-group-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+    margin: 0.55rem 0 0.35rem 0;
+  }
+  .sn-pack-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .sn-pack-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #1e293b;
+    border: 1.5px solid #334155;
+    border-radius: 10px;
+    padding: 0.38rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+  }
+  .sn-pack-chip input[type="checkbox"] {
+    accent-color: #38bdf8;
+    cursor: pointer;
+    margin: 0;
+  }
+  .sn-pack-chip:has(input:checked) {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: #38bdf8;
+    color: #f0f9ff;
+  }
+  .sn-pack-chip:has(input:disabled) {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .sn-pack-count {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #94a3b8;
+    background: rgba(15, 23, 42, 0.75);
+    padding: 0.1rem 0.42rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  @media (max-width: 640px) {
+    .sn-pack-chip {
+      padding: 0.3rem 0.52rem;
+      font-size: 0.76rem;
+    }
+  }
+
   .mode-pill {
     display: none;
     font-size: 0.68rem;
@@ -873,16 +974,48 @@
       </h3>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
-        <!-- Topic / Pack Filter -->
-        <div>
-          <label for="cfg-pack" style="display:block; font-size:0.82rem; font-weight:700; color:var(--sn-muted); margin-bottom:0.35rem;">
-            {% trans "Topic Deck Filter" %}
-          </label>
-          <select id="cfg-pack" class="sn-btn sn-btn-secondary" style="width:100%; text-align:left; background:#1e293b;" onchange="onSettingsFieldChange()">
-            {% for code, label in pack_choices %}
-              <option value="{{ code }}">{{ label }}</option>
+        <!-- Multi-Pack Checkbox Filter -->
+        <div id="cfg-packs-panel" class="sn-pack-panel">
+          <div class="sn-pack-header">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="font-size:0.84rem; font-weight:800; color:#e2e8f0;">
+                🎴 {% trans "Included Question Packs" %}
+              </span>
+              <span id="cfg-packs-count" class="sn-pack-count" style="color:#38bdf8; border:1px solid rgba(56,189,248,0.35);">11 / 11</span>
+            </div>
+            <div class="sn-pack-actions">
+              <button type="button" class="sn-pack-mini-btn" data-pack-ctrl onclick="selectSmartnPackPreset('all')">{% trans "All" %}</button>
+              <button type="button" class="sn-pack-mini-btn" data-pack-ctrl onclick="selectSmartnPackPreset('curated')">{% trans "Curated" %}</button>
+              <button type="button" class="sn-pack-mini-btn" data-pack-ctrl onclick="selectSmartnPackPreset('fi')">{% trans "Smart10 FI" %}</button>
+              <button type="button" class="sn-pack-mini-btn" data-pack-ctrl onclick="selectSmartnPackPreset('clear')">{% trans "Clear" %}</button>
+            </div>
+          </div>
+
+          <div class="sn-pack-group-title">{% trans "Curated Topic Packs" %}</div>
+          <div class="sn-pack-grid">
+            {% for p in curated_packs %}
+            <label class="sn-pack-chip">
+              <input type="checkbox" name="cfg-packs" value="{{ p.code }}" data-group="curated" checked onchange="onSmartnPackCheckboxChange()">
+              <span>{{ p.label }}</span>
+              <span class="sn-pack-count">{{ p.count }}</span>
+            </label>
             {% endfor %}
-          </select>
+          </div>
+
+          <div class="sn-pack-group-title">{% trans "Smart10 Physical Packs (FI)" %}</div>
+          <div class="sn-pack-grid">
+            {% for p in finnish_packs %}
+            <label class="sn-pack-chip">
+              <input type="checkbox" name="cfg-packs" value="{{ p.code }}" data-group="fi" checked onchange="onSmartnPackCheckboxChange()">
+              <span>{{ p.label }}</span>
+              <span class="sn-pack-count">{{ p.count }}</span>
+            </label>
+            {% endfor %}
+          </div>
+
+          <div id="cfg-packs-empty-hint" style="display:none; font-size:0.76rem; color:#fbbf24; margin-top:0.45rem;">
+            ⚠️ {% trans "Select at least 1 pack (defaults to all)." %}
+          </div>
         </div>
 
         <!-- Yes/No Scoring Mode -->
@@ -1503,6 +1636,50 @@
   let isPickingSlot = false;
   const pendingWsQueue = [];
 
+  let smartnPacksClearPending = false;
+
+  function getSelectedSmartnPacks() {
+    return Array.from(document.querySelectorAll('input[name="cfg-packs"]:checked')).map(el => el.value);
+  }
+
+  function updateSmartnPacksBadge() {
+    const allBoxes = document.querySelectorAll('input[name="cfg-packs"]');
+    const checked = getSelectedSmartnPacks();
+    const badge = document.getElementById("cfg-packs-count");
+    if (badge) badge.textContent = `${checked.length} / ${allBoxes.length}`;
+    const hint = document.getElementById("cfg-packs-empty-hint");
+    if (hint) hint.style.display = checked.length === 0 ? "block" : "none";
+  }
+
+  function selectSmartnPackPreset(preset) {
+    if (!IS_ADMIN) return;
+    const boxes = Array.from(document.querySelectorAll('input[name="cfg-packs"]'));
+    boxes.forEach(cb => {
+      if (preset === "all") cb.checked = true;
+      else if (preset === "curated") cb.checked = cb.dataset.group === "curated";
+      else if (preset === "fi") cb.checked = cb.dataset.group === "fi";
+      else if (preset === "clear") cb.checked = false;
+    });
+    updateSmartnPacksBadge();
+    if (preset === "clear") {
+      smartnPacksClearPending = true;
+      return;
+    }
+    smartnPacksClearPending = false;
+    onSettingsFieldChange();
+  }
+
+  function onSmartnPackCheckboxChange() {
+    const selected = getSelectedSmartnPacks();
+    updateSmartnPacksBadge();
+    if (selected.length === 0) {
+      smartnPacksClearPending = true;
+      return;
+    }
+    smartnPacksClearPending = false;
+    onSettingsFieldChange();
+  }
+
   // Initialize UI on load
   document.addEventListener("DOMContentLoaded", () => {
     initWebSocket();
@@ -1709,7 +1886,8 @@
       }
     }
 
-    const packEl = document.getElementById("cfg-pack");
+    const packBoxes = Array.from(document.querySelectorAll('input[name="cfg-packs"]'));
+    const packBtns = Array.from(document.querySelectorAll('#cfg-packs-panel button[data-pack-ctrl]'));
     const scoringEl = document.getElementById("cfg-yes-no-scoring");
     const countEl = document.getElementById("cfg-count-filter");
     const typeEl = document.getElementById("cfg-type-filter");
@@ -1719,7 +1897,16 @@
     const aiChatEl = document.getElementById("cfg-ai-chat");
     const aiCommentaryEl = document.getElementById("cfg-ai-commentary");
 
-    if (packEl) packEl.value = cfg.pack || "mix";
+    if (packBoxes.length && !smartnPacksClearPending) {
+      let activePacks = Array.isArray(cfg.packs) && cfg.packs.length ? cfg.packs : null;
+      if (!activePacks) {
+        const legacy = cfg.pack || "mix";
+        activePacks = legacy === "mix" ? packBoxes.map(cb => cb.value) : [legacy];
+      }
+      const activeSet = new Set(activePacks);
+      packBoxes.forEach(cb => { cb.checked = activeSet.has(cb.value); });
+      updateSmartnPacksBadge();
+    }
     if (scoringEl) scoringEl.value = cfg.yes_no_scoring || "standard";
     if (countEl) countEl.value = cfg.count_filter || "all";
     if (typeEl) typeEl.value = cfg.type_filter || "all";
@@ -1748,7 +1935,8 @@
     if (IS_ADMIN || isSingle) {
       hostActions.style.display = "flex";
       guestWait.style.display = "none";
-      if (packEl) packEl.disabled = false;
+      packBoxes.forEach(cb => { cb.disabled = false; });
+      packBtns.forEach(btn => { btn.disabled = false; });
       if (scoringEl) scoringEl.disabled = false;
       if (countEl) countEl.disabled = false;
       if (typeEl) typeEl.disabled = false;
@@ -1760,7 +1948,8 @@
     } else {
       hostActions.style.display = "none";
       guestWait.style.display = "block";
-      if (packEl) packEl.disabled = true;
+      packBoxes.forEach(cb => { cb.disabled = true; });
+      packBtns.forEach(btn => { btn.disabled = true; });
       if (scoringEl) scoringEl.disabled = true;
       if (countEl) countEl.disabled = true;
       if (typeEl) typeEl.disabled = true;
@@ -2313,7 +2502,10 @@
 
   function onSettingsFieldChange() {
     if (!IS_ADMIN) return;
-    const pack = document.getElementById("cfg-pack").value;
+    const selectedPacks = getSelectedSmartnPacks();
+    const fallbackPacks = Array.from(document.querySelectorAll('input[name="cfg-packs"]')).map(el => el.value);
+    const effectivePacks = selectedPacks.length ? selectedPacks : ((gameState.settings && gameState.settings.packs) || fallbackPacks);
+    const legacyPack = effectivePacks.length === 1 ? effectivePacks[0] : "mix";
     const scoring = document.getElementById("cfg-yes-no-scoring").value;
     const count = document.getElementById("cfg-count-filter").value;
     const typeFilter = document.getElementById("cfg-type-filter") ? document.getElementById("cfg-type-filter").value : "all";
@@ -2326,7 +2518,8 @@
     wsSend({
       action: "update_settings",
       settings: {
-        pack: pack,
+        packs: effectivePacks,
+        pack: legacyPack,
         yes_no_scoring: scoring,
         count_filter: count,
         type_filter: typeFilter,

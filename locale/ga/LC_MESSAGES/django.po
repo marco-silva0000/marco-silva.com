@@ -719,6 +719,9 @@ msgstr "Gníomhairí & Máistrí Spiairí"
 msgid "Alive"
 msgstr "Beo"
 
+msgid "All"
+msgstr "Gach"
+
 msgid "All Active Rooms"
 msgstr "Gach Seomra Gníomhach"
 
@@ -739,6 +742,9 @@ msgstr "Catagóir & Straitéis Gach Róil"
 
 msgid "All Roles Guide & Cheat Sheet"
 msgstr "Treoir & Duilleog Fhaire Gach Róil"
+
+msgid "All Safe"
+msgstr ""
 
 msgid "All Themes (Show Category Hint)"
 msgstr "Gach Téama (Taispeáin Leideag Catagóire)"
@@ -814,6 +820,9 @@ msgstr "Buail Aingeal (GM):"
 
 msgid "Animal"
 msgstr "Ainmhí"
+
+msgid "Animals"
+msgstr "Ainmhithe"
 
 msgid "Anonymous Informant"
 msgstr "Faisnéiseoir Anaithnid"
@@ -1148,6 +1157,9 @@ msgstr "Catagóir / Pacáiste:"
 msgid "Category Source Pack"
 msgstr "Pacáiste Foinse Catagóire"
 
+msgid "Category Source Packs"
+msgstr ""
+
 msgid "Category or Prompt:"
 msgstr "Catagóir nó Treoir:"
 
@@ -1445,6 +1457,9 @@ msgstr "Roghnú Comhaontaithe: Armaigh {name} agus nocht a bh focal rúnda?"
 msgid "Content + UI"
 msgstr "Ábhar + Chomhéadan"
 
+msgid "Converted from SmartN"
+msgstr ""
+
 msgid "Cooperative timeline party game: draft secret numbers 1–100, give thematic spectrum clues, negotiate card swaps, and reveal the timeline in ascending order without clashing!"
 msgstr "Cluiche páirtí ama-líne comhoibríoch: scríobh uimhreacha rúnda 1–100, tug leideanna speictream téamacha, idirghníomhaigh malartacha cártaí, agus nocht an líne ama in ord ardaitheach gan imbhuailtí!"
 
@@ -1544,6 +1559,9 @@ msgstr "Cruthaigh nó nuashonraigh imeachtaí féilire de réir d'ordú soiléir
 msgid "Create the First Lupus Room"
 msgstr "Cruthaigh an Chéad Seomra Lupus"
 
+msgid "Cross-Domain / Mixed"
+msgstr ""
+
 msgid "Cryptographic algorithms, public key infrastructure (PKI), TLS/SSL protocols."
 msgstr "Algartaim cryptographicacha, bonn eolais phoiblí (PKI), prótacail TLS/SSL."
 
@@ -1567,6 +1585,9 @@ msgstr "Coimeádta"
 
 msgid "Curated Deck"
 msgstr "Deic Curated"
+
+msgid "Curated Topic Packs"
+msgstr ""
 
 msgid "Current Deck Roster"
 msgstr "Rostair Deic Reatha"
@@ -1603,6 +1624,9 @@ msgstr "Mullach Saincheaptha"
 
 msgid "Custom Match"
 msgstr "Meaitseáil Shaincheaptha"
+
+msgid "Custom Room Categories"
+msgstr ""
 
 msgid "Custom Seconds"
 msgstr "Soicindí Saincheaptha"
@@ -2762,6 +2786,21 @@ msgstr "Sa chás Django seo, níl aon bhundlan áitiúil ceangailte faoi láthai
 msgid "Incident detection, SIEM log analysis, containment, malware triage, and digital forensics."
 msgstr "Braite eachtraí, anailís loga SIEM, coimeádáil, triage malartíochta, agus forensics digiteach."
 
+msgid "Included Categories"
+msgstr ""
+
+msgid "Included Prompt Packs"
+msgstr ""
+
+msgid "Included Question Packs"
+msgstr ""
+
+msgid "Included Theme Packs:"
+msgstr ""
+
+msgid "Included Themes / Categories"
+msgstr ""
+
 msgid "Included in official 400-word Codenames deck"
 msgstr "San áiríteas i ndea-choda Codenames oifigiúil 400 focal"
 
@@ -2944,6 +2983,9 @@ msgstr "Cúbaigh Imreoir"
 
 msgid "Kick this player?"
 msgstr "Cuir an imreoir seo ar céad?"
+
+msgid "Knowledge difficulty level used to ramp harder prompts in later rounds"
+msgstr ""
 
 msgid "LAST CHANCE TO GUESS THE COMMON WORD!"
 msgstr "AN ACHT UCHUN GO BRÍOGFAIDH AN FOCAL COITINN!"
@@ -3424,6 +3466,9 @@ msgstr "Bog..."
 
 msgid "Movie"
 msgstr "Scannán"
+
+msgid "Movies & Pop Culture"
+msgstr ""
 
 msgid "Multi-Device"
 msgstr "Il-Fhearta"
@@ -3932,6 +3977,9 @@ msgstr "Rialuithe Eagrathaí"
 msgid "Original camera RAW file (CR3, ARW, NEF, etc.)"
 msgstr "Bunaidh comhad RAW ceamara (CR3, ARW, NEF, srl.)"
 
+msgid "Originating SmartN card id for provenance"
+msgstr ""
+
 msgid "Other"
 msgstr "Eile"
 
@@ -4037,6 +4085,9 @@ msgstr "Ar feithiml le athbhreithniú"
 msgid "Penetration testing methodology, network security assessments, vulnerability scanning."
 msgstr "Modheolaíocht tástála treáite, measúnaithe slándála líonra, scanadh leochaileachta."
 
+msgid "People & Roles"
+msgstr ""
+
 msgid "Person & Character"
 msgstr "Duine & Carachtar"
 
@@ -4120,6 +4171,9 @@ msgstr "Cuir in #1 (Ísle)"
 
 msgid "Place on Timeline"
 msgstr "Cuir ar Lín Ama"
+
+msgid "Places"
+msgstr ""
 
 msgid "Plain Villager"
 msgstr "Simplí Síoltóir"
@@ -5114,6 +5168,9 @@ msgstr "Mac Tallaímeachta Sabaitéara (Balbhaigh &amp; Goid)"
 msgid "Safe"
 msgstr "Sábháilte"
 
+msgid "Safe Mix"
+msgstr ""
+
 msgid "Sample Valid Answers:"
 msgstr "Samplaí Freagraí Bailí:"
 
@@ -5287,6 +5344,21 @@ msgstr "Roghnaigh imreoir le comhrá"
 
 msgid "Select anyone this participant should NOT be assigned to give a gift to (e.g. spouse, roommate, or sibling)."
 msgstr "Roghnaigh aon duene nach ba cheart don rannpháirtí seo bronntanas a thabhairt dó (m.sh. céile, comhshínitheoir, nó deartháir)."
+
+msgid "Select at least 1 category (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all safe packs)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to all)."
+msgstr ""
+
+msgid "Select at least 1 pack (defaults to safe mix)."
+msgstr ""
+
+msgid "Select at least 1 theme (defaults to all)."
+msgstr ""
 
 msgid "Select living player to poison"
 msgstr "Roghnaigh imreoir beo le nimhiú"
@@ -5498,6 +5570,12 @@ msgstr "Slug an ghalairí fotagairí le forlámú."
 msgid "Slug of the photologue photo to embed."
 msgstr "Slug an fhóta fotagairí le forlámú."
 
+msgid "Smart10 FI"
+msgstr ""
+
+msgid "Smart10 Physical Packs (FI)"
+msgstr ""
+
 msgid "SmartN"
 msgstr "SmartN"
 
@@ -5581,6 +5659,9 @@ msgstr "Labhair"
 
 msgid "Spoken word (optional)..."
 msgstr "Briathra á labhairt (roghnach)..."
+
+msgid "Sports & Activities"
+msgstr ""
 
 msgid "Spymaster"
 msgstr "Spíomháistir"
@@ -6125,6 +6206,9 @@ msgstr "D'aimsigh siad an Focal Coitianta (Buaiteann an Impostor)"
 msgid "Thing"
 msgstr "Rud"
 
+msgid "Things & Objects"
+msgstr ""
+
 msgid "Think fast: pick an answer that is valid, but nobody else in the room will think of!"
 msgstr "Smaoinigh go tapa: roghnaigh freagra atá bailí, ach nach gcuirfidh aon duine eile sa seomra i gcúram air!"
 
@@ -6511,6 +6595,12 @@ msgstr "Fíoraigh ticopealainnte imreora, focal eachtrannach, nó freagra béil 
 
 msgid "Verb"
 msgstr "Briathar"
+
+msgid "Verified trap or invalid answers [{answer, reason}] for deterministic rejection"
+msgstr ""
+
+msgid "Verified uncommon valid answers for obscurity bonus calibration"
+msgstr ""
 
 msgid "Vertical focal point: 0=top, 50=center, 100=bottom."
 msgstr "Pointe fócasach ingearach: 0=barr, 50=lár, 100=bun."

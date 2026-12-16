@@ -63,7 +63,7 @@ def game_play(request, code):
             save_game(code, state)
         else:
             grant_admin = session_admin and not query_token and not state.get("creator_id")
-            state, player, _ = add_player(
+            state, player, _created = add_player(
                 state,
                 name=name,
                 token=token,

@@ -61,7 +61,7 @@ def game_play(request, code):
             save_game(code, state)
         else:
             grant_admin = session_admin and not query_token and not state.get("creator_id")
-            state, player, _ = add_player(
+            state, player, _created = add_player(
                 state,
                 name=name,
                 token=token,
@@ -97,6 +97,8 @@ def game_play(request, code):
             "stop_modes": STOP_MODES,
             "clash_rules": CLASH_RULES,
             "db_categories_count": len(DB_CATEGORIES),
+            "party_categories_count": sum(1 for c in WEB_PARTY_CATEGORIES if c.get("pack") == "party"),
+            "spicy_categories_count": sum(1 for c in WEB_PARTY_CATEGORIES if c.get("pack") == "spicy"),
             "web_categories_count": len(WEB_PARTY_CATEGORIES),
             "default_settings": DEFAULT_SETTINGS,
             "language_support": language_support,
