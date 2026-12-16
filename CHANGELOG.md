@@ -4,6 +4,15 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v189] - 2026-12-16
+
+### Changed
+- **SmartN: Unified Database-Backed Card Catalog (757 Cards) & Full Django Admin**:
+  - Migrated all SmartN decks to canonical JSON seed files (`smartn/data/decks/*.json`: 164 curated + 593 newly regenerated digitized cards from `card_processor` @ `54bd0ea` with 0 quarantined/review-gated cards) and seeded them directly into `SmartNCard` / `SmartNCardItem` (`0002_unified_card_catalog`, `0003_seed_all_smartn_cards`, cleanly resetting legacy v186–v188 broken/auto-fixed digitized rows).
+  - Updated `smartn.questions.get_deck()` to read `SmartNCard` (`status=published`) as the single source of truth, with offline fallback to `smartn/data/decks/*.json` when the database is unavailable or unseeded.
+  - Upgraded `SmartNCardAdmin` (`smartn/admin.py`) to manage the entire 757-card catalog (pack/source/status/type filters, search across prompts/items/aliases, nullable `stem`, auto-assigned `sn_<pack>_NNN` IDs, and validated publish/unpublish bulk actions).
+  - Replaced `smartn/decks/*.py` static modules and `import_broken_cards` with `manage.py sync_smartn_cards` (`--pack`, `--overwrite`, `--reset-digitized`, `--dry-run`).
+
 ## [v188] - 2026-12-12
 
 ### Changed

@@ -1736,6 +1736,9 @@ msgstr "Detonare Granata"
 msgid "Dictionary examples in our Word Database for this Category & Letter:"
 msgstr "Esempi di dizionario nel nostro Database di Parole per questa Categoria & Lettera:"
 
+msgid "Digitized (Smart10)"
+msgstr ""
+
 msgid "Direct Message Player"
 msgstr "Messaggio Diretto al Giocatore"
 
@@ -1846,6 +1849,9 @@ msgstr "Scarica il JSON completo della riproduzione riproducibile del gioco"
 
 msgid "Draft Preview"
 msgstr "Anteprima della Bozza"
+
+msgid "Draft — hidden from game"
+msgstr ""
 
 msgid "Draw / All Perished"
 msgstr "Pareggio / Tutti Morti"
@@ -3215,6 +3221,9 @@ msgstr "Rendi Host"
 msgid "Make Your Prediction"
 msgstr "Fai la Tua Previsione"
 
+msgid "Manual (Admin)"
+msgstr ""
+
 msgid "Manual Capsule Override"
 msgstr "Override Manuale Capsula"
 
@@ -3869,8 +3878,14 @@ msgstr "Indizio / suggerimento opzionale..."
 msgid "Optional clue for card"
 msgstr "Indizio opzionale per la carta"
 
+msgid "Optional editorial or provenance notes."
+msgstr ""
+
 msgid "Optional next category..."
 msgstr "Categoria successiva opzionale..."
+
+msgid "Optional source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Optional: Log Individual Player Votes (Ballot Helper)"
 msgstr "Opzionale: Registrare i Voti Individuali dei Giocatori (Aiuto Segreteria)"
@@ -4471,6 +4486,9 @@ msgstr "Pubblica indizio"
 
 msgid "Published Gazette"
 msgstr "Gazzetta Pubblicata"
+
+msgid "Published — live in game"
+msgstr ""
 
 msgid "Pure Werewolves vs Plain Villagers (No powers)"
 msgstr "Lupi Mannari Puri vs Villani Semplici (Niente poteri)"
@@ -5431,6 +5449,9 @@ msgstr "Pluralità Semplice (Un Solo Stage)"
 
 msgid "Single Device (Couch)"
 msgstr "Dispositivo Singolo (Divano)"
+
+msgid "Site card id, e.g. sn_kysymykset_370. Leave blank to auto-assign."
+msgstr ""
 
 msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
 msgstr ""

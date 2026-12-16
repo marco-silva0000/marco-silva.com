@@ -1736,6 +1736,9 @@ msgstr "Sytytä Kranaatti"
 msgid "Dictionary examples in our Word Database for this Category & Letter:"
 msgstr "Sanakirjaesimerkkejä sanastossamme tälle kategorialle ja kirjaimelle:"
 
+msgid "Digitized (Smart10)"
+msgstr ""
+
 msgid "Direct Message Player"
 msgstr "Lähetä pelaajalle suora viesti"
 
@@ -1846,6 +1849,9 @@ msgstr "Lataa täydellinen toistettava pelin toisto-JSON"
 
 msgid "Draft Preview"
 msgstr "Luonnoksen esikatselu"
+
+msgid "Draft — hidden from game"
+msgstr ""
 
 msgid "Draw / All Perished"
 msgstr "Tasapeli / Kaikki kaatuneet"
@@ -3215,6 +3221,9 @@ msgstr "Aseta isännäksi"
 msgid "Make Your Prediction"
 msgstr "Tee ennustuksesi"
 
+msgid "Manual (Admin)"
+msgstr ""
+
 msgid "Manual Capsule Override"
 msgstr "Manuaalinen kapseleen ohitus"
 
@@ -3869,8 +3878,14 @@ msgstr "Valinnainen vihje / vinkki..."
 msgid "Optional clue for card"
 msgstr "Valinnainen vihje korttiin"
 
+msgid "Optional editorial or provenance notes."
+msgstr ""
+
 msgid "Optional next category..."
 msgstr "Valinnainen seuraava kategoria..."
+
+msgid "Optional source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Optional: Log Individual Player Votes (Ballot Helper)"
 msgstr "Valinnainen: kirjaa yksittäisten pelaajien äänet (äänestysapuri)"
@@ -4471,6 +4486,9 @@ msgstr "Julkaise vihje"
 
 msgid "Published Gazette"
 msgstr "Julkaistu sanomalehti"
+
+msgid "Published — live in game"
+msgstr ""
 
 msgid "Pure Werewolves vs Plain Villagers (No powers)"
 msgstr "Puhdas varikset vs. tavalliset kyläläiset (ei kykyjä)"
@@ -5431,6 +5449,9 @@ msgstr "Yksinkertainen enemmistö (yksivaiheinen)"
 
 msgid "Single Device (Couch)"
 msgstr "Yksi laite (sohvapeli)"
+
+msgid "Site card id, e.g. sn_kysymykset_370. Leave blank to auto-assign."
+msgstr ""
 
 msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
 msgstr ""

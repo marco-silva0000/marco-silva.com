@@ -48,7 +48,7 @@ def mock_smartn_ai_helpers(monkeypatch):
 @pytest.mark.django_db
 class TestSmartNQuestions:
     def test_question_bank_structure(self):
-        assert len(SMARTN_QUESTIONS) >= 150
+        assert len(SMARTN_QUESTIONS) == 757
         ids = [q["id"] for q in SMARTN_QUESTIONS]
         assert len(ids) == len(set(ids)), f"Duplicate question IDs found: {[x for x in ids if ids.count(x) > 1]}"
 
@@ -113,16 +113,19 @@ def _deck_item(slot=1, label="Label", value="Value", is_correct=True, aliases=No
 
 
 @pytest.mark.django_db
-class TestSmartNBrokenCardWorkflow:
-    """DB-backed broken-card import, admin fixing, and get_deck merge."""
+class TestSmartNCardCatalog:
+    """Unified database catalog, full admin management, sync command, and get_deck."""
 
-    def _make_card(self, stem="IMG_9001", deck_id="sn_historia_901", pack="historia", status="broken", n=10, **kw):
+    def _make_card(
+        self, stem=None, deck_id="sn_historia_901", pack="historia", status="published", source="manual", n=10, **kw
+    ):
         from smartn.models import SmartNCard
 
         card = SmartNCard.objects.create(
             stem=stem,
             deck_id=deck_id,
             pack=pack,
+            source=source,
             prompt=kw.get("prompt", "Test prompt?"),
             type=kw.get("type", "true_false"),
             n=n,
@@ -139,34 +142,55 @@ class TestSmartNBrokenCardWorkflow:
             )
         return card
 
-    def test_broken_draft_may_be_incomplete(self):
+    def test_migration_seeded_full_catalog(self):
+        from smartn.models import SmartNCard
+
+        assert SmartNCard.objects.count() == 757
+        assert SmartNCard.objects.filter(source=SmartNCard.Source.CURATED).count() == 164
+        assert SmartNCard.objects.filter(source=SmartNCard.Source.DIGITIZED).count() == 593
+        assert SmartNCard.objects.filter(status=SmartNCard.Status.PUBLISHED).count() == 757
+        assert len(get_deck()) == 757
+
+    def test_draft_may_be_incomplete_while_published_validates(self):
         from django.core.exceptions import ValidationError
 
         from smartn.models import SmartNCard
 
         card = SmartNCard(
-            stem="IMG_9002",
+            stem=None,
             deck_id="sn_historia_902",
             pack="historia",
             prompt="q",
             type="true_false",
             n=1,
-            status="broken",
+            status=SmartNCard.Status.DRAFT,
         )
-        card.full_clean()  # no items yet: allowed for a broken draft
+        card.full_clean()  # no items yet: allowed for a draft
         card.save()
         card.items.create(slot=1, label="", value="", is_correct=False, aliases="", explanation="")
-        card.full_clean()  # empty fields allowed while broken
+        card.full_clean()  # empty fields allowed while draft
 
-        card.status = "fixed"
+        card.status = SmartNCard.Status.PUBLISHED
         with pytest.raises(ValidationError):
             card.full_clean()
 
-    def test_fixed_card_validates_structure_and_id(self):
+    def test_card_id_validation_legacy_prefixes_and_auto_id(self):
         from django.core.exceptions import ValidationError
 
-        card = self._make_card(status="fixed")
-        card.full_clean()  # valid fixed card passes
+        from smartn.models import SmartNCard
+
+        # Multiple cards without stems (curated/manual) do not collide on unique stem
+        c1 = SmartNCard.objects.create(pack="geo", source="manual", prompt="Q1", type="match", n=1)
+        c2 = SmartNCard.objects.create(pack="geo", source="manual", prompt="Q2", type="match", n=1)
+        assert c1.stem is None and c2.stem is None
+        assert c1.deck_id.startswith("sn_geo_") and c2.deck_id != c1.deck_id
+
+        # Legacy seed prefixes (sn_sci_001, sn_hist_001, sn_sport_001) validate cleanly
+        sci = SmartNCard.objects.get(deck_id="sn_sci_001")
+        sci.full_clean()
+
+        card = self._make_card(status=SmartNCard.Status.PUBLISHED)
+        card.full_clean()
 
         card.deck_id = "sn_kysymykset_902"  # pack segment mismatch
         with pytest.raises(ValidationError, match="pack segment"):
@@ -176,247 +200,121 @@ class TestSmartNBrokenCardWorkflow:
         with pytest.raises(ValidationError, match="sn_<pack>"):
             card.full_clean()
 
-        # DB-level corruption + reload: a fixed card must not pass validation
-        from smartn.models import SmartNCard, SmartNCardItem
+        # DB-level corruption + reload: a published card must not pass validation
+        from smartn.models import SmartNCardItem
 
-        card.delete()
-        card = self._make_card(stem="IMG_9003", deck_id="sn_historia_903", status="fixed")
         SmartNCardItem.objects.filter(card=card, slot=1).update(label="")
         reloaded = SmartNCard.objects.get(pk=card.pk)
         with pytest.raises(ValidationError, match="empty label"):
             reloaded.full_clean()
 
-    def test_import_broken_cards_command(self, tmp_path):
+    def test_db_is_single_source_of_truth_for_get_deck(self):
+        from smartn.models import SmartNCard
+
+        # Editing an existing card in DB updates get_deck immediately
+        card = SmartNCard.objects.get(deck_id="sn_geo_001")
+        card.prompt = "Updated DB prompt?"
+        card.save(update_fields=["prompt"])
+        assert next(c for c in get_deck(pack_filter="geo") if c["id"] == "sn_geo_001")["prompt"] == "Updated DB prompt?"
+
+        # Moving a card to draft removes it from get_deck
+        card.status = SmartNCard.Status.DRAFT
+        card.save(update_fields=["status"])
+        assert all(c["id"] != "sn_geo_001" for c in get_deck(pack_filter="geo"))
+        assert len(get_deck()) == 756
+
+        # Adding a new published manual card appears immediately in get_deck
+        self._make_card(deck_id="sn_historia_901", status=SmartNCard.Status.PUBLISHED)
+        deck = get_deck(pack_filter="historia")
+        added = next(c for c in deck if c["id"] == "sn_historia_901")
+        assert added["items"][0]["aliases"] == ["alias a", "alias b"]
+
+    def test_sync_smartn_cards_command(self, tmp_path):
         import json
 
         from django.core.management import call_command
 
         from smartn.models import SmartNCard
 
-        staging = tmp_path / "staging"
-        deck_dir = tmp_path / "deck"
-        staging.mkdir()
-        deck_dir.mkdir()
-
-        gated = [
+        decks_dir = tmp_path / "decks"
+        decks_dir.mkdir()
+        seed_payload = [
             {
-                "file": "sn_mix_001_img_9001.json",
-                "id": "sn_mix_001_img_9001",
-                "stem": "IMG_9001",
+                "id": "sn_historia_950",
                 "pack": "historia",
-                "reason": "review: card_makes_sense=False",
-                "summary": "QA could not make sense",
-            }
-        ]
-        quarantine = [
+                "source": "digitized",
+                "stem": "IMG_9950",
+                "prompt": "Synced prompt?",
+                "type": "match",
+                "n": 2,
+                "items": [
+                    _deck_item(slot=1, label="L1", value="V1", aliases=["fi1"]),
+                    _deck_item(slot=2, label="L2", value="V2", aliases=["fi2"]),
+                ],
+            },
             {
-                "file": "sn_mix_002_img_9002.json",
-                "id": "sn_mix_002_img_9002",
-                "stem": "IMG_9002",
-                "pack": "kysymykset",
-                "reason": "structural",
-                "problems": ["item 9 empty label"],
-            }
+                "id": "sn_historia_951",
+                "pack": "historia",
+                "source": "digitized",
+                "stem": "IMG_9951",
+                "prompt": "Incomplete card?",
+                "type": "match",
+                "n": 2,
+                "items": [
+                    _deck_item(slot=1, label="L1", value="V1"),
+                    _deck_item(slot=2, label="", value="", explanation=""),
+                ],
+            },
         ]
-        (staging / "_review_gated.json").write_text(json.dumps(gated))
-        (staging / "_quarantine.json").write_text(json.dumps(quarantine))
+        (decks_dir / "historia.json").write_text(json.dumps(seed_payload))
+        self._make_card(deck_id="sn_historia_952", source=SmartNCard.Source.MANUAL, prompt="Manual card", n=2)
 
-        good = {
-            "id": "sn_mix_001_img_9001",
-            "pack": "historia",
-            "prompt": "Which city?",
-            "type": "true_false",
-            "n": 10,
-            "items": [_deck_item(slot=i, label=f"L{i}", value="v", explanation="e") for i in range(1, 11)],
-        }
-        broken = {
-            "id": "sn_mix_002_img_9002",
-            "pack": "kysymykset",
-            "prompt": "Broken one?",
-            "type": "match",
-            "n": 9,
-            "items": [_deck_item(slot=i, label=f"L{i}", value="v", explanation="e") for i in range(1, 9)]
-            + [_deck_item(slot=9, label="", value="", explanation="")],
-        }
-        (deck_dir / "sn_mix_001_img_9001.json").write_text(json.dumps(good))
-        (deck_dir / "sn_mix_002_img_9002.json").write_text(json.dumps(broken))
+        # Dry run writes nothing
+        call_command("sync_smartn_cards", "--decks-dir", str(decks_dir), "--dry-run")
+        assert not SmartNCard.objects.filter(deck_id="sn_historia_950").exists()
 
-        # dry run writes nothing
-        call_command("import_broken_cards", "--staging", str(staging), "--deck-dir", str(deck_dir), "--dry-run")
-        assert SmartNCard.objects.count() == 0
+        # Real sync creates published for complete cards, draft for incomplete
+        call_command("sync_smartn_cards", "--decks-dir", str(decks_dir))
+        c950 = SmartNCard.objects.get(deck_id="sn_historia_950")
+        c951 = SmartNCard.objects.get(deck_id="sn_historia_951")
+        assert c950.status == SmartNCard.Status.PUBLISHED and c950.items.count() == 2
+        assert c951.status == SmartNCard.Status.DRAFT
 
-        call_command("import_broken_cards", "--staging", str(staging), "--deck-dir", str(deck_dir))
-        assert SmartNCard.objects.count() == 2
+        # Manual cards untouched and overwrite updates existing digitized cards
+        seed_payload[0]["prompt"] = "Updated synced prompt?"
+        (decks_dir / "historia.json").write_text(json.dumps(seed_payload))
+        call_command("sync_smartn_cards", "--decks-dir", str(decks_dir), "--overwrite")
+        c950.refresh_from_db()
+        assert c950.prompt == "Updated synced prompt?"
+        assert SmartNCard.objects.get(deck_id="sn_historia_952").prompt == "Manual card"
 
-        hist = SmartNCard.objects.get(stem="IMG_9001")
-        assert hist.status == "broken" and hist.pack == "historia"
+    def test_admin_publish_and_unpublish_actions(self):
+        from django.contrib.admin.sites import AdminSite
+        from django.contrib.messages.storage.fallback import FallbackStorage
+        from django.test import RequestFactory
 
-        def _max_num(pack):
-            nums = [int(q["id"].rsplit("_", 1)[1]) for q in SMARTN_QUESTIONS if q["pack"] == pack]
-            return max(nums)
-
-        assert hist.deck_id == f"sn_historia_{_max_num('historia') + 1:03d}"
-        assert hist.source_notes == "QA could not make sense"
-        assert hist.items.count() == 10
-
-        kyse = SmartNCard.objects.get(stem="IMG_9002")
-        assert kyse.deck_id == f"sn_kysymykset_{_max_num('kysymykset') + 1:03d}"
-        assert kyse.n == 9 and kyse.items.count() == 9
-        assert kyse.items.get(slot=9).label == ""  # draft keeps the broken field
-
-        # re-run is idempotent
-        call_command("import_broken_cards", "--staging", str(staging), "--deck-dir", str(deck_dir))
-        assert SmartNCard.objects.count() == 2
-
-    def test_update_mode_overwrites_and_gates_status(self, tmp_path):
-        import json
-
-        from django.core.management import call_command
-
+        from smartn.admin import SmartNCardAdmin
         from smartn.models import SmartNCard
 
-        deck_dir = tmp_path / "deck_v2"
-        deck_dir.mkdir()
-        good = {
-            "id": "sn_historia_901",
-            "pack": "historia",
-            "prompt": "Fixed by the pipeline?",
-            "type": "match",
-            "n": 2,
-            "items": [
-                _deck_item(slot=1, label="L1", value="Green", aliases=["vihreä"]),
-                _deck_item(slot=2, label="L2", value="Blue"),
-            ],
-        }
-        incomplete = {
-            "id": "sn_historia_902",
-            "pack": "historia",
-            "prompt": "Still gaps?",
-            "type": "match",
-            "n": 2,
-            "items": [
-                _deck_item(slot=1, label="L1", value="Green"),
-                _deck_item(slot=2, label="", value="", explanation=""),
-            ],
-        }
-        (deck_dir / "IMG_9001.json").write_text(json.dumps(good))
-        (deck_dir / "IMG_9002.json").write_text(json.dumps(incomplete))
+        admin_obj = SmartNCardAdmin(SmartNCard, AdminSite())
+        rf = RequestFactory()
+        req = rf.post("/admin/smartn/smartncard/")
+        req.session = {}
+        req._messages = FallbackStorage(req)
 
-        self._make_card(stem="IMG_9001", prompt="old prompt")
-        self._make_card(stem="IMG_9002", deck_id="sn_historia_902", n=2)
-        self._make_card(stem="IMG_9003", deck_id="sn_historia_903", status="fixed", n=2)
+        draft = self._make_card(deck_id="sn_historia_960", status=SmartNCard.Status.DRAFT, n=2)
+        admin_obj.publish_cards(req, SmartNCard.objects.filter(pk=draft.pk))
+        draft.refresh_from_db()
+        assert draft.status == SmartNCard.Status.PUBLISHED
 
-        manifest_path = tmp_path / "_regenerated.json"
-        manifest_path.write_text(
-            json.dumps(
-                [
-                    {
-                        "stem": "IMG_9001",
-                        "pack": "historia",
-                        "file": "IMG_9001.json",
-                        "qa_ok": True,
-                        "summary": "clean now",
-                    },
-                    {
-                        "stem": "IMG_9002",
-                        "pack": "historia",
-                        "file": "IMG_9002.json",
-                        "qa_ok": True,
-                        "summary": "gap remains",
-                    },
-                    {
-                        "stem": "IMG_9003",
-                        "pack": "historia",
-                        "file": "IMG_9001.json",
-                        "qa_ok": True,
-                        "summary": "operator card",
-                    },
-                ]
-            )
-        )
-
-        call_command(
-            "import_broken_cards",
-            "--update-manifest",
-            str(manifest_path),
-            "--update-deck-dir",
-            str(deck_dir),
-        )
-
-        one = SmartNCard.objects.get(stem="IMG_9001")
-        assert one.status == "fixed"
-        assert one.prompt == "Fixed by the pipeline?"
-        assert one.type == "match" and one.n == 2 and one.items.count() == 2
-        assert one.items.get(slot=1).aliases == "vihreä"
-        assert one.source_notes == "clean now"
-
-        # qa_ok but structurally incomplete: stays broken for the admin
-        two = SmartNCard.objects.get(stem="IMG_9002")
-        assert two.status == "broken"
-
-        # operator-fixed cards are never overwritten without --force
-        three = SmartNCard.objects.get(stem="IMG_9003")
-        assert three.status == "fixed" and three.prompt == "Test prompt?"
-
-        call_command(
-            "import_broken_cards",
-            "--update-manifest",
-            str(manifest_path),
-            "--update-deck-dir",
-            str(deck_dir),
-            "--force",
-        )
-        three.refresh_from_db()
-        assert three.prompt == "Fixed by the pipeline?"
-
-    def test_fixed_cards_merge_into_get_deck(self):
-        from smartn.models import SmartNCard
-
-        assert all(c["id"] != "sn_historia_901" for c in SMARTN_QUESTIONS)
-
-        # new id: appended to the deck, visible through the pack filter
-        self._make_card(status="fixed")
-        deck = get_deck()
-        assert any(c["id"] == "sn_historia_901" for c in deck)
-        assert any(c["id"] == "sn_historia_901" for c in get_deck(pack_filter="historia"))
-
-        # aliases round-trip: newline text -> list
-        fixed_card = next(c for c in deck if c["id"] == "sn_historia_901")
-        assert fixed_card["items"][0]["aliases"] == ["alias a", "alias b"]
-
-        # same id as a static card: replaces it (operator corrections win)
-        static_id = SMARTN_QUESTIONS[0]["id"]
-        static_pack = SMARTN_QUESTIONS[0]["pack"]
-        SmartNCard.objects.create(
-            stem="IMG_9004",
-            deck_id=static_id,
-            pack=static_pack,
-            prompt="Corrected prompt",
-            type="true_false",
-            n=1,
-            status="fixed",
-        )
-        SmartNCard.objects.get(stem="IMG_9004").items.create(
-            slot=1,
-            label="L",
-            value="v",
-            is_correct=True,
-            aliases="",
-            explanation="e",
-        )
-        merged = get_deck()
-        override = next(c for c in merged if c["id"] == static_id)
-        assert override["prompt"] == "Corrected prompt"
-        assert len(merged) == len(SMARTN_QUESTIONS) + 1  # only the new id adds a card
-
-        # broken cards never appear
-        SmartNCard.objects.filter(stem="IMG_9004").update(status="broken")
-        assert all(c["id"] != static_id or c["prompt"] != "Corrected prompt" for c in get_deck())
+        admin_obj.unpublish_cards(req, SmartNCard.objects.filter(pk=draft.pk))
+        draft.refresh_from_db()
+        assert draft.status == SmartNCard.Status.DRAFT
 
     def test_structural_problems_helper(self):
         from smartn.models import SmartNCard, SmartNCardItem, structural_problems
 
-        card = self._make_card(status="fixed")
+        card = self._make_card(status=SmartNCard.Status.PUBLISHED)
         assert structural_problems(card) == []
 
         SmartNCardItem.objects.filter(card=card, slot=3).update(explanation="  ")

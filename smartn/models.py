@@ -1,16 +1,14 @@
-"""Database-backed SmartN cards for operator corrections.
+"""Database-backed SmartN card catalog (single source of truth).
 
-The static Python decks (``smartn/decks/``) hold curated and digitized cards
-as-is. Cards the card_processor ingest bridge held back (QA review gate or
-structural quarantine) can be imported into the tables below with
-``manage.py import_broken_cards``, fixed in the Django admin, and marked
-``fixed`` to become playable.
+All SmartN question cards — curated (``source=curated``), digitized from the
+Smart10 photo batch (``source=digitized``), and operator-authored
+(``source=manual``) — live in :class:`SmartNCard` and :class:`SmartNCardItem`
+and are editable in the Django admin.
 
-Contract: ``status=fixed`` always means *structurally playable*. Fixed cards
-are merged into ``smartn.questions.get_deck()`` at deal time — a fixed card
-replaces the static card with the same id (operator corrections win) or is
-appended when its id is new. Broken cards are editable drafts and may be
-incomplete.
+Contract: ``status=published`` always means *structurally playable*. Published
+cards are served directly by :func:`smartn.questions.get_deck`. Draft cards
+(``status=draft``) may be incomplete and stay hidden from gameplay until
+validated and published.
 """
 
 import re
@@ -21,6 +19,26 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 VALID_CARD_TYPES = ("true_false", "order", "number", "match")
+CARD_PACK_CHOICES = [
+    ("geo", "geo"),
+    ("media", "media"),
+    ("science", "science"),
+    ("history", "history"),
+    ("food", "food"),
+    ("sports", "sports"),
+    ("historia", "historia"),
+    ("internetkulture", "internetkulture"),
+    ("luonto", "luonto"),
+    ("sciencefi", "sciencefi"),
+    ("kysymykset", "kysymykset"),
+]
+VALID_CARD_PACKS = frozenset(p for p, _ in CARD_PACK_CHOICES)
+# Early seed cards in smartn used short prefixes (sn_sci_001, sn_hist_001, sn_sport_001).
+LEGACY_ID_PREFIXES = {
+    "science": "sci",
+    "history": "hist",
+    "sports": "sport",
+}
 DECK_ID_RE = re.compile(r"^sn_([a-z]+)_(\d+)$")
 
 
@@ -53,35 +71,52 @@ def structural_problems(card: "SmartNCard") -> list[str]:
 
 
 class SmartNCard(models.Model):
-    """A single SmartN question card, editable in the Django admin.
-
-    Imported broken cards start as drafts (``status=broken``) with the
-    stage-2 content the pipeline produced; an operator fixes the fields and
-    flips the card to ``fixed`` (validated) to put it into rotation.
-    """
+    """A single SmartN question card, editable in the Django admin."""
 
     class Status(models.TextChoices):
-        BROKEN = "broken", "Broken — needs fixing"
-        FIXED = "fixed", "Fixed — live in game"
+        PUBLISHED = "published", _("Published — live in game")
+        DRAFT = "draft", _("Draft — hidden from game")
 
-    stem = models.CharField(max_length=16, unique=True, help_text=_("Source photo stem, e.g. IMG_1808."))
+    class Source(models.TextChoices):
+        CURATED = "curated", _("Curated")
+        DIGITIZED = "digitized", _("Digitized (Smart10)")
+        MANUAL = "manual", _("Manual (Admin)")
+
+    stem = models.CharField(
+        max_length=32,
+        unique=True,
+        blank=True,
+        null=True,
+        default=None,
+        help_text=_("Optional source photo stem, e.g. IMG_1808."),
+    )
     deck_id = models.CharField(
         max_length=48,
         unique=True,
-        help_text=_("Site card id, e.g. sn_kysymykset_370. Must match the pack segment."),
+        blank=True,
+        help_text=_("Site card id, e.g. sn_kysymykset_370. Leave blank to auto-assign."),
     )
-    pack = models.CharField(max_length=32, help_text=_("Site pack id, e.g. kysymykset."))
+    pack = models.CharField(
+        max_length=32,
+        choices=CARD_PACK_CHOICES,
+        help_text=_("Site pack id, e.g. kysymykset."),
+    )
+    source = models.CharField(
+        max_length=16,
+        choices=Source.choices,
+        default=Source.MANUAL,
+    )
     prompt = models.TextField()
     type = models.CharField(max_length=16, choices=[(t, t) for t in VALID_CARD_TYPES])
-    n = models.PositiveIntegerField(help_text=_("Item count; slots must run 1..n."))
-    status = models.CharField(max_length=8, choices=Status.choices, default=Status.BROKEN)
-    source_reason = models.CharField(
-        max_length=128,
-        blank=True,
-        help_text=_("Why the card_processor ingest bridge held this card back."),
+    n = models.PositiveIntegerField(default=10, help_text=_("Item count; slots must run 1..n."))
+    status = models.CharField(
+        max_length=16,
+        choices=Status.choices,
+        default=Status.PUBLISHED,
     )
-    source_notes = models.TextField(
-        blank=True, help_text=_("QA review summary / structural problems (context for the fixer).")
+    notes = models.TextField(
+        blank=True,
+        help_text=_("Optional editorial or provenance notes."),
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -92,22 +127,54 @@ class SmartNCard(models.Model):
     def __str__(self) -> str:
         return f"{self.deck_id} ({self.get_status_display()})"
 
+    @classmethod
+    def next_deck_id(cls, pack: str, *, min_start: int = 201) -> str:
+        """Return the next free ``sn_<pack>_NNN`` id for *pack*."""
+        max_num = max(min_start - 1, 0)
+        prefixes = {pack}
+        if pack in LEGACY_ID_PREFIXES:
+            prefixes.add(LEGACY_ID_PREFIXES[pack])
+        used: set[str] = set()
+        for existing in cls.objects.filter(pack=pack).values_list("deck_id", flat=True):
+            used.add(existing)
+            m = DECK_ID_RE.match(existing or "")
+            if m and m.group(1) in prefixes:
+                max_num = max(max_num, int(m.group(2)))
+        num = max_num + 1
+        while f"sn_{pack}_{num:03d}" in used:
+            num += 1
+        return f"sn_{pack}_{num:03d}"
+
     def clean(self) -> None:
-        """Validate id conventions; fixed cards must also be fully playable."""
+        """Validate id conventions; published cards must also be structurally playable."""
+        self.stem = (self.stem or "").strip() or None
         problems: list[str] = []
-        m = DECK_ID_RE.match(self.deck_id or "")
-        if not m:
-            problems.append("id must look like sn_<pack>_<number>, e.g. sn_kysymykset_370")
-        elif self.pack and m.group(1) != self.pack:
-            problems.append(f"id pack segment '{m.group(1)}' does not match pack '{self.pack}'")
-        elif self.pk and SmartNCard.objects.filter(deck_id=self.deck_id).exclude(pk=self.pk).exists():
-            problems.append("another card already uses this id")
+        if self.pack not in VALID_CARD_PACKS:
+            problems.append(f"unknown pack '{self.pack}'")
+        if self.deck_id:
+            m = DECK_ID_RE.match(self.deck_id)
+            allowed_prefixes = {self.pack}
+            if self.pack in LEGACY_ID_PREFIXES:
+                allowed_prefixes.add(LEGACY_ID_PREFIXES[self.pack])
+            if not m:
+                problems.append("id must look like sn_<pack>_<number>, e.g. sn_kysymykset_370")
+            elif self.pack and m.group(1) not in allowed_prefixes:
+                problems.append(f"id pack segment '{m.group(1)}' does not match pack '{self.pack}'")
+            elif self.pk and SmartNCard.objects.filter(deck_id=self.deck_id).exclude(pk=self.pk).exists():
+                problems.append("another card already uses this id")
         if self.type not in VALID_CARD_TYPES:
             problems.append(f"unknown type '{self.type}'")
-        if self.status == self.Status.FIXED:
+        if self.status == self.Status.PUBLISHED and self.pk:
             problems.extend(structural_problems(self))
         if problems:
             raise ValidationError("; ".join(problems))
+
+    def save(self, *args, **kwargs) -> None:
+        self.stem = (self.stem or "").strip() or None
+        if not (self.deck_id or "").strip() and self.pack:
+            min_start = 1 if self.source == self.Source.CURATED else 201
+            self.deck_id = self.next_deck_id(self.pack, min_start=min_start)
+        super().save(*args, **kwargs)
 
     def to_deck_card(self) -> dict[str, Any]:
         """Render as a site deck card dict (``get_deck`` format)."""
@@ -126,11 +193,11 @@ class SmartNCardItem(models.Model):
 
     card = models.ForeignKey(SmartNCard, related_name="items", on_delete=models.CASCADE)
     slot = models.PositiveIntegerField(help_text=_("1-based slot number."))
-    label = models.CharField(max_length=255)
-    value = models.TextField()
+    label = models.CharField(max_length=255, blank=True)
+    value = models.TextField(blank=True)
     is_correct = models.BooleanField(default=False)
     aliases = models.TextField(blank=True, help_text=_("Accepted aliases, one per line."))
-    explanation = models.TextField()
+    explanation = models.TextField(blank=True)
 
     class Meta:
         ordering = ["slot"]

@@ -1,4 +1,4 @@
-"""Django admin for database-backed SmartN cards (broken-card fixing workflow)."""
+"""Django admin for the full SmartN card catalog."""
 
 from django.contrib import admin, messages
 
@@ -13,49 +13,60 @@ class SmartNCardItemInline(admin.StackedInline):
 
 @admin.register(SmartNCard)
 class SmartNCardAdmin(admin.ModelAdmin):
-    list_display = ("deck_id", "pack", "stem", "type", "n", "status", "source_reason", "updated_at")
-    list_filter = ("status", "pack", "type")
-    search_fields = ("deck_id", "stem", "prompt")
-    ordering = ("status", "pack", "deck_id")
+    list_display = ("deck_id", "pack", "source", "type", "n", "status", "short_prompt", "stem", "updated_at")
+    list_filter = ("status", "pack", "source", "type")
+    search_fields = ("deck_id", "stem", "prompt", "items__label", "items__value", "items__aliases")
+    ordering = ("pack", "deck_id")
+    list_per_page = 50
     inlines = [SmartNCardItemInline]
-    readonly_fields = ("created_at", "updated_at", "source_reason", "source_notes")
+    readonly_fields = ("created_at", "updated_at")
     fieldsets = (
-        (None, {"fields": ("deck_id", "pack", "stem", "status", "type", "n", "prompt")}),
+        (None, {"fields": ("deck_id", "pack", "source", "status", "type", "n", "prompt")}),
         (
-            "Source (card_processor ingest)",
-            {"fields": ("source_reason", "source_notes"), "classes": ("collapse",)},
+            "Provenance & Notes",
+            {"fields": ("stem", "notes"), "classes": ("collapse",)},
         ),
         ("Timestamps", {"fields": ("created_at", "updated_at")}),
     )
-    actions = ("mark_fixed",)
+    actions = ("publish_cards", "unpublish_cards")
 
-    @admin.action(description="Validate selected cards and mark them fixed (live in game)")
-    def mark_fixed(self, request, queryset):
-        """Flip cards to ``fixed`` only when they pass structural validation."""
-        fixed: list[str] = []
+    @admin.display(description="Prompt")
+    def short_prompt(self, obj: SmartNCard) -> str:
+        text = str(obj.prompt or "").strip()
+        return text if len(text) <= 65 else text[:62] + "..."
+
+    @admin.action(description="Validate selected cards and publish (live in game)")
+    def publish_cards(self, request, queryset):
+        """Flip cards to ``published`` only when they pass structural validation."""
+        published: list[str] = []
         for card in queryset:
             problems = structural_problems(card)
             if problems:
-                self.message_user(request, f"{card.deck_id} NOT fixed: " + "; ".join(problems), messages.ERROR)
+                self.message_user(request, f"{card.deck_id} NOT published: " + "; ".join(problems), messages.ERROR)
             else:
-                card.status = SmartNCard.Status.FIXED
+                card.status = SmartNCard.Status.PUBLISHED
                 card.save(update_fields=["status", "updated_at"])
-                fixed.append(card.deck_id)
-        if fixed:
-            self.message_user(request, "Marked fixed: " + ", ".join(fixed), messages.SUCCESS)
+                published.append(card.deck_id)
+        if published:
+            self.message_user(request, f"Published {len(published)} card(s): " + ", ".join(published), messages.SUCCESS)
+
+    @admin.action(description="Move selected cards to draft (hide from game)")
+    def unpublish_cards(self, request, queryset):
+        count = queryset.update(status=SmartNCard.Status.DRAFT)
+        self.message_user(request, f"Moved {count} card(s) to draft.", messages.SUCCESS)
 
     def save_related(self, request, obj, formsets, change):
         super().save_related(request, obj, formsets, change)
-        # Inline edits may have broken a card that was marked fixed in the same
-        # save (the card form validated against pre-inline items). Enforce the
-        # "fixed => structurally playable" contract by reverting with a message.
-        if obj.status == SmartNCard.Status.FIXED:
+        # Inline edits may have broken a card that was marked published in the
+        # same save (the card form validated against pre-inline items). Enforce
+        # the "published => structurally playable" contract by reverting to draft.
+        if obj.status == SmartNCard.Status.PUBLISHED:
             problems = structural_problems(obj)
             if problems:
-                SmartNCard.objects.filter(pk=obj.pk).update(status=SmartNCard.Status.BROKEN)
-                obj.status = SmartNCard.Status.BROKEN
+                SmartNCard.objects.filter(pk=obj.pk).update(status=SmartNCard.Status.DRAFT)
+                obj.status = SmartNCard.Status.DRAFT
                 self.message_user(
                     request,
-                    f"{obj.deck_id} reverted to broken: " + "; ".join(problems),
+                    f"{obj.deck_id} reverted to draft: " + "; ".join(problems),
                     messages.ERROR,
                 )

@@ -1736,6 +1736,9 @@ msgstr "Aktiviraj bombu"
 msgid "Dictionary examples in our Word Database for this Category & Letter:"
 msgstr "Primeri iz rečnika u našoj bazi reči za ovu kategoriju i slovo:"
 
+msgid "Digitized (Smart10)"
+msgstr ""
+
 msgid "Direct Message Player"
 msgstr "Direktna poruka igraču"
 
@@ -1846,6 +1849,9 @@ msgstr "Preuzmi kompletan reproduktivni JSON reprize igre"
 
 msgid "Draft Preview"
 msgstr "Pregled nacrta"
+
+msgid "Draft — hidden from game"
+msgstr ""
 
 msgid "Draw / All Perished"
 msgstr "Nerešeno / Svi poginuli"
@@ -3215,6 +3221,9 @@ msgstr "Napravi Domaćina"
 msgid "Make Your Prediction"
 msgstr "Napravite svoje predviđanje"
 
+msgid "Manual (Admin)"
+msgstr ""
+
 msgid "Manual Capsule Override"
 msgstr "Ručni Override Kaplice"
 
@@ -3869,8 +3878,14 @@ msgstr "Opcionálni trag / naznaka..."
 msgid "Optional clue for card"
 msgstr "Opcionálni trag za karticu"
 
+msgid "Optional editorial or provenance notes."
+msgstr ""
+
 msgid "Optional next category..."
 msgstr "Opcionální sledeća kategorija..."
+
+msgid "Optional source photo stem, e.g. IMG_1808."
+msgstr ""
 
 msgid "Optional: Log Individual Player Votes (Ballot Helper)"
 msgstr "Opcionálne: Zabeleži glasove pojedinačnih igrača (Pomoćnik za glasačku)"
@@ -4471,6 +4486,9 @@ msgstr "Објави траг"
 
 msgid "Published Gazette"
 msgstr "Objavljen glasnik"
+
+msgid "Published — live in game"
+msgstr ""
 
 msgid "Pure Werewolves vs Plain Villagers (No powers)"
 msgstr "Čisti vučodlaci protiv Običnih seljaka (bez moći)"
@@ -5431,6 +5449,9 @@ msgstr "Jednostavna Većina (Jedna Faza)"
 
 msgid "Single Device (Couch)"
 msgstr "Jedan Uređaj (Na Kauču)"
+
+msgid "Site card id, e.g. sn_kysymykset_370. Leave blank to auto-assign."
+msgstr ""
 
 msgid "Site card id, e.g. sn_kysymykset_370. Must match the pack segment."
 msgstr ""
