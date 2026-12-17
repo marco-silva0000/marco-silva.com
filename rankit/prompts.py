@@ -4097,17 +4097,23 @@ def get_random_prompt(
     candidates = fresh if fresh else pool
     chosen = pick_weighted_question("rankit", candidates, lambda p: str(p.get("id", "")))
 
-    # Resolve localized title and descriptions if present
-    lang_code = (language or "en").split("-")[0].lower()
+    # Resolve localized title and descriptions: external i18n catalog -> embedded dict -> English
+    from rankit.prompt_i18n import _normalize_lang as _norm_prompt_lang
+    from rankit.prompt_i18n import get_localized_prompt
+
+    lang_norm = _norm_prompt_lang(language)
+    lang_base = (language or "en").strip().lower().replace("_", "-").split("-")[0]
     title = chosen["title"]
     low_desc = chosen["low_desc"]
     high_desc = chosen["high_desc"]
 
-    trans = chosen.get("translations", {}).get(lang_code)
+    trans_ext = get_localized_prompt(chosen["id"], language)
+    trans_embedded = chosen.get("translations", {}).get(lang_norm) or chosen.get("translations", {}).get(lang_base)
+    trans = trans_ext if isinstance(trans_ext, dict) else trans_embedded
     if isinstance(trans, dict):
-        title = trans.get("title", title)
-        low_desc = trans.get("low_desc", low_desc)
-        high_desc = trans.get("high_desc", high_desc)
+        title = trans.get("title") or title
+        low_desc = trans.get("low_desc") or low_desc
+        high_desc = trans.get("high_desc") or high_desc
 
     return {
         "id": chosen["id"],

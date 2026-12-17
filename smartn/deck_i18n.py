@@ -26,6 +26,16 @@ from typing import Any
 
 _I18N_DIR = Path(__file__).resolve().parent / "data" / "deck_i18n"
 
+_LANG_ALIASES = {
+    "he": "iw",
+    "nb": "no",
+    "fil": "tl",
+    "zh-hans": "zh-cn",
+    "zh-hant": "zh-tw",
+    "oritano": "it-or",
+}
+_KEEP_SUBTAG = frozenset({"zh-cn", "zh-tw", "it-or"})
+
 
 @lru_cache(maxsize=1)
 def available_languages() -> frozenset[str]:
@@ -35,10 +45,37 @@ def available_languages() -> frozenset[str]:
     return frozenset(p.stem for p in _I18N_DIR.glob("*.json"))
 
 
+def _normalize_lang(lang: str | None) -> str:
+    """Normalize locale strings (e.g. zh-CN, pt-br, it_OR) against disk catalogs."""
+    if not lang:
+        return "en"
+    norm = str(lang).strip().lower().replace("_", "-")
+    norm = _LANG_ALIASES.get(norm, norm)
+    if norm in ("", "en"):
+        return "en"
+    avail = available_languages()
+    if norm in avail:
+        return norm
+    if "-" in norm and norm not in _KEEP_SUBTAG:
+        base = norm.split("-", 1)[0]
+        if base in avail:
+            return base
+    return norm
+
+
+def clear_caches() -> None:
+    """Clear LRU caches (useful after generating catalogs or in tests)."""
+    available_languages.cache_clear()
+    load_catalog.cache_clear()
+
+
 @lru_cache(maxsize=80)
 def load_catalog(lang: str) -> dict[str, Any]:
     """Load (and cache) the deck catalog for *lang*; empty when unavailable."""
-    path = _I18N_DIR / f"{lang}.json"
+    norm = _normalize_lang(lang)
+    if norm == "en":
+        return {}
+    path = _I18N_DIR / f"{norm}.json"
     if not path.is_file():
         return {}
     try:
@@ -49,7 +86,8 @@ def load_catalog(lang: str) -> dict[str, Any]:
 
 
 def has_catalog(lang: str | None) -> bool:
-    return bool(lang) and lang != "en" and lang in available_languages()
+    norm = _normalize_lang(lang)
+    return bool(norm) and norm != "en" and norm in available_languages()
 
 
 def localize_card(card: dict[str, Any], lang: str | None) -> dict[str, Any]:
@@ -59,9 +97,10 @@ def localize_card(card: dict[str, Any], lang: str | None) -> dict[str, Any]:
     the catalog has an entry for the card id, otherwise the original object
     is passed through (callers deepcopy the selected card anyway).
     """
-    if not lang or lang == "en":
+    norm = _normalize_lang(lang)
+    if not norm or norm == "en":
         return card
-    entry = load_catalog(lang).get(card.get("id"))
+    entry = load_catalog(norm).get(card.get("id"))
     if not isinstance(entry, dict):
         return card
     out = copy.deepcopy(card)

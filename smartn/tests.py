@@ -1333,3 +1333,79 @@ def test_smartn_multi_pack_selection_and_ui(client):
     assert "selectSmartnPackPreset('fi')" in html
     delete_game(code)
     delete_game(room.code)
+
+
+def test_smartn_deck_i18n_normalization_and_validator(tmp_path, monkeypatch):
+    """Verify deck_i18n locale normalization, partial fallback, and SmartN translator chunk validation."""
+    import json
+
+    from django.conf import settings
+
+    from scripts.translate_smartn_decks import ALL_ORDERED_LANGS, validate_chunk
+    from smartn import deck_i18n
+
+    assert len(ALL_ORDERED_LANGS) == 64
+    assert set(ALL_ORDERED_LANGS) == {c for c, _ in settings.LANGUAGES if c != "en"}
+
+    (tmp_path / "pt.json").write_text(
+        json.dumps(
+            {
+                "sn_test_1": {
+                    "prompt": "Pergunta PT",
+                    "items": {"1": {"label": "Um", "value": "Sim", "explanation": ""}},
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "zh-cn.json").write_text(json.dumps({"sn_test_1": {"prompt": "中文题"}}), encoding="utf-8")
+    (tmp_path / "it-or.json").write_text(json.dumps({"sn_test_1": {"prompt": "Dimanda"}}), encoding="utf-8")
+
+    monkeypatch.setattr(deck_i18n, "_I18N_DIR", tmp_path)
+    deck_i18n.clear_caches()
+    try:
+        card = {
+            "id": "sn_test_1",
+            "prompt": "EN Prompt",
+            "items": [
+                {"slot": 1, "label": "One", "value": "Yes", "explanation": "EN expl"},
+                {"slot": 2, "label": "Two", "value": "No", "explanation": "EN expl 2"},
+            ],
+        }
+        loc_pt = deck_i18n.localize_card(card, "pt-br")
+        assert loc_pt["prompt"] == "Pergunta PT"
+        assert loc_pt["items"][0]["label"] == "Um"
+        assert loc_pt["items"][0]["explanation"] == "EN expl"
+        assert loc_pt["items"][1]["label"] == "Two"
+
+        assert deck_i18n.localize_card(card, "zh_CN")["prompt"] == "中文题"
+        assert deck_i18n.localize_card(card, "it_OR")["prompt"] == "Dimanda"
+    finally:
+        deck_i18n.clear_caches()
+
+    # Validate both dict-keyed and list-of-slot outputs plus numeric/bool value coercion
+    sample_chunk = [
+        {
+            "id": "c_dict",
+            "items": [{"slot": 1, "label": "A", "value": "1999", "explanation": "Year"}],
+        },
+        {
+            "id": "c_list",
+            "items": [{"slot": 1, "label": "B", "value": "Yes", "explanation": ""}],
+        },
+    ]
+    llm_res = {
+        "c_dict": {
+            "prompt": "Pergunta",
+            "items": {"1": {"label": "A pt", "value": 1999, "explanation": ""}},
+        },
+        "c_list": {
+            "prompt": "Pergunta 2",
+            "items": [{"slot": 1, "label": "B pt", "value": True}],
+        },
+    }
+    valid = validate_chunk(llm_res, sample_chunk)
+    assert set(valid.keys()) == {"c_dict", "c_list"}
+    assert valid["c_dict"]["items"]["1"]["value"] == "1999"
+    assert valid["c_dict"]["items"]["1"]["explanation"] == "Year"
+    assert valid["c_list"]["items"]["1"]["value"] == "Yes"

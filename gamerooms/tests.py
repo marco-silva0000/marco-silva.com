@@ -904,3 +904,48 @@ class TestQuestionFeedbackSecurityAndAdmin:
         priv_resp = client.get(reverse("privacy-policy"))
         assert priv_resp.status_code == 200
         assert "Anonymous Question Feedback" in priv_resp.content.decode("utf-8")
+
+
+@pytest.mark.django_db
+def test_gamerooms_dontsay_prompt_i18n_override_and_fallback(tmp_path, monkeypatch):
+    """External dontsay_i18n catalog overrides GamePrompt.to_dict and static deck fallback cleanly."""
+    import json
+
+    from gamerooms import prompt_i18n
+    from gamerooms.models import GamePrompt
+    from gamerooms.prompt_engine.deck import GOLD_PROMPTS, get_curated_deck
+    from gamerooms.prompt_engine.generator import get_next_prompt
+
+    target_id = GOLD_PROMPTS[0]["id"]
+    (tmp_path / "nl.json").write_text(
+        json.dumps({target_id: "Europees land dat grenst aan minstens 3 andere landen"}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(prompt_i18n, "_I18N_DIR", tmp_path)
+    prompt_i18n.clear_caches()
+    try:
+        gp = GamePrompt.objects.create(
+            prompt_id=target_id,
+            text=GOLD_PROMPTS[0]["text"],
+            translations=GOLD_PROMPTS[0].get("translations", {}),
+            game_type="dontsay",
+            domain=GOLD_PROMPTS[0]["pack"],
+            status=GamePrompt.STATUS_APPROVED,
+            is_active=True,
+        )
+        assert gp.to_dict(language="nl")["display_text"] == "Europees land dat grenst aan minstens 3 andere landen"
+        assert gp.to_dict(language="en")["display_text"] == GOLD_PROMPTS[0]["text"]
+
+        # Static fallback path when DB rows are absent/excluded
+        GamePrompt.objects.all().delete()
+        all_other_ids = {p["id"] for p in get_curated_deck("mix") if p["id"] != target_id}
+        picked = get_next_prompt(
+            pack=GOLD_PROMPTS[0]["pack"],
+            language="nl",
+            used_ids=all_other_ids,
+            allow_generative=False,
+        )
+        assert picked["id"] == target_id
+        assert picked["display_text"] == "Europees land dat grenst aan minstens 3 andere landen"
+    finally:
+        prompt_i18n.clear_caches()

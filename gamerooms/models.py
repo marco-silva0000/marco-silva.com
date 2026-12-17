@@ -133,10 +133,17 @@ class GamePrompt(models.Model):
 
     def to_dict(self, language: str = "en") -> dict:
         """Serialize prompt into dictionary expected by game consumers and templates."""
-        lang_code = (language or "en").split("-")[0].lower()
+        from gamerooms.prompt_i18n import _normalize_lang as _norm_ds_lang
+        from gamerooms.prompt_i18n import get_localized_dontsay_text
+
+        lang_norm = _norm_ds_lang(language)
+        lang_base = (language or "en").strip().lower().replace("_", "-").split("-")[0]
         display_text = self.text
-        if lang_code != "en" and isinstance(self.translations, dict) and lang_code in self.translations:
-            display_text = self.translations[lang_code]
+        ext_text = get_localized_dontsay_text(self.prompt_id, language) if self.game_type == "dontsay" else None
+        if ext_text:
+            display_text = ext_text
+        elif lang_norm != "en" and isinstance(self.translations, dict):
+            display_text = self.translations.get(lang_norm) or self.translations.get(lang_base) or self.text
         return {
             "id": self.prompt_id,
             "pack": self.domain,

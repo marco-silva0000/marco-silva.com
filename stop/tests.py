@@ -626,3 +626,27 @@ def test_stop_multi_category_pack_selection_and_ui(client):
     assert "selectStopPackPreset(" in html
     delete_game("STPMULTI")
     delete_game(room.code)
+
+
+def test_stop_external_category_i18n(tmp_path, monkeypatch):
+    """External stop category_i18n catalog localizes preset category titles without altering id or source."""
+    import json
+
+    from stop import category_i18n
+    from stop.categories import WEB_PARTY_CATEGORIES, pick_category_and_letter
+
+    target = WEB_PARTY_CATEGORIES[0]
+    (tmp_path / "es.json").write_text(
+        json.dumps({target["id"]: "🎬 Título ES"}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(category_i18n, "_I18N_DIR", tmp_path)
+    category_i18n.clear_caches()
+    try:
+        used_other = [c["id"] for c in WEB_PARTY_CATEGORIES if c["id"] != target["id"]]
+        cat, _letter = pick_category_and_letter(pack=target["pack"], lang_code="es", used_categories=used_other)
+        assert cat["id"] == target["id"]
+        assert cat["source"] == target["source"]
+        assert cat["title"] == "🎬 Título ES"
+    finally:
+        category_i18n.clear_caches()

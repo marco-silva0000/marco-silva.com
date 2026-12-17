@@ -4,6 +4,18 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v193] - 2026-12-17
+
+### Added
+- **SmartN Localized Question-Card Catalogs (`es`, `zh-cn`, `hi`, `ar`, `pt`, `fr`)**:
+  - Generated localized question prompts, answer labels, values, and explanations via the CT 104 local LLM (`qwen4:35b`, zero cloud tokens) in `smartn/data/deck_i18n/`: `es` (**757/757** cards), `pt` (**757/757**), `fr` (**757/757**), `hi` (**756/757**), `ar` (**756/757**), and `zh-cn` (**731/757**).
+  - Enhanced `smartn/deck_i18n.py` with locale normalization (`zh-CN` -> `zh-cn`, `pt-br` -> `pt`, `it_OR` -> `it-or`), `clear_caches()`, and per-field English fallback.
+- **External Question-Content i18n Loaders Across Rank It!, Don't Say & Stop!**:
+  - Added `rankit/prompt_i18n.py` (`rankit/data/prompt_i18n/<lang>.json`), `gamerooms/prompt_i18n.py` (`gamerooms/data/dontsay_i18n/<lang>.json`), and `stop/category_i18n.py` (`stop/data/category_i18n/<lang>.json`) with locale normalization and graceful fallback.
+  - Wired external catalog resolution into `rankit/prompts.py::get_random_prompt`, `gamerooms/models.py::GamePrompt.to_dict`, `gamerooms/prompt_engine/generator.py`, `stop/categories.py::pick_category_and_letter`, and `gamerooms/language_support.py`.
+- **Upgraded Local-LLM Question Translation Pipeline (`scripts/translate_smartn_decks.py`, `scripts/translate_question_content.py`)**:
+  - Fixed SmartN input/output dict schema mismatch, added partial-chunk atomic salvage, singleton 1-by-1 retry fallback, and prioritized 64-locale ordering (`Major` 15 -> `Secondary` 25 -> `Minor` 24) across SmartN, Rank It!, Don't Say, and Stop!.
+
 ## [v192] - 2026-12-17
 
 ### Added

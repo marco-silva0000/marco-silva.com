@@ -659,4 +659,9 @@ def pick_category_and_letter(
             last_letter=last_letter,
         )
 
+    if chosen_cat.get("source") != "custom" and chosen_cat.get("id"):
+        from stop.category_i18n import localize_category_title
+
+        chosen_cat["title"] = localize_category_title(chosen_cat["id"], chosen_cat["title"], lang_code)
+
     return chosen_cat, letter

@@ -336,10 +336,18 @@ def get_next_prompt(
         else:
             chosen["cardinality_bracket"] = "narrow"
 
-        # Localize prompt text if language is non-English and translation is present
-        lang_code = (language or "en").split("-")[0].lower()
-        if lang_code != "en" and lang_code in chosen.get("translations", {}):
-            chosen["display_text"] = chosen["translations"][lang_code]
+        # Localize prompt text: external i18n catalog -> embedded dict -> canonical English
+        from gamerooms.prompt_i18n import _normalize_lang as _norm_ds_lang
+        from gamerooms.prompt_i18n import get_localized_dontsay_text
+
+        lang_norm = _norm_ds_lang(language)
+        lang_base = (language or "en").strip().lower().replace("_", "-").split("-")[0]
+        ext_text = get_localized_dontsay_text(chosen.get("id", ""), language)
+        translations = chosen.get("translations") or {}
+        if ext_text:
+            chosen["display_text"] = ext_text
+        elif lang_norm != "en" and isinstance(translations, dict):
+            chosen["display_text"] = translations.get(lang_norm) or translations.get(lang_base) or chosen["text"]
         else:
             chosen["display_text"] = chosen["text"]
         return chosen
@@ -366,7 +374,19 @@ def get_next_prompt(
         return synth
 
     # Ultimate fallback to any gold prompt
+    from gamerooms.prompt_i18n import _normalize_lang as _norm_ds_lang
+    from gamerooms.prompt_i18n import get_localized_dontsay_text
+
     chosen = dict(pick_weighted_question("dontsay", GOLD_PROMPTS, lambda p: str(p.get("id", ""))))
     chosen["cardinality_bracket"] = "broad"
-    chosen["display_text"] = chosen["text"]
+    lang_norm = _norm_ds_lang(language)
+    lang_base = (language or "en").strip().lower().replace("_", "-").split("-")[0]
+    ext_text = get_localized_dontsay_text(chosen.get("id", ""), language)
+    translations = chosen.get("translations") or {}
+    if ext_text:
+        chosen["display_text"] = ext_text
+    elif lang_norm != "en" and isinstance(translations, dict):
+        chosen["display_text"] = translations.get(lang_norm) or translations.get(lang_base) or chosen["text"]
+    else:
+        chosen["display_text"] = chosen["text"]
     return chosen

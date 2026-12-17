@@ -857,3 +857,38 @@ def test_rankit_multi_pack_selection_and_nsfw_guard(client):
     html = client.get(reverse("gamerooms:rankit:play", kwargs={"code": room.code}) + "?name=Host").content.decode()
     assert 'name="cfg-packs"' in html
     assert "selectRankitPackPreset(" in html
+
+
+def test_rankit_external_prompt_i18n_and_fallback(tmp_path, monkeypatch):
+    """External rankit prompt_i18n catalog overrides embedded/English text with graceful fallback."""
+    import json
+
+    from rankit import prompt_i18n
+    from rankit.prompts import RANKIT_PROMPTS, get_random_prompt
+
+    target_id = RANKIT_PROMPTS[0]["id"]
+    (tmp_path / "nl.json").write_text(
+        json.dumps(
+            {
+                target_id: {
+                    "title": "Superkrachten van zwak naar sterk",
+                    "low_desc": "1 (Zwakst): Bijna niets",
+                    "high_desc": "100 (Sterkst): Onverslaanbaar",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(prompt_i18n, "_I18N_DIR", tmp_path)
+    prompt_i18n.clear_caches()
+    try:
+        others = [p["id"] for p in RANKIT_PROMPTS if p["id"] != target_id]
+        picked_nl = get_random_prompt(pack="mix", allow_nsfw=False, used_ids=others, language="nl")
+        assert picked_nl["id"] == target_id
+        assert picked_nl["title"] == "Superkrachten van zwak naar sterk"
+        assert picked_nl["low_desc"] == "1 (Zwakst): Bijna niets"
+
+        picked_en = get_random_prompt(pack="mix", allow_nsfw=False, used_ids=others, language="en")
+        assert picked_en["title"] == RANKIT_PROMPTS[0]["title"]
+    finally:
+        prompt_i18n.clear_caches()

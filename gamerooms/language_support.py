@@ -118,9 +118,23 @@ def get_game_language_support(game_type: str, lang_code: str | None) -> dict[str
         from smartn.deck_i18n import available_languages
 
         content_supported = norm == "en" or norm in available_languages()
-    elif game in ("dontsay", "rankit"):
-        content_supported = norm in ("en", "pt", "es", "it", "fr") or entry_count >= 100
-    elif game in ("emojinary", "impostor", "codenames", "stop"):
+    elif game == "rankit":
+        from rankit.prompt_i18n import available_languages as rankit_available_languages
+
+        content_supported = (
+            norm in ("en", "pt", "es", "it", "fr") or entry_count >= 100 or norm in rankit_available_languages()
+        )
+    elif game == "dontsay":
+        from gamerooms.prompt_i18n import available_languages as dontsay_available_languages
+
+        content_supported = (
+            norm in ("en", "pt", "es", "it", "fr") or entry_count >= 100 or norm in dontsay_available_languages()
+        )
+    elif game == "stop":
+        from stop.category_i18n import available_languages as stop_available_languages
+
+        content_supported = norm == "en" or entry_count >= 100 or norm in stop_available_languages()
+    elif game in ("emojinary", "impostor", "codenames"):
         # Full content if English OR substantial Wiktionary translations exist (>= 100 entries)
         content_supported = norm == "en" or entry_count >= 100
     else:
