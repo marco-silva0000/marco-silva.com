@@ -94,7 +94,6 @@ INSTALLED_APPS = [
     "smartn",
     "secretsanta",
     "lupus",
-    "secops",
     "photologue",
     "sortedm2m",
 ]
@@ -129,7 +128,6 @@ TEMPLATES = [
                 "website.context_processors.year",
                 "website.context_processors.version",
                 "blog.context_processors.latest_posts",
-                "secops.context_processors.secops_flags",
             ],
         },
     },

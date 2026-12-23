@@ -4,6 +4,11 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v196] - 2026-12-23
+
+### Removed
+- **Decoupled `secops/` from public website**: Migrated the private security & operations dashboard out of `marco-silva.com` into a standalone service so operational visibility remains fully independent of the public web cluster.
+
 ## [v195] - 2026-12-23
 
 ### Changed
