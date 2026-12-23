@@ -166,3 +166,102 @@ def test_websocket_closes_4404_for_unauthorized(monkeypatch):
         assert code == 4404
 
     async_to_sync(_run)()
+
+
+def _b64url_encode(data: bytes) -> str:
+    import base64
+
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
+
+
+def _make_rsa_jwk_and_key(kid: str):
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    priv = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pub_nums = priv.public_key().public_numbers()
+    n_bytes = pub_nums.n.to_bytes((pub_nums.n.bit_length() + 7) // 8, "big")
+    e_bytes = pub_nums.e.to_bytes((pub_nums.e.bit_length() + 7) // 8, "big")
+    jwk = {
+        "kty": "RSA",
+        "kid": kid,
+        "use": "sig",
+        "alg": "RS256",
+        "n": _b64url_encode(n_bytes),
+        "e": _b64url_encode(e_bytes),
+    }
+    return priv, jwk
+
+
+def _sign_rs256_jwt(priv, kid: str, claims: dict) -> str:
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding
+
+    h_b64 = _b64url_encode(json.dumps({"alg": "RS256", "typ": "JWT", "kid": kid}).encode("utf-8"))
+    p_b64 = _b64url_encode(json.dumps(claims).encode("utf-8"))
+    sig = priv.sign(f"{h_b64}.{p_b64}".encode("ascii"), padding.PKCS1v15(), hashes.SHA256())
+    return f"{h_b64}.{p_b64}.{_b64url_encode(sig)}"
+
+
+@pytest.mark.django_db
+def test_cf_access_rs256_jwt_verification_and_rotation(monkeypatch):
+    import secops.auth as auth_mod
+
+    team = "team.example.test"
+    aud = "1" * 64
+    monkeypatch.setenv("SECOPS_ENABLED", "true")
+    monkeypatch.setenv("SECOPS_CF_ACCESS_TEAM_DOMAIN", team)
+    monkeypatch.setenv("SECOPS_CF_ACCESS_AUD", aud)
+
+    priv1, jwk1 = _make_rsa_jwk_and_key("kid-1")
+    priv2, jwk2 = _make_rsa_jwk_and_key("kid-2")
+    jwks_state = {"keys": [jwk1], "fetches": 0}
+
+    def fake_fetch(domain: str, *, force_refresh: bool = False):
+        assert domain == team
+        jwks_state["fetches"] += 1
+        if force_refresh:
+            jwks_state["keys"] = [jwk1, jwk2]
+        return {"keys": jwks_state["keys"]}
+
+    monkeypatch.setattr(auth_mod, "_fetch_cf_jwks", fake_fetch)
+
+    su = User.objects.create_superuser("jwt_boss", "jwt@example.com", "pw123456!")
+    c = Client()
+    c.force_login(su)
+    now = int(time.time())
+    base_claims = {"iss": f"https://{team}", "aud": [aud], "exp": now + 300, "nbf": now - 10}
+
+    # Missing JWT -> 404
+    assert c.get("/security/").status_code == 404
+
+    # Valid header JWT -> 200
+    tok_ok = _sign_rs256_jwt(priv1, "kid-1", base_claims)
+    assert c.get("/security/", HTTP_CF_ACCESS_JWT_ASSERTION=tok_ok).status_code == 200
+
+    # Valid CF_Authorization cookie fallback -> 200
+    c.cookies["CF_Authorization"] = tok_ok
+    assert c.get("/security/").status_code == 200
+    c.cookies.pop("CF_Authorization", None)
+
+    # Wrong AUD -> 404
+    tok_bad_aud = _sign_rs256_jwt(priv1, "kid-1", {**base_claims, "aud": ["2" * 64]})
+    assert c.get("/security/", HTTP_CF_ACCESS_JWT_ASSERTION=tok_bad_aud).status_code == 404
+
+    # Wrong issuer -> 404
+    tok_bad_iss = _sign_rs256_jwt(priv1, "kid-1", {**base_claims, "iss": "https://other.example.test"})
+    assert c.get("/security/", HTTP_CF_ACCESS_JWT_ASSERTION=tok_bad_iss).status_code == 404
+
+    # Expired token -> 404
+    tok_exp = _sign_rs256_jwt(priv1, "kid-1", {**base_claims, "exp": now - 180})
+    assert c.get("/security/", HTTP_CF_ACCESS_JWT_ASSERTION=tok_exp).status_code == 404
+
+    # Tampered signature -> 404
+    parts = tok_ok.split(".")
+    parts[2] = parts[2][:-2] + ("AA" if not parts[2].endswith("AA") else "BB")
+    assert c.get("/security/", HTTP_CF_ACCESS_JWT_ASSERTION=".".join(parts)).status_code == 404
+
+    # Key rotation: kid-2 triggers forced JWKS refresh and succeeds -> 200
+    fetches_before = jwks_state["fetches"]
+    tok_rot = _sign_rs256_jwt(priv2, "kid-2", base_claims)
+    assert c.get("/security/", HTTP_CF_ACCESS_JWT_ASSERTION=tok_rot).status_code == 200
+    assert jwks_state["fetches"] >= fetches_before + 2

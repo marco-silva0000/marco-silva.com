@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import functools
 import hashlib
 import hmac
@@ -11,6 +12,8 @@ import time
 import urllib.request
 from typing import Any, Callable
 
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 
 from .settings_helpers import (
@@ -52,23 +55,46 @@ def secops_response_headers(response: HttpResponse) -> HttpResponse:
     return response
 
 
-def _fetch_cf_jwks(team_domain: str) -> dict[str, Any]:
+def _b64url_decode(segment: str) -> bytes:
+    pad = "=" * ((4 - len(segment) % 4) % 4)
+    return base64.urlsafe_b64decode(segment + pad)
+
+
+def _fetch_cf_jwks(team_domain: str, *, force_refresh: bool = False) -> dict[str, Any]:
     now = time.time()
     cached = _JWKS_CACHE.get(team_domain)
-    if cached and (now - cached[0]) < _JWKS_TTL_SECONDS:
+    if not force_refresh and cached and (now - cached[0]) < _JWKS_TTL_SECONDS:
         return cached[1]
     url = f"https://{team_domain}/cdn-cgi/access/certs"
-    req = urllib.request.Request(url, headers={"Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "secops-auth/1.0"})
     with urllib.request.urlopen(req, timeout=5) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     _JWKS_CACHE[team_domain] = (now, data)
     return data
 
 
-def verify_cf_access_jwt(request: HttpRequest) -> bool:
-    """Verify Cloudflare Access JWT when both team domain and AUD are configured.
+def _find_rsa_jwk(team_domain: str, kid: str) -> dict[str, Any] | None:
+    jwks = _fetch_cf_jwks(team_domain)
+    match = next(
+        (k for k in jwks.get("keys", []) if k.get("kid") == kid and k.get("kty") == "RSA"),
+        None,
+    )
+    if match is None:
+        # Handle key rotation cleanly with a single forced refresh.
+        jwks = _fetch_cf_jwks(team_domain, force_refresh=True)
+        match = next(
+            (k for k in jwks.get("keys", []) if k.get("kid") == kid and k.get("kty") == "RSA"),
+            None,
+        )
+    return match
 
-    When unconfigured, returns True so Django superuser session auth remains active.
+
+def verify_cf_access_jwt(request: HttpRequest) -> bool:
+    """Verify Cloudflare Access RS256 JWT using cryptography (zero extra deps).
+
+    Checks `Cf-Access-Jwt-Assertion` header first, falling back to the
+    `CF_Authorization` cookie. When team domain or AUD are unconfigured,
+    returns True so Django superuser session auth remains active.
     """
     team_domain = get_cf_access_team_domain()
     aud = get_cf_access_aud()
@@ -77,25 +103,55 @@ def verify_cf_access_jwt(request: HttpRequest) -> bool:
 
     token = request.META.get("HTTP_CF_ACCESS_JWT_ASSERTION", "").strip()
     if not token:
+        token = (request.COOKIES.get("CF_Authorization") or "").strip()
+    if not token:
         return False
 
     try:
-        import jwt  # Optional runtime dependency when CF Access JWT checks are enabled
+        parts = token.split(".")
+        if len(parts) != 3:
+            return False
+        header_b64, payload_b64, sig_b64 = parts
+        header = json.loads(_b64url_decode(header_b64).decode("utf-8"))
+        if header.get("alg") != "RS256":
+            return False
+        kid = str(header.get("kid") or "").strip()
+        if not kid:
+            return False
 
-        jwks = _fetch_cf_jwks(team_domain)
-        header = jwt.get_unverified_header(token)
-        kid = header.get("kid")
-        key_data = next((k for k in jwks.get("keys", []) if k.get("kid") == kid), None)
+        key_data = _find_rsa_jwk(team_domain, kid)
         if not key_data:
             return False
-        public_key = jwt.algorithms.RSAAlgorithm.from_jwk(json.dumps(key_data))
-        jwt.decode(
-            token,
-            public_key,
-            algorithms=["RS256"],
-            audience=aud,
-            issuer=f"https://{team_domain}",
+
+        n_int = int.from_bytes(_b64url_decode(key_data["n"]), "big")
+        e_int = int.from_bytes(_b64url_decode(key_data["e"]), "big")
+        public_key = rsa.RSAPublicNumbers(e_int, n_int).public_key()
+        public_key.verify(
+            _b64url_decode(sig_b64),
+            f"{header_b64}.{payload_b64}".encode("ascii"),
+            padding.PKCS1v15(),
+            hashes.SHA256(),
         )
+
+        claims = json.loads(_b64url_decode(payload_b64).decode("utf-8"))
+        expected_iss = f"https://{team_domain}"
+        if claims.get("iss") != expected_iss:
+            return False
+
+        token_aud = claims.get("aud")
+        if isinstance(token_aud, list):
+            if aud not in token_aud:
+                return False
+        elif token_aud != aud:
+            return False
+
+        now = time.time()
+        exp = claims.get("exp")
+        if not isinstance(exp, (int, float)) or now >= exp + 60:
+            return False
+        nbf = claims.get("nbf")
+        if nbf is not None and (not isinstance(nbf, (int, float)) or now + 60 < nbf):
+            return False
         return True
     except Exception as exc:
         logger.warning("CF Access JWT verification failed: %s", type(exc).__name__)

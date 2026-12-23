@@ -4,6 +4,13 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v195] - 2026-12-23
+
+### Changed
+- **Native `cryptography` Cloudflare Access RS256 JWT Verification (`secops/auth.py`)**:
+  - Replaced optional `pyjwt` import with direct `cryptography` RS256 verification (zero new dependencies), adding `CF_Authorization` cookie fallback, single forced JWKS refresh on key rotation, and strict `iss`/`aud`/`exp`/`nbf` validation.
+  - Added RS256 unit tests using an ephemeral in-test RSA-2048 keypair covering header/cookie verification, invalid audience/issuer/expiry/tampering, and JWKS rotation refresh.
+
 ## [v194] - 2026-12-23
 
 ### Added
