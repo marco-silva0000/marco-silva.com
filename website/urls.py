@@ -33,6 +33,7 @@ urlpatterns = [
     path("tools/", include("tools.urls")),
     path("games/", include("gamerooms.urls")),
     path("docs/", include(("docs_portal.urls", "docs"), namespace="docs")),
+    path("security/", include(("secops.urls", "secops"), namespace="secops")),
     path("lupus/", RedirectView.as_view(url="/games/lupus/", permanent=False)),
     path("lupus", RedirectView.as_view(url="/games/lupus/", permanent=False)),
     path("admin/", admin.site.urls),

@@ -1,6 +1,7 @@
 import os
 from urllib.parse import urlparse
 
+from channels.auth import AuthMiddlewareStack
 from channels.routing import ProtocolTypeRouter, URLRouter
 from django.conf import settings
 from django.core.asgi import get_asgi_application
@@ -15,6 +16,7 @@ from emojinary.routing import websocket_urlpatterns as emojinary_ws_urlpatterns 
 from impostor.routing import websocket_urlpatterns as impostor_ws_urlpatterns  # noqa: E402
 from lupus.routing import websocket_urlpatterns as lupus_ws_urlpatterns  # noqa: E402
 from rankit.routing import websocket_urlpatterns as rankit_ws_urlpatterns  # noqa: E402
+from secops.routing import websocket_urlpatterns as secops_ws_urlpatterns  # noqa: E402
 from secretsanta.routing import websocket_urlpatterns as secretsanta_ws_urlpatterns  # noqa: E402
 from smartn.routing import websocket_urlpatterns as smartn_ws_urlpatterns  # noqa: E402
 from stop.routing import websocket_urlpatterns as stop_ws_urlpatterns  # noqa: E402
@@ -56,16 +58,19 @@ application = ProtocolTypeRouter(
     {
         "http": django_asgi_app,
         "websocket": WebSocketOriginValidator(
-            URLRouter(
-                emojinary_ws_urlpatterns
-                + impostor_ws_urlpatterns
-                + codenames_ws_urlpatterns
-                + stop_ws_urlpatterns
-                + dontsay_ws_urlpatterns
-                + rankit_ws_urlpatterns
-                + smartn_ws_urlpatterns
-                + secretsanta_ws_urlpatterns
-                + lupus_ws_urlpatterns
+            AuthMiddlewareStack(
+                URLRouter(
+                    emojinary_ws_urlpatterns
+                    + impostor_ws_urlpatterns
+                    + codenames_ws_urlpatterns
+                    + stop_ws_urlpatterns
+                    + dontsay_ws_urlpatterns
+                    + rankit_ws_urlpatterns
+                    + smartn_ws_urlpatterns
+                    + secretsanta_ws_urlpatterns
+                    + lupus_ws_urlpatterns
+                    + secops_ws_urlpatterns
+                )
             )
         ),
     }

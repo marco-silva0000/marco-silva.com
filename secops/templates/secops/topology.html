@@ -1,0 +1,33 @@
+{% extends "secops/base_secops.html" %}
+{% load static %}
+{% block title %}Topology Canvas — SecOps{% endblock %}
+{% block main_class %}full-bleed{% endblock %}
+{% block content %}
+<div class="topo-stage">
+  <canvas id="topo-canvas"></canvas>
+
+  <div class="topo-hud-top">
+    <div class="topo-hud-group" id="topo-layers"></div>
+    <div class="topo-hud-group">
+      <input type="text" id="topo-search" class="topo-search" placeholder="Search node (/)">
+      <div id="topo-presets" style="display:flex;gap:0.3rem;flex-wrap:wrap;"></div>
+      <button type="button" class="topo-btn" id="topo-fit">Fit</button>
+      <button type="button" class="topo-btn" id="topo-reset-layout">Reset</button>
+    </div>
+  </div>
+
+  <aside class="topo-drawer" id="topo-drawer">
+    <div class="topo-drawer-head">
+      <strong id="topo-drawer-title">Details</strong>
+      <button type="button" class="topo-btn" id="topo-drawer-close">Close</button>
+    </div>
+    <div id="topo-drawer-body"></div>
+  </aside>
+
+  <canvas id="topo-minimap" class="topo-minimap" width="190" height="120"></canvas>
+  <div class="topo-hint">Scroll to zoom · Drag empty space to pan · Drag nodes to reposition · Press / to search · Click to inspect</div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'secops/topology.js' %}"></script>
+{% endblock %}

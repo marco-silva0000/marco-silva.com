@@ -1,0 +1,63 @@
+{% extends "secops/base_secops.html" %}
+{% block title %}Runbooks &amp; Risks — SecOps{% endblock %}
+{% block content %}
+<div class="panel" style="margin-bottom: 1rem;">
+  <h2>Risk Register ({{ risks|length }})</h2>
+  <div class="soc-table-wrap">
+    <table class="soc-table">
+      <thead><tr><th>ID</th><th>Severity</th><th>Status</th><th>Title</th><th>Summary</th></tr></thead>
+      <tbody>
+        {% for r in risks %}
+          <tr>
+            <td><strong>{{ r.risk_id }}</strong></td>
+            <td><span class="badge badge-{{ r.severity }}">{{ r.severity }}</span></td>
+            <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+            <td>{{ r.title }}</td>
+            <td>{{ r.summary }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="empty-state">No risks reported yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <h2>Service Registry ({{ services_catalog|length }})</h2>
+    <div class="soc-table-wrap">
+      <table class="soc-table">
+        <thead><tr><th>Service</th><th>Doc Path</th></tr></thead>
+        <tbody>
+          {% for item in services_catalog %}
+            <tr><td><strong>{{ item.name }}</strong></td><td style="color:var(--muted);">{{ item.path }}</td></tr>
+          {% empty %}
+            <tr><td colspan="2" class="empty-state">No service catalog synced yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Runbooks &amp; How-Tos</h2>
+    <div class="soc-table-wrap">
+      <table class="soc-table">
+        <thead><tr><th>Title</th><th>Type</th><th>Path</th></tr></thead>
+        <tbody>
+          {% for item in runbooks_catalog %}
+            <tr><td>{{ item.name }}</td><td><span class="badge badge-info">runbook</span></td><td style="color:var(--muted);">{{ item.path }}</td></tr>
+          {% endfor %}
+          {% for item in howtos_catalog %}
+            <tr><td>{{ item.name }}</td><td><span class="badge badge-ok">howto</span></td><td style="color:var(--muted);">{{ item.path }}</td></tr>
+          {% endfor %}
+          {% if not runbooks_catalog and not howtos_catalog %}
+            <tr><td colspan="3" class="empty-state">No runbooks synced yet.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "secops/base_secops.html" %}
+{% block title %}Alerts — SecOps{% endblock %}
+{% block content %}
+<div class="panel" style="margin-bottom: 1rem;">
+  <h2>24-Hour Alert Trend</h2>
+  <div class="trend-chart">
+    {% for b in trend_24h %}
+      <div class="trend-bar-wrap" title="{{ b.label }}: {{ b.count }}">
+        <div class="trend-bar" style="height: {{ b.height_pct }}%;"></div>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="trend-labels"><span>-24h</span><span>-12h</span><span>now</span></div>
+</div>
+
+<form class="filter-bar" method="get">
+  <select name="source">
+    <option value="">All sources</option>
+    <option value="wazuh" {% if filter_source == 'wazuh' %}selected{% endif %}>wazuh</option>
+    <option value="crowdsec" {% if filter_source == 'crowdsec' %}selected{% endif %}>crowdsec</option>
+    <option value="velociraptor" {% if filter_source == 'velociraptor' %}selected{% endif %}>velociraptor</option>
+    <option value="monitor" {% if filter_source == 'monitor' %}selected{% endif %}>monitor</option>
+  </select>
+  <select name="severity">
+    <option value="">All severities</option>
+    <option value="critical" {% if filter_severity == 'critical' %}selected{% endif %}>critical</option>
+    <option value="high" {% if filter_severity == 'high' %}selected{% endif %}>high</option>
+    <option value="medium" {% if filter_severity == 'medium' %}selected{% endif %}>medium</option>
+    <option value="low" {% if filter_severity == 'low' %}selected{% endif %}>low</option>
+    <option value="info" {% if filter_severity == 'info' %}selected{% endif %}>info</option>
+  </select>
+  <button type="submit">Filter</button>
+</form>
+
+<div class="panel">
+  <h2>Alerts &amp; Active Decisions ({{ alerts|length }})</h2>
+  <div class="soc-table-wrap">
+    <table class="soc-table">
+      <thead><tr><th>When</th><th>Severity</th><th>Source</th><th>Rule</th><th>Title</th><th>Node</th><th>Source IP</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for a in alerts %}
+          <tr>
+            <td>{{ a.occurred_at|date:"Y-m-d H:i" }}</td>
+            <td><span class="badge badge-{{ a.severity }}">{{ a.severity }}</span></td>
+            <td>{{ a.source }}</td>
+            <td>{{ a.rule_id|default:"-" }}</td>
+            <td>{{ a.title }}</td>
+            <td>{{ a.node_key|default:"-" }}</td>
+            <td>{{ a.source_ip|default:"-" }}</td>
+            <td>{{ a.action_taken|default:"-" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8" class="empty-state">No alerts match current filters.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

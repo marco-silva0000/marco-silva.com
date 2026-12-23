@@ -34,6 +34,7 @@ Each game directory contains dedicated **Agent Instructions (`AGENTS.md`)** for 
 | **`stop/`** | **Stop! (*Tutti Frutti*)**: Rapid category-letter speed race, synchronized rush countdown, validation grid. | [`stop/AGENTS.md`](stop/AGENTS.md) | [`stop/README.md`](stop/README.md) |
 | **`codenames/`** | **Codenames**: 5x5 grid deduction, Red vs Blue teams, Spymaster view, Assassin card. | [`codenames/AGENTS.md`](codenames/AGENTS.md) | [`codenames/README.md`](codenames/README.md) |
 | **`emojinary/`** | **Emojinary**: Real-time emoji Pictionary, canvas drawing, unified chat/guess evaluation, round-robin rotation. | [`emojinary/AGENTS.md`](emojinary/AGENTS.md) | [`emojinary/README.md`](emojinary/README.md) |
+| **`secops/`** | **Private Security & Operations Dashboard**: Fail-closed `404` stealth, HMAC-SHA256 push ingest, fleet/alert/DFIR/risk views, infinite HTML5 Canvas topology explorer. | [`secops/AGENTS.md`](secops/AGENTS.md) | [`secops/README.md`](secops/README.md) |
 
 ---
 

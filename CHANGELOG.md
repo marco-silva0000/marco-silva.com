@@ -4,6 +4,16 @@ All notable changes to `marco-silva.com` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v194] - 2026-12-23
+
+### Added
+- **Private Security & Operations Dashboard (`secops/`)**:
+  - Zero-trust push telemetry app mounted at `/security/` with fail-closed `404` stealth gating (`@superuser_or_404`), optional edge JWT verification (`SECOPS_CF_ACCESS_TEAM_DOMAIN` / `SECOPS_CF_ACCESS_AUD`), strict `no-store`/`noindex`/`default-src 'self'` headers, and stealth conditional navigation link in `templates/base.html`.
+  - Internal-only `POST /security/api/ingest/` endpoint enforcing HMAC-SHA256 signature verification, `±120s` replay protection, `2 MiB` body cap, and automatic `404` rejection when public CDN proxy headers (`CF-Connecting-IP`, `CF-Ray`) are present.
+  - Models (`TelemetrySnapshot`, `MonitoredNode`, `SecurityAlert`, `DFIROperation`, `ServiceProbe`, `SecurityRisk`, `TopologyNodePosition`), Pydantic v2 validation, atomic deduplicated ingestion, Channels live broadcast (`ws/security/live/` closing unauthorized sockets with `4404`), and Celery retention pruning task (`secops.tasks.prune_old_telemetry`).
+  - Self-hosted zero-CDN UI views (`overview`, `nodes`, `alerts`, `dfir`, `runbooks`, `topology`) including an **Interactive Infinite HTML5 Canvas Topology Explorer** with pan/zoom, minimap, `/` search/jump, camera presets, 5 independently togglable layers (`compute`, `network`, `security`, `storage`, `ingress`), pulsing alert halos, drag-to-reposition layout persistence, and click-to-inspect side drawer.
+  - Offline RFC 5737 demo seeder (`manage.py seed_secops_demo`), Diátaxis documentation (`secops/README.md`, `secops/AGENTS.md`), and pytest suite covering stealth auth, HMAC/replay guards, ingest deduplication, pruning, WebSocket rejection, and view/API rendering.
+
 ## [v193] - 2026-12-17
 
 ### Added

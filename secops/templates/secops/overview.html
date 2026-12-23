@@ -1,0 +1,158 @@
+{% extends "secops/base_secops.html" %}
+{% block title %}SecOps Overview{% endblock %}
+{% block content %}
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Fleet Online</div>
+    <div class="kpi-value">{{ nodes_online }} / {{ nodes_total }}</div>
+    <div class="kpi-sub">{% if nodes_degraded %}{{ nodes_degraded }} degraded/offline{% else %}All active nodes healthy{% endif %}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">SIEM Agents</div>
+    <div class="kpi-value">{{ wazuh_active }}</div>
+    <div class="kpi-sub">{{ wazuh_disconnected }} disconnected</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">DFIR Endpoints</div>
+    <div class="kpi-value">{{ veloci_active }}</div>
+    <div class="kpi-sub">active check-ins</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">IPS Active Bans</div>
+    <div class="kpi-value">{{ summary.crowdsec_active_bans|default:0 }}</div>
+    <div class="kpi-sub">perimeter decisions</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Service Probes</div>
+    <div class="kpi-value">{{ summary.probes_online|default:0 }} / {{ summary.probes_total|default:0 }}</div>
+    <div class="kpi-sub">cross-site health checks</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Overall Status</div>
+    <div class="kpi-value">
+      {% if latest_snapshot %}
+        <span class="badge badge-{{ latest_snapshot.overall_status }}">{{ latest_snapshot.overall_status }}</span>
+      {% else %}
+        <span class="badge badge-stale">awaiting data</span>
+      {% endif %}
+    </div>
+    <div class="kpi-sub">{% if latest_snapshot %}{{ latest_snapshot.collector_id }}{% else %}no snapshot yet{% endif %}</div>
+  </div>
+</div>
+
+{% if quick_links %}
+<div class="panel" style="margin-bottom: 1rem;">
+  <h2>Quick Links (Internal)</h2>
+  <div class="quick-links">
+    {% for link in quick_links %}
+      <a class="quick-link-pill" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="grid-2">
+  <div class="panel">
+    <h2>Storage Pools</h2>
+    {% for pool in storage_pools %}
+      <div class="pool-row">
+        <div class="pool-head">
+          <span>{{ pool.site }} / <strong>{{ pool.pool }}</strong></span>
+          <span>{{ pool.used_pct }}% ({{ pool.free_gb }} GiB free) <span class="badge badge-{% if pool.health == 'ONLINE' %}online{% else %}degraded{% endif %}">{{ pool.health }}</span></span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill {% if pool.used_pct >= 85 %}bad{% elif pool.used_pct >= 70 %}warn{% else %}ok{% endif %}" style="width: {{ pool.used_pct }}%;"></div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="empty-state">No storage pool data reported yet.</p>
+    {% endfor %}
+  </div>
+
+  <div class="panel">
+    <h2>Replication &amp; DR Jobs</h2>
+    <div class="soc-table-wrap">
+      <table class="soc-table">
+        <thead><tr><th>Job</th><th>Schedule</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for job in replication_jobs %}
+            <tr>
+              <td>{{ job.name }}</td>
+              <td>{% if job.schedule %}{{ job.schedule }}{% elif job.last_run %}{{ job.last_run }}{% else %}-{% endif %}</td>
+              <td><span class="badge badge-{{ job.status|default:'ok' }}">{{ job.status|default:"ok" }}</span></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="empty-state">No replication jobs reported yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <h2>Recent Alerts <a href="{% url 'secops:alerts' %}" style="font-size:0.78rem;">View all</a></h2>
+    <div class="soc-table-wrap">
+      <table class="soc-table">
+        <thead><tr><th>Severity</th><th>Source</th><th>Title</th><th>When</th></tr></thead>
+        <tbody>
+          {% for a in recent_alerts %}
+            <tr>
+              <td><span class="badge badge-{{ a.severity }}">{{ a.severity }}</span></td>
+              <td>{{ a.source }}</td>
+              <td>{{ a.title }}</td>
+              <td>{{ a.occurred_at|date:"M d H:i" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="empty-state">No recent alerts.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Service Probes</h2>
+    <div class="soc-table-wrap">
+      <table class="soc-table">
+        <thead><tr><th>Service</th><th>Group</th><th>HTTP</th><th>Latency</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for p in probes %}
+            <tr>
+              <td>{{ p.display_name|default:p.probe_key }}</td>
+              <td>{{ p.group }}</td>
+              <td>{{ p.http_status|default:"-" }}</td>
+              <td>{% if p.latency_ms != None %}{{ p.latency_ms }} ms{% else %}-{% endif %}</td>
+              <td><span class="badge badge-{{ p.status }}">{{ p.status }}</span></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="empty-state">No probes reported yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% if open_risks %}
+<div class="panel">
+  <h2>Open Risks <a href="{% url 'secops:runbooks' %}" style="font-size:0.78rem;">Full register</a></h2>
+  <div class="soc-table-wrap">
+    <table class="soc-table">
+      <thead><tr><th>ID</th><th>Severity</th><th>Title</th><th>Summary</th></tr></thead>
+      <tbody>
+        {% for r in open_risks %}
+          <tr>
+            <td><strong>{{ r.risk_id }}</strong></td>
+            <td><span class="badge badge-{{ r.severity }}">{{ r.severity }}</span></td>
+            <td>{{ r.title }}</td>
+            <td>{{ r.summary }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
